@@ -583,6 +583,7 @@ function update(dt) {
   if (F.swapFx) { F.swapFx.t += dt; if (F.swapFx.t > .7) F.swapFx = null }
   if (F.callout) { F.callout.t += dt; if (F.callout.t > 1.6) F.callout = null }
   { const vx = (F.x - (F.px ?? F.x)) / Math.max(dt, .001); F.px = F.x; F.bank = (F.bank || 0) + (clamp(vx / 220, -1, 1) - (F.bank || 0)) * Math.min(1, dt * 10) }
+  if (F.form > 0) { const [lo, hi] = formBounds(); F.x = clamp(F.x, lo, hi) }
   F.inv = Math.max(0, F.inv - dt); F.shield = Math.max(0, F.shield - dt); F.form = Math.max(0, F.form - dt); F.swapT = Math.max(0, F.swapT - dt);
   F.fireT -= dt; if (F.fireT <= 0) { F.fireT = rateOf(p); fireStyle(p, F.x, F.y, F.pow); sfx.shot(); F.flashT = .05; F.casT = (F.casT || 0) - 1; if (F.casT <= 0) { F.casT = 4; fx.push({ frames: ['casings'], x: F.x + rnd(-8, 8), y: F.y + 6, vx: rnd(-40, 40), vy: SCR * 1.4, rot: rnd(0, 7), vr: rnd(-9, 9), t: 0, life: .5, size: 12, under: 1 }) } }
   F.flashT = Math.max(0, (F.flashT || 0) - dt);
@@ -830,7 +831,22 @@ function txt(s, x, y, size, col, al) {
 function wrap(s, maxW) { const words = s.split(' '), out = []; let line = ''; for (const w of words) { const tl = line ? line + ' ' + w : w; if (cx.measureText(tl).width > maxW) { out.push(line); line = w } else line = tl } if (line) out.push(line); return out }
 function blob(x, y, s) { cx.beginPath(); cx.arc(x, y, 26 * s, 0, 7); cx.arc(x + 24 * s, y + 6 * s, 20 * s, 0, 7); cx.arc(x - 24 * s, y + 8 * s, 18 * s, 0, 7); cx.arc(x + 4 * s, y + 14 * s, 22 * s, 0, 7); cx.fill() }
 const portPos = i => ({ x: 26 + i * 44, y: H - 62 });
-const wingPos = i => { const others = F.crew.map((c, j) => j).filter(j => j !== F.cur); const k = others.indexOf(i); return { x: F.x + (k === 0 ? -46 : 46), y: F.y + 18 } };
+// Formation: wingmen sit in a V behind the lead with a clear gap between every aircraft (footprints include rotor discs)
+const FOOT = { cock: 58, bear: 90, rac: 82 }, GAP = 12;
+function formSlot(i) {
+  const others = F.crew.map((c, j) => j).filter(j => j !== F.cur), k = others.indexOf(i), side = k === 0 ? -1 : 1;
+  const wl = FOOT[cur().p.type], ww = FOOT[F.crew[i].p.type];
+  return { dx: side * ((wl + ww) / 2 + GAP), dy: 30 };
+}
+// wingmen fly in from below when the formation starts and peel off to the sides when it ends
+const wingPos = i => {
+  const sl = formSlot(i), x = F.x + sl.dx, y = F.y + sl.dy, total = 10, age = total - F.form;
+  if (age < .7) { const u = 1 - (1 - age / .7) ** 3; return { x, y: H + 70 + (y - H - 70) * u } }
+  if (F.form < .7) { const u = 1 - F.form / .7, ue = u * u; return { x: x + Math.sign(sl.dx) * ue * 260, y: y + ue * 80 } }
+  return { x, y };
+};
+// keep the whole formation on screen
+function formBounds() { let lo = 14, hi = W - 14; F.crew.forEach((q, i) => { if (i === F.cur || q.down) return; const sl = formSlot(i), half = FOOT[q.p.type] / 2; if (sl.dx < 0) lo = Math.max(lo, -sl.dx + half); else hi = Math.min(hi, W - sl.dx - half) }); return [lo, hi] }
 function draw() {
   cx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   cx.save(); if (shake > 0) cx.translate(rnd(-1, 1) * shake * 8, rnd(-1, 1) * shake * 8);
