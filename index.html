@@ -280,7 +280,7 @@ function lp(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - 
 cv.addEventListener('pointerdown', e => {
   audio(); if (state !== 'play') return;
   const p = lp(e);
-  for (let i = 0; i < F.crew.length; i++) { const q = portPos(i); if (Math.hypot(p.x - q.x, p.y - q.y) < 20) { swapTo(i); return } }
+  for (let i = 0; i < F.crew.length; i++) { const q = portPos(i); if (Math.hypot(p.x - q.x, p.y - q.y) < q.r + 6) { swapTo(i); return } }
   cv.setPointerCapture(e.pointerId);
   const now = performance.now(); if (now - lastTap < 280) bomb(); lastTap = now;
   drag = p;
@@ -341,7 +341,7 @@ let bgY = 0;
 let state = 'ui', last = performance.now(), T = 0;
 let fx = [], pulse = 0, view = '', sel = 0, hv = 0, hvV = 0, F = null, bullets = [], ebullets = [], enemies = [], items = [], parts = [], texts = [], later = [], spawnQ = [], boss = null, banner = null, radio = [], flash = 0, shake = 0;
 const cur = () => F.crew[F.cur];
-function say(text, dur) { if (!radio.length) sfx.radio(.22); radio.push({ text, t: dur || 4 }); if (radio.length > 3) radio.shift() }
+function say(text, dur) { if (!radio.length) sfx.radio(.22); radio.push({ text, t: dur || 4, age: 0, out: 0 }); if (radio.length > 3) radio.shift() }
 
 function launch(si, school) {
   audio();
@@ -576,7 +576,7 @@ function update(dt) {
   bgY = (bgY + dt * SCR) % 720;
   for (const c of clouds) { c.y += c.v * dt; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } }
   if (banner) { banner.t -= dt; if (banner.t <= 0) banner = null }
-  if (radio.length) { radio[0].t -= dt; if (radio[0].t <= 0) { radio.shift(); sfx.radio(.16); if (radio.length) setTimeout(() => sfx.radio(.22), 220) } }
+  if (radio.length) { const m = radio[0]; m.age += dt; if (m.t > 0) { m.t -= dt; if (m.t <= 0) sfx.radio(.16) } else { m.out += dt; if (m.out >= .3) { radio.shift(); if (radio.length) later.push({ t: .2, f: () => sfx.radio(.22) }) } } }
   flash = Math.max(0, flash - dt * 2); shake = Math.max(0, shake - dt);
   if (state === 'dead') { stepParts(dt); return }
   const c = cur(), p = c.p;
@@ -584,6 +584,7 @@ function update(dt) {
   if (mx || my) { const l = Math.hypot(mx, my), s = spdOf(p); F.x = clamp(F.x + mx / l * s * dt, 14, W - 14); F.y = clamp(F.y + my / l * s * dt, 70, H - 90) }
   if (F.swapFx) { F.swapFx.t += dt; if (F.swapFx.t > .7) F.swapFx = null }
   if (F.callout) { F.callout.t += dt; if (F.callout.t > 1.6) F.callout = null }
+  F.crew.forEach((q, i) => { if (!q.slot) return; const tg = slotOf(i), k = 1 - Math.pow(.0004, dt); q.slot.x += (tg.x - q.slot.x) * k; q.slot.y += (tg.y - q.slot.y) * k; q.slot.r += (tg.r - q.slot.r) * k });
   { const vx = (F.x - (F.px ?? F.x)) / Math.max(dt, .001); F.px = F.x; F.bank = (F.bank || 0) + (clamp(vx / 220, -1, 1) - (F.bank || 0)) * Math.min(1, dt * 10) }
   if (F.form > 0) { const [lo, hi] = formBounds(); F.x = clamp(F.x, lo, hi) }
   F.inv = Math.max(0, F.inv - dt); F.shield = Math.max(0, F.shield - dt); F.form = Math.max(0, F.form - dt); F.swapT = Math.max(0, F.swapT - dt);
@@ -832,7 +833,10 @@ function txt(s, x, y, size, col, al) {
 }
 function wrap(s, maxW) { const words = s.split(' '), out = []; let line = ''; for (const w of words) { const tl = line ? line + ' ' + w : w; if (cx.measureText(tl).width > maxW) { out.push(line); line = w } else line = tl } if (line) out.push(line); return out }
 function blob(x, y, s) { cx.beginPath(); cx.arc(x, y, 26 * s, 0, 7); cx.arc(x + 24 * s, y + 6 * s, 20 * s, 0, 7); cx.arc(x - 24 * s, y + 8 * s, 18 * s, 0, 7); cx.arc(x + 4 * s, y + 14 * s, 22 * s, 0, 7); cx.fill() }
-const portPos = i => ({ x: 26 + i * 44, y: H - 62 });
+// squad tray: lead pilot big on the left, wingmen small to the right (slots glide when you swap)
+const slotOf = i => { if (i === F.cur) return { x: 38, y: H - 42, r: 25 }; const k = F.crew.map((c, j) => j).filter(j => j !== F.cur).indexOf(i); return { x: 186 + k * 38, y: H - 43, r: 15 } };
+const portPos = i => { const q = F.crew[i]; return q.slot || slotOf(i) };
+const RADIO = { x: W - 36, y: H - 42 };
 // Formation: wingmen sit in a V behind the lead with a clear gap between every aircraft (footprints include rotor discs)
 const FOOT = { cock: 58, bear: 90, rac: 82 }, GAP = 12;
 function formSlot(i) {
@@ -897,45 +901,74 @@ function draw() {
   for (const t of texts) { cx.globalAlpha = Math.max(0, 1 - t.t); txt(t.s, t.x, t.y, 13, '#ffe66d'); cx.globalAlpha = 1 }
   drawHud();
   if (F.callout) { const t = F.callout.t, inK = Math.min(1, t / .2), outK = Math.max(0, (t - 1.3) / .3), x = -200 + 210 * (1 - (1 - inK) ** 3) - outK * 230;
-    cx.fillStyle = '#ffd166'; cx.strokeStyle = '#2b2118'; cx.lineWidth = 3; cx.beginPath(); cx.roundRect(x, 84, 196, 40, 10); cx.fill(); cx.stroke();
-    cx.fillStyle = '#2b2118'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.font = '900 10px system-ui,sans-serif'; cx.fillText(F.callout.kind.toUpperCase() + ' TAKING THE LEAD', x + 12, 96); cx.font = '900 15px system-ui,sans-serif'; cx.fillText(F.callout.name, x + 12, 112) }
+    plate(x, 52, 196, 40, 10); stencil(F.callout.kind.toUpperCase() + ' TAKING THE LEAD', x + 12, 64, 9, HUDC.edge); stencil(F.callout.name.toUpperCase(), x + 12, 80, 15, HUDC.cream) }
   if (banner) { cx.globalAlpha = Math.min(1, banner.t * 2); txt(banner.a, W / 2, H * .36, 36, banner.a === 'WARNING' ? '#ff4d6d' : '#ffe66d'); txt(banner.b, W / 2, H * .36 + 34, 17, '#fff'); cx.globalAlpha = 1 }
+}
+/* HUD — placeholder pieces in the cockpit-panel direction (olive enamel, brass bezels, cream stencil text).
+   Final art comes from the Fordenad-style UI kit prompt. */
+const HUDC = { panel: 'rgba(38,46,33,.92)', edge: '#c9a24a', dark: '#161b13', cream: '#f1e6c8', red: '#e0503f', green: '#9ccc5a', gold: '#ffcf5a' };
+function plate(x, y, w, h, r) { cx.fillStyle = HUDC.panel; cx.strokeStyle = HUDC.edge; cx.lineWidth = 2; cx.beginPath(); cx.roundRect(x, y, w, h, r); cx.fill(); cx.stroke();
+  cx.fillStyle = HUDC.edge; [[x + 5, y + 5], [x + w - 5, y + 5], [x + 5, y + h - 5], [x + w - 5, y + h - 5]].forEach(([a, b]) => { cx.beginPath(); cx.arc(a, b, 1.3, 0, 7); cx.fill() }) }
+function bezel(x, y, r, on) { cx.fillStyle = HUDC.dark; cx.beginPath(); cx.arc(x, y, r + 4, 0, 7); cx.fill(); cx.strokeStyle = on ? HUDC.gold : HUDC.edge; cx.lineWidth = on ? 3 : 2; cx.beginPath(); cx.arc(x, y, r + 3, 0, 7); cx.stroke() }
+function stencil(t, x, y, size, col, al) { cx.font = '900 ' + size + 'px "Arial Narrow",system-ui,sans-serif'; cx.fillStyle = col; cx.textAlign = al || 'left'; cx.textBaseline = 'middle'; if (cx.letterSpacing !== undefined) cx.letterSpacing = '1px'; cx.fillText(t, x, y); if (cx.letterSpacing !== undefined) cx.letterSpacing = '0px' }
+function drawRadioSet(talking) {
+  const { x, y } = RADIO;
+  // antenna
+  const sway = talking ? Math.sin(T * 9) * 2.5 : 0;
+  cx.strokeStyle = HUDC.dark; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x + 12, y - 14); cx.quadraticCurveTo(x + 14, y - 30, x + 15 + sway, y - 44); cx.stroke();
+  cx.fillStyle = talking && (T * 4 % 1) < .55 ? HUDC.red : '#6b2a22'; cx.beginPath(); cx.arc(x + 15 + sway, y - 45, 3.2, 0, 7); cx.fill();
+  if (talking) { cx.strokeStyle = 'rgba(255,207,90,' + (.8 - (T * 1.6 % 1) * .8) + ')'; cx.lineWidth = 2; const rr = 6 + (T * 1.6 % 1) * 12; cx.beginPath(); cx.arc(x + 15 + sway, y - 45, rr, -2.4, -.7); cx.stroke() }
+  // body
+  cx.fillStyle = '#4b5a3c'; cx.strokeStyle = HUDC.dark; cx.lineWidth = 2.5; cx.beginPath(); cx.roundRect(x - 22, y - 16, 44, 34, 6); cx.fill(); cx.stroke();
+  cx.fillStyle = HUDC.dark; cx.beginPath(); cx.roundRect(x - 17, y - 11, 22, 16, 3); cx.fill();
+  for (let i = 0; i < 4; i++) { cx.fillStyle = '#6f7d5a'; cx.fillRect(x - 15, y - 8 + i * 3.6, 18, 1.6) }
+  cx.fillStyle = HUDC.edge; cx.beginPath(); cx.arc(x + 12, y - 3, 5, 0, 7); cx.fill(); cx.strokeStyle = HUDC.dark; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x + 12, y - 3); cx.lineTo(x + 12 + Math.cos(T * (talking ? 3 : 0)) * 4, y - 3 + Math.sin(T * (talking ? 3 : 0)) * 4); cx.stroke();
+  cx.fillStyle = HUDC.edge; cx.fillRect(x - 17, y + 9, 34, 3);
 }
 function drawHud() {
   const c = cur();
-  txt(Math.round(F.score).toLocaleString(), 12, 22, 20, '#fff', 'left');
-  txt('M' + (F.si + 1) + ' · ' + F.st.n, W - 10, 22, 12, '#ffe66d', 'right');
-  const hw = 9 + c.max * 14;
-  cx.fillStyle = '#2b2118'; cx.beginPath(); cx.roundRect(10, 38, hw, 13, 6); cx.fill();
-  for (let i = 0; i < c.max; i++) { cx.fillStyle = i < c.hp ? (c.hp <= 1 ? '#ff4d6d' : '#7bd389') : '#4a3f35'; cx.beginPath(); cx.roundRect(13 + i * 14, 41, 11, 7, 3); cx.fill() }
-  txt(c.p.name, 14 + hw, 45, 11, '#fff', 'left');
-  if (F.form > 0) txt('FORMATION ' + Math.ceil(F.form), W - 10, 45, 12, '#ffe66d', 'right');
-  if (boss && !boss.dead && boss.t > 1) { cx.fillStyle = '#2b2118'; cx.beginPath(); cx.roundRect(60, 62, W - 120, 10, 5); cx.fill(); cx.fillStyle = '#ff4d6d'; cx.beginPath(); cx.roundRect(62, 64, (W - 124) * Math.max(0, boss.hp / boss.maxhp), 6, 3); cx.fill() }
-  // squad portraits (tap to swap)
-  F.crew.forEach((q, i) => {
-    const { x, y } = portPos(i), on = i === F.cur;
-    cx.fillStyle = q.down ? '#555' : on ? '#ffd166' : '#fff8e7'; cx.strokeStyle = '#2b2118'; cx.lineWidth = on ? 4 : 2.5;
-    cx.beginPath(); cx.arc(x, y, 18, 0, 7); cx.fill(); cx.stroke();
-    drawPfp(q.p.token, x, y, 16, TYPES[q.p.type].kind[0]); if (q.locked) { cx.fillStyle = 'rgba(30,30,30,.55)'; cx.beginPath(); cx.arc(x, y, 16, 0, 7); cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 2.5; cx.beginPath(); cx.arc(x, y - 3, 5, Math.PI, 0); cx.stroke(); cx.fillStyle = '#fff'; cx.fillRect(x - 7, y - 3, 14, 10) } if (q.down) { cx.fillStyle = 'rgba(30,30,30,.6)'; cx.beginPath(); cx.arc(x, y, 16, 0, 7); cx.fill() }
-    txt(TYPES[q.p.type].kind[0], x + 14, y + 13, 10, on ? '#ffd166' : '#fff');
-    if (q.locked) {} else if (!q.down) { cx.strokeStyle = q.hp <= 1 ? '#ff4d6d' : '#7bd389'; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, 22, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * q.hp / q.max); cx.stroke() }
-    else { cx.strokeStyle = '#ff4d6d'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - 10, y - 10); cx.lineTo(x + 10, y + 10); cx.moveTo(x + 10, y - 10); cx.lineTo(x - 10, y + 10); cx.stroke() }
+  // score, top left — nothing else up top
+  stencil(Math.round(F.score).toLocaleString(), 12, 22, 20, '#fff');
+  if (boss && !boss.dead && boss.t > 1) { plate(56, 14, W - 112, 18, 6); cx.fillStyle = HUDC.dark; cx.fillRect(64, 20, W - 128, 6); cx.fillStyle = HUDC.red; cx.fillRect(64, 20, (W - 128) * Math.max(0, boss.hp / boss.maxhp), 6) }
+  // squad tray
+  plate(8, H - 74, 236, 62, 12); cx.strokeStyle = 'rgba(201,162,74,.35)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(163, H - 66); cx.lineTo(163, H - 20); cx.stroke();
+  F.crew.forEach((q, i) => { const tg = slotOf(i); if (!q.slot) q.slot = { ...tg }; });
+  [...F.crew.keys()].sort((a, b) => (a === F.cur) - (b === F.cur)).forEach(i => {
+    const q = F.crew[i], { x, y, r } = q.slot, on = i === F.cur;
+    bezel(x, y, r, on);
+    drawPfp(q.p.token, x, y, r, TYPES[q.p.type].kind[0]);
+    if (q.locked) { cx.fillStyle = 'rgba(20,20,20,.6)'; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.strokeStyle = HUDC.cream; cx.lineWidth = 2; cx.beginPath(); cx.arc(x, y - 3, r * .3, Math.PI, 0); cx.stroke(); cx.fillStyle = HUDC.cream; cx.fillRect(x - r * .42, y - 3, r * .84, r * .6) }
+    else if (q.down) { cx.fillStyle = 'rgba(20,20,20,.6)'; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.strokeStyle = HUDC.red; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - r * .5, y - r * .5); cx.lineTo(x + r * .5, y + r * .5); cx.moveTo(x + r * .5, y - r * .5); cx.lineTo(x - r * .5, y + r * .5); cx.stroke() }
+    else if (!on) { cx.strokeStyle = q.hp <= 1 ? HUDC.red : HUDC.green; cx.lineWidth = 2.5; cx.beginPath(); cx.arc(x, y, r + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * q.hp / q.max); cx.stroke() }
+    if (F.form > 0 && !q.down && !q.locked) { cx.strokeStyle = HUDC.gold; cx.lineWidth = 2; cx.setLineDash([3, 3]); cx.beginPath(); cx.arc(x, y, r + 7, 0, 7); cx.stroke(); cx.setLineDash([]) }
   });
-  for (let i = 0; i < F.bombs; i++) { cx.fillStyle = '#2b2118'; cx.beginPath(); cx.arc(18 + i * 18, H - 20, 7, 0, 7); cx.fill(); cx.fillStyle = '#ffb238'; cx.beginPath(); cx.arc(16 + i * 18, H - 22, 2.2, 0, 7); cx.fill() }
-  txt('POW ' + F.pow + '  ·  HATS ' + F.hats, W - 10, H - 20, 12, '#ff9f1c', 'right');
-  // Commander Orpington's radio
+  // lead pilot nameplate
+  stencil(c.p.name.toUpperCase(), 70, H - 61, 12, HUDC.cream);
+  stencil(TYPES[c.p.type].kind.toUpperCase(), 70, H - 48, 8, HUDC.edge);
+  const pw = Math.min(14, 84 / c.max);
+  for (let i = 0; i < c.max; i++) { cx.fillStyle = HUDC.dark; cx.fillRect(70 + i * pw, H - 39, pw - 3, 8); if (i < c.hp) { cx.fillStyle = c.hp <= 1 ? HUDC.red : HUDC.green; cx.fillRect(71 + i * pw, H - 38, pw - 5, 6) } }
+  for (let i = 0; i < F.bombs; i++) { const bx = 74 + i * 13, by = H - 22; cx.fillStyle = HUDC.cream; cx.beginPath(); cx.ellipse(bx, by + 1, 3.6, 5.5, 0, 0, 7); cx.fill(); cx.beginPath(); cx.moveTo(bx - 4, by - 8); cx.lineTo(bx + 4, by - 8); cx.lineTo(bx, by - 3); cx.closePath(); cx.fill(); cx.fillStyle = HUDC.red; cx.fillRect(bx - 3.6, by + 1, 7.2, 1.6) }
+  for (let i = F.bombs; i < 3; i++) { const bx = 74 + i * 13, by = H - 22; cx.strokeStyle = 'rgba(241,230,200,.3)'; cx.lineWidth = 1; cx.beginPath(); cx.ellipse(bx, by + 1, 3.6, 5.5, 0, 0, 7); cx.stroke() }
+  if (F.form > 0) { const l = c.slot || slotOf(F.cur); cx.strokeStyle = HUDC.gold; cx.lineWidth = 3; cx.beginPath(); cx.arc(l.x, l.y, l.r + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * F.form / 10); cx.stroke(); stencil('FORMATION', 204, H - 22, 8, HUDC.gold, 'center') }
+  // radio: messages grow up out of the set and shrink back into it
+  const talking = radio.length && radio[0].t > 0;
   if (radio.length) {
-    const m = radio[0], y0 = H - 150; cx.globalAlpha = Math.min(1, m.t * 3);
-    const pw = 66, tx = 8 + pw + 6; cx.font = '700 12px system-ui,sans-serif'; const lines = wrap(m.text, W - tx - 16).slice(0, 3);
-    const hh = 28 + lines.length * 15, top = y0 - hh + 40;
-    cx.fillStyle = 'rgba(255,248,231,.95)'; cx.strokeStyle = '#2b2118'; cx.lineWidth = 2.5; cx.beginPath(); cx.roundRect(8, top, W - 16, hh, 12); cx.fill(); cx.stroke();
-    // Commander Orpington himself (his Nibble picture without its background), standing on the box's bottom edge
-    if (sprOk(orpImg)) { const ph = pw * orpImg.naturalHeight / orpImg.naturalWidth; cx.save(); cx.beginPath(); cx.rect(0, top - 40, W, hh + 40 - 1.5); cx.clip(); cx.drawImage(orpImg, 12, top + hh - ph - 1, pw, ph); cx.restore() }
-    cx.fillStyle = '#2b2118'; cx.textBaseline = 'middle';
-    cx.textAlign = 'left'; cx.font = '900 10px system-ui,sans-serif'; cx.fillText('COMMANDER ORPINGTON', tx, top + 12);
-    cx.font = '700 12px system-ui,sans-serif'; lines.forEach((l, i) => cx.fillText(l, tx, top + 28 + i * 15));
-    cx.globalAlpha = 1;
+    const m = radio[0], inK = Math.min(1, m.age / .28), outK = Math.min(1, m.out / .28);
+    const e = inK < 1 ? 1 - Math.pow(1 - inK, 3) * (1 - 1.7 * inK * (1 - inK)) : 1 - outK * outK, ax = RADIO.x + 15, ay = RADIO.y - 46;
+    if (e > .01) {
+      const pw2 = 64, tx = 8 + pw2 + 8; cx.font = '700 12px system-ui,sans-serif'; const lines = wrap(m.text, W - tx - 18).slice(0, 4);
+      const hh = 30 + lines.length * 15, bot = H - 104, top = bot - hh;
+      cx.save(); cx.globalAlpha = Math.min(1, e * 1.4); cx.translate(ax, ay); cx.scale(e, e); cx.translate(-ax, -ay);
+      cx.fillStyle = 'rgba(241,230,200,.97)'; cx.strokeStyle = HUDC.dark; cx.lineWidth = 2.5;
+      cx.beginPath(); cx.roundRect(8, top, W - 16, hh, 10); cx.fill(); cx.stroke();
+      cx.beginPath(); cx.moveTo(ax - 18, bot - 1); cx.lineTo(ax, ay - 4); cx.lineTo(ax - 4, bot - 1); cx.closePath(); cx.fill(); cx.stroke(); cx.fillRect(ax - 19, bot - 4, 17, 4);
+      if (sprOk(orpImg)) { const ph = pw2 * orpImg.naturalHeight / orpImg.naturalWidth; cx.save(); cx.beginPath(); cx.rect(0, top - 40, W, hh + 40 - 1.5); cx.clip(); cx.drawImage(orpImg, 12, bot - ph - 1, pw2, ph); cx.restore() }
+      stencil('COMMANDER ORPINGTON', tx, top + 13, 10, '#7a5a1c');
+      cx.fillStyle = HUDC.dark; cx.font = '700 12px system-ui,sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; lines.forEach((l, i) => cx.fillText(l, tx, top + 30 + i * 15));
+      cx.restore();
+    }
   }
+  drawRadioSet(talking);
 }
 
 /* ================= the Hangar showroom ================= */
@@ -1071,7 +1104,7 @@ function brief() {
   const w = st.weak ? `Best matchup: <b>${TYPES[st.weak].kind}s</b> do extra damage.` : S.stage === 7 ? 'Every phase needs a different aircraft.' : 'No weak spot this time.';
   showUI(`<div class="pan"><h2>MISSION ${S.stage + 1}: ${esc(st.n).toUpperCase()}</h2>${cmd(esc(st.brief))}<p>${w}</p>
     <h3>Lead Pilot</h3><div class="row">${S.deployed.map(id => { const p = pilot(id); return `<button class="btn sm ${S.lead === id ? '' : 'alt'}" data-act="leadb" data-id="${id}">${esc(p.name)} (${TYPES[p.type].kind})</button>` }).join('')}</div>
-    <p class="note">Drag to fly · tap a squad circle (or Q) to swap · double-tap (or Space) to bomb</p>
+    <p class="note">Drag to fly · tap a pilot in the squad tray (or Q) to swap · double-tap (or Space) to bomb</p>
     <div class="row"><button class="btn red" data-act="launch">LAUNCH</button><button class="btn alt" data-act="hangar">Hangar</button></div></div>`);
 }
 function endMission(how) {
