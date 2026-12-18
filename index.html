@@ -280,7 +280,9 @@ function lp(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - 
 cv.addEventListener('pointerdown', e => {
   audio(); if (state !== 'play') return;
   const p = lp(e);
-  for (let i = 0; i < F.crew.length; i++) { const q = portPos(i); if (Math.hypot(p.x - q.x, p.y - q.y) < q.r + 6) { swapTo(i); return } }
+  { const l = portPos(F.cur); if (Math.hypot(p.x - l.x, p.y - l.y) < l.r + 8) { F.trayWant = !F.trayWant; F.trayIdle = 0; sfx.tick && sfx.tick(); return } }
+  if (F.tray > .9) { for (let i = 0; i < F.crew.length; i++) { if (i === F.cur) continue; const q = portPos(i); if (Math.hypot(p.x - q.x, p.y - q.y) < q.r + 6) { swapTo(i); F.trayIdle = 2.6; return } }
+    if (p.y > H - 80 && p.x < 250) return }
   cv.setPointerCapture(e.pointerId);
   const now = performance.now(); if (now - lastTap < 280) bomb(); lastTap = now;
   drag = p;
@@ -584,6 +586,7 @@ function update(dt) {
   if (mx || my) { const l = Math.hypot(mx, my), s = spdOf(p); F.x = clamp(F.x + mx / l * s * dt, 14, W - 14); F.y = clamp(F.y + my / l * s * dt, 70, H - 90) }
   if (F.swapFx) { F.swapFx.t += dt; if (F.swapFx.t > .7) F.swapFx = null }
   if (F.callout) { F.callout.t += dt; if (F.callout.t > 1.6) F.callout = null }
+  F.tray = F.tray || 0; if (F.trayWant) { F.trayIdle = (F.trayIdle || 0) + dt; if (F.trayIdle > 4) F.trayWant = false } F.tray += ((F.trayWant ? 1 : 0) - F.tray) * (1 - Math.pow(.00002, dt));
   F.crew.forEach((q, i) => { if (!q.slot) return; const tg = slotOf(i), k = 1 - Math.pow(.0004, dt); q.slot.x += (tg.x - q.slot.x) * k; q.slot.y += (tg.y - q.slot.y) * k; q.slot.r += (tg.r - q.slot.r) * k });
   { const vx = (F.x - (F.px ?? F.x)) / Math.max(dt, .001); F.px = F.x; F.bank = (F.bank || 0) + (clamp(vx / 220, -1, 1) - (F.bank || 0)) * Math.min(1, dt * 10) }
   if (F.form > 0) { const [lo, hi] = formBounds(); F.x = clamp(F.x, lo, hi) }
@@ -930,26 +933,36 @@ function drawHud() {
   // score, top left — nothing else up top
   stencil(Math.round(F.score).toLocaleString(), 12, 22, 20, '#fff');
   if (boss && !boss.dead && boss.t > 1) { plate(56, 14, W - 112, 18, 6); cx.fillStyle = HUDC.dark; cx.fillRect(64, 20, W - 128, 6); cx.fillStyle = HUDC.red; cx.fillRect(64, 20, (W - 128) * Math.max(0, boss.hp / boss.maxhp), 6) }
-  // squad tray
-  plate(8, H - 74, 236, 62, 12); cx.strokeStyle = 'rgba(201,162,74,.35)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(163, H - 66); cx.lineTo(163, H - 20); cx.stroke();
-  F.crew.forEach((q, i) => { const tg = slotOf(i); if (!q.slot) q.slot = { ...tg }; });
-  [...F.crew.keys()].sort((a, b) => (a === F.cur) - (b === F.cur)).forEach(i => {
-    const q = F.crew[i], { x, y, r } = q.slot, on = i === F.cur;
-    bezel(x, y, r, on);
-    drawPfp(q.p.token, x, y, r, TYPES[q.p.type].kind[0]);
-    if (q.locked) { cx.fillStyle = 'rgba(20,20,20,.6)'; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.strokeStyle = HUDC.cream; cx.lineWidth = 2; cx.beginPath(); cx.arc(x, y - 3, r * .3, Math.PI, 0); cx.stroke(); cx.fillStyle = HUDC.cream; cx.fillRect(x - r * .42, y - 3, r * .84, r * .6) }
-    else if (q.down) { cx.fillStyle = 'rgba(20,20,20,.6)'; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.strokeStyle = HUDC.red; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - r * .5, y - r * .5); cx.lineTo(x + r * .5, y + r * .5); cx.moveTo(x + r * .5, y - r * .5); cx.lineTo(x - r * .5, y + r * .5); cx.stroke() }
-    else if (!on) { cx.strokeStyle = q.hp <= 1 ? HUDC.red : HUDC.green; cx.lineWidth = 2.5; cx.beginPath(); cx.arc(x, y, r + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * q.hp / q.max); cx.stroke() }
-    if (F.form > 0 && !q.down && !q.locked) { cx.strokeStyle = HUDC.gold; cx.lineWidth = 2; cx.setLineDash([3, 3]); cx.beginPath(); cx.arc(x, y, r + 7, 0, 7); cx.stroke(); cx.setLineDash([]) }
-  });
-  // lead pilot nameplate
-  stencil(c.p.name.toUpperCase(), 70, H - 61, 12, HUDC.cream);
-  stencil(TYPES[c.p.type].kind.toUpperCase(), 70, H - 48, 8, HUDC.edge);
-  const pw = Math.min(14, 84 / c.max);
-  for (let i = 0; i < c.max; i++) { cx.fillStyle = HUDC.dark; cx.fillRect(70 + i * pw, H - 39, pw - 3, 8); if (i < c.hp) { cx.fillStyle = c.hp <= 1 ? HUDC.red : HUDC.green; cx.fillRect(71 + i * pw, H - 38, pw - 5, 6) } }
-  for (let i = 0; i < F.bombs; i++) { const bx = 74 + i * 13, by = H - 22; cx.fillStyle = HUDC.cream; cx.beginPath(); cx.ellipse(bx, by + 1, 3.6, 5.5, 0, 0, 7); cx.fill(); cx.beginPath(); cx.moveTo(bx - 4, by - 8); cx.lineTo(bx + 4, by - 8); cx.lineTo(bx, by - 3); cx.closePath(); cx.fill(); cx.fillStyle = HUDC.red; cx.fillRect(bx - 3.6, by + 1, 7.2, 1.6) }
-  for (let i = F.bombs; i < 3; i++) { const bx = 74 + i * 13, by = H - 22; cx.strokeStyle = 'rgba(241,230,200,.3)'; cx.lineWidth = 1; cx.beginPath(); cx.ellipse(bx, by + 1, 3.6, 5.5, 0, 0, 7); cx.stroke() }
-  if (F.form > 0) { const l = c.slot || slotOf(F.cur); cx.strokeStyle = HUDC.gold; cx.lineWidth = 3; cx.beginPath(); cx.arc(l.x, l.y, l.r + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * F.form / 10); cx.stroke(); stencil('FORMATION', 204, H - 22, 8, HUDC.gold, 'center') }
+  // squad tray — collapsed to just the lead pilot; tap him and the dashboard slides out
+  const e = F.tray || 0, ee = e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, PW = 236;
+  F.crew.forEach((q, i) => { if (!q.slot) q.slot = { ...slotOf(i) } });
+  if (ee > .01) {
+    cx.save(); cx.beginPath(); cx.rect(8, H - 80, 60 + (PW - 60) * ee, 74); cx.clip();
+    cx.translate(-(1 - ee) * (PW - 60), 0);
+    plate(8, H - 74, PW, 62, 12); cx.strokeStyle = 'rgba(201,162,74,.35)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(165, H - 66); cx.lineTo(165, H - 20); cx.stroke();
+    stencil(c.p.name.toUpperCase(), 79, H - 61, 12, HUDC.cream);
+    stencil(TYPES[c.p.type].kind.toUpperCase(), 79, H - 48, 8, HUDC.edge);
+    const pw = Math.min(14, 76 / c.max);
+    for (let i = 0; i < c.max; i++) { cx.fillStyle = HUDC.dark; cx.fillRect(79 + i * pw, H - 39, pw - 3, 8); if (i < c.hp) { cx.fillStyle = c.hp <= 1 ? HUDC.red : HUDC.green; cx.fillRect(80 + i * pw, H - 38, pw - 5, 6) } }
+    for (let i = 0; i < 3; i++) { const bx = 83 + i * 13, by = H - 22; if (i < F.bombs) { cx.fillStyle = HUDC.cream; cx.beginPath(); cx.ellipse(bx, by + 1, 3.6, 5.5, 0, 0, 7); cx.fill(); cx.beginPath(); cx.moveTo(bx - 4, by - 8); cx.lineTo(bx + 4, by - 8); cx.lineTo(bx, by - 3); cx.closePath(); cx.fill(); cx.fillStyle = HUDC.red; cx.fillRect(bx - 3.6, by + 1, 7.2, 1.6) } else { cx.strokeStyle = 'rgba(241,230,200,.3)'; cx.lineWidth = 1; cx.beginPath(); cx.ellipse(bx, by + 1, 3.6, 5.5, 0, 0, 7); cx.stroke() } }
+    F.crew.forEach((q, i) => { if (i === F.cur) return; const { x, y, r } = q.slot;
+      bezel(x, y, r, false); drawPfp(q.p.token, x, y, r, TYPES[q.p.type].kind[0]);
+      if (q.locked) { cx.fillStyle = 'rgba(20,20,20,.6)'; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.strokeStyle = HUDC.cream; cx.lineWidth = 2; cx.beginPath(); cx.arc(x, y - 3, r * .3, Math.PI, 0); cx.stroke(); cx.fillStyle = HUDC.cream; cx.fillRect(x - r * .42, y - 3, r * .84, r * .6) }
+      else if (q.down) { cx.fillStyle = 'rgba(20,20,20,.6)'; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.strokeStyle = HUDC.red; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - r * .5, y - r * .5); cx.lineTo(x + r * .5, y + r * .5); cx.moveTo(x + r * .5, y - r * .5); cx.lineTo(x - r * .5, y + r * .5); cx.stroke() }
+      else { cx.strokeStyle = q.hp <= 1 ? HUDC.red : HUDC.green; cx.lineWidth = 2.5; cx.beginPath(); cx.arc(x, y, r + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * q.hp / q.max); cx.stroke() }
+      if (F.form > 0 && !q.down && !q.locked) { cx.strokeStyle = HUDC.gold; cx.lineWidth = 2; cx.setLineDash([3, 3]); cx.beginPath(); cx.arc(x, y, r + 7, 0, 7); cx.stroke(); cx.setLineDash([]) } });
+    cx.restore();
+  }
+  // the lead pilot — always on screen
+  { const { x, y, r } = c.slot; bezel(x, y, r, true); drawPfp(c.p.token, x, y, r, TYPES[c.p.type].kind[0]);
+    // health ring (always), formation timer ring, bombs as pips, and a little tab hinting it opens
+    cx.strokeStyle = HUDC.dark; cx.lineWidth = 4; cx.beginPath(); cx.arc(x, y, r + 8, 0, 7); cx.stroke();
+    cx.strokeStyle = c.hp <= 1 ? HUDC.red : HUDC.green; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, r + 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * c.hp / c.max); cx.stroke();
+    if (F.form > 0) { cx.strokeStyle = HUDC.gold; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, r + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * F.form / 10); cx.stroke() }
+    cx.globalAlpha = 1 - ee;
+    for (let i = 0; i < 3; i++) { const a = -1.05 + i * .42, bx = x + Math.cos(a) * (r + 17), by = y + Math.sin(a) * (r + 17); cx.fillStyle = HUDC.dark; cx.beginPath(); cx.arc(bx, by, 4.2, 0, 7); cx.fill(); cx.fillStyle = i < F.bombs ? HUDC.cream : 'rgba(241,230,200,.22)'; cx.beginPath(); cx.arc(bx, by, 2.8, 0, 7); cx.fill() }
+    cx.fillStyle = HUDC.edge; cx.beginPath(); cx.moveTo(x + r + 15, y + 6); cx.lineTo(x + r + 21, y + 11); cx.lineTo(x + r + 15, y + 16); cx.closePath(); cx.fill();
+    cx.globalAlpha = 1 }
   // radio: messages grow up out of the set and shrink back into it
   const talking = radio.length && radio[0].t > 0;
   if (radio.length) {
@@ -957,11 +970,11 @@ function drawHud() {
     const e = inK < 1 ? 1 - Math.pow(1 - inK, 3) * (1 - 1.7 * inK * (1 - inK)) : 1 - outK * outK, ax = RADIO.x + 15, ay = RADIO.y - 46;
     if (e > .01) {
       const pw2 = 64, tx = 8 + pw2 + 8; cx.font = '700 12px system-ui,sans-serif'; const lines = wrap(m.text, W - tx - 18).slice(0, 4);
-      const hh = 30 + lines.length * 15, bot = H - 104, top = bot - hh;
+      const hh = 30 + lines.length * 15, bot = H - 126, top = bot - hh;
       cx.save(); cx.globalAlpha = Math.min(1, e * 1.4); cx.translate(ax, ay); cx.scale(e, e); cx.translate(-ax, -ay);
       cx.fillStyle = 'rgba(241,230,200,.97)'; cx.strokeStyle = HUDC.dark; cx.lineWidth = 2.5;
       cx.beginPath(); cx.roundRect(8, top, W - 16, hh, 10); cx.fill(); cx.stroke();
-      cx.beginPath(); cx.moveTo(ax - 18, bot - 1); cx.lineTo(ax, ay - 4); cx.lineTo(ax - 4, bot - 1); cx.closePath(); cx.fill(); cx.stroke(); cx.fillRect(ax - 19, bot - 4, 17, 4);
+      cx.beginPath(); cx.moveTo(ax - 24, bot - 1); cx.lineTo(ax - 8, bot + 13); cx.lineTo(ax - 9, bot - 1); cx.closePath(); cx.fill(); cx.stroke(); cx.fillRect(ax - 25, bot - 4, 18, 4);
       if (sprOk(orpImg)) { const ph = pw2 * orpImg.naturalHeight / orpImg.naturalWidth; cx.save(); cx.beginPath(); cx.rect(0, top - 40, W, hh + 40 - 1.5); cx.clip(); cx.drawImage(orpImg, 12, bot - ph - 1, pw2, ph); cx.restore() }
       stencil('COMMANDER ORPINGTON', tx, top + 13, 10, '#7a5a1c');
       cx.fillStyle = HUDC.dark; cx.font = '700 12px system-ui,sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; lines.forEach((l, i) => cx.fillText(l, tx, top + 30 + i * 15));
