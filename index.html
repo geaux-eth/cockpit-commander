@@ -76,7 +76,7 @@ const TEST_SQUAD = [
   { token: 44, type: 'cock' }, { token: 339, type: 'cock' }, { token: 118, type: 'bear' }, { token: 286, type: 'bear' }, { token: 573, type: 'rac' }
 ];
 const STAGES = [
-  { n: 'Mushroom Gnomes', ter: 'air', bg: 0, weak: 'cock', boss: 'blimp', c: ['#c0392b', '#f5e6c8'], brief: "Mushroom Gnomes are coming over Franky's orchards in cap gliders, gunships and bombers. Fighters cut through them fastest.", bw: "That's the Mushroom Dreadnought! Knock out its engines and keep clear of those turrets!" },
+  { n: 'Mushroom Gnomes', ter: 'air', bg: 0, weak: 'cock', boss: 'blimp', c: ['#c0392b', '#f5e6c8'], brief: "Mushroom Gnomes are flying for Franky's apple vault in cap gliders, gunships and bombers. Fighters cut through them fastest.", bw: "That's the Mushroom Dreadnought! Knock out its engines and keep clear of those turrets!" },
   { n: 'Forest Gnomes', ter: 'land', bg: 1, weak: 'bear', boss: 'fort', c: ['#2f6b34', '#a3c86b'], brief: "Forest Gnomes are hiding tanks under the treetops. Bring a bomber and dig 'em out.", bw: "Treetop fortress dead ahead. Bombs away!" },
   { n: 'Viking Gnomes', ter: 'sea', bg: 2, weak: 'rac', boss: 'longship', c: ['#7a5230', '#d9b56a'], brief: "Viking Gnomes are rowing longships across the water. A chopper's guns track those boats.", bw: "That's their flagship. Sink it!" },
   { n: 'Steam Gnomes', ter: 'land', bg: 3, weak: 'cock', boss: 'zeppelin', c: ['#5c5c5c', '#c9a26b'], brief: "Steam Gnomes are puffing through the canyon on trains and bombers. Fighters outrun the smoke.", bw: "Steam zeppelin coming in hot!" },
@@ -1050,7 +1050,7 @@ function startFlow() {
 function nameFlow(id) {
   const p = pilot(id);
   showUI(`<div class="pan">${cmd(`${esc(TYPES[p.type].label)} #${p.token} it is. Now name your squadron and your Squad Leader.`)}
-  <h3>Squadron name</h3><input id="sqn" maxlength="24" placeholder="e.g. Orchard Aces">
+  <h3>Squadron name</h3><input id="sqn" maxlength="24" placeholder="e.g. Vault Aces">
   <h3>Squad Leader's name</h3><input id="sln" maxlength="18" value="${esc(p.name)}">
   <div class="row"><button class="btn" data-act="confirmNames" data-id="${id}">To the Hangar</button><button class="btn alt" data-act="restart">Back</button></div></div>`);
 }
