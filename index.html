@@ -587,7 +587,7 @@ function drawCraft(p, x, y, t, fx) {
   if (p.type === 'cock' && p.paint !== 2 && sprOk(SPR.fighter.level)) {
     // sprite fighter: bank frames while sliding sideways, damaged frame on its last hit
     shadow(1, 22);
-    const f = fx && fx.dmg ? 'damaged' : fx && fx.bank < -.35 ? 'bankL' : fx && fx.bank > .35 ? 'bankR' : 'level', im = SPR.fighter[f], k = 54 / 220;
+    const f = fx && fx.dmg ? 'damaged' : 'level' /* bank frames off until properly drawn ones exist */, im = SPR.fighter[f], k = 54 / 220;
     const w = im.naturalWidth * k, h = im.naturalHeight * k; cx.drawImage(im, -w / 2, -h / 2, w, h);
     // propeller: drawn art layer goes here once the propeller animation sheet is in (no code-drawn stand-in)
   } else if (p.type === 'cock') {
