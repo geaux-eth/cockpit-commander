@@ -589,8 +589,7 @@ function drawCraft(p, x, y, t, fx) {
     shadow(1, 22);
     const f = fx && fx.dmg ? 'damaged' : fx && fx.bank < -.35 ? 'bankL' : fx && fx.bank > .35 ? 'bankR' : 'level', im = SPR.fighter[f], k = 54 / 220;
     const w = im.naturalWidth * k, h = im.naturalHeight * k; cx.drawImage(im, -w / 2, -h / 2, w, h);
-    const ny = -h / 2 + 4; cx.fillStyle = 'rgba(255,255,255,.38)'; cx.beginPath(); cx.ellipse(0, ny, 17, 2.4, 0, 0, 7); cx.fill();
-    cx.strokeStyle = 'rgba(40,40,40,.45)'; cx.lineWidth = 1.6; const ph = (t * 40) % 1; cx.beginPath(); cx.moveTo(-17 + ph * 34, ny - 1.5); cx.lineTo(-13 + ph * 26, ny + 1.5); cx.stroke();
+    // propeller: drawn art layer goes here once the propeller animation sheet is in (no code-drawn stand-in)
   } else if (p.type === 'cock') {
     shadow(1, 22);
     cx.fillStyle = a;
