@@ -915,18 +915,21 @@ function plate(x, y, w, h, r) { cx.fillStyle = HUDC.panel; cx.strokeStyle = HUDC
 function bezel(x, y, r, on) { cx.fillStyle = HUDC.dark; cx.beginPath(); cx.arc(x, y, r + 4, 0, 7); cx.fill(); cx.strokeStyle = on ? HUDC.gold : HUDC.edge; cx.lineWidth = on ? 3 : 2; cx.beginPath(); cx.arc(x, y, r + 3, 0, 7); cx.stroke() }
 function stencil(t, x, y, size, col, al) { cx.font = '900 ' + size + 'px "Arial Narrow",system-ui,sans-serif'; cx.fillStyle = col; cx.textAlign = al || 'left'; cx.textBaseline = 'middle'; if (cx.letterSpacing !== undefined) cx.letterSpacing = '1px'; cx.fillText(t, x, y); if (cx.letterSpacing !== undefined) cx.letterSpacing = '0px' }
 function drawRadioSet(talking) {
-  const { x, y } = RADIO;
-  // antenna
-  const sway = talking ? Math.sin(T * 9) * 2.5 : 0;
-  cx.strokeStyle = HUDC.dark; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x + 12, y - 14); cx.quadraticCurveTo(x + 14, y - 30, x + 15 + sway, y - 44); cx.stroke();
-  cx.fillStyle = talking && (T * 4 % 1) < .55 ? HUDC.red : '#6b2a22'; cx.beginPath(); cx.arc(x + 15 + sway, y - 45, 3.2, 0, 7); cx.fill();
-  if (talking) { cx.strokeStyle = 'rgba(255,207,90,' + (.8 - (T * 1.6 % 1) * .8) + ')'; cx.lineWidth = 2; const rr = 6 + (T * 1.6 % 1) * 12; cx.beginPath(); cx.arc(x + 15 + sway, y - 45, rr, -2.4, -.7); cx.stroke() }
-  // body
-  cx.fillStyle = '#4b5a3c'; cx.strokeStyle = HUDC.dark; cx.lineWidth = 2.5; cx.beginPath(); cx.roundRect(x - 22, y - 16, 44, 34, 6); cx.fill(); cx.stroke();
-  cx.fillStyle = HUDC.dark; cx.beginPath(); cx.roundRect(x - 17, y - 11, 22, 16, 3); cx.fill();
-  for (let i = 0; i < 4; i++) { cx.fillStyle = '#6f7d5a'; cx.fillRect(x - 15, y - 8 + i * 3.6, 18, 1.6) }
-  cx.fillStyle = HUDC.edge; cx.beginPath(); cx.arc(x + 12, y - 3, 5, 0, 7); cx.fill(); cx.strokeStyle = HUDC.dark; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x + 12, y - 3); cx.lineTo(x + 12 + Math.cos(T * (talking ? 3 : 0)) * 4, y - 3 + Math.sin(T * (talking ? 3 : 0)) * 4); cx.stroke();
-  cx.fillStyle = HUDC.edge; cx.fillRect(x - 17, y + 9, 34, 3);
+  // tall, narrow field radio: speaker grille up top, tuning dial and knob below, whip antenna off the top-right corner
+  const { x, y } = RADIO, sway = talking ? Math.sin(T * 9) * 2.5 : 0, top = y - 24, ax = x + 11;
+  cx.strokeStyle = HUDC.dark; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(ax, top); cx.quadraticCurveTo(ax + 2, top - 16, ax + 3 + sway, top - 30); cx.stroke();
+  const lx = ax + 3 + sway, ly = top - 31;
+  cx.fillStyle = talking && (T * 4 % 1) < .55 ? HUDC.red : '#6b2a22'; cx.beginPath(); cx.arc(lx, ly, 3.2, 0, 7); cx.fill();
+  if (talking) { const ph = T * 1.6 % 1; cx.strokeStyle = 'rgba(255,207,90,' + (.8 - ph * .8) + ')'; cx.lineWidth = 2; cx.beginPath(); cx.arc(lx, ly, 6 + ph * 11, -1.3, -.1); cx.stroke() }
+  cx.fillStyle = '#4b5a3c'; cx.strokeStyle = HUDC.dark; cx.lineWidth = 2.5; cx.beginPath(); cx.roundRect(x - 16, top, 32, 46, 6); cx.fill(); cx.stroke();
+  // speaker
+  cx.fillStyle = HUDC.dark; cx.beginPath(); cx.roundRect(x - 11, top + 5, 22, 18, 4); cx.fill();
+  for (let i = 0; i < 4; i++) { cx.fillStyle = talking ? '#8a9a6c' : '#6f7d5a'; cx.fillRect(x - 8, top + 8.5 + i * 3.6, 16, 1.6) }
+  // dial + knob
+  cx.fillStyle = HUDC.edge; cx.beginPath(); cx.arc(x - 4, top + 33, 5, 0, 7); cx.fill();
+  cx.strokeStyle = HUDC.dark; cx.lineWidth = 1.5; const na = talking ? T * 3 : -.8; cx.beginPath(); cx.moveTo(x - 4, top + 33); cx.lineTo(x - 4 + Math.cos(na) * 4, top + 33 + Math.sin(na) * 4); cx.stroke();
+  cx.fillStyle = HUDC.dark; cx.beginPath(); cx.arc(x + 8, top + 33, 3, 0, 7); cx.fill();
+  cx.fillStyle = HUDC.edge; cx.fillRect(x - 11, top + 41, 22, 2);
 }
 function drawHud() {
   const c = cur();
@@ -967,14 +970,15 @@ function drawHud() {
   const talking = radio.length && radio[0].t > 0;
   if (radio.length) {
     const m = radio[0], inK = Math.min(1, m.age / .28), outK = Math.min(1, m.out / .28);
-    const e = inK < 1 ? 1 - Math.pow(1 - inK, 3) * (1 - 1.7 * inK * (1 - inK)) : 1 - outK * outK, ax = RADIO.x + 15, ay = RADIO.y - 46;
+    const e = inK < 1 ? 1 - Math.pow(1 - inK, 3) * (1 - 1.7 * inK * (1 - inK)) : 1 - outK * outK, ax = RADIO.x, ay = RADIO.y - 13;
     if (e > .01) {
       const pw2 = 64, tx = 8 + pw2 + 8; cx.font = '700 12px system-ui,sans-serif'; const lines = wrap(m.text, W - tx - 18).slice(0, 4);
       const hh = 30 + lines.length * 15, bot = H - 126, top = bot - hh;
       cx.save(); cx.globalAlpha = Math.min(1, e * 1.4); cx.translate(ax, ay); cx.scale(e, e); cx.translate(-ax, -ay);
       cx.fillStyle = 'rgba(241,230,200,.97)'; cx.strokeStyle = HUDC.dark; cx.lineWidth = 2.5;
       cx.beginPath(); cx.roundRect(8, top, W - 16, hh, 10); cx.fill(); cx.stroke();
-      cx.beginPath(); cx.moveTo(ax - 24, bot - 1); cx.lineTo(ax - 8, bot + 13); cx.lineTo(ax - 9, bot - 1); cx.closePath(); cx.fill(); cx.stroke(); cx.fillRect(ax - 25, bot - 4, 18, 4);
+      // tail points down at the radio's speaker and stops well short of it
+      cx.beginPath(); cx.moveTo(ax - 20, bot - 1); cx.lineTo(ax - 5, bot + 15); cx.lineTo(ax - 6, bot - 1); cx.closePath(); cx.fill(); cx.stroke(); cx.fillRect(ax - 21, bot - 4, 16, 4);
       if (sprOk(orpImg)) { const ph = pw2 * orpImg.naturalHeight / orpImg.naturalWidth; cx.save(); cx.beginPath(); cx.rect(0, top - 40, W, hh + 40 - 1.5); cx.clip(); cx.drawImage(orpImg, 12, bot - ph - 1, pw2, ph); cx.restore() }
       stencil('COMMANDER ORPINGTON', tx, top + 13, 10, '#7a5a1c');
       cx.fillStyle = HUDC.dark; cx.font = '700 12px system-ui,sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; lines.forEach((l, i) => cx.fillText(l, tx, top + 30 + i * 15));
