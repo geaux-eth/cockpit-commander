@@ -973,7 +973,8 @@ input{border-color:#220d01;background:#fffaf0}
 .pan.brief::before{background-image:url(${STAMP.topsecret})}
 .pan.clear::before,.pan.grounded::before{width:140px;top:-2px}
 .pan.clear::before{background-image:url(${STAMP.clear});animation:slam .45s .4s both cubic-bezier(.2,1.5,.4,1)}
-.pan.grounded::before{background-image:url(${STAMP.grounded});animation:slam .45s .4s both cubic-bezier(.2,1.5,.4,1)}
+.stampT{margin:4px 0 10px}.stampT img{width:220px;max-width:80%;display:block;animation:slam2 .45s .35s both cubic-bezier(.2,1.5,.4,1)}
+@keyframes slam2{from{opacity:0;transform:rotate(-4deg) scale(2.4)}to{opacity:.95;transform:rotate(-4deg) scale(1)}}
 .pan.brief h2{padding-right:98px;padding-top:6px}.pan.clear h2,.pan.grounded h2{padding-right:126px;padding-top:8px}
 .wax{width:34px;height:34px;vertical-align:middle;margin:-6px 6px -4px 0;transform:rotate(-8deg)}
 @keyframes slam{from{opacity:0;transform:rotate(-9deg) scale(2.6)}to{opacity:.9;transform:rotate(-9deg) scale(1)}}
@@ -1274,7 +1275,8 @@ function endMission(how) {
   const xpRows = F.crew.map(c => `<div class="card"><b>${esc(c.p.name)}</b> +${c.xp} XP${c.p.lvl > c.lv0 ? ` · <b>Lv ${c.lv0} → ${c.p.lvl}</b>` : ''}</div>`).join('') + (F.leaderXp ? `<div class="card"><b>${esc(pilot(S.leader).name)}</b> (Squad Leader, at base) +${F.leaderXp} XP</div>` : '');
   const nextOk = clear && !victory && !(S.stage === 7 && new Set(S.deployed.map(id => pilot(id).type)).size < 3);
   const pts = Math.round(F.score); F = null; state = 'ui';
-  showUI(`<div class="pan ${clear ? 'clear' : how === 'fail' ? 'grounded' : ''}"><h2>${title}</h2>${cmd(esc(say1), clear ? 3 : 0)}
+  const stampT = clear && !victory ? 'clear' : how === 'fail' ? 'grounded' : '';
+  showUI(`<div class="pan ${victory ? 'clear' : ''}">${stampT ? `<h2 class="stampT"><img src="${STAMP[stampT]}" alt="${title}"></h2>` : `<h2>${title}</h2>`}${cmd(esc(say1), clear ? 3 : 0)}
     <div class="row" style="margin:8px 0"><span class="tag">Points this mission ${pts.toLocaleString()}</span><span class="tag">Squadron total ${Math.round(S.points).toLocaleString()}</span></div>
     <h3>Debrief</h3>${xpRows}
     ${clear ? `<p>${medal ? `<img class="wax" src="${STAMP.wax}" alt="">Medal earned: 70% of Gnomes downed.` : 'No medal: down 70% of the Gnomes for one.'}</p>` : ''}
