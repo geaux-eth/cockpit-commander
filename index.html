@@ -1038,7 +1038,7 @@ function drawBay(p, x, off) {
 
 /* ================= title screen: flying over the sea (cartridge scene, live) ================= */
 const TI = {}; for (const k in TITLE_SRC) { TI[k] = new Image(); TI[k].src = TITLE_SRC[k] }
-const TT = { YH: 300, U: 360 / 1600, ZF: 10, ZN: .45, F: 800, K: 3, HSEA: 1150, HDECK: 372, LOOP: 3.2, t0: 0 };
+const TT = { YH: 300, U: 360 / 1600, ZF: 10, ZN: .45, F: 800, K: 3, HSEA: 1150, HDECK: 372, LOOP: 3.2, SEA: .4, t0: 0 };
 TT.DZ = (TT.ZF - TT.ZN) / TT.K; TT.KTEX = 1024 / (TT.DZ * TT.F);
 const TBANDS = [['#56b6de', .30], ['#6cc6ea', .20], ['#86d6f3', .16], ['#9ee8ff', .14], ['#c4f0f6', .09], ['#ffe9a6', .06], ['#ffd39a', .05]];
 const TC_TOWER = [0, 1, 2], TC_BROAD = [3, 4, 5, 6], TC_SMALL = [7, 8, 9, 10], TC_WISP = [11, 12, 13];
@@ -1069,7 +1069,7 @@ function drawTitle() {
     for (let yy = YH + 1; yy < H; yy += (yy < YH + 70 ? step : 1)) {
       const z = HSEA * U / (yy - YH), tpp = z * TT.KTEX / U;              // texels per screen px
       const L = Math.max(0, Math.min(4, Math.floor(Math.log2(Math.max(1, tpp))))), pt = P[L], sc = 1024 / pt.sz;
-      const a = sc / tpp, v = (z * FF * TT.KTEX - t * 1024) / sc, u0 = 1024 * .37 / sc;
+      const a = sc / tpp, v = (z * FF * TT.KTEX - (((T - TT.t0) / TT.LOOP * TT.SEA) % 1) * 1024) / sc, u0 = 1024 * .37 / sc;
       pt.p.setTransform(new DOMMatrix([a, 0, 0, a, W / 2 - u0 * a, yy - v * a]));
       cx.fillStyle = pt.p; cx.fillRect(0, yy, W, (yy < YH + 70 ? step : 1) + .05);
     }
