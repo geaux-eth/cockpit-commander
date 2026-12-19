@@ -110,6 +110,8 @@ const BODY = {
   rac: { set: 'heli', fh: 422, len: 68, mounts: [], rotor: [72.6, 115.8], rotorSize: 80, tail: [97.8, 384.6], tailSize: 19, engine: [72.6, 150] }
 };
 const fxImg = (name, i) => SPR.fx[name + i];
+const PROP_EDGE = .2;   // the propeller disc seen edge-on from above
+function drawProp(pf, x, y, sz) { cx.drawImage(pf, x - sz / 2, y - sz * PROP_EDGE / 2, sz, sz * PROP_EDGE) }
 // Enemy fleets per mission: drawn craft, their width in the game, and propeller hubs (px in the art)
 const FLEET = {
   0: { set: 'm1', boss: { h: 300, fh: 495, engines: [[25, 165], [25, 232], [28, 300], [275, 165], [275, 232], [272, 300]], guns: [[78, 415], [222, 415], [145, 150]], prop: 30 }, fly: { n: 'glider', w: 40, hubs: [] }, dive: { n: 'diver', w: 34, hubs: [[75, 172, 20]] }, gun: { n: 'gunship', w: 60, hubs: [[101, 160, 26]] }, bomber: { n: 'bomber', w: 128, hubs: [[100, 107, 22], [201, 107, 22]] } }
@@ -123,7 +125,7 @@ function drawBossSprite(e, fl, hit) {
   if (sprOk(set['boss-shadow'])) cx.drawImage(set['boss-shadow'], e.x - w / 2 + 14, e.y - h / 2 + 26, w * .92, h * .92);
   cx.drawImage(im, e.x - w / 2, e.y - h / 2, w, h);
   const pf = SPR.prop['s' + (1 + (Math.floor(T * 30) % 3))], dead = st === 'clean' ? 0 : st === 'damaged' ? 1 : 2;
-  if (sprOk(pf)) fl.boss.engines.forEach((en, i) => { if (i >= 6 - dead) return; const q = bossPt(e, fl, en); cx.drawImage(pf, q.x - fl.boss.prop / 2, q.y - fl.boss.prop / 2, fl.boss.prop, fl.boss.prop) });
+  if (sprOk(pf)) fl.boss.engines.forEach((en, i) => { if (i >= 6 - dead) return; const q = bossPt(e, fl, en); drawProp(pf, q.x, q.y, fl.boss.prop) });
   if (st !== 'clean') fl.boss.engines.forEach((en, i) => { if (i < 6 - dead - (st === 'critical' ? 1 : 0)) return; const q = bossPt(e, fl, en), fi = fxImg('fire', 1 + (Math.floor(T * 14 + i) % 6)); if (sprOk(fi)) cx.drawImage(fi, q.x - 12, q.y - 4, 24, 24) });
 }
 function drawFleet(e, hit) {
@@ -133,7 +135,7 @@ function drawFleet(e, hit) {
   if (sprOk(sh)) cx.drawImage(sh, e.x - w / 2 + 8, e.y - h / 2 + 16, w * .9, h * .9);
   cx.drawImage(im, e.x - w / 2, e.y - h / 2, w, h);
   const pf = SPR.prop['s' + (1 + (Math.floor((T + e.x) * 30) % 3))];
-  if (sprOk(pf)) for (const [hx, hy, sz] of d.hubs) cx.drawImage(pf, e.x - w / 2 + hx * k - sz / 2, e.y - h / 2 + hy * k - sz / 2, sz, sz)
+  if (sprOk(pf)) for (const [hx, hy, sz] of d.hubs) drawProp(pf, e.x - w / 2 + hx * k, e.y - h / 2 + hy * k, sz)
   return true;
 }
 // world position of each engine (for smoke and fire), from the measured art
@@ -157,7 +159,7 @@ function drawBody(p, t, fx) {
     if (ex && sprOk(ef)) for (const [mx, my] of ex.pts) { const s2 = ex.s * (1 + eg * .15), hh = s2 * ef.naturalHeight / ef.naturalWidth; cx.globalAlpha = .8; cx.drawImage(ef, -w / 2 + mx * k - s2 / 2, -h / 2 + my * k, s2, hh); cx.globalAlpha = 1 } }
   // propellers: drawn spin frames while flying, the still frame on the Hangar floor
   const spin = fx && fx.spin, pf = spin ? SPR.prop['s' + (1 + (Math.floor(t * 30) % 3))] : SPR.prop.still;
-  if (sprOk(pf)) for (const [mx, my] of B.mounts) { const px = -w / 2 + mx * k, py = -h / 2 + my * k; cx.drawImage(pf, px - B.prop / 2, py - B.prop / 2, B.prop, B.prop) }
+  if (sprOk(pf)) for (const [mx, my] of B.mounts) { const px = -w / 2 + mx * k, py = -h / 2 + my * k; drawProp(pf, px, py, B.prop) }
   if (B.tail) { const tf = spin ? SPR.tail['t' + (1 + (Math.floor(t * 30) % 4))] : SPR.tail.still, s2 = B.tailSize; if (sprOk(tf)) cx.drawImage(tf, -w / 2 + B.tail[0] * k - s2 / 2, -h / 2 + B.tail[1] * k - s2 / 2, s2, s2) }
   if (B.rotor) { const rf = spin ? SPR.rotor['s' + (1 + (Math.floor(t * 30) % 3))] : SPR.rotor.still, s2 = B.rotorSize; if (sprOk(rf)) cx.drawImage(rf, -w / 2 + B.rotor[0] * k - s2 / 2, -h / 2 + B.rotor[1] * k - s2 / 2, s2, s2) }
   return true;
