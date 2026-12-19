@@ -1069,7 +1069,7 @@ function drawTitle() {
     for (let yy = YH + 1; yy < H; yy += (yy < YH + 70 ? step : 1)) {
       const z = HSEA * U / (yy - YH), tpp = z * TT.KTEX / U;              // texels per screen px
       const L = Math.max(0, Math.min(4, Math.floor(Math.log2(Math.max(1, tpp))))), pt = P[L], sc = 1024 / pt.sz;
-      const a = sc / tpp, v = (z * FF * TT.KTEX - (((T - TT.t0) / TT.LOOP * TT.SEA) % 1) * 1024) / sc, u0 = 1024 * .37 / sc;
+      const a = sc / tpp, v = (z * FF * TT.KTEX + (((T - TT.t0) / TT.LOOP * TT.SEA) % 1) * 1024) / sc, u0 = 1024 * .37 / sc;
       pt.p.setTransform(new DOMMatrix([a, 0, 0, a, W / 2 - u0 * a, yy - v * a]));
       cx.fillStyle = pt.p; cx.fillRect(0, yy, W, (yy < YH + 70 ? step : 1) + .05);
     }
@@ -1279,7 +1279,7 @@ function frame(now) {
     if (roster().length) { const n = roster().length; let d = sel - hv; if (d > n / 2) d -= n; if (d < -n / 2) d += n; hvV += (d * 120 - hvV * 16) * dt; hv += hvV * dt; hv = ((hv % n) + n) % n; pulse = Math.max(0, pulse - dt * 1.6) } for (const c of clouds) { c.y += c.v * dt * .5; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } } }
   draw(); requestAnimationFrame(frame);
 }
-window.__game = { get eb() { return ebullets }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = v } };
+window.__game = { get eb() { return ebullets }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = v } };
 showTitle();
 requestAnimationFrame(frame);
 }
