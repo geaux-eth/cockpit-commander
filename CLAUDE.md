@@ -16,3 +16,9 @@ Live: https://geaux-eth.github.io/cockpit-commander/ (GitHub Pages from `main`, 
 - The look is VINTAGE NIBBLES: the Porco Rosso influence is what makes it vintage. Every piece (world, UI, menus, Hangar, posters) should read as Porco Rosso meets Nibbles.
 - Art direction (GEAUX, Dec 18): Nibbles things (planes, weapons, Gnomes, characters, logo) keep the Nibbles look exactly. The world (sky, sea, land, clouds) is painted Porco Rosso style, soft, no outlines. In-between things (UI, Hangar, photos, Wall of Fame) blend the two: Nibbles bold outlines and chunky shapes, coloured from the painted world (cream paper, sky blue, sea teal, sunset peach, logo gold and red; olive only as an accent). Rooms (Hangar etc., GEAUX Dec 19): drawn in the official Franky-world cartoon background style (bold even outlines, flat colours with one soft shade, chunky shapes, like the room behind Franky in franky_holiday_outfit.jpg), with a faded 1940s palette and light paper grain; a soft painted room read as generic AI art and was rejected. Hangars must read as hangars (steel, concrete, bay markings), not tropical.
 - UI kit v2 (art/uikit2) is the current UI art; v1 (dark olive and brass) is retired.
+- The mechanic's office (GEAUX, Dec 19), at the hangar's left end; keep its room view. What is what, never mix them:
+  - Peg rail = the TROPHIES: Gnome hats knocked off in battle. Hats are the only trophies.
+  - Cork board = MISSION CONTROL: where missions come in, plus repair/fix-it jobs. Not the Wall of Fame.
+  - Wall map = future travel: going to other places, other modes.
+  - WALL OF FAME = a separate wall in the office, only retired pilots: antique black-and-white photos of each pilot next to his aircraft, in cheap wooden frames like the cork board's.
+- Close-ups must keep the exact proportions of the thing in the room view; no invented posts, boards or signs.
