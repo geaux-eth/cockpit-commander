@@ -297,7 +297,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sta
 
 /* ================= backgrounds ================= */
 const BG = [
-  { g: ['#8cc95a', '#a7d86b', '#7bb84d', '#c9de7a', '#d9b56a'], road: '#e8d6a6', trees: '#3f7f3a', fruit: '#e63946' },
+  { paint: 'sea', sea: 1, g: ['#8cc95a', '#a7d86b', '#7bb84d', '#c9de7a', '#d9b56a'], road: '#e8d6a6', trees: '#3f7f3a', fruit: '#e63946' },
   { g: ['#3f7f3a', '#4c8f43', '#356f32', '#5e9b4e', '#2e6630'], road: '#a68a5b', trees: '#245a28', dense: 1 },
   { sea: 1, g: ['#3f9fd0', '#4aa6cf', '#5fb6d9'], isle: '#e9d8a6' },
   { g: ['#e0a86a', '#d4955a', '#ecc08a', '#c98552', '#c27548'], road: '#6b5a4e', rail: 1 },
@@ -337,7 +337,11 @@ function makeTile(b) {
   return t;
 }
 function buildBg(i) { bgi = i; tiles = [makeTile(BG[i]), makeTile(BG[i])] }
-let clouds = []; for (let i = 0; i < 7; i++) clouds.push({ x: rnd(-40, W + 40), y: rnd(-100, H), s: rnd(.6, 1.4), v: rnd(60, 110) });
+let clouds = []; for (let i = 0; i < 7; i++) clouds.push({ x: rnd(-40, W + 40), y: rnd(-100, H), s: rnd(.6, 1.4), v: rnd(60, 110), ci: 3 + (i * 5) % 8 });
+let paintY = 0; const CSHADE = {};
+// painted clouds seen from above: the title's outline-free cloud art, with a soft shadow on the sea below
+function cloudShade(ci) { if (CSHADE[ci]) return CSHADE[ci]; const im = TI['k' + ci]; if (!sprOk(im)) return null; const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#0b3a48'; g.fillRect(0, 0, c.width, c.height); return CSHADE[ci] = c }
+function paintCloud(c, shadow) { const im = TI['k' + c.ci]; if (!sprOk(im)) return false; const w = 190 * c.s, h = w * im.naturalHeight / im.naturalWidth; if (shadow) { const sh = cloudShade(c.ci); if (sh) { cx.globalAlpha = .16; cx.drawImage(sh, c.x - w / 2 + 34, c.y - h / 2 + 46, w, h); cx.globalAlpha = 1 } } else { cx.globalAlpha = .8; cx.drawImage(im, c.x - w / 2, c.y - h / 2, w, h); cx.globalAlpha = 1 } return true }
 let bgY = 0;
 
 /* ================= flight state ================= */
@@ -576,7 +580,7 @@ function update(dt) {
   T += dt; F.t += dt;
   for (const l of later) { if (!F) break; l.t -= dt; if (l.t <= 0 && !l.done) { l.done = true; l.f() } } later = later.filter(l => !l.done);
   if (!F || (state !== 'play' && state !== 'dead')) return;
-  bgY = (bgY + dt * SCR) % 720;
+  bgY = (bgY + dt * SCR) % 720; paintY = (paintY + dt * SCR) % 560;
   for (const c of clouds) { c.y += c.v * dt; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } }
   if (banner) { banner.t -= dt; if (banner.t <= 0) banner = null }
   if (radio.length) { const m = radio[0]; m.age += dt; if (m.t > 0) { m.t -= dt; if (m.t <= 0) sfx.radio(.16) } else { m.out += dt; if (m.out >= .3) { radio.shift(); if (radio.length) later.push({ t: .2, f: () => sfx.radio(.22) }) } } }
@@ -864,8 +868,9 @@ function draw() {
   cx.save(); if (shake > 0) cx.translate(rnd(-1, 1) * shake * 8, rnd(-1, 1) * shake * 8);
   if (!tiles.length) buildBg(0);
   if (BG[bgi].vortex) { cx.fillStyle = '#2a0c4a'; cx.fillRect(0, 0, W, H); for (let i = 0; i < 14; i++) { const a = T * .6 + i * .45; cx.strokeStyle = i % 2 ? 'rgba(199,125,255,.35)' : 'rgba(90,24,154,.6)'; cx.lineWidth = 16; cx.beginPath(); cx.arc(W / 2, H * .3, 40 + i * 34, a, a + 1.6); cx.stroke() } }
+  else if (BG[bgi].paint && sprOk(TI.sea)) { const S = 560; for (let y = paintY - S; y < H; y += S) cx.drawImage(TI.sea, (W - S) / 2, y, S, S + .5) }
   else { cx.drawImage(tiles[0], 0, bgY - 720); cx.drawImage(tiles[1], 0, bgY) }
-  if (!BG[bgi].vortex) for (const c of clouds) { cx.fillStyle = 'rgba(30,50,40,.12)'; blob(c.x + 30, c.y + 40, c.s) }
+  if (!BG[bgi].vortex) for (const c of clouds) { if (BG[bgi].paint && paintCloud(c, true)) continue; cx.fillStyle = 'rgba(30,50,40,.12)'; blob(c.x + 30, c.y + 40, c.s) }
   if (F && state !== 'ui') {
     for (const e of enemies) if (e.g) drawEnemy(e);
     for (const b of bullets) if (b.bomb) { const im = fxImg('bomb', Math.min(4, 1 + Math.floor(b.t / .55 * 4))); if (sprOk(im)) { const ww = 16, hh = ww * im.naturalHeight / im.naturalWidth; cx.drawImage(im, b.x - ww / 2, b.y - hh / 2, ww, hh) } }
@@ -899,7 +904,7 @@ function draw() {
       else { cx.globalAlpha = k; cx.fillStyle = q.c; cx.beginPath(); cx.arc(q.x, q.y, q.r * (.5 + k * .5), 0, 7); cx.fill(); cx.globalAlpha = 1 }
     }
   }
-  if (!BG[bgi].vortex) for (const c of clouds) { cx.fillStyle = BG[bgi].sky ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.82)'; blob(c.x, c.y, c.s) }
+  if (!BG[bgi].vortex) for (const c of clouds) { if (BG[bgi].paint && paintCloud(c, false)) continue; cx.fillStyle = BG[bgi].sky ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.82)'; blob(c.x, c.y, c.s) }
   cx.restore();
   if (flash > 0) { cx.fillStyle = `rgba(255,250,230,${flash * .8})`; cx.fillRect(0, 0, W, H) }
   if (state === 'ui' && (view === 'hangar' || view === 'visitor')) { drawShowroom(); return }
