@@ -22,3 +22,4 @@ Live: https://geaux-eth.github.io/cockpit-commander/ (GitHub Pages from `main`, 
   - Wall map = future travel: going to other places, other modes.
   - WALL OF FAME = a separate wall in the office, only retired pilots: antique black-and-white photos of each pilot next to his aircraft, in cheap wooden frames like the cork board's.
 - Close-ups must keep the exact proportions of the thing in the room view; no invented posts, boards or signs.
+- Hats on the rack hang the way they sit on a head: the peg goes inside the headband, the brim rests on the peg, the body of the hat rises above it (gnome tips droop over). Never hung by the tip. Hat art must be well-drawn Gnome hats (from the real Gnome traits) drawn as hanging on a peg like that. Peg rows are spaced so hats on one row don't cover the other.

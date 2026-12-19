@@ -1245,7 +1245,7 @@ const CORK = { x: 82, y: 169, w: 109, h: 86 }, PEGS = [215.4, 231.7, 248.3, 264.
 function drawOfficeInside() {
   const im = UI.officeIn; cx.fillStyle = '#6e4a2c'; cx.fillRect(0, 0, W, H); if (sprOk(im)) cx.drawImage(im, 0, 0, W, W * im.naturalHeight / im.naturalWidth);
   // the cork board is mission control; retired pilots go on the separate Wall of Fame (art to come)
-  STAGES.slice(0, 6).forEach((st, i) => { const c = S.hats[i] || 0; if (!c) return; const [hx, hy] = PEGS[i]; gnomeHat(hx, hy + 10, st.c[0], 1.5); cx.fillStyle = '#220d01'; cx.font = '900 7px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + c, hx, hy + 19) });
+  STAGES.slice(0, 6).forEach((st, i) => { const c = S.hats[i] || 0; if (!c) return; const [hx, hy] = PEGS[i]; gnomeHat(hx, hy, st.c[0], 1.5); cx.fillStyle = '#220d01'; cx.font = '900 7px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('×' + c, hx, hy + 11) });
 }
 function bindSwipe() {
   const st = document.getElementById('stage'); if (!st) return; let x0 = null;
