@@ -1038,7 +1038,7 @@ function drawBay(p, x, off) {
 
 /* ================= title screen: flying over the sea (cartridge scene, live) ================= */
 const TI = {}; for (const k in TITLE_SRC) { TI[k] = new Image(); TI[k].src = TITLE_SRC[k] }
-const TT = { YH: 300, U: 360 / 1600, ZF: 10, ZN: .45, F: 800, K: 3, HSEA: 1150, HDECK: 372, LOOP: 3.2, SEA: .4, t0: 0 };
+const TT = { YH: 300, U: 360 / 1600, ZF: 10, ZN: .45, F: 800, K: 3, HSEA: 1150, HDECK: 372, LOOP: 3.2, SEA: .4, ZNC: .12, t0: 0 };
 TT.DZ = (TT.ZF - TT.ZN) / TT.K; TT.KTEX = 1024 / (TT.DZ * TT.F);
 const TBANDS = [['#56b6de', .30], ['#6cc6ea', .20], ['#86d6f3', .16], ['#9ee8ff', .14], ['#c4f0f6', .09], ['#ffe9a6', .06], ['#ffd39a', .05]];
 const TC_TOWER = [0, 1, 2], TC_BROAD = [3, 4, 5, 6], TC_SMALL = [7, 8, 9, 10], TC_WISP = [11, 12, 13];
@@ -1079,7 +1079,7 @@ function drawTitle() {
   cx.fillStyle = g; cx.fillRect(0, YH - 1, W, 151);
   // clouds, far to near
   const list = [];
-  for (let j = 0; j < K; j++) for (const o of TOBJ) { const u = (((j + o.jit) / K + t / K) % 1 + 1) % 1; list.push([ZF - (ZF - ZN) * u, o]) }
+  for (let j = 0; j < K; j++) for (const o of TOBJ) { const u = (((j + o.jit) / K + t / K) % 1 + 1) % 1; list.push([ZF - (ZF - TT.ZNC) * u, o]) }
   list.sort((a, b) => b[0] - a[0]);
   for (const [z, o] of list) {
     const s = 1 / z, im = TI['k' + o.ci], hz = TI['h' + o.ci]; if (!sprOk(im)) continue;
@@ -1087,7 +1087,7 @@ function drawTitle() {
     const base = o.k === 'wisp' ? YH - 480 * s * .62 * U : YH + HDECK * s * U;
     if (x + w / 2 < -10 || x - w / 2 > W + 10) continue;
     if (o.k !== 'wisp' && base - h > H) continue; if (o.k === 'wisp' && base < -10) continue;
-    const haze = Math.pow(Math.min(.92, Math.max(0, (z - 1.5) / (ZF - 1.5))), .75), al = Math.min(1, (ZF - z) / 1.3);
+    const haze = Math.pow(Math.min(.92, Math.max(0, (z - 1.5) / (ZF - 1.5))), .75), al = Math.min(1, (ZF - z) / 1.3, Math.max(0, (z - TT.ZNC) / .09));
     cx.globalAlpha = al; cx.drawImage(im, x - w / 2, base - h, w, h);
     if (haze > .02 && sprOk(hz)) { cx.globalAlpha = al * haze; cx.drawImage(hz, x - w / 2, base - h, w, h) }
     cx.globalAlpha = 1;
