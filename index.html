@@ -464,14 +464,14 @@ function nearest(x, y, range) { let tg = null, bd = range; for (const e of enemi
 // and splashes 40% onto anything close by, so fewer, bigger hits don't waste damage on small Gnomes.
 // Power-ups add angled side streams on top, whatever the guns are.
 function fireStyle(p, x, y, pow) {
-  const g = upOf(p).guns, type = p.type, sm = [1, 1.35, 1.7][g];   // power-up side streams scale with the guns too, so upgrades still count at full power
+  const g = upOf(p).guns, type = p.type, sm = [1, 1.35, 2.15][g];   // power-up side streams scale with the guns too, so upgrades still count at full power (tier III makes up for the cannons' slower fire)
   const add = (dx, a, d, s, r, sh) => bullets.push({ x: x + dx, y: y - 16, vx: Math.sin(a) * s, vy: -Math.cos(a) * s, dmg: d, src: type, r, shell: sh ? 1 : 0 });
   if (type === 'cock') {
-    if (g === 2) { add(-9, 0, 2.5, 640, 5, 1); add(9, 0, 2.5, 640, 5, 1) }
+    if (g === 2) { add(-9, 0, 3.4, 640, 5, 1); add(9, 0, 3.4, 640, 5, 1) }
     else { const n = g ? 4 : 2, d = g ? .8 : 1; for (let i = 0; i < n; i++) add((i - (n - 1) / 2) * 6, 0, d, 700, 3) }
     for (let k = 1; k < pow; k++) { add(-10, -.1 * k, sm, 700, 3); add(10, .1 * k, sm, 700, 3) }
   } else if (type === 'bear') {
-    if (g === 2) for (let i = 0; i < 3; i++) add(0, (i - 1) * .25, 3.75, 440, 6, 1);
+    if (g === 2) for (let i = 0; i < 3; i++) add(0, (i - 1) * .25, 4.6, 440, 6, 1);
     else { const n = g ? 5 : 3, d = g ? 1.44 : 1.5, sp = g ? .7 : .5; for (let i = 0; i < n; i++) add(0, (i / (n - 1) - .5) * sp, d, 480, 4.5) }
     for (let k = 2; k <= pow; k += 2) { add(0, -.35 - .12 * k, 1.5 * sm, 480, 4.5); add(0, .35 + .12 * k, 1.5 * sm, 480, 4.5) }
   } else {
