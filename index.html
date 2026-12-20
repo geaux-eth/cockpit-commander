@@ -370,7 +370,7 @@ let bgY = 0;
 let state = 'ui', last = performance.now(), T = 0;
 const ID_R = [0, 9, 360, 440];
 let officeT = 0, officeDir = 0, ow = 0, owv = 0, owV = 0, zoomK = '', zoomT = 0, zoomDir = 0, zFrom = ID_R, zTo = ID_R, zFrame = -1;
-let wsP = null, wsK = '', wsZK = '', wsPend = null, wsTier = 0, wsZ = 0, wsDir = 0, wsSlam = false;
+let wsRevAfter = false, wsP = null, wsK = '', wsZK = '', wsPend = null, wsTier = 0, wsZ = 0, wsDir = 0, wsSlam = false;
 let fx = [], pulse = 0, view = '', sel = 0, hv = 0, hvV = 0, F = null, bullets = [], ebullets = [], enemies = [], items = [], parts = [], texts = [], later = [], spawnQ = [], boss = null, banner = null, radio = [], flash = 0, shake = 0;
 const cur = () => F.crew[F.cur];
 function say(text, dur) { if (!radio.length) sfx.radio(.22); radio.push({ text, t: dur || 4, age: 0, out: 0 }); if (radio.length > 3) radio.shift() }
@@ -464,21 +464,21 @@ function nearest(x, y, range) { let tg = null, bd = range; for (const e of enemi
 // and splashes 40% onto anything close by, so fewer, bigger hits don't waste damage on small Gnomes.
 // Power-ups add angled side streams on top, whatever the guns are.
 function fireStyle(p, x, y, pow) {
-  const g = upOf(p).guns, type = p.type;
+  const g = upOf(p).guns, type = p.type, sm = [1, 1.35, 1.7][g];   // power-up side streams scale with the guns too, so upgrades still count at full power
   const add = (dx, a, d, s, r, sh) => bullets.push({ x: x + dx, y: y - 16, vx: Math.sin(a) * s, vy: -Math.cos(a) * s, dmg: d, src: type, r, shell: sh ? 1 : 0 });
   if (type === 'cock') {
     if (g === 2) { add(-9, 0, 2.5, 640, 5, 1); add(9, 0, 2.5, 640, 5, 1) }
     else { const n = g ? 4 : 2, d = g ? .8 : 1; for (let i = 0; i < n; i++) add((i - (n - 1) / 2) * 6, 0, d, 700, 3) }
-    for (let k = 1; k < pow; k++) { add(-10, -.1 * k, 1, 700, 3); add(10, .1 * k, 1, 700, 3) }
+    for (let k = 1; k < pow; k++) { add(-10, -.1 * k, sm, 700, 3); add(10, .1 * k, sm, 700, 3) }
   } else if (type === 'bear') {
     if (g === 2) for (let i = 0; i < 3; i++) add(0, (i - 1) * .25, 3.75, 440, 6, 1);
     else { const n = g ? 5 : 3, d = g ? 1.44 : 1.5, sp = g ? .7 : .5; for (let i = 0; i < n; i++) add(0, (i / (n - 1) - .5) * sp, d, 480, 4.5) }
-    for (let k = 2; k <= pow; k += 2) { add(0, -.35 - .12 * k, 1.5, 480, 4.5); add(0, .35 + .12 * k, 1.5, 480, 4.5) }
+    for (let k = 2; k <= pow; k += 2) { add(0, -.35 - .12 * k, 1.5 * sm, 480, 4.5); add(0, .35 + .12 * k, 1.5 * sm, 480, 4.5) }
   } else {
     const tg = nearest(x, y, 330), a0 = tg ? ang(x, y, tg.x, tg.y) + Math.PI / 2 : 0;
     if (g === 2) { add(-5, a0 - .05, 3, 580, 5, 1); add(5, a0 + .05, 3, 580, 5, 1) }
     else { const n = g ? 3 : 2, d = g ? 1.28 : 1.2; for (let i = 0; i < n; i++) add(0, a0 + (i - (n - 1) / 2) * .09, d, 620, 3.2) }
-    for (let k = 1; k < pow; k++) add(0, a0 + (k % 2 ? 1 : -1) * (.12 + .06 * k), 1.2, 620, 3.2);
+    for (let k = 1; k < pow; k++) add(0, a0 + (k % 2 ? 1 : -1) * (.12 + .06 * k), 1.2 * sm, 620, 3.2);
   }
 }
 function dropBomb(p, x, y) { bullets.push({ bomb: 1, x, y: y - 8, vx: 0, vy: -95, t: 0, dmg: 9 * dmgMul(p), src: 'bear' }) }
@@ -1168,7 +1168,7 @@ function drawWorkshop() {
   if (sprOk(im)) { const [x, y, w, h] = PL;
     const sh = cx.createRadialGradient(x + w * .55, y + h, 4, x + w * .55, y + h, w * .5); sh.addColorStop(0, 'rgba(30,24,18,.45)'); sh.addColorStop(1, 'rgba(30,24,18,0)');
     cx.save(); cx.translate(0, (y + h) * (1 - .16)); cx.scale(1, .16); cx.fillStyle = sh; cx.beginPath(); cx.arc(x + w * .55, y + h - 6, w * .5, 0, 7); cx.fill(); cx.restore();
-    cx.globalAlpha = 1 - ca; if ((wsK === 'armor' && wsTier > u.armor) || (wsK === 'guns' && !cu && wsTier > u.guns)) cx.filter = 'grayscale(.7) brightness(.9)'; drawPark(p, im, x, y, w, h, wsK === 'guns' ? wsTier : undefined); cx.filter = 'none'; cx.globalAlpha = 1 }
+    cx.globalAlpha = 1 - ca; if ((wsK === 'armor' && wsTier > u.armor) || (wsK === 'guns' && !cu && wsTier > u.guns)) cx.filter = 'grayscale(.7) brightness(.9)'; const re = rev.id === p.id && rev.t < 1.5 && ca <= 0 ? revEnv(rev.t) : 0; cx.save(); if (re > 0) cx.translate(rnd(-1, 1) * 1.6 * re, rnd(-1, 1) * 1.1 * re); drawPark(p, im, x, y, w, h, wsK === 'guns' ? wsTier : undefined); cx.filter = 'none'; cx.globalAlpha = 1; if (ca <= 0) drawRev(p, x, y, w, h); cx.restore() }
   else { cx.save(); cx.translate(W / 2, 300); cx.scale(2.2, 2.2); drawCraft(p, 0, 0, T); cx.restore() }
   cx.restore();
   if (ca > 0) { cx.globalAlpha = ca; if ((wsK === wsZK && wsTier > u[wsZK]) || !cu.real) cx.filter = 'grayscale(.7) brightness(.9)'; cx.drawImage(cu.im, ...WS_PR); cx.filter = 'none'; cx.globalAlpha = 1 }
@@ -1252,6 +1252,25 @@ const PARK_K = { cock: 'parkF', bear: 'parkB', rac: 'parkR' };
 // On-screen width of each parked aircraft, the same in every view. Order of size: bomber, fighter, helicopter.
 // Later, bigger models of an aircraft line get their own entry here; bombers stay the biggest.
 const PARK_W = { cock: 178, bear: 222, rac: 153 }, PARK_X = { cock: 52, bear: 42, rac: 52 };   // scaled down 22% together (Dec 19) so the hangar reads big
+// ENGINE REV: the installed engine barks to life in the bay (on arrival, and after an engine is installed).
+// Where each parked aircraft's exhaust leaves the body (px in its parked picture) and which way the exhaust blows (toward the tail).
+const PARK_PY = { cock: 918, bear: 983, rac: 958 };
+const PARK_EX = { cock: [[563, 417], [643, 412]], bear: [[783, 602], [873, 592]], rac: [[879, 437]] }, EX_DIR = Math.atan2(-.28, .96) - Math.PI / 2;
+let rev = { id: null, t: 9, tier: 0 }, revSel = null;
+function startRev(p) { if (!p) return; const g = upOf(p).engine; rev = { id: p.id, t: 0, tier: g }; revSound(g) }
+function revSound(g) {
+  const f = [72, 60, 48][g], v = [.12, .15, .19][g];
+  [0, .38, .8].forEach((d, i) => setTimeout(() => { tone(f * (i === 2 ? .9 : 1), f * 1.7, i === 2 ? .55 : .22, 'sawtooth', v); noise(i === 2 ? .45 : .16, v * .5) }, d * 1000));
+}
+// three barks: short, short, long; strength 0..1 over time
+const revEnv = t => t < .22 ? Math.sin(t / .22 * Math.PI) : t < .38 ? 0 : t < .6 ? Math.sin((t - .38) / .22 * Math.PI) : t < .8 ? 0 : t < 1.5 ? Math.sin(Math.min(1, (t - .8) / .7) * Math.PI) : 0;
+function drawRev(p, x, y, w, h) {
+  if (rev.id !== p.id || rev.t > 1.5) return 0; const e = revEnv(rev.t), pts = PARK_EX[p.type]; if (!pts || e <= 0) return e;
+  const ef = SPR.fx[['exA', 'exB', 'exC'][rev.tier] + (1 + (Math.floor(T * 14) % 4))]; if (!sprOk(ef)) return e;
+  const sw = w / PARK_PX[p.type], sh2 = h / PARK_PY[p.type], s2 = w * (.13 + .045 * rev.tier) * (.6 + .4 * e) * (p.type === 'bear' ? .8 : p.type === 'rac' ? 1.25 : 1), hh = s2 * ef.naturalHeight / ef.naturalWidth;
+  for (const [px, py] of pts) { cx.save(); cx.translate(x + px * sw, y + py * sh2); cx.rotate(EX_DIR); cx.globalAlpha = Math.min(1, e * 1.3); cx.drawImage(ef, -s2 / 2, 0, s2, hh); cx.restore() }
+  cx.globalAlpha = 1; return e;
+}
 function drawPark(p, im, x, y, w, h, gunsOverride) { cx.drawImage(im, x, y, w, h); if (p.type === 'rac') { const t = UI['turR' + ((gunsOverride ?? upOf(p).guns) + 1)]; if (sprOk(t)) cx.drawImage(t, x, y, w, h) } }
 // the bomber's top turret shows its weapons tier: at tier III its parked pictures carry the turret cannons
 function parkArt(p, tierOverride, gunsOverride) { const k = PARK_K[p.type], t = (tierOverride ?? upOf(p).armor) + 1, g = gunsOverride ?? upOf(p).guns;
@@ -1267,7 +1286,8 @@ function drawBay(p, x, off) {
     cx.save(); cx.translate(gx, gy); cx.rotate(tilt * .5);
     const sh = cx.createRadialGradient(w * .12, -4, 4, w * .12, -4, w * .5); sh.addColorStop(0, 'rgba(30,24,18,.42)'); sh.addColorStop(1, 'rgba(30,24,18,0)');
     cx.save(); cx.scale(1, .16); cx.fillStyle = sh; cx.beginPath(); cx.arc(w * .12, -25, w * .5, 0, 7); cx.fill(); cx.restore();
-    drawPark(p, im, -w * wx, -h, w, h); cx.restore();
+    const re = rev.id === p.id && rev.t < 1.5 ? revEnv(rev.t) : 0; if (re > 0) cx.translate(rnd(-1, 1) * 1.6 * re, rnd(-1, 1) * 1.1 * re);
+    drawPark(p, im, -w * wx, -h, w, h); drawRev(p, -w * wx, -h, w, h); cx.restore();
   } else {
   cx.save(); cx.translate(x + 83, 372); cx.rotate(tilt); const k = (BODY[p.type] && !(p.type === 'cock' && p.paint === 2) ? { cock: 1.7, bear: 1.55, rac: 1.4 }[p.type] : REAL[p.type] / t.sc) * (1 + pulse * .08); cx.scale(k, k); drawCraft(p, 0, 0, T * (here ? 1 : .2)); cx.restore();
   }
@@ -1623,7 +1643,7 @@ ui.addEventListener('click', e => {
   else if (a === 'workshop') { wsP = id; wsK = ''; wsZK = ''; wsPend = null; wsTier = 0; wsZ = 0; wsDir = 0; sfx.swap(); workshopUI() }
   else if (a === 'wsSlot') wsSlot(b.dataset.k);
   else if (a === 'wsTier') { wsTier = +b.dataset.t; workshopUI(true) }
-  else if (a === 'wsInstall') { const q = pilot(wsP), u = upOf(q), c = UPCOST[wsTier]; if (wsK && wsTier === u[wsK] + 1 && q.pts >= c) { q.pts -= c; u[wsK] = wsTier; q.up = u; sfx.get(); haptic([30, 30, 60]); wsSlam = true; save() } workshopUI(true) }
+  else if (a === 'wsInstall') { const q = pilot(wsP), u = upOf(q), c = UPCOST[wsTier]; if (wsK && wsTier === u[wsK] + 1 && q.pts >= c) { q.pts -= c; u[wsK] = wsTier; q.up = u; sfx.get(); haptic([30, 30, 60]); wsSlam = true; save(); if (wsK === 'engine') { wsPend = null; wsDir = -1; wsRevAfter = true } } workshopUI(true) }
   else if (a === 'testPts') { roster().forEach(q => q.pts += 5); save(); hangar(true) }
   else if (a === 'resume') resume();
   else if (a === 'quit') { state = 'play'; endMission('quit') }
@@ -1639,12 +1659,14 @@ function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (state === 'play' || state === 'dead') update(dt);
   else { T += dt; bgY = (bgY + dt * 40) % 720;
-    if (view === 'workshop') { wsZ = clamp(wsZ + dt * wsDir / .7, 0, 1); if (wsZ <= 0 && wsPend) { wsZK = wsPend; wsPend = null; wsDir = 1 } }
+    rev.t += dt;
+    if (view === 'workshop') { wsZ = clamp(wsZ + dt * wsDir / .7, 0, 1); if (wsZ <= 0 && wsPend) { wsZK = wsPend; wsPend = null; wsDir = 1 } if (wsZ <= 0 && wsRevAfter) { wsRevAfter = false; startRev(pilot(wsP)) } }
+    if (view === 'hangar' && sel >= 0 && Math.abs(sel - hv) < .03 && Math.abs(hvV) < .5 && revSel !== sel) { revSel = sel; if (officeT <= 0) startRev(roster()[sel]) } else if (view !== 'hangar') revSel = null;
     if (view === 'hangar' || view === 'office') { const d = sel - hv; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; officeT = clamp(officeT + dt * officeDir / .75, 0, 1); owV += ((ow - owv) * 26 - owV * 10.2) * dt; owv += owV * dt; zoomT = clamp(zoomT + dt * zoomDir / .55, 0, 1); if (zoomDir < 0 && zoomT === 0) { zoomDir = 0; if (zoomK === 'frame') { zoomK = 'fame'; zFrom = ID_R; zTo = ZR.fame.slice(1); zoomT = 1; zFrame = -1 } else zoomK = ''; officeUI(true) } if (zoomDir > 0 && zoomT === 1) { zoomDir = 0; if (zoomK === 'frame') officeUI(true) } if (officeDir < 0 && officeT === 0) { officeDir = 0; hangar(true) } pulse = Math.max(0, pulse - dt * 1.6) }
     else if (roster().length) { const n = roster().length; let d = sel - hv; if (d > n / 2) d -= n; if (d < -n / 2) d += n; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; hv = ((hv % n) + n) % n; pulse = Math.max(0, pulse - dt * 1.6) } for (const c of clouds) { c.y += c.v * dt * .5; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } } }
   draw(); requestAnimationFrame(frame);
 }
-window.__game = { get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
+window.__game = { get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
 showTitle();
 requestAnimationFrame(frame);
 }
