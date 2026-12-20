@@ -1251,7 +1251,7 @@ function drawShowroom() {
 const PARK_K = { cock: 'parkF', bear: 'parkB', rac: 'parkR' };
 // On-screen width of each parked aircraft, the same in every view. Order of size: bomber, fighter, helicopter.
 // Later, bigger models of an aircraft line get their own entry here; bombers stay the biggest.
-const PARK_W = { cock: 228, bear: 284, rac: 196 }, PARK_X = { cock: 64, bear: 26, rac: 52 };
+const PARK_W = { cock: 178, bear: 222, rac: 153 }, PARK_X = { cock: 52, bear: 42, rac: 52 };   // scaled down 22% together (Dec 19) so the hangar reads big
 function drawPark(p, im, x, y, w, h, gunsOverride) { cx.drawImage(im, x, y, w, h); if (p.type === 'rac') { const t = UI['turR' + ((gunsOverride ?? upOf(p).guns) + 1)]; if (sprOk(t)) cx.drawImage(t, x, y, w, h) } }
 // the bomber's top turret shows its weapons tier: at tier III its parked pictures carry the turret cannons
 function parkArt(p, tierOverride, gunsOverride) { const k = PARK_K[p.type], t = (tierOverride ?? upOf(p).armor) + 1, g = gunsOverride ?? upOf(p).guns;
