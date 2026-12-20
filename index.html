@@ -1255,7 +1255,8 @@ const PARK_W = { cock: 178, bear: 222, rac: 153 }, PARK_X = { cock: 52, bear: 42
 // ENGINE REV: the installed engine barks to life in the bay (on arrival, and after an engine is installed).
 // Where each parked aircraft's exhaust leaves the body (px in its parked picture) and which way the exhaust blows (toward the tail).
 const PARK_PY = { cock: 918, bear: 983, rac: 958 };
-const PARK_EX = { cock: [[563, 417], [643, 412]], bear: [[783, 602], [873, 592]], rac: [[879, 437]] }, EX_DIR = Math.atan2(-.28, .96) - Math.PI / 2;
+// [x, y, dx, dy]: where the exhaust leaves (the back end of each stub row; the back of the helicopter's engine drum) and the way it blows (back along the body, toward the tail)
+const PARK_EX = { cock: [[682, 392, .96, -.28]], bear: [[879, 567, .96, -.28]], rac: [[871, 372, .96, -.28]] };
 let rev = { id: null, t: 9, tier: 0 }, revSel = null;
 function startRev(p) { if (!p) return; const g = upOf(p).engine; rev = { id: p.id, t: 0, tier: g }; revSound(g) }
 function revSound(g) {
@@ -1268,7 +1269,7 @@ function drawRev(p, x, y, w, h) {
   if (rev.id !== p.id || rev.t > 1.5) return 0; const e = revEnv(rev.t), pts = PARK_EX[p.type]; if (!pts || e <= 0) return e;
   const ef = SPR.fx[['exA', 'exB', 'exC'][rev.tier] + (1 + (Math.floor(T * 14) % 4))]; if (!sprOk(ef)) return e;
   const sw = w / PARK_PX[p.type], sh2 = h / PARK_PY[p.type], s2 = w * (.13 + .045 * rev.tier) * (.6 + .4 * e) * (p.type === 'bear' ? .8 : p.type === 'rac' ? 1.25 : 1), hh = s2 * ef.naturalHeight / ef.naturalWidth;
-  for (const [px, py] of pts) { cx.save(); cx.translate(x + px * sw, y + py * sh2); cx.rotate(EX_DIR); cx.globalAlpha = Math.min(1, e * 1.3); cx.drawImage(ef, -s2 / 2, 0, s2, hh); cx.restore() }
+  for (const [px, py, dx, dy] of pts) { cx.save(); cx.translate(x + px * sw, y + py * sh2); cx.rotate(Math.atan2(dy, dx) - Math.PI / 2); cx.globalAlpha = Math.min(1, e * 1.3); cx.drawImage(ef, -s2 / 2, 0, s2, hh); cx.restore() }
   cx.globalAlpha = 1; return e;
 }
 function drawPark(p, im, x, y, w, h, gunsOverride) { cx.drawImage(im, x, y, w, h); if (p.type === 'rac') { const t = UI['turR' + ((gunsOverride ?? upOf(p).guns) + 1)]; if (sprOk(t)) cx.drawImage(t, x, y, w, h) } }
