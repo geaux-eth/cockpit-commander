@@ -1131,7 +1131,7 @@ function drawHud() {
 /* ================= the Workshop: upgrade a plane's armor, engine and guns ================= */
 // the parked plane on screen, and where each close-up sits on it (px in the parked art, 1492 x 918; close-ups are 3:2)
 const WS_GY = 285, PARK_PX = { cock: 1492, bear: 1508, rac: 1482 }, WS_PR = [0, 50, 360, 240], WS_BAY = -150;   // the Workshop stage is shorter than the Hangar's, so the panel fits under it
-const WS_ZR = { cock: { engine: [181, 211, 627, 418], guns: [431, 333, 753, 502] }, bear: { engine: [407, 399, 598, 398], guns: [541, 295, 718, 479] }, rac: { engine: [449, 174, 595, 397], guns: [170, 585, 560, 373] } };
+const WS_ZR = { cock: { engine: [181, 211, 627, 418], guns: [431, 333, 753, 502] }, bear: { engine: [407, 399, 598, 398], guns: [541, 295, 718, 479] }, rac: { engine: [449, 174, 595, 397], guns: [150, 655, 560, 373] } };
 // close-up pictures per aircraft and part ('' = zoom into the parked picture itself, as for the helicopter's chin turret)
 const WS_CL = { cock: { engine: 'cE', guns: 'cG' }, bear: { engine: 'cBE', guns: 'cBG' }, rac: { engine: 'cRE', guns: '' } };
 function closeUp(p, slot, t) { const k = WS_CL[p.type][slot]; if (!k) return null; const im = UI[k + (t + 1)]; return sprOk(im) ? { im, real: true } : sprOk(UI[k + 1]) ? { im: UI[k + 1], real: false } : null }
