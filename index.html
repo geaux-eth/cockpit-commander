@@ -1053,7 +1053,7 @@ function spr(img, x, y, w, h) { if (sprOk(img)) cx.drawImage(img, x, y, w, h) }
 .pan{background:none;border-style:solid;border-width:14px 14px 14px 14px;border-image:url(${UIK.paper}) 30 40 30 40 fill / 14px 14px 14px 14px round stretch;border-radius:0;margin:8px 6px;padding:0 6px 4px}
 .btn,.btn.alt,.btn.red{background:none;border-style:solid;border-width:12px;border-image:url(${UIK.btnR}) 38 fill / 14px stretch;border-radius:0;color:#fff8e1;text-shadow:0 1.5px 0 #220d01,0 0 3px rgba(34,13,1,.8);padding:3px 10px;letter-spacing:.3px}
 .btn:active{border-image-source:url(${UIK.btnRp})}
-.stage .btn.nav.nm{border:0 !important;border-image:none !important;padding:0;min-height:0;background:transparent url(${UIK.arrL}) center/auto 62% no-repeat !important;color:transparent;box-shadow:none;filter:none;text-shadow:none !important;font-size:0 !important}.stage .btn.nav.nm.r{background-image:url(${UIK.arrR}) !important}.stage .btn.nav.nm:active{transform:scale(.92)}
+.stage .btn.nav.nm,.stage .btn.nav.ch{border:0 !important;border-image:none !important;padding:0;min-height:0;background:transparent url(${UIK.arrL}) center/auto 62% no-repeat !important;color:transparent;box-shadow:none;filter:none;text-shadow:none !important;font-size:0 !important}.stage .btn.nav.nm.r,.stage .btn.nav.ch.r{background-image:url(${UIK.arrR}) !important}.stage .btn.nav.nm:active,.stage .btn.nav.ch:active{transform:scale(.92)}
 .btn.alt{border-image-source:url(${UIK.btnT})}.btn.alt:active{border-image-source:url(${UIK.btnTp})}
 .btn.sm{border-width:9px;border-image-width:11px;padding:1px 6px;min-height:34px}
 .btn.nav{border-image:url(${UIK.sqT}) 36 fill / 12px stretch;border-radius:0;font-size:18px}
@@ -1479,7 +1479,7 @@ function officeUI(keep) {
     : ow === 1 ? `<p class="note">The squadron's chart of the region. Tap it for a closer look.</p>`
     : zoomK === 'frame' ? (ret[zFrame] ? (p => `<h3>${esc(p.name)}</h3><p class="note">${TYPES[p.type].craft[tier(p)]} · Lv ${p.lvl} · ${p.missions || 0} missions · ${p.downed || 0} Gnomes downed${S.leader === p.id ? ' · Squad Leader' : ''}</p><p class="note">Retired from the squadron. If he comes back to your wallet, he flies again at his old level.</p>`)(ret[zFrame]) : '<p class="note">An empty frame, waiting.</p>')
     : (ret.length ? `<p class="note">Retired pilots. Tap the wall, then a frame, for a closer look.</p>` + wallHtml(true) : '<p class="note">Pilots who leave your squadron are remembered here. If one comes back to your wallet, he flies again at his old level.</p>');
-  showUI(`<div class="stage" id="stage"><button class="btn nav l" data-act="owPrev" aria-label="Turn left" ${ow === 0 ? 'disabled' : ''}>‹</button><button class="btn nav r" data-act="owNext" aria-label="Turn right" ${ow === 2 ? 'disabled' : ''}>›</button></div><div class="pan" style="margin-top:0"><h2>${WALLS[ow]}</h2>
+  showUI(`<div class="stage" id="stage"><button class="btn nav ch l" data-act="owPrev" aria-label="Turn left" ${ow === 0 ? 'disabled' : ''}>‹</button><button class="btn nav ch r" data-act="owNext" aria-label="Turn right" ${ow === 2 ? 'disabled' : ''}>›</button></div><div class="pan" style="margin-top:0"><h2>${WALLS[ow]}</h2>
     ${body}
     <div class="row" style="margin-top:10px"><button class="btn alt" data-act="leaveOffice">Back to the hangar</button></div></div>`, keep);
   view = 'office'; ui.classList.add('clear'); bindSwipe();
@@ -1577,7 +1577,7 @@ function visitorHome(keep) {
   state = 'ui'; F = null; buildBg(0); sel = clamp(sel, 0, DEMO.length - 1);
   const p = DEMO[sel], t = TYPES[p.type];
   const chips = STAGES.map((st, i) => `<div class="chip ${i === 0 ? 'next' : 'lock'}">${i + 1}. ${esc(st.n)}</div>`).join('');
-  showUI(`<div class="stage" id="stage"><button class="btn nav l" data-act="prev" aria-label="Previous aircraft">‹</button><button class="btn nav r" data-act="nextp" aria-label="Next aircraft">›</button></div>
+  showUI(`<div class="stage" id="stage"><button class="btn nav ch l" data-act="prev" aria-label="Previous aircraft">‹</button><button class="btn nav ch r" data-act="nextp" aria-label="Next aircraft">›</button></div>
     <div class="pan" style="margin-top:0">${cmd("No pilot helmet, no squadron. But you can take my old trainer up in Flight School.", 1)}
     <div class="tabs" style="margin-top:8px">${DEMO.map((q, i) => `<button class="btn sm ${i === sel ? '' : 'alt'}" data-act="sel" data-i="${i}">${TYPES[q.type].kind}</button>`).join('')}</div>
     <div class="card"><div class="row"><span class="tag">${t.kind}</span><span class="tag">${t.label}s with a pilot helmet</span></div>
