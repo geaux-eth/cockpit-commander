@@ -382,15 +382,25 @@ function launch(si, school) {
   const crew = list.map(p => ({ p, hp: maxHp(p), max: maxHp(p), down: false, locked: !!p.locked, fireT: 0, xp: 0, lv0: p.lvl }));
   F = { si, st, t: 0, score: 0, downed: 0, spawned: 0, hats: 0, crew, cur: school ? 0 : Math.max(0, S.deployed.indexOf(S.lead)), pow: 1, bombs: 3, shield: 0, inv: 2, form: 0, fireT: 0, bombT: 0, swapT: 0, x: W / 2, y: H - 130, formDone: false, ended: false, loop: school ? 0 : S.loop, leaderXp: 0, school: !!school };
   bullets = []; ebullets = []; enemies = []; items = []; parts = []; texts = []; later = []; radio = []; fx = []; boss = null; flash = 0; shake = 0;
-  buildBg(st.bg); spawnQ = makeScript(si);
+  buildBg(st.bg); spawnQ = makeScript(si, school);
   banner = school ? { t: 2.6, a: 'FLIGHT SCHOOL', b: 'Training flight' } : { t: 2.6, a: si === 7 ? 'FINAL MISSION' : 'MISSION ' + (si + 1), b: st.n };
   say(school ? "Welcome aboard, cadet. You're flying my old trainer. Show me what you've got against those Mushroom Gnomes!" : st.brief, 6);
   hideUI(); state = 'play'; last = performance.now();
 }
 
 /* ================= wave script ================= */
-function makeScript(si) {
+// Mission 1, Agarica (GEAUX, Dec 20): about 2½ minutes of waves, then the boss. Authored so it teaches as it goes:
+// gliders first, then divers, then gunships, then bombers and a Formation, then everything at once before the Dreadnought.
+const M1_SCRIPT = [
+  [3, 'vee'], [7, 'line'], [11, 'snake'], [15, 'vee'], [18.5, 'vee'], [22, 'line'], [26, 'snake'], [28.5, 'snake'],   // gliders
+  [32, 'divers'], [36.5, 'pair'], [40.5, 'vee'], [41.5, 'divers'], [46, 'snake'], [50, 'divers'], [54, 'pair'], [58, 'line'],   // divers join
+  [63, 'gun'], [70, 'vee'], [74, 'gun'], [79, 'snake'], [80, 'divers'], [85, 'gun'], [86.5, 'gun'], [91, 'line'],   // gunships
+  [97, 'bomber'], [104, 'vee'], [108, 'formation'], [110.5, 'pair'], [115, 'bomber'], [116, 'snake'], [121.5, 'divers'],   // bombers and a Formation
+  [127, 'vee'], [128, 'vee'], [131.5, 'gun'], [135, 'line'], [138, 'divers'], [139, 'pair'], [142.5, 'bomber'], [146.5, 'snake'], [148, 'snake'],   // everything at once
+  [156, 'boss']];
+function makeScript(si, school) {
   const st = STAGES[si], lp0 = F ? F.loop : 0, q = [], d = 1 + si * .12 + lp0 * .4;
+  if (si === 0 && !school) return M1_SCRIPT.map(([t, k]) => ({ t, k, d }));
   if (st.ter === 'robot') return [{ t: 2.5, k: 'boss', d }];
   if (st.ter === 'vortex') { q.push({ t: 2.5, k: 'boss', d }); return q }
   const len = 64; let t = 3;
