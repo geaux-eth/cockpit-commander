@@ -2,6 +2,7 @@
 
 Design doc: Nibble Games project, `claude/nibbles-flyer-design.md` (the source of truth for story, rules and decisions).
 Live: https://geaux-eth.github.io/cockpit-commander/ (GitHub Pages from `main`, root).
+Playbook: Nibble Games project, `claude/claude-playbook.md` (what Claude has learned across GEAUX's games). Run its section 2 check on every change: rules, scale, perspective, palette, same-thing-same-look, names, shape, proof.
 
 - Never send, edit or take anything live on Nibble This without GEAUX's go-ahead.
 - Send a preview screenshot with every visual change.
