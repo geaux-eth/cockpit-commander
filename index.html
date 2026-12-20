@@ -107,7 +107,7 @@ const sprOk = im => im && im.complete && im.naturalWidth > 0;
 const BODY = {
   cock: { set: 'fighter', fw: 230, span: 56, mounts: [[114.3, 12.3]], prop: 32 },
   bear: { set: 'bomber', fw: 300, span: 88, mounts: [[106.5, 52], [196, 52]], prop: 21 },
-  rac: { set: 'heli', fh: 422, len: 68, mounts: [], rotor: [72.6, 115.8], rotorSize: 80, tail: [97.8, 384.6], tailSize: 19, engine: [72.6, 150] }
+  rac: { set: 'heli', fh: 422, len: 50, mounts: [], rotor: [72.6, 115.8], rotorSize: 54, tail: [97.8, 384.6], tailSize: 14, engine: [72.6, 150] }
 };
 const fxImg = (name, i) => SPR.fx[name + i];
 // propellers seen from straight above: the spinning disc is edge-on, a blurred band across the nose (drawn art, hub at 50% / 42% of the frame)
@@ -147,7 +147,7 @@ function enginePts(p, x, y) {
   return pts.map(([mx, my]) => ({ x: x - w / 2 + mx * k, y: y - h / 2 + my * k + (B.engine ? 0 : 6) }));
 }
 // where each aircraft's exhaust leaves the body (px in the top-down art) and how wide the puffs are drawn
-const EXH = { cock: { pts: [[82, 58], [146, 58]], s: 12 }, bear: { pts: [[106.5, 92], [196, 92]], s: 14 }, rac: { pts: [[72.6, 178]], s: 14 } };
+const EXH = { cock: { pts: [[82, 58], [146, 58]], s: 12 }, bear: { pts: [[106.5, 92], [196, 92]], s: 14 }, rac: { pts: [[72.6, 178]], s: 11 } };
 const dmgStage = (hp, max) => hp >= max ? 'clean' : hp / max > .5 ? 'light' : hp / max > .25 ? 'heavy' : 'critical';
 function drawBody(p, t, fx) {
   const B = BODY[p.type], ar = upOf(p).armor, alt = ar && SPR[B.set + (ar + 1)], set = alt && sprOk(alt.clean) ? alt : SPR[B.set], f = fx ? dmgStage(fx.hp, fx.max) : 'clean', im = set[f], base = SPR[B.set];
@@ -1120,7 +1120,7 @@ function drawHud() {
 
 /* ================= the Workshop: upgrade a plane's armor, engine and guns ================= */
 // the parked plane on screen, and where each close-up sits on it (px in the parked art, 1492 x 918; close-ups are 3:2)
-const WS_PL = [15, 82, 330, 330 * 918 / 1492], WS_W = { cock: 330, bear: 344, rac: 326 }, WS_PR = [0, 50, 360, 240], WS_BAY = -150;   // the Workshop stage is shorter than the Hangar's, so the panel fits under it
+const WS_GY = 285, WS_PL = [180 - 114, WS_GY - 228 * 918 / 1492, 228, 228 * 918 / 1492], WS_PR = [0, 50, 360, 240], WS_BAY = -150;   // the Workshop stage is shorter than the Hangar's, so the panel fits under it
 const WS_ZR = { engine: [181, 211, 627, 418], guns: [431, 333, 753, 502] };
 const WS_INFO = {
   armor: { name: 'Paint job & armor', tiers: ['Factory paint', 'Riveted armor plates', 'Full plating'], fx: (p, t) => `Health ${TYPES[p.type].hp + t}` },
@@ -1139,7 +1139,7 @@ function drawWorkshop() {
   const bay = i % 2 ? UI.bayB : UI.bayA; if (sprOk(bay)) cx.drawImage(bay, -14 * k, WS_BAY, 783 * k, 1152 * k);
   cx.fillStyle = 'rgba(40,30,20,.25)'; cx.fillRect(-W, 0, 3 * W, H);
   const at = wsK === 'armor' ? wsTier : u.armor, im = parkArt(p, at);
-  if (sprOk(im)) { const w = WS_W[p.type], h = w * im.height / im.width, x = W / 2 - w / 2 + (p.type === 'cock' ? 0 : 0), y = WS_PL[1] + WS_PL[3] - h;
+  if (sprOk(im)) { const w = PARK_W[p.type], h = w * im.height / im.width, x = W / 2 - w / 2, y = WS_GY - h;
     const sh = cx.createRadialGradient(x + w * .55, y + h, 4, x + w * .55, y + h, w * .5); sh.addColorStop(0, 'rgba(30,24,18,.45)'); sh.addColorStop(1, 'rgba(30,24,18,0)');
     cx.save(); cx.translate(0, (y + h) * (1 - .16)); cx.scale(1, .16); cx.fillStyle = sh; cx.beginPath(); cx.arc(x + w * .55, y + h - 6, w * .5, 0, 7); cx.fill(); cx.restore();
     cx.globalAlpha = 1 - ca; if (wsK === 'armor' && wsTier > u.armor) cx.filter = 'grayscale(.7) brightness(.9)'; cx.drawImage(im, x, y, w, h); cx.filter = 'none'; cx.globalAlpha = 1 }
@@ -1224,6 +1224,9 @@ function drawShowroom() {
 }
 // the parked hangar picture for this pilot's aircraft at his armor tier (falls back to tier I until that tier is drawn)
 const PARK_K = { cock: 'parkF', bear: 'parkB', rac: 'parkR' };
+// On-screen width of each parked aircraft, the same in every view. Order of size: bomber, fighter, helicopter.
+// Later, bigger models of an aircraft line get their own entry here; bombers stay the biggest.
+const PARK_W = { cock: 228, bear: 284, rac: 196 }, PARK_X = { cock: 64, bear: 26, rac: 52 };
 function parkArt(p, tierOverride) { const k = PARK_K[p.type], t = (tierOverride ?? upOf(p).armor) + 1, im = UI[k + t]; return sprOk(im) ? im : UI[k + 1] }
 function drawBay(p, x, off) {
   const t = TYPES[p.type], tilt = clamp(hvV * .04, -.3, .3), here = Math.abs(off) < .02, bob = Math.sin(T * 2.2) * 2;
@@ -1231,7 +1234,7 @@ function drawBay(p, x, off) {
   cx.fillStyle = here ? 'rgba(255,240,180,.22)' : 'rgba(255,240,180,.1)'; cx.beginPath(); cx.ellipse(x + 83, 380, 88, 26, 0, 0, 7); cx.fill();
   // aircraft at true relative size, taxiing with the swipe
   // parked hangar art (drawn at the hangar's level of detail) where it exists; the flying sprite stands in until the others are in
-  const pk = parkArt(p), PK = pk && [pk, ...{ cock: [228, 64], bear: [284, 26], rac: [258, 38] }[p.type]];
+  const pk = parkArt(p), PK = pk && [pk, PARK_W[p.type], PARK_X[p.type]];
   if (PK && sprOk(PK[0])) { const [im, w, cxo] = PK, h = w * im.height / im.width, gx = x + cxo - w * .07, gy = 414, wx = .5 - .07;
     cx.save(); cx.translate(gx, gy); cx.rotate(tilt * .5);
     const sh = cx.createRadialGradient(w * .12, -4, 4, w * .12, -4, w * .5); sh.addColorStop(0, 'rgba(30,24,18,.42)'); sh.addColorStop(1, 'rgba(30,24,18,0)');
