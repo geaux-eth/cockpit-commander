@@ -9,6 +9,7 @@ Playbook: Nibble Games project, `claude/claude-playbook.md` (what Claude has lea
 - Never draw a Nibble from imagination. Real Nibble pictures come from the collection's image server. New Nibble art may be made in ChatGPT with the Nibble's real picture attached as the reference (GEAUX's call, Dec 18), or through Nibble This when it can do the job.
 - Game UI art (buttons, panels) must be Fordenad-style art made from a prompt, never code-drawn or emoji. Code-drawn pieces in this build are placeholders.
 - Character names: Bear, Beaver, Cock, Ghost, Gnome, Gecko, Raccoon, Wolf. Never "lizard" or "rooster". Never use the word "pond".
+- Story (GEAUX, Dec 21): the player IS the new Squad Leader. Orpington is the commander in the cockpit who guides you and recruits the pilots (hence COCKPIT COMMANDER). Choosing the Squad Leader = choosing who you are (like picking who Ash is), not a starter; your other pilots are the squadron you lead.
 - Commander Buff Orpington = Cock #1358. Squad = the pilot-helmet Nibbles a player holds (Cock, Bear or Raccoon Pilot Hat).
 - Keep everything PG-13 (no gore); downed Gnomes bail out by parachute. It's a war: weapons are real WWII weapons, drawn and heard as the real thing, never toys (GEAUX, Dec 20).
 - Check the JS parses and run a bot playthrough before pushing.
