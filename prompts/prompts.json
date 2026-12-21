@@ -3,9 +3,57 @@
  "updated": "Dec 21",
  "prompts": [
   {
+   "id": "chair-left",
+   "title": "The chair, turned to your left",
+   "for": "Briefing Room: Cock #1358's chair (left seat)",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "The front chair (keep this chair)",
+     "/home/claude/refs/q12/Ref - Front chair.png"
+    ],
+    [
+     "Ref 2",
+     "The angle: turned to our left",
+     "/home/claude/refs/q12/Ref - Angle turned left.png"
+    ],
+    [
+     "Ref 3",
+     "The Briefing Room (camera)",
+     "/home/claude/refs/q12/Ref - Briefing Room.png"
+    ]
+   ],
+   "prompt": "Draw ONE prop for a game: the same old wooden armchair as Ref 1, turned three-quarters to OUR LEFT. Square, 1024 × 1024. Flat cyan #00FFFF background everywhere, no floor, no shadow on the background. No text.\n\nTHE ANGLE (most important): the chair faces our lower-left. Someone sitting in it would look toward our left. We see the front of the seat and the chair's side nearest us; the backrest rises behind the seat, toward our right. Ref 2 shows exactly this angle with an older drawing of the chair: copy its angle only.\n\nTHE CHAIR, exactly like Ref 1 (keep everything the same, only the angle changes): the spindle back with a curved top rail, two flat arms on turned posts with round knobs at the front, a plank seat, thick turned legs joined by stretchers, medium-brown wood with light worn patches, bold even dark outlines, flat colours with one soft shade, light paper grain. The same size as the chair in Ref 1.\n\nCAMERA: a little from above, the same camera as the room in Ref 3. An empty chair, centred, its four feet on the floor near the bottom of the picture, filling about 80% of the picture's height."
+  },
+  {
+   "id": "chair-right",
+   "title": "The chair, turned to your right",
+   "for": "Briefing Room: Raccoon #1654's chair (right seat)",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "The front chair (keep this chair)",
+     "/home/claude/refs/q12/Ref - Front chair.png"
+    ],
+    [
+     "Ref 2",
+     "The angle: turned to our right",
+     "/home/claude/refs/q12/Ref - Angle turned right.png"
+    ],
+    [
+     "Ref 3",
+     "The Briefing Room (camera)",
+     "/home/claude/refs/q12/Ref - Briefing Room.png"
+    ]
+   ],
+   "prompt": "Draw ONE prop for a game: the same old wooden armchair as Ref 1, turned three-quarters to OUR RIGHT. Square, 1024 × 1024. Flat cyan #00FFFF background everywhere, no floor, no shadow on the background. No text.\n\nTHE ANGLE (most important): the chair faces our lower-right. Someone sitting in it would look toward our right. We see the front of the seat and the chair's side nearest us; the backrest rises behind the seat, toward our left. Ref 2 shows exactly this angle with an older drawing of the chair: copy its angle only.\n\nTHE CHAIR, exactly like Ref 1 (keep everything the same, only the angle changes): the spindle back with a curved top rail, two flat arms on turned posts with round knobs at the front, a plank seat, thick turned legs joined by stretchers, medium-brown wood with light worn patches, bold even dark outlines, flat colours with one soft shade, light paper grain. The same size as the chair in Ref 1.\n\nCAMERA: a little from above, the same camera as the room in Ref 3. An empty chair, centred, its four feet on the floor near the bottom of the picture, filling about 80% of the picture's height."
+  },
+  {
    "id": "cock-front",
    "title": "Cock #1358 rises to report (facing left)",
-   "for": "Briefing Room, left seat: after you choose him",
+   "for": "Briefing Room, left seat. Attach the chair you made in Prompt 1 as Ref 5.",
    "tool": "ChatGPT",
    "refs": [
     [
@@ -25,21 +73,16 @@
     ],
     [
      "Ref 4",
-     "The chair, turned to our left",
-     "/home/claude/refs/q11/Ref - Chair turned left.png"
-    ],
-    [
-     "Ref 5",
      "Your Bear's stand-up (the steps)",
      "/home/claude/refs/q11/Ref - Bear stands up.png"
     ]
    ],
-   "prompt": "Draw Cock #1358 as a sheet of 6 animation frames in ONE ROW for a game. A wide picture, the 6 frames side by side, every frame exactly the same size. Flat cyan #00FFFF background everywhere, no floor. No text.\n\nTHE SCENE: he has just been chosen as Squad Leader in the Briefing Room. He sits in the chair from Ref 4, then rises from it to report for duty. Use the 6 steps of the Bear's animation in Ref 5, with this Cock instead of the Bear.\n\nDIRECTION (most important): the chair and the Cock are turned three-quarters to OUR LEFT, exactly like the chair in Ref 4 (its seat front faces our lower-left). He sits facing our left, rises facing our left, and stands beside the chair facing our left, his beak pointing to our left. The camera is a little from above. The chair is EXACTLY the chair in Ref 4, the same size, the same angle and in the same spot in all 6 frames.\n\nHIM, exactly like Ref 1 (his real picture) and his full-body drawing in Ref 2 (keep his look and proportions; only the pose changes):\n- white feathers with cream shading, white eyes with black pupils under heavy stern lids, a big yellow beak with a pale highlight, a small brown nostril, a flat stern mouth, a red-orange wattle;\n- a brown leather flight helmet with dashed stitching and a pale cream crown, a dark brown ear flap with a grey snap, goggles with grey rims, copper-brown bands and purple lenses; the peach chin strap with three black holes hangs on HIS RIGHT side and the silver buckle is on HIS LEFT side (the same sides of his body as in Ref 1, even though he now faces the other way);\n- an olive-green T-shirt with mustard-yellow sleeve cuffs and collar, white cartoon gloves, dusty khaki trousers rolled at the ankles, bare yellow-orange bird feet with small dark claws (Ref 2).\nPROPORTIONS: the Cock in Ref 3: about 3½ heads tall, a big head, a sturdy chest, short legs, big feet. Sitting, his head is a little above the chair's top rail.\n\nTHE 6 FRAMES (the same steps as Ref 5, all facing our left):\n1. Sitting upright in the chair, gloved hands on the armrests, goggles up on the helmet, his stern look softening into a small proud smile.\n2. Leaning forward, pushing up on the armrests, starting to rise.\n3. Standing beside the chair, the chair behind him.\n4. Pulling the goggles down over his eyes with both hands.\n5. Goggles on, a crisp thumbs-up with one gloved hand, a confident look.\n6. The same as frame 5 (the held pose), almost no change.\nWhen he stands (frames 3 to 6), his feet stand flat on the floor: we see the tops of his feet and toes, never the soles.\nSame size, same angle and same chair in every frame: only he moves."
+   "prompt": "Draw Cock #1358 as a sheet of 6 animation frames in ONE ROW for a game. A wide picture, the 6 frames side by side, every frame exactly the same size. Flat cyan #00FFFF background everywhere, no floor. No text.\n\nTHE SCENE: he has just been chosen as Squad Leader in the Briefing Room. He sits in the chair from Ref 5, then rises from it to report for duty. Use the 6 steps of the Bear's animation in Ref 4, with this Cock instead of the Bear.\n\nDIRECTION (most important): the chair and the Cock are turned three-quarters to OUR LEFT, exactly like the chair in Ref 5 (its seat front faces our lower-left). He sits facing our left, rises facing our left, and stands beside the chair facing our left, his beak pointing to our left. The camera is a little from above. The chair is EXACTLY the chair in Ref 5, the same size, the same angle and in the same spot in all 6 frames.\n\nHIM, exactly like Ref 1 (his real picture) and his full-body drawing in Ref 2 (keep his look and proportions; only the pose changes):\n- white feathers with cream shading, white eyes with black pupils under heavy stern lids, a big yellow beak with a pale highlight, a small brown nostril, a flat stern mouth, a red-orange wattle;\n- a brown leather flight helmet with dashed stitching and a pale cream crown, a dark brown ear flap with a grey snap, goggles with grey rims, copper-brown bands and purple lenses; the peach chin strap with three black holes hangs on HIS RIGHT side and the silver buckle is on HIS LEFT side (the same sides of his body as in Ref 1, even though he now faces the other way);\n- an olive-green T-shirt with mustard-yellow sleeve cuffs and collar, white cartoon gloves, dusty khaki trousers rolled at the ankles, bare yellow-orange bird feet with small dark claws (Ref 2).\nPROPORTIONS: the Cock in Ref 3: about 3½ heads tall, a big head, a sturdy chest, short legs, big feet. Sitting, his head is a little above the chair's top rail.\n\nTHE 6 FRAMES (the same steps as Ref 4, all facing our left):\n1. Sitting upright in the chair, gloved hands on the armrests, goggles up on the helmet, his stern look softening into a small proud smile.\n2. Leaning forward, pushing up on the armrests, starting to rise.\n3. Standing beside the chair, the chair behind him.\n4. Pulling the goggles down over his eyes with both hands.\n5. Goggles on, a crisp thumbs-up with one gloved hand, a confident look.\n6. The same as frame 5 (the held pose), almost no change.\nWhen he stands (frames 3 to 6), his feet stand flat on the floor: we see the tops of his feet and toes, never the soles.\nSame size, same angle and same chair in every frame: only he moves."
   },
   {
    "id": "rac-front",
    "title": "Raccoon #1654 rises to report (facing right)",
-   "for": "Briefing Room, right seat: after you choose him",
+   "for": "Briefing Room, right seat. Attach the chair you made in Prompt 2 as Ref 4.",
    "tool": "ChatGPT",
    "refs": [
     [
@@ -54,16 +97,11 @@
     ],
     [
      "Ref 3",
-     "The chair, turned to our right",
-     "/home/claude/refs/q12/Ref - Chair turned right.png"
-    ],
-    [
-     "Ref 4",
      "Your Bear's stand-up (the steps)",
      "/home/claude/refs/q12/Ref - Bear stands up.png"
     ]
    ],
-   "prompt": "Draw Raccoon #1654 as a sheet of 6 animation frames in ONE ROW for a game. A wide picture, the 6 frames side by side, every frame exactly the same size. Flat cyan #00FFFF background everywhere, no floor. No text.\n\nTHE SCENE: he has just been chosen as Squad Leader in the Briefing Room. He sits in the chair from Ref 3, then rises from it to report for duty. Use the 6 steps of the Bear's animation in Ref 4, with this Raccoon instead of the Bear.\n\nDIRECTION (most important): the chair and the Raccoon are turned three-quarters to OUR RIGHT, exactly like the chair in Ref 3 (its seat front faces our lower-right). He sits facing our right, rises facing our right, and stands beside the chair facing our right, his nose pointing to our right. The camera is a little from above. The chair is EXACTLY the chair in Ref 3, the same size, the same angle and in the same spot in all 6 frames.\n\nHIM, exactly like his real picture in Ref 1 (keep his look; only the pose changes):\n- grey-taupe fur, a dark charcoal mask around the eyes, grey ears with pale inner ears, a cream-tan muzzle, a black nose, a happy smile with only his two upper fangs showing;\n- his eyes are white with a black X in each (when the goggles are up);\n- a big bushy tail with dark charcoal and grey-taupe rings, showing behind him;\n- a rusty-brown leather flight helmet with dashed stitching and a pale cream crown, goggles with salmon-peach rims and purple lenses; the peach chin strap with holes hangs on HIS RIGHT side and the silver buckle is on HIS LEFT side (the same sides of his body as in Ref 1);\n- a black button-up shirt with a collar, a darker grey cloud pattern on the black, and round orange buttons;\n- grey paws for hands, no claws.\nBODY: the Raccoon in Ref 2: about 2¾ heads tall, a big head, short body and legs; below his shirt, his legs and feet like Ref 2 (grey legs, the red-and-cream sneakers). Sitting, his head is a little above the chair's top rail.\n\nTHE 6 FRAMES (the same steps as Ref 4, all facing our right):\n1. Sitting upright in the chair, paws on the armrests, goggles up on the helmet, a big happy grin.\n2. Leaning forward, pushing up on the armrests, starting to rise.\n3. Standing beside the chair, the chair behind him.\n4. Pulling the goggles down over his eyes with both paws.\n5. Goggles on, a big thumbs-up with one paw, grinning.\n6. The same as frame 5 (the held pose), almost no change.\nWhen he stands (frames 3 to 6), his sneakers stand flat on the floor: we see the tops of his shoes, never the soles.\nSame size, same angle and same chair in every frame: only he moves."
+   "prompt": "Draw Raccoon #1654 as a sheet of 6 animation frames in ONE ROW for a game. A wide picture, the 6 frames side by side, every frame exactly the same size. Flat cyan #00FFFF background everywhere, no floor. No text.\n\nTHE SCENE: he has just been chosen as Squad Leader in the Briefing Room. He sits in the chair from Ref 4, then rises from it to report for duty. Use the 6 steps of the Bear's animation in Ref 3, with this Raccoon instead of the Bear.\n\nDIRECTION (most important): the chair and the Raccoon are turned three-quarters to OUR RIGHT, exactly like the chair in Ref 4 (its seat front faces our lower-right). He sits facing our right, rises facing our right, and stands beside the chair facing our right, his nose pointing to our right. The camera is a little from above. The chair is EXACTLY the chair in Ref 4, the same size, the same angle and in the same spot in all 6 frames.\n\nHIM, exactly like his real picture in Ref 1 (keep his look; only the pose changes):\n- grey-taupe fur, a dark charcoal mask around the eyes, grey ears with pale inner ears, a cream-tan muzzle, a black nose, a happy smile with only his two upper fangs showing;\n- his eyes are white with a black X in each (when the goggles are up);\n- a big bushy tail with dark charcoal and grey-taupe rings, showing behind him;\n- a rusty-brown leather flight helmet with dashed stitching and a pale cream crown, goggles with salmon-peach rims and purple lenses; the peach chin strap with holes hangs on HIS RIGHT side and the silver buckle is on HIS LEFT side (the same sides of his body as in Ref 1);\n- a black button-up shirt with a collar, a darker grey cloud pattern on the black, and round orange buttons;\n- grey paws for hands, no claws.\nBODY: the Raccoon in Ref 2: about 2¾ heads tall, a big head, short body and legs; below his shirt, his legs and feet like Ref 2 (grey legs, the red-and-cream sneakers). Sitting, his head is a little above the chair's top rail.\n\nTHE 6 FRAMES (the same steps as Ref 3, all facing our right):\n1. Sitting upright in the chair, paws on the armrests, goggles up on the helmet, a big happy grin.\n2. Leaning forward, pushing up on the armrests, starting to rise.\n3. Standing beside the chair, the chair behind him.\n4. Pulling the goggles down over his eyes with both paws.\n5. Goggles on, a big thumbs-up with one paw, grinning.\n6. The same as frame 5 (the held pose), almost no change.\nWhen he stands (frames 3 to 6), his sneakers stand flat on the floor: we see the tops of his shoes, never the soles.\nSame size, same angle and same chair in every frame: only he moves."
   }
  ]
 }
