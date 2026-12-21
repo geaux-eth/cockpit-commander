@@ -45,7 +45,7 @@ input{font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:9px;
 .up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 </style>
 <div id="ui"></div>
-<script>window.ART_V="58df5829";
+<script>window.ART_V="bfe7145a";
 {
 /* ================= setup ================= */
 const W = 360, H = 640, NT = "https://www.nibblethis.wtf", SCR = 70;
@@ -216,12 +216,12 @@ function save() {
 
 /* ================= sound ================= */
 let ac = null, sfxVol = .8, muted = false, musVol = .7;
-const MUS_SRC = {"engF": "@252","engB": "@253","engR": "@254","dreadIn": "@255","dreadLoop": "@256","finale": "@257","title": "@258","hangar": "@259","radio": "@260","m1": "@261","win": "@262"};
+const MUS_SRC = {"engF": "@252","engB": "@253","engR": "@254","dreadIn": "@255","dreadLoop": "@256","finale": "@257","title": "@258","hangar": "@259","radio": "@260","m1": "@261","win": "@262", "fail": "@263"};
 // Music (GEAUX's picks, Dec 20): title = the victory fanfare (loops its middle); Hangar = the Sousa march; the office plays the
 // same march quietly through an old radio, in step with the Hangar's, crossfading as you walk in; missions = "The Glorious
 // Stride"; a mission won = the fanfare's last bars. Loops are baked seamless (a = loop start, b = loop end, seconds); g evens out loudness.
 const MUS = { title: { a: 49.482, b: 100.171, g: .5 }, hangar: { a: 1.695, b: 141.897, g: 1.25 }, radio: { a: 1.695, b: 141.897, g: .45 },
-  m1: { a: 1.161, b: 69.335, g: .95 }, win: { once: 1, g: .7 }, finale: { once: 1, g: .6 },
+  m1: { a: 1.161, b: 69.335, g: .95 }, win: { once: 1, g: .6 }, fail: { once: 1, g: .6 }, finale: { once: 1, g: .6 },
   // engines and the Dreadnought go on the sound volume, not the music volume (GEAUX's picks, Dec 20)
   engF: { a: .03, b: 24.0, g: .2, fx: 1 }, engB: { a: .03, b: 20.0, g: .24, fx: 1 }, engR: { a: .03, b: 6.8, g: .2, fx: 1 }, dreadIn: { once: 1, g: .55, fx: 1 }, dreadLoop: { a: .03, b: 4.4, g: .3, fx: 1 } };
 const musBufs = {}, musLoading = {}; let musOut = null, musNow = null, musPlay = {}, stingUntil = 0, stingN = null;
@@ -293,7 +293,7 @@ function noise(dur, vol) {
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
   const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = n; g.gain.value = vol * sfxVol; s.connect(g); g.connect(ac.destination); s.start();
 }
-const SFX_SRC = {"alarm": "@263", "bomb": "@264", "boom": "@265", "bossDie": "@266", "canL": "@267", "canS": "@268", "chute": "@269", "deflect": "@270", "gunB1": "@271", "gunB2": "@272", "gunB3": "@273", "gunF1": "@274", "gunF2": "@275", "gunF3": "@276", "gunH1": "@277", "gunH2": "@278", "gunH3": "@279", "hitBig": "@280", "hitE1": "@281", "hitE2": "@282", "hitE3": "@283", "hitP1": "@284", "hitP2": "@285", "hitP3": "@286", "lowHp": "@287", "popA": "@288", "popB": "@289", "thud": "@290"};
+const SFX_SRC = {"alarm": "@264", "bomb": "@265", "boom": "@266", "bossDie": "@267", "canL": "@268", "canS": "@269", "cas1": "@270", "cas2": "@271", "cas3": "@272", "chatter": "@273", "chute": "@274", "click": "@275", "collect": "@276", "cough1": "@277", "cough2": "@278", "cough3": "@279", "crashB": "@280", "crashS": "@281", "deflect": "@282", "eFire1": "@283", "eFire2": "@284", "eFire3": "@285", "eFire4": "@286", "engDie": "@287", "equip": "@288", "gunB1": "@289", "gunB2": "@290", "gunB3": "@291", "gunF1": "@292", "gunF2": "@293", "gunF3": "@294", "gunH1": "@295", "gunH2": "@296", "gunH3": "@297", "hat": "@298", "hitBig": "@299", "hitE1": "@300", "hitE2": "@301", "hitE3": "@302", "hitP1": "@303", "hitP2": "@304", "hitP3": "@305", "lowHp": "@306", "paper": "@307", "popA": "@308", "popB": "@309", "radioOff": "@310", "radioOn": "@311", "ratchet": "@312", "shieldUp": "@313", "splashB": "@314", "splashS": "@315", "stamp": "@316", "static": "@317", "thud": "@318", "whiz1": "@319", "whiz2": "@320", "whiz3": "@321", "whiz4": "@322"};
 // real sound effects (GEAUX's picks, Dec 21; tools/sfx_make2.py): one round per volley so the guns follow the fire rate.
 // Until a sound has loaded, the old synthesized stand-in plays instead.
 const sfxBufs = {}, sfxLoading = {}, sfxLast = {}, sfxCount = {};
@@ -314,6 +314,21 @@ function sp(k, g, gap, rate) {
   const s = ac.createBufferSource(), v = ac.createGain(); s.buffer = b; s.playbackRate.value = (rate || 1) * (1 + (Math.random() - .5) * .06);
   v.gain.value = g; s.connect(v); v.connect(fxOut || ac.destination); if (!fxOut) v.gain.value = g * sfxVol; s.start(); sfxCount[name] = (sfxCount[name] || 0) + 1; return true;
 }
+// the radio: key-up / key-down clicks and a faint static bed while a line is up
+let bed = null;
+function radioBed(on) {
+  if (!ac || !sfxBufs.static || !sfxBufs.radioOn) return false;
+  if (on && !bed) { const s0 = ac.createBufferSource(), g = ac.createGain(); s0.buffer = sfxBufs.static; s0.loop = true; g.gain.value = 0; s0.connect(g); g.connect(fxOut || ac.destination); s0.start(); g.gain.linearRampToValueAtTime(.07, ac.currentTime + .15); bed = { s: s0, g } }
+  if (!on && bed) { const b = bed; bed = null; b.g.gain.cancelScheduledValues(ac.currentTime); b.g.gain.setValueAtTime(b.g.gain.value, ac.currentTime); b.g.gain.linearRampToValueAtTime(0, ac.currentTime + .12); try { b.s.stop(ac.currentTime + .2) } catch (e) {} }
+  return true;
+}
+// one hit left: the engine misfires now and then (a cough, and the hum dips)
+function engCough(dt) {
+  const c = F && F.crew[F.cur]; if (!c || c.hp !== 1 || state !== 'play') { if (F) F.coughT = 1.2; return }
+  F.coughT = (F.coughT ?? 1.2) - dt; if (F.coughT > 0) return; F.coughT = rnd(2.6, 4.6);
+  if (!sp(['cough1', 'cough2', 'cough3'], .5)) return;
+  if (eng) { const t = ac.currentTime, g = eng.g.gain, v = MUS[eng.k].g; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v * .25, t + .06); g.linearRampToValueAtTime(v, t + .7) }
+}
 const GUNS = { cock: ['gunF1', 'gunF2', 'gunF3'], bear: ['gunB1', 'gunB2', 'gunB3'], rac: ['gunH1', 'gunH2', 'gunH3'] };
 const sfx = {
   shot: (p) => { if (p && (upOf(p).guns === 2 ? sp(p.type === 'bear' ? 'canL' : 'canS', p.type === 'bear' ? .5 : .42) : sp(GUNS[p.type], p.type === 'bear' ? .4 : .32))) return; tone(900, 500, .04, 'square', .02) },
@@ -321,13 +336,15 @@ const sfx = {
   boom: () => { if (sp('boom', .75, .08)) return; noise(.6, .5); tone(120, 30, .6, 'sawtooth', .25) },
   hit: (big) => { if (sp(big ? 'hitBig' : ['hitP1', 'hitP2', 'hitP3'], big ? .85 : .7)) return; noise(.25, .4); tone(300, 80, .25, 'square', .2) },
   hitE: (shell) => sp(['hitE1', 'hitE2', 'hitE3'], shell ? .38 : .26, .07, shell ? .8 : 1),
-  deflect: (g) => sp('deflect', g || .6, .1), lowHp: () => sp('lowHp', .55), chute: () => sp('chute', .45, .25), bossDie: () => sp('bossDie', 1),
+  deflect: (g) => sp('deflect', g || .6, .1),
+  eFire: (e) => { const d = Math.hypot(e.x - F.x, e.y - F.y); sp(['eFire1', 'eFire2', 'eFire3', 'eFire4'], .26 * Math.max(.35, 1 - d / 800), .45) }, lowHp: () => sp('lowHp', .55), chute: () => sp('chute', .45, .25), bossDie: () => sp('bossDie', 1),
   get: () => { tone(600, 1200, .12, 'triangle', .25); setTimeout(() => tone(900, 1800, .1, 'triangle', .2), 70) },
-  hat: () => tone(1200, 1800, .08, 'triangle', .15), bomb: () => { if (sp('bomb', .95)) return; noise(1, .6); tone(80, 25, 1, 'sawtooth', .35) },
+  hat: () => { if (sp('hat', .5, .08)) return; tone(1200, 1800, .08, 'triangle', .15) }, bomb: () => { if (sp('bomb', .95)) return; noise(1, .6); tone(80, 25, 1, 'sawtooth', .35) },
   warn: () => { if (sp('alarm', .7, .5)) return; tone(440, 440, .2, 'square', .15); setTimeout(() => tone(440, 440, .2, 'square', .15), 300) },
-  swap: () => { tone(300, 900, .15, 'triangle', .2) }, lvl: () => { [0, 90, 180].forEach((d, i) => setTimeout(() => tone(700 + i * 250, 900 + i * 250, .12, 'triangle', .22), d)) },
+  swap: () => { if (sp('click', .5, .05)) return; tone(300, 900, .15, 'triangle', .2) }, paper: () => { if (sp('paper', .5, .1)) return; sfx.swap() }, lvl: () => { [0, 90, 180].forEach((d, i) => setTimeout(() => tone(700 + i * 250, 900 + i * 250, .12, 'triangle', .22), d)) },
   thud: () => { if (sp('thud', .45, .08)) return; noise(.25, .3); tone(90, 40, .25, 'sine', .3) },
   radio: (dur) => {
+    if (radioBed(dur >= .2)) { sp(dur >= .2 ? 'radioOn' : 'radioOff', .5); return }
     if (!ac || muted || sfxVol <= 0) return;
     const d = dur || .2, n = ac.createBuffer(1, ac.sampleRate * d, ac.sampleRate), x = n.getChannelData(0);
     for (let i = 0; i < x.length; i++) { const u = i / x.length, crackle = Math.random() < .02 ? 3 : 1; x[i] = (Math.random() * 2 - 1) * crackle * (u < .1 ? u / .1 : 1) * (1 - u) ** .6 }
@@ -476,6 +493,7 @@ function say(text, dur) { if (!radio.length) sfx.radio(.22); radio.push({ text, 
 function launch(si, school) {
   if (!ART_READY) { showUI(`<div class="pan"><h2>Loading…</h2></div>`); setTimeout(() => launch(si, school), 400); return }
   audio();
+  setTimeout(() => sp('chatter', .3), 700);   // squadron chatter on the radio as you take off
   const st = STAGES[si];
   const list = school ? [CADET(), demoP('lk-bear', 'bear', 'Bomber', { locked: true }), demoP('lk-rac', 'rac', 'Chopper', { locked: true })] : S.deployed.map(pilot);
   const crew = list.map(p => ({ p, hp: maxHp(p), max: maxHp(p), down: false, locked: !!p.locked, fireT: 0, xp: 0, lv0: p.lvl }));
@@ -552,6 +570,7 @@ const AMMO = { 0: { set: 'm1a', pellet: { sz: 18, r: 4, cy: .66, dir: 1 }, canno
 let forceKind = null;
 function ammoKind(e, col) { if (col === '#c77dff' || col === '#e0aaff') return 'toxic'; if (col === '#ff9f1c') return 'cloud'; return e.type === 'fly' || e.type === 'dive' ? 'pellet' : 'cannon' }
 function shoot(e, a, sp, r, col) {
+  if (F) sfx.eFire(e);
   const am = F && AMMO[F.si], kind = am ? (forceKind || ammoKind(e, col)) : null;
   ebullets.push({ x: e.x, y: e.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: kind ? am[kind].r : (r || 4.5), c: col || '#ff4d6d', kind, ph: Math.random() * 4 });
 }
@@ -676,7 +695,7 @@ function kill(e) {
   const big = e.r > 20; explode(e.x, e.y, big); if (big) pop(e.x, e.y, '+' + e.pts);
   const isBoss = e.type === 'boss' || e.type === 'robot' || e.type === 'mage';
   if (isBoss) sfx.bossDie();
-  if (!isBoss && F.st.ter !== 'robot' && F.st.ter !== 'vortex') { const sea = BG[F.st.bg].sea, cxx = e.x, cyy = e.y; later.push({ t: e.g ? 0 : .35, f: () => fx.push({ frames: sea ? ['splash1', 'splash2', 'splash3', 'splash4', 'splash5'] : ['dust1', 'dust2', 'dust3', 'dust4', 'dust5'], x: cxx, y: cyy + (e.g ? 0 : 40), t: 0, life: .7, size: e.r > 20 ? 70 : 40, vy: SCR, under: 1 }) }) }
+  if (!isBoss && F.st.ter !== 'robot' && F.st.ter !== 'vortex') { const sea = BG[F.st.bg].sea, cxx = e.x, cyy = e.y; later.push({ t: e.g ? 0 : .35, f: () => (sp(sea ? (e.r > 20 ? 'splashB' : 'splashS') : (e.r > 20 ? 'crashB' : 'crashS'), sea ? .45 : .35, .12), fx.push({ frames: sea ? ['splash1', 'splash2', 'splash3', 'splash4', 'splash5'] : ['dust1', 'dust2', 'dust3', 'dust4', 'dust5'], x: cxx, y: cyy + (e.g ? 0 : 40), t: 0, life: .7, size: e.r > 20 ? 70 : 40, vy: SCR, under: 1 })) }) }
   if (!isBoss) { F.downed++; if (!F.school) cur().p.downed = (cur().p.downed || 0) + 1; chute(e.x, e.y, F.st.c[0]); if (Math.random() < (e.type === 'fly' || e.type === 'dive' ? .3 : .8)) addItem('hat', e.x, e.y) }
   if (e.type === 'gun') addItem(Math.random() < .55 ? 'P' : pickItem(), e.x, e.y);
   if (e.type === 'tank' && Math.random() < .08) addItem(pickItem(), e.x, e.y);
@@ -696,7 +715,7 @@ function pickItem() { const r = Math.random(); return r < .35 ? 'P' : r < .55 ? 
 function addItem(k, x, y) { items.push({ k, x, y, vx: rnd(-40, 40), vy: rnd(-90, -40), t: 0 }) }
 function getItem(it) {
   if (it.k === 'hat') { F.hats++; if (!F.school) S.hats[F.si] = (S.hats[F.si] || 0) + 1; F.score += 50; sfx.hat(); return }
-  sfx.get(); haptic([30]);
+  if (!sp({ P: 'equip', S: 'shieldUp', B: 'collect', F: 'collect', H: 'ratchet' }[it.k] || 'none', .55)) sfx.get(); haptic([30]);
   if (it.k === 'P') { if (F.pow < 4) { F.pow++; pop(it.x, it.y, 'POWER UP') } else { F.score += 1000; pop(it.x, it.y, '+1000') } }
   if (it.k === 'S') { F.shield = 8; pop(it.x, it.y, 'SHIELD') }
   if (it.k === 'B') { F.bombs = Math.min(5, F.bombs + 1); pop(it.x, it.y, 'BOMB +1') }
@@ -715,6 +734,7 @@ function playerHit(big) {
   if (c.hp <= 0) grounded();
 }
 function grounded() {
+  sp('engDie', .8);
   const c = cur(); c.down = true; explode(F.x, F.y, true); chute(F.x, F.y, '#ffffff');
   const next = F.crew.findIndex(q => !q.down && !q.locked);
   if (next < 0) { F.ended = true; state = 'dead'; later.push({ t: 1.6, f: () => endMission('fail') }); return }
@@ -743,7 +763,8 @@ function update(dt) {
   { const vx = (F.x - (F.px ?? F.x)) / Math.max(dt, .001); F.px = F.x; F.bank = (F.bank || 0) + (clamp(vx / 220, -1, 1) - (F.bank || 0)) * Math.min(1, dt * 10) }
   if (F.form > 0) { const [lo, hi] = formBounds(); F.x = clamp(F.x, lo, hi) }
   F.inv = Math.max(0, F.inv - dt); F.shield = Math.max(0, F.shield - dt); F.form = Math.max(0, F.form - dt); F.swapT = Math.max(0, F.swapT - dt);
-  F.fireT -= dt; if (F.fireT <= 0) { F.fireT = rateOf(p); fireStyle(p, F.x, F.y, F.pow); sfx.shot(p); F.flashT = .05; F.casT = (F.casT || 0) - 1; if (F.casT <= 0) { F.casT = 4; if (upOf(p).guns === 2) shake = Math.max(shake, .1); fx.push({ frames: upOf(p).guns === 2 ? ['bigCas1', 'bigCas2', 'bigCas3', 'bigCas4'] : ['casings'], x: F.x + rnd(-8, 8), y: F.y + 6, vx: rnd(-40, 40), vy: SCR * 1.4, rot: rnd(0, 7), vr: rnd(-9, 9), t: 0, life: .5, size: 12, under: 1 }) } }
+  engCough(dt);
+  F.fireT -= dt; if (F.fireT <= 0) { F.fireT = rateOf(p); fireStyle(p, F.x, F.y, F.pow); sfx.shot(p); F.flashT = .05; F.casT = (F.casT || 0) - 1; if (F.casT <= 0) { F.casT = 4; sp(['cas1', 'cas2', 'cas3'], upOf(p).guns === 2 ? .22 : .14, .5); if (upOf(p).guns === 2) shake = Math.max(shake, .1); fx.push({ frames: upOf(p).guns === 2 ? ['bigCas1', 'bigCas2', 'bigCas3', 'bigCas4'] : ['casings'], x: F.x + rnd(-8, 8), y: F.y + 6, vx: rnd(-40, 40), vy: SCR * 1.4, rot: rnd(0, 7), vr: rnd(-9, 9), t: 0, life: .5, size: 12, under: 1 }) } }
   F.flashT = Math.max(0, (F.flashT || 0) - dt);
   if (p.type === 'bear') { F.bombT -= dt; if (F.bombT <= 0) { F.bombT = .55; dropBomb(p, F.x, F.y) } }
   if (F.form > 0) F.crew.forEach((q, i) => {
@@ -792,6 +813,7 @@ function update(dt) {
     if (b.kind === 'mine') { b.t = (b.t || 0) + dt; b.vx = Math.sin(b.t * 2 + b.ph) * 20; if (b.t > 2.4) { b.gone = true; mineBurst(b, toAdd); continue } }
     if (b.kind === 'torp') { b.t = (b.t || 0) + dt; const sp = Math.hypot(b.vx, b.vy), a = Math.atan2(b.vy, b.vx), want = ang(b.x, b.y, F.x, F.y); let d = ((want - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI; const na = a + clamp(d, -1.7 * dt, 1.7 * dt); b.vx = Math.cos(na) * sp; b.vy = Math.sin(na) * sp; if (b.t > 5) { b.gone = true; explode(b.x, b.y, false, 40); continue } }
     b.x += b.vx * dt; b.y += b.vy * dt;
+    if (!b.wz && b.kind !== 'mine' && Math.hypot(b.x - F.x, b.y - F.y) < 46) { b.wz = 1; sp(['whiz1', 'whiz2', 'whiz3', 'whiz4'], .35, .3) }   // rounds whizzing past
     if (Math.hypot(b.x - F.x, b.y - F.y) < b.r + (F.shield > 0 ? 18 : 4)) { b.gone = true; if (b.kind === 'mine') mineBurst(b, toAdd); else if (b.kind === 'torp' || b.kind === 'heavy') explode(b.x, b.y, false, 40); else popShot(b); playerHit(b.kind === 'mine' || b.kind === 'torp' || b.kind === 'heavy') }
   }
   for (const b of toAdd) ebullets.push(b);
@@ -1656,7 +1678,7 @@ function officeUI(keep) {
     <div class="row" style="margin-top:10px"><button class="btn alt" data-act="leaveOffice">Back to the hangar</button></div></div>`, keep);
   view = 'office'; ui.classList.add('clear'); bindSwipe();
 }
-function turnWall(d) { if (zoomK) { zoomDir = -1; return } const w = clamp(ow + d, 0, 2); if (w === ow) return; ow = w; sfx.swap(); officeUI(true) }
+function turnWall(d) { if (zoomK) { zoomDir = -1; return } const w = clamp(ow + d, 0, 2); if (w === ow) return; ow = w; sfx.paper(); officeUI(true) }
 // what can be tapped on each wall, in the wall's own 360-wide picture: [wall, x, y, w, h]
 const ZR = { cork: [0, 40, 136.7, 193.3, 128.8], pegs: [0, 179.2, 150, 131.3, 87.5], map: [1, 62, 125, 236, 160], fame: [2, 33, 131, 198, 156] };
 const FR = [104, 260, 412, 564].flatMap(x => [401, 561, 720].map(y => [x, y])).sort((a, b) => a[1] - b[1] || a[0] - b[0]), FK = 360 / 1086;
@@ -1671,14 +1693,14 @@ const FRAME_PHOTO = FR.map(([x, y], k) => { const O = [(x - 26) * FK, (y - 23) *
   return [cc[0] + dx * Math.cos(t) - dy * Math.sin(t), cc[1] + dx * Math.sin(t) + dy * Math.cos(t), 608 * CS * FK, FAMEQ[k][3]] });
 const easeIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 function zoomView() { const e = easeIO(zoomT), R = zFrom.map((v, i) => v + (zTo[i] - v) * e), sc = Math.min(W / R[2], 440 / R[3]); return { sc, tx: W / 2 - (R[0] + R[2] / 2) * sc, ty: 229 - (R[1] + R[3] / 2) * sc } }
-function zoomTo(k, from, to, fr) { zoomK = k; zFrom = from; zTo = to; zFrame = fr === undefined ? -1 : fr; zoomT = 0; zoomDir = 1; sfx.swap() }
+function zoomTo(k, from, to, fr) { zoomK = k; zFrom = from; zTo = to; zFrame = fr === undefined ? -1 : fr; zoomT = 0; zoomDir = 1; sfx.paper() }
 function officeTap(px, py) {
   if (zoomDir) return;
   if (zoomK === 'fame' && zoomT === 1) {
     const v = zoomView(), wx = (px - v.tx) / v.sc, wy = (py - v.ty) / v.sc, k = FRAME_BOX.findIndex(([x, y, w, h]) => wx >= x && wx <= x + w && wy >= y && wy <= y + h);
     if (k >= 0) { zoomTo('frame', ZR.fame.slice(1), FRAME_CROP[k], k); return }
   }
-  if (zoomK) { zoomDir = -1; sfx.swap(); return }
+  if (zoomK) { zoomDir = -1; sfx.paper(); return }
   if (Math.abs(owv - ow) > .05) return;
   for (const k in ZR) { const [w, x, y, rw, rh] = ZR[k]; if (w === ow && px >= x && px <= x + rw && py >= y && py <= y + rh) { zoomTo(k, ID_R, [x, y, rw, rh]); return } }
 }
@@ -1789,6 +1811,7 @@ function brief() {
 function endMission(how) {
   if (!F || F.done) return; F.done = true; F.ended = true;
   if (how === 'clear' && F.si === 7) musSting('finale');   // the whole fanfare is for beating the game (GEAUX, Dec 20)
+  else if (how === 'clear') musSting('win'); else if (how === 'fail') musSting('fail');   // mission won / mission failed stings (GEAUX's picks, Dec 21)
   if (F.school) {
     const clear = how === 'clear', pts = Math.round(F.score), downed = F.downed; F = null; state = 'ui';
     showUI(`<div class="pan"><h2>${clear ? 'TRAINING COMPLETE' : how === 'fail' ? 'CADET DOWN' : 'TRAINING OVER'}</h2>${cmd(clear ? "You've got the stuff, cadet. Come back with a pilot helmet and I'll give you a real squadron." : "Not bad for a first flight, cadet. Come back with a pilot helmet and I'll give you a real squadron.", clear ? 3 : 0)}
@@ -1865,7 +1888,7 @@ ui.addEventListener('click', e => {
   else if (a === 'workshop') { wsP = id; wsK = ''; wsZK = ''; wsPend = null; wsTier = 0; wsZ = 0; wsDir = 0; sfx.swap(); workshopUI() }
   else if (a === 'wsSlot') wsSlot(b.dataset.k);
   else if (a === 'wsTier') { wsTier = +b.dataset.t; workshopUI(true) }
-  else if (a === 'wsInstall') { const q = pilot(wsP), u = upOf(q), c = UPCOST[wsTier]; if (wsK && wsTier === u[wsK] + 1 && q.pts >= c) { q.pts -= c; u[wsK] = wsTier; q.up = u; sfx.get(); haptic([30, 30, 60]); wsSlam = true; save(); if (wsK === 'engine') { wsPend = null; wsDir = -1; wsRevAfter = true } } workshopUI(true) }
+  else if (a === 'wsInstall') { const q = pilot(wsP), u = upOf(q), c = UPCOST[wsTier]; if (wsK && wsTier === u[wsK] + 1 && q.pts >= c) { q.pts -= c; u[wsK] = wsTier; q.up = u; if (sp('ratchet', .55)) setTimeout(() => sp('stamp', .7), 420); else sfx.get(); haptic([30, 30, 60]); wsSlam = true; save(); if (wsK === 'engine') { wsPend = null; wsDir = -1; wsRevAfter = true } } workshopUI(true) }
   else if (a === 'testPts') { roster().forEach(q => q.pts += 5); save(); hangar(true) }
   else if (a === 'resume') resume();
   else if (a === 'quit') { state = 'play'; endMission('quit') }

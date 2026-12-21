@@ -64,9 +64,7 @@ save(mix((boomS, 0, 1), (lowpass(woodA, 1800), 0, .5)), 'thud', .85)            
 save(cut(load('warn_wave'), .12, 1.52, fout=.05), 'lowHp', .7)     # cockpit warning: last hit left
 save(cut(load('warn_dread'), .0, 1.45, fout=.1), 'alarm', .75)     # the Dreadnought (and every boss) arrives
 
-# ---- bail-out: a pack popping open, then the canopy rustling out (the whoosh joins when it comes) ----
-dr, fb = load('drawer'), load('fabric')
-save(mix((cut(dr, .70, .95, fout=.08), 0, 1), (cut(fb, 3.60, 3.86, fin=.01, fout=.1), .07, 1.2)), 'chute', .7)
+# the bail-out (chute) is built in sfx_make3.py with the whoosh
 
 # ---- listening reel: each sound the way the game plays it, a gap between ----
 reel, at = [], 0.
@@ -88,7 +86,6 @@ for n in ['hitE1', 'hitE2', 'hitE3']: put(OUT[n], .5); gap(.35)
 gap(.6)
 for n in ['hitP1', 'hitP2', 'hitP3', 'hitBig', 'deflect']: put(OUT[n], .8); gap(1.0)
 for n in ['popA', 'popB']: put(OUT[n], .8); gap(1.0)
-put(OUT['chute'], .7); gap(1.2)
 put(OUT['boom'], .9); gap(2.8)
 put(OUT['thud'], .8); gap(1.0)
 put(OUT['bomb'], 1); gap(4.4)
