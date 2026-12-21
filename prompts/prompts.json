@@ -3,28 +3,62 @@
  "updated": "Dec 21",
  "prompts": [
   {
-   "id": "gnome-cap-rack",
-   "title": "The Gnome's cap on our hat rack",
-   "for": "Office: a collected cap hung on a peg (our faded room style)",
+   "id": "bear-front-feet",
+   "title": "Bear #1189: feet flat when standing",
+   "for": "Fix for his stand-up sheet (frames 3-6)",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "Gnome #347 (the cap's design)",
-     "/home/claude/refs/q9/Ref 1 - Gnome 347.png"
+     "His stand-up sheet (fix this)",
+     "/home/claude/refs/q11/Ref - Bear stands up.png"
     ],
     [
      "Ref 2",
-     "Our hat rack (style, peg size)",
-     "/home/claude/refs/q9/Ref 2 - Our hat rack.png"
+     "Bear turnaround (front feet)",
+     "/home/claude/cockpit-commander/art/refs/turnarounds/Bear.png"
     ],
     [
      "Ref 3",
-     "Closest so far (keep this)",
-     "/home/claude/refs/q9/Ref 3 - Closest so far.png"
+     "Bear #1189",
+     "/home/claude/refs/q11/Ref - Bear 1189.png"
     ]
    ],
-   "prompt": "Redraw this trophy for a game: the mushroom cap of a Mushroom Gnome, collected in battle and hung up on a peg of our hat rack. Square, 1024 × 1024. Flat cyan #00FFFF background everywhere, no wall, no rail board, no shadow on the background. No text, no Gnome.\n\nSTART FROM REF 3: it is the closest so far. Keep its drape, its colours, its paper grain and its worn look (the small stitched patch) exactly.\n\nTHE ONE CHANGE: NO PEG SHOWS AT ALL. The soft cap is draped OVER the peg, like a cloth hung over a knob: the peg is completely hidden under the fabric. At the top of the cap there is only a small, soft, rounded bump where the peg holds it up from inside. No wooden ball, no shaft, nothing wooden anywhere in the picture.\n\nHOW IT DRAPES: from that bump at the top, the cap hangs straight down under its own weight with a few soft folds, a little wider toward the bottom, its droopy tip and loose brim at the bottom, like Ref 3. A thin edge of the pink gills may peek out at the top on either side of the bump. We see the outside of the cap: the spots and the leaf face us.\n\nTHE CAP, the same design as the one Gnome #347 wears in Ref 1: red with big round cream spots, a green leaf with a little stem on its side, pink gills inside the band. In OUR room's style (Ref 2): bold even dark outlines, flat colours with one soft shade, light paper grain, a faded 1940s palette: muted brick red, aged cream spots, an olive-green leaf, dusty pink gills. No glossy highlights, no bright saturated colour.\n\nSIZE AND PLACE: the bump at the top sits at the top centre of the picture. The cap is about as tall as two of the pegs in Ref 2 and about three pegs wide, so it fits on our rack without covering the row below. It fills most of the picture."
+   "prompt": "Redraw the attached sheet (Ref 1) and change ONLY HIS FEET in frames 3, 4, 5 and 6, where he is standing. Keep everything else exactly as it is: the same 6 frames in one row, the same size, the same chair in the same spot, the same pose, face, helmet, goggles, colours and outlines, the same flat bright green #00FF00 background. No text.\n\nTHE FIX: when he stands, his feet stand FLAT ON THE FLOOR. Seen from the front, we see the TOPS of his feet: dark brown fur with short dark toe claws at the front, like the front view of the Bear in Ref 2. We never see the soles: no pink pads at all in frames 3, 4, 5 and 6. Both feet sit on one level line on the floor, pointing a little outward, the same size as now.\n\nFrames 1 and 2 (sitting) stay exactly as they are."
+  },
+  {
+   "id": "cock-front",
+   "title": "Cock #1358 stands up to report",
+   "for": "Briefing Room: after you choose him (the same animation as your Bear's)",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Cock #1358",
+     "/home/claude/refs/q11/Ref - Cock 1358.png"
+    ],
+    [
+     "Ref 2",
+     "His full-body drawing",
+     "/home/claude/refs/q11/Ref - Orpington full body.png"
+    ],
+    [
+     "Ref 3",
+     "Cock turnaround",
+     "/home/claude/refs/q11/Ref - Cock turnaround.png"
+    ],
+    [
+     "Ref 4",
+     "The front chair",
+     "/home/claude/refs/q11/Ref - Front chair.png"
+    ],
+    [
+     "Ref 5",
+     "Your Bear's stand-up (the layout only; his feet are fixed separately)",
+     "/home/claude/refs/q11/Ref - Bear stands up.png"
+    ]
+   ],
+   "prompt": "Draw Cock #1358 as a sheet of 6 animation frames in ONE ROW for a game. A wide picture, the 6 frames side by side, every frame exactly the same size. Flat cyan #00FFFF background everywhere, no floor. No text.\n\nTHE SCENE: he has just been chosen as Squad Leader in the Briefing Room. He sits in the chair from Ref 4, then stands up in front of it to report for duty. It is the same animation as the Bear's in Ref 5: copy its layout, its camera and its 6 steps exactly, with this Cock instead of the Bear. Everything is seen from the FRONT, facing us, a little from above. The chair is EXACTLY the chair in Ref 4, the same size and in the same spot in all 6 frames, facing us.\n\nHIM, exactly like Ref 1 (his real picture) and his full-body drawing in Ref 2 (keep his look and proportions; only the pose and camera change):\n- white feathers with cream shading, white eyes with black pupils under heavy stern lids, a big yellow beak with a pale highlight, a small brown nostril, a flat stern mouth, a red-orange wattle;\n- a brown leather flight helmet with dashed stitching and a pale cream crown, a dark brown ear flap with a grey snap, a peach chin strap with three black holes hanging on OUR LEFT, a silver buckle on OUR RIGHT; goggles with grey rims, copper-brown bands and purple lenses;\n- an olive-green T-shirt with mustard-yellow sleeve cuffs and collar, white cartoon gloves, dusty khaki trousers rolled at the ankles, bare yellow-orange bird feet with small dark claws (Ref 2).\nPROPORTIONS: the Cock in Ref 3: about 3½ heads tall, a big head, a sturdy chest, short legs, big feet. Sitting, his head is a little above the chair's top rail.\n\nTHE 6 FRAMES (the same steps as Ref 5):\n1. Sitting upright in the chair, facing us, gloved hands on the armrests, goggles up on the helmet, his stern look softening into a small proud smile.\n2. Leaning forward, pushing up on the armrests, starting to rise.\n3. Standing in front of the chair, facing us, the chair behind him.\n4. Pulling the goggles down over his eyes with both hands.\n5. Goggles on, a crisp thumbs-up with one gloved hand, a confident look.\n6. The same as frame 5 (the held pose), almost no change.\nWhen he stands (frames 3 to 6), his feet stand flat on the floor: we see the tops of his feet and toes from the front, never the soles.\nSame size, same camera and same chair in every frame: only he moves. Never swap which side the chin strap and the buckle are on."
   }
  ]
 }
