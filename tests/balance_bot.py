@@ -21,7 +21,7 @@ async def main():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         pg = await b.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.goto('file:///home/claude/flyer/index.html'); await pg.wait_for_timeout(500); await pg.click('[data-act=titleGo]', force=True); await pg.wait_for_timeout(200)
-        await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(300)
+        await pg.evaluate("window.__game.briefSel('n44')"); await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(300)
         r = await pg.evaluate(JS); json.dump(r, open('/home/claude/shots/balance.json','w')); print(errs)
         for x in r: print(x)
         await b.close()

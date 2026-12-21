@@ -19,7 +19,7 @@ async def main():
         pg = await b.new_page(viewport={'width':390,'height':780}, device_scale_factor=2); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('file:///home/claude/flyer/index.html'); await pg.wait_for_timeout(1200)
         await pg.click('[data-act=titleGo]', force=True); await pg.wait_for_timeout(400)
-        await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.wait_for_timeout(300)
+        await pg.evaluate("window.__game.briefSel('n44')"); await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.wait_for_timeout(300)
         await pg.fill('#sqn','Vault Aces'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(900)
         # use a bear pilot token that has no hand-drawn art: 2000, and give the fake puppet that id
         print(await pg.evaluate(FAKE.replace('id:1189','id:2000')))

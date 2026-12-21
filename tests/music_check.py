@@ -8,7 +8,7 @@ async def main():
         await pg.goto(URL); await pg.wait_for_timeout(800)
         await pg.click('[data-act=titleGo]', force=True); await pg.wait_for_timeout(3000)
         print('after title tap', await pg.evaluate('window.__game.mus'))
-        await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(1500)
+        await pg.evaluate("window.__game.briefSel('n44')"); await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(1500)
         print('hangar', await pg.evaluate('window.__game.mus'))
         await pg.evaluate("()=>{const g=window.__game; g.mus}"); 
         await pg.click('[data-act=sel][data-i="-1"]'); await pg.wait_for_timeout(800); print('hangar after intro', (await pg.wait_for_timeout(15000)) or await pg.evaluate('window.__game.mus')); await pg.click('[data-act=office]'); await pg.wait_for_timeout(2500)

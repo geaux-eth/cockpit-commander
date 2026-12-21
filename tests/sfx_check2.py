@@ -8,7 +8,7 @@ async def main():
         pg = await b.new_page(viewport={'width':390,'height':780}); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(URL); await pg.wait_for_timeout(1500)
         await pg.click('[data-act=titleGo]', force=True); await pg.wait_for_timeout(300)
-        await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(2500)
+        await pg.evaluate("window.__game.briefSel('n44')"); await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(2500)
         print('loaded', await pg.evaluate('JSON.stringify([window.__game.sfx.loaded,window.__game.sfx.of])'))
         await pg.evaluate("()=>window.__game.launch(0)"); await pg.wait_for_timeout(500)
         await pg.evaluate("()=>{const g=window.__game; window.__keep=setInterval(()=>{if(g.F&&g.F.crew)g.F.crew.forEach(c=>{if(!c.down)c.hp=Math.max(c.hp,2)})},50)}")

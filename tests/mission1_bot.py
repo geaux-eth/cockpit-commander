@@ -20,7 +20,7 @@ async def main():
         for inv in [1,0]:
             pg = await b.new_page(); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
             await pg.goto('file:///home/claude/flyer/index.html'); await pg.wait_for_timeout(400); await pg.click('[data-act=titleGo]', force=True); await pg.wait_for_timeout(200)
-            await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(300)
+            await pg.evaluate("window.__game.briefSel('n44')"); await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(300)
             print('inv' if inv else 'real', await pg.evaluate(JS, inv), errs); await pg.close()
         await b.close()
 asyncio.run(main())
