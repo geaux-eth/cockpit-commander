@@ -45,7 +45,7 @@ input{font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:9px;
 .up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 </style>
 <div id="ui"></div>
-<script>window.ART_V="c09435f3";
+<script>window.ART_V="efe2db5d";
 {
 /* ================= setup ================= */
 const W = 360, H = 640, NT = "https://www.nibblethis.wtf", SCR = 70;
@@ -109,7 +109,7 @@ Object.assign(SPR_SRC, {"heli2": {"clean": "@206", "light": "@207", "heavy": "@2
 // office walls) in the background. In that build those images start as "@n" placeholders and art.js fills them in.
 const ART_Q = {}; let ART_READY = true;
 function artSet(im, src) { if (typeof src === 'string' && src[0] === '@') { ART_Q[src] = im; ART_READY = false } else im.src = src }
-window.__artFill = map => { let left = 0; const done = () => { if (--left <= 0) ART_READY = true };
+window.__artFill = map => { window.ART_MAP = map; let left = 0; const done = () => { if (--left <= 0) ART_READY = true };
   for (const k in map) if (ART_Q[k]) { left++; ART_Q[k].onload = ART_Q[k].onerror = done; ART_Q[k].src = map[k] } if (!left) ART_READY = true };
 const SPR = {}; for (const k in SPR_SRC) { SPR[k] = {}; for (const f in SPR_SRC[k]) { const im = new Image(); artSet(im, SPR_SRC[k][f]); SPR[k][f] = im } }
 const sprOk = im => im && im.complete && im.naturalWidth > 0;
@@ -215,7 +215,54 @@ function save() {
 }
 
 /* ================= sound ================= */
-let ac = null, sfxVol = .8, muted = false;
+let ac = null, sfxVol = .8, muted = false, musVol = .7;
+const MUS_SRC = {"title": "@252","hangar": "@253","radio": "@254","m1": "@255","win": "@256"};
+// Music (GEAUX's picks, Dec 20): title = the victory fanfare (loops its middle); Hangar = the Sousa march; the office plays the
+// same march quietly through an old radio, in step with the Hangar's, crossfading as you walk in; missions = "The Glorious
+// Stride"; a mission won = the fanfare's last bars. Loops are baked seamless (a = loop start, b = loop end, seconds); g evens out loudness.
+const MUS = { title: { a: 49.482, b: 100.171, g: .5 }, hangar: { a: 1.695, b: 141.897, g: 1.25 }, radio: { a: 1.695, b: 141.897, g: .45 },
+  m1: { a: 1.161, b: 69.335, g: .95 }, win: { once: 1, g: .7 } };
+const musBufs = {}, musLoading = {}; let musOut = null, musNow = null, musPlay = {}, stingUntil = 0, stingN = null;
+function musSrc(k) { const v = MUS_SRC[k]; return typeof v === 'string' && v[0] === '@' ? (window.ART_MAP || {})[v] : v }
+function musLoad(k) {
+  if (musBufs[k] || musLoading[k] || !ac) return; const src = musSrc(k); if (!src) return; musLoading[k] = 1;
+  const get = src.startsWith('data:') ? Promise.resolve(Uint8Array.from(atob(src.slice(src.indexOf(',') + 1)), c => c.charCodeAt(0)).buffer) : fetch(src).then(r => r.arrayBuffer());
+  get.then(b => new Promise((res, rej) => ac.decodeAudioData(b, res, rej))).then(b => { musBufs[k] = b }).catch(() => { musLoading[k] = 0 });
+}
+function musStart(k, at, off) {
+  const m = MUS[k], s = ac.createBufferSource(), g = ac.createGain(); s.buffer = musBufs[k];
+  if (!m.once) { s.loop = true; s.loopStart = m.a; s.loopEnd = m.b }
+  g.gain.value = 0; s.connect(g); g.connect(musOut); s.start(at, off || 0); return { s, g, k };
+}
+function musFade(n, to, sec) { if (!n) return; const t = ac.currentTime; n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(to, t + sec) }
+function musStop(n, sec) { if (!n) return; musFade(n, 0, sec); try { n.s.stop(ac.currentTime + sec + .05) } catch (e) {} }
+function musSting(k, max) {
+  if (!ac || !musBufs[k] || muted) return false; for (const n of Object.values(musPlay)) musFade(n, 0, .25);
+  const n = { s: ac.createBufferSource(), g: ac.createGain(), k }; n.s.buffer = musBufs[k]; n.g.gain.value = 0; n.s.connect(n.g); n.g.connect(musOut);
+  const len = Math.min(musBufs[k].duration, max || 1e9), t = ac.currentTime + .05; n.s.start(t);
+  n.g.gain.setValueAtTime(0, t); n.g.gain.linearRampToValueAtTime(MUS[k].g, t + .06);
+  if (max) { n.g.gain.setValueAtTime(MUS[k].g, t + len - 2.5); n.g.gain.linearRampToValueAtTime(0, t + len); n.s.stop(t + len + .05) }
+  stingUntil = performance.now() + len * 1000; stingN = n; return true;
+}
+let introDone = false;   // the fanfare opens the game: its first bars play once, the first time the music can start
+function musTick() {
+  if (!ac) return;
+  if (!musOut) { musOut = ac.createGain(); musOut.connect(ac.destination) }
+  musOut.gain.value = muted ? 0 : musVol;
+  for (const k in MUS) musLoad(k);
+  const want = state === 'play' || state === 'paused' || state === 'dead' ? 'm1' : view === 'title' ? 'title' : 'hangar';
+  if (want !== musNow && musBufs[want] && (want !== 'hangar' || musBufs.radio)) {
+    for (const k in musPlay) musStop(musPlay[k], .8); musPlay = {}; musNow = want;
+    if (want === 'm1' && stingUntil > performance.now()) { musStop(stingN, .4); stingUntil = 0 }   // taking off cuts the opening fanfare short
+    const at = ac.currentTime + .05; musPlay[want] = musStart(want, at);
+    if (want === 'hangar') musPlay.radio = musStart('radio', at);   // started together, so the radio is the same moment of the march
+  }
+  if (!introDone && musBufs.title && (view === 'title' || musNow)) { introDone = true; if (view !== 'title') musSting('title', 16) }
+  if (stingUntil > performance.now()) return;
+  const room = (view === 'hangar' || view === 'office') ? officeT : 0;
+  if (musPlay.hangar) { musFade(musPlay.hangar, MUS.hangar.g * (1 - room), .15); musFade(musPlay.radio, MUS.radio.g * room, .15) }
+  else if (musPlay[musNow]) musFade(musPlay[musNow], MUS[musNow].g, .4);
+}
 function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)() } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume() }
 function tone(f1, f2, dur, type, vol) {
   if (!ac || muted || sfxVol <= 0) return;
@@ -261,7 +308,7 @@ addEventListener('message', e => {
   else if (d.type === 'nibbles-caps') caps = d.caps || [];
   else if (d.type === 'nibbles-pause') { if (state === 'play') pause(true) }
   else if (d.type === 'nibbles-resume') { if (state === 'paused') resume() }
-  else if (d.type === 'nibbles-settings') { sfxVol = d.sound ?? .8; muted = !!d.mute }
+  else if (d.type === 'nibbles-settings') { sfxVol = d.sound ?? .8; musVol = d.music ?? .7; muted = !!d.mute }
   else if (d.type === 'nibbles-menu-pick' && d.id === 'hangar') { if (state === 'play' || state === 'paused') endMission('quit') }
   else if ((d.type === 'nibbles-inventory' && d.save) || (d.type === 'nibbles-save' && d.data)) {
     const r = d.save || d.data; if (r && r.pilots && (!S || (r.t || 0) > (S.t || 0))) { S = migrateSave(r); if (state === 'ui' && view !== 'title') showHangarOrStart() }
@@ -1697,6 +1744,7 @@ function brief() {
 }
 function endMission(how) {
   if (!F || F.done) return; F.done = true; F.ended = true;
+  if (how === 'clear') musSting('win');
   if (F.school) {
     const clear = how === 'clear', pts = Math.round(F.score), downed = F.downed; F = null; state = 'ui';
     showUI(`<div class="pan"><h2>${clear ? 'TRAINING COMPLETE' : how === 'fail' ? 'CADET DOWN' : 'TRAINING OVER'}</h2>${cmd(clear ? "You've got the stuff, cadet. Come back with a pilot helmet and I'll give you a real squadron." : "Not bad for a first flight, cadet. Come back with a pilot helmet and I'll give you a real squadron.", clear ? 3 : 0)}
@@ -1794,9 +1842,9 @@ function frame(now) {
     if (view === 'hangar' && sel >= 0 && Math.abs(sel - hv) < .03 && Math.abs(hvV) < .5 && revSel !== sel) { revSel = sel; if (officeT <= 0) startRev(roster()[sel]) } else if (view !== 'hangar') revSel = null;
     if (view === 'hangar' || view === 'office') { const d = sel - hv; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; officeT = clamp(officeT + dt * officeDir / .75, 0, 1); owV += ((ow - owv) * 26 - owV * 10.2) * dt; owv += owV * dt; zoomT = clamp(zoomT + dt * zoomDir / .55, 0, 1); if (zoomDir < 0 && zoomT === 0) { zoomDir = 0; if (zoomK === 'frame') { zoomK = 'fame'; zFrom = ID_R; zTo = ZR.fame.slice(1); zoomT = 1; zFrame = -1 } else zoomK = ''; officeUI(true) } if (zoomDir > 0 && zoomT === 1) { zoomDir = 0; if (zoomK === 'frame') officeUI(true) } if (officeDir < 0 && officeT === 0) { officeDir = 0; hangar(true) } pulse = Math.max(0, pulse - dt * 1.6) }
     else if (roster().length) { const n = roster().length; let d = sel - hv; if (d > n / 2) d -= n; if (d < -n / 2) d += n; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; hv = ((hv % n) + n) % n; pulse = Math.max(0, pulse - dt * 1.6) } for (const c of clouds) { c.y += c.v * dt * .5; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } } }
-  draw(); requestAnimationFrame(frame);
+  musTick(); draw(); requestAnimationFrame(frame);
 }
-window.__game = { get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
+window.__game = { get mus() { return { now: musNow, bufs: Object.keys(musBufs), sting: stingUntil > performance.now(), ctx: ac && ac.state, gains: Object.fromEntries(Object.entries(musPlay).map(([k, n]) => [k, +n.g.gain.value.toFixed(2)])) } }, get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
 showTitle();
 requestAnimationFrame(frame);
 }
