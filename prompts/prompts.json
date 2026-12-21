@@ -22,9 +22,43 @@
      "Ref 3",
      "How it hangs (like the towels)",
      "/home/claude/refs/q7/Ref 3 - How it hangs.png"
+    ],
+    [
+     "Ref 4",
+     "Last try (peg through it)",
+     "/home/claude/refs/q7/Ref 4 - Last try (peg through it).png"
     ]
    ],
-   "prompt": "Draw ONE trophy for a game: the mushroom cap of a Mushroom Gnome, hanging on ONE wooden peg of our hat rack. Square, 1024 × 1024. Flat cyan #00FFFF background everywhere, no wall, no rail board, no shadow on the background. No text, no Gnome.\n\nTHE PEG: exactly one peg from Ref 2: a short round wooden peg with a ball end, tilted up a little, warm medium-brown wood with a few grain lines, bold dark outline. Draw only the peg (no board behind it), at the top centre of the picture.\n\nHOW THE CAP HANGS (most important): like the towels on the hooks in Ref 3. The peg goes inside the cap's band at the back, and the soft cap hangs down from the peg under its own weight: the opening faces us a little, the band is pulled into a soft point where the peg holds it, and the cap's body droops below with a few soft folds. It is a cloth cap that has been taken off and hung up, not a stiff mushroom and not a hat sitting on a head. It hangs straight down, still, never by its tip.\n\nTHE CAP, the same design as the one Gnome #347 wears in Ref 1: a red mushroom cap with a soft droopy tip, big round cream spots, a green leaf with a little stem stitched on its side, and a ring of pink gills around the inside of the band. Draw it in OUR room's style, not the bright PFP style: the same style and colours as Ref 2: bold even dark outlines, flat colours with one soft shade, light paper grain, a faded 1940s palette: a muted brick red, aged cream spots, an olive-green leaf, dusty pink gills. A little worn, like a trophy that has hung on the wall for a while (a small scuff or loose thread, no rips, no damage). No glossy highlights, no bright saturated colour.\n\nSIZE: the cap hangs about as tall as two pegs, and no wider than three pegs, so it fits on our rack without covering the row below. The peg and the cap fill most of the picture, centred."
+   "prompt": "Draw ONE trophy for a game: the mushroom cap of a Mushroom Gnome, hung up on ONE wooden peg of our hat rack. Square, 1024 × 1024. Flat cyan #00FFFF background everywhere, no wall, no rail board, no shadow on the background. No text, no Gnome.\n\nTHE PEG: exactly one peg from Ref 2: a short round wooden peg with a ball end, tilted up a little, warm medium-brown wood with a few grain lines, bold dark outline. Draw only the peg (no board behind it), near the top of the picture.\n\nHOW THE CAP HANGS (most important), like the towels on the hooks in Ref 3:\n- The cap hangs IN FRONT of the peg. Its band is hooked over the peg at the top, and the peg's shaft is hidden behind the cap. Only the peg's round ball end shows, just above the top of the cap.\n- Nothing goes through the cap. The peg never pierces it and never shows inside it.\n- We see the OUTSIDE of the cap: the red top with its spots and the leaf faces us. The opening faces the wall, so we never look into the cap. Only a thin edge of the pink gills shows at the top, where the band folds over the peg.\n- The soft cap hangs straight down from the peg under its own weight, with a few soft folds, and its droopy tip hangs at the bottom. It still reads at once as the Gnome's mushroom cap, not a bag or a sack.\n\nTHE CAP, the same design as the one Gnome #347 wears in Ref 1: a red mushroom cap with a soft droopy tip, big round cream spots, a green leaf with a little stem stitched on its side, and pink gills inside the band. Draw it in OUR room's style, like Ref 2 and the colours of Ref 4 (keep those): bold even dark outlines, flat colours with one soft shade, light paper grain, a faded 1940s palette: muted brick red, aged cream spots, an olive-green leaf, dusty pink gills. A little worn, like a trophy that has hung on the wall a while (one small stitched patch, no rips). No glossy highlights, no bright saturated colour.\n\nRef 4 is the last try: keep its colours and its worn look, but it is WRONG because the peg goes inside the cap and we look into the opening. Fix exactly that.\n\nSIZE: the cap hangs about as tall as two pegs and no wider than three pegs, so it fits on our rack without covering the row below. The peg and the cap fill most of the picture, centred."
+  },
+  {
+   "id": "gnome-chute-small",
+   "title": "The Gnome's parachute, redrawn small",
+   "for": "In flight: every Gnome you shoot down bails out (true size, about 22 px tall)",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Gnome #347",
+     "/home/claude/refs/q8/Ref 1 - Gnome 347.png"
+    ],
+    [
+     "Ref 2",
+     "Mushroom fleet",
+     "/home/claude/refs/q8/Ref 2 - Mushroom fleet.png"
+    ],
+    [
+     "Ref 3",
+     "The glider's Gnome (true size)",
+     "/home/claude/refs/q8/Ref 3 - Gnome glider true size.png"
+    ],
+    [
+     "Ref 4",
+     "Last sheet (too big)",
+     "/home/claude/refs/q8/Ref 4 - Last parachute sheet (too big).png"
+    ]
+   ],
+   "prompt": "Redraw the parachuting Mushroom Gnome as a TINY game sprite: a sheet of 6 frames. Landscape 1536 × 1024: 2 rows of 3 frames, each frame 512 × 512, all the same size. Flat cyan #00FFFF background everywhere. No text.\n\nTHE PROBLEM WITH THE LAST SHEET (Ref 4): the Gnome was drawn far too big and too detailed. In the game, the whole sprite (canopy + Gnome) is only about 22 pixels tall, and the Gnome must be the same tiny size as the Gnome flying the glider in Ref 3.\n\nTRUE SCALE (most important): the Gnome is SMALL under a BIG canopy, like a real parachutist. Inside each frame: the round canopy is wide (about 70% of the frame's width), and the Gnome hanging below it is small: his whole body, cap to boots, is only about one third of the canopy's width. Leave long shroud lines between them.\n\nDRAWN FOR 22 PIXELS: everything is simple, chunky and bold, like a tiny retro game sprite drawn big:\n- very thick, even black outlines;\n- the canopy is a plain cream WWII silk dome with only 3 seam lines, and just 4 thick shroud lines down to him;\n- the Gnome is only big shapes: his red mushroom cap with two or three big cream spots, a white beard blob, a slate-grey body, two dark boots, his hands up on the straps. No face details except two small dark eyes under the cap. No neckerchief, no leaf, no gills, no small things at all.\nColours exactly like Gnome #347 in Ref 1 and the pilots in Ref 2 (the Nibbles style: bold outlines, flat colours, one soft shade).\n\nCAMERA: seen from high above and a little in front, the same camera as the balloons at the bottom of Ref 2.\n\nTHE 6 FRAMES:\n- TOP ROW, wearing his red mushroom cap: 1. the canopy just popping open, small and crumpled; 2. canopy full, swinging gently to OUR LEFT; 3. canopy full, swinging gently to OUR RIGHT.\n- BOTTOM ROW, the same three frames, but his cap has been knocked off: a bald round head with a little white hair at the sides. Everything else identical.\nThe canopy and the Gnome are the same size and in the same spot in every frame: only the canopy's opening and the swing change."
   }
  ]
 }
