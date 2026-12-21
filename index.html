@@ -1225,6 +1225,15 @@ input{border-color:#220d01;background:#fffaf0}
 .card.dep{border-image-source:url(${UIM.panelCard});color:var(--ink)}.card.dep .note{color:var(--ink)}
 .pvs{display:flex;gap:8px;margin:4px 8px 4px}.pvs>div{flex:1;text-align:center;color:#fff8e1;font-weight:900;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-shadow:0 1px 0 #220d01}.pv{height:calc(84px * var(--s,1));border-style:solid;border-width:10px;border-image:url(${UIM.panelCard}) 112 / 12px stretch;margin-bottom:3px}
 .faces{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}.face1{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid #220d01;overflow:hidden;background:#9ee8ff;cursor:pointer;opacity:.75}.face1 img{width:100%;height:100%;display:block}.face1.on{opacity:1;box-shadow:0 0 0 3px #fdd031}
+.dlgw{position:relative;margin:6px 6px 0}.dlg{position:relative;cursor:pointer;min-height:calc(118px * var(--s,1));border-style:solid;border-width:20px;border-image:url(${UIM.panelBig}) 122 fill / 36px stretch;padding:6px 10px 14px;color:var(--ink)}
+.dlg .nm{display:table;font-size:11px;font-weight:900;letter-spacing:1px;color:#fff8e1;text-shadow:0 1px 0 #220d01;border-style:solid;border-width:6px 12px;border-image:url(${UIM.nameplate}) 40 70 fill / 8px 15px stretch;padding:1px 4px;margin:0 0 6px}
+.dlg .dt{font-weight:700;font-size:16px;line-height:1.45;min-height:4.35em;white-space:pre-wrap}
+.dlg .arw{position:absolute;right:8px;bottom:0;font-style:normal;font-size:14px;color:#220d01;opacity:0}.dlg.more .arw{opacity:1;animation:dlgB .7s steps(2) infinite}
+@keyframes dlgB{50%{opacity:0}}
+.dlg .rep{display:none;position:absolute;right:2px;bottom:-6px;width:36px;height:36px;border-radius:50%;border:3px solid #220d01;background:#fdd031;color:#220d01;font-size:18px;font-weight:900;line-height:1;padding:0;cursor:pointer}.dlg.end .rep{display:block}.dlg.end.more .rep{right:30px}
+.dlgw .menu{position:absolute;right:4px;bottom:100%;margin-bottom:4px;display:none;flex-direction:column;align-items:stretch;gap:6px;z-index:3;border-style:solid;border-width:14px;border-image:url(${UIM.panelCard}) 112 fill / 18px stretch;padding:2px 4px}.dlgw .menu.on{display:flex;animation:pop .18s both}
+.dlgw .menu .faces{margin:0}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
 .cmd{display:block}
 .cmd .face{position:absolute;bottom:100%;margin-bottom:-10px;align-self:auto;z-index:2;pointer-events:none}
 .cmd .face img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 0 rgba(34,13,1,.18))}
@@ -1678,21 +1687,44 @@ function briefing() {
   view = 'brief'; briefPanel();
 }
 function brGo(step, ti) { B.step = step; if (ti != null) B.ti = ti; B.st = T; if (step === 'type') sfx.get(); briefPanel() }
+// Pokémon-style dialogue (GEAUX, Dec 21): a box at the bottom, text types out letter by letter, 2-3 lines a page,
+// a blinking ▼ when a page is done (tap for the next), choices pop up in a small menu box once he's finished, and ↻ reads it all again.
+const DLG = { pages: [], pi: 0, n: 0, done: false, next: null, menu: '' };
+function pagesOf(t) { const ss = t.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g) || [t], out = []; let cur = '';
+  for (const x of ss) { const y = x.trim(); if (!y) continue; if ((cur + ' ' + y).trim().length > 96 && cur) { out.push(cur); cur = y } else cur = (cur + ' ' + y).trim() } if (cur) out.push(cur); return out }
+function dlgSet(text, next, menu) { DLG.pages = pagesOf(text); DLG.pi = 0; DLG.n = 0; DLG.done = false; DLG.next = next || null; DLG.menu = menu || ''; DLG.tk = 0 }
+function dlgTick(dt) {
+  const el = document.getElementById('dt'); if (!el || !DLG.pages.length) return;
+  const page = DLG.pages[DLG.pi], was = Math.floor(DLG.n);
+  if (DLG.n < page.length) { DLG.n = Math.min(page.length, DLG.n + dt * 46); const now = Math.floor(DLG.n); if (now !== was) { el.textContent = page.slice(0, now); DLG.tk += now - was; if (DLG.tk >= 2 && page[now - 1] !== ' ') { DLG.tk = 0; tone(1400 + rnd(-60, 60), 900, .018, 'square', .025) } } }
+  const pageDone = DLG.n >= page.length, last = DLG.pi === DLG.pages.length - 1, box = document.getElementById('dlg');
+  if (box) { box.classList.toggle('more', pageDone && (!last || !!DLG.next)); box.classList.toggle('end', pageDone && last) }
+  const mn = document.getElementById('dmenu'); if (mn) mn.classList.toggle('on', pageDone && last && !!DLG.menu);
+}
+function dlgTap() {
+  const page = DLG.pages[DLG.pi]; if (!page) return; const el = document.getElementById('dt');
+  if (DLG.n < page.length) { DLG.n = page.length; if (el) el.textContent = page; return }
+  if (DLG.pi < DLG.pages.length - 1) { DLG.pi++; DLG.n = 0; if (el) el.textContent = ''; sfx.tick && sfx.tick(); return }
+  if (DLG.next) DLG.next();
+}
+function dlgReplay() { DLG.pi = 0; DLG.n = 0; const el = document.getElementById('dt'); if (el) el.textContent = '' }
+function dlgHTML() { return `<div class="dlgw"><div class="menu" id="dmenu">${DLG.menu}</div><div class="dlg" id="dlg" data-act="dlgTap"><b class="nm">COMMANDER ORPINGTON</b><div class="dt" id="dt"></div><i class="arw" aria-hidden="true">▼</i><button class="rep" data-act="dlgRe" aria-label="Read it again">↻</button></div></div>` }
 function briefPanel() {
-  const say = t => `<div class="say"><b>COMMANDER ORPINGTON</b>${t}</div>`;
-  let body = '', strip = '';
-  if (B.step === 'intro') body = `${say("Welcome to Eastway Airfield. The Gnomes have raised an army, by air, land and sea, and they're coming for Franky's apples. I'm recruiting a Squad Leader. Let me show you what we fly.")}<div class="row"><button class="btn" data-act="bNext">Next</button></div>`;
-  else if (B.step === 'type') { const t = KINDS[B.ti], ps = seatList(t), k = TYPES[t];
+  const t = KINDS[B.ti], ps = t && seatList(t), k = t && TYPES[t];
+  let strip = '';
+  if (B.step === 'intro') dlgSet("Welcome to Eastway Airfield. The Gnomes have raised an army, by air, land and sea, and they're coming for Franky's apples. I'm recruiting a Squad Leader. Let me show you what we fly.", () => brGo('type', 0));
+  else if (B.step === 'type') {
     strip = `<div class="pvs"><div><div class="pv" id="pv1"></div><span>In the Hangar</span></div><div><div class="pv" id="pv2"></div><span>In the air</span></div></div>`;
-    const faces = ps.length > 1 ? `<div class="faces">${ps.map(p => `<button class="face1 ${seatPilot(t).id === p.id ? 'on' : ''}" data-act="bFace" data-id="${p.id}" aria-label="${esc(p.name)}"><img src="${PFP_URL(p.token)}" alt=""></button>`).join('')}</div>` : '';
-    const mine = ps.length ? (ps.length > 1 ? ` You have ${ps.length} ${k.kind.toLowerCase()} pilots.` : '') : ` No ${k.kind.toLowerCase()} pilot has answered the call. Want a ${k.label} to be your Squad Leader? Recruit one now: once you choose, it's for good.`;
-    body = `${say(KIND_TXT[t] + mine)}${faces}<div class="row"><button class="btn" data-act="bNext">${B.ti < 2 ? 'Next' : 'Choose'}</button>${ps.length ? '' : `<a class="btn alt" href="${shopFor(t)}" target="_blank" rel="noopener">Get a ${k.label} pilot</a>`}</div>` }
-  else if (B.step === 'choose') body = `${say("So: which one of you will lead? Your Squad Leader is you. Tap a seat. Not ready to choose? Fly the demo first.")}<div class="row"><button class="btn alt" data-act="school">Fly the demo</button><button class="btn alt sm" data-act="bBack">Briefing again</button></div>`;
+    const mine = ps.length ? (ps.length > 1 ? ` You have ${ps.length} ${k.kind.toLowerCase()} pilots. Tap a face to see each one.` : '') : ` No ${k.kind.toLowerCase()} pilot has answered the call. Want a ${k.label} to be your Squad Leader? Recruit one now. Once you choose, it's for good.`;
+    const menu = ps.length > 1 ? `<div class="faces">${ps.map(p => `<button class="face1 ${seatPilot(t).id === p.id ? 'on' : ''}" data-act="bFace" data-id="${p.id}" aria-label="${esc(p.name)}"><img src="${PFP_URL(p.token)}" alt=""></button>`).join('')}</div>`
+      : !ps.length ? `<a class="btn sm" href="${shopFor(t)}" target="_blank" rel="noopener">Get a ${k.label} pilot</a>` : '';
+    dlgSet(KIND_TXT[t] + mine, () => B.ti < 2 ? brGo('type', B.ti + 1) : brGo('choose'), menu) }
+  else if (B.step === 'choose') dlgSet("So: which one of you will lead? Your Squad Leader is you. Tap a seat. Not ready to choose? Fly the demo first.", null, `<button class="btn sm" data-act="school">Fly the demo</button><button class="btn sm alt" data-act="bBack">Briefing again</button>`);
   else if (B.step === 'confirm') { const p = pilot(B.sel);
-    body = `${say(`${esc(p.name)}, ${TYPES[p.type].kind.toLowerCase()} pilot. Your Squad Leader is you, for good: you can't change him later. He always earns a share of XP, and you can still fly every pilot you hold. Ready?`)}<div class="row"><button class="btn" data-act="pickLeader" data-id="${p.id}">I'm sure</button><button class="btn alt" data-act="bNot">Not yet</button></div>` }
-  B.hs = B.step === 'type' ? 262 : B.step === 'confirm' ? 320 : 360;
-  showUI(`<div class="stage" id="stage" style="height:calc(${B.hs}px * var(--s,1))"></div>${strip}<div class="pan" style="margin-top:0">${body}
-  ${inMachine ? '' : '<p class="note"><button class="btn sm alt" data-act="visitor">Preview what visitors without a pilot see</button></p>'}</div>`);
+    dlgSet(`${p.name}, ${TYPES[p.type].kind.toLowerCase()} pilot. Your Squad Leader is you, for good: you can't change him later. He always earns a share of XP, and you can still fly every pilot you hold. Ready?`, null, `<button class="btn sm" data-act="pickLeader" data-id="${p.id}">I'm sure</button><button class="btn sm alt" data-act="bNot">Not yet</button>`) }
+  B.hs = B.step === 'type' ? 262 : B.step === 'confirm' ? 330 : 360;
+  showUI(`<div class="stage" id="stage" style="height:calc(${B.hs}px * var(--s,1))"></div>${strip}${dlgHTML()}
+  ${inMachine ? '' : '<p class="note" style="margin:8px"><button class="btn sm alt" data-act="visitor">Preview what visitors without a pilot see</button></p>'}`);
   view = 'brief'; ui.classList.add('clear'); bindBrief();
 }
 function bindBrief() {
@@ -1700,15 +1732,17 @@ function bindBrief() {
   st.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY });
   st.addEventListener('pointerup', e => { if (x0 === null) return; const r = st.getBoundingClientRect(), k = r.width / W, d = e.clientX - x0;
     const [rx] = brToRoom((x0 - r.left) / k, (y0 - r.top) / k); x0 = null;
-    if (B.step === 'type') { const t = KINDS[B.ti]; if (Math.abs(d) > 30 && seatList(t).length > 1) { brCycle(t, d < 0 ? 1 : -1) } return }
+    if (B.step === 'intro') { dlgTap(); return }
+    if (B.step === 'type') { const t = KINDS[B.ti]; if (Math.abs(d) > 30 && seatList(t).length > 1) brCycle(t, d < 0 ? 1 : -1); else if (Math.abs(d) <= 30) dlgTap(); return }
     if (B.step !== 'choose') return;
     const t = rx < 467 ? 'cock' : rx < 805 ? 'bear' : 'rac', ps = seatList(t);
     if (Math.abs(d) > 30) { if (ps.length > 1) brCycle(t, d < 0 ? 1 : -1); return }
     if (!ps.length) { brGo('type', KINDS.indexOf(t)); return }
-    const p = seatPilot(t); B.sel = p.id; B.pt = T; voice(p.type, 'pick'); brGo('confirm') });
+    const p = seatPilot(t); B.sel = p.id; B.ct = T; B.pt = T + .45; sfx.swap(); setTimeout(() => { if (B.sel === p.id && B.step === 'confirm') voice(p.type, 'pick') }, 600); brGo('confirm') });
 }
-function brCycle(t, d) { B.idx[t] += d; sfx.swap(); const p = seatPilot(t); voice(p.type, 'pick'); B.pt = T; if (B.step !== 'choose') briefPanel() }
-function briefSel(id) { const p = pilot(id); if (!p) return; if (!B) briefing(); const ps = seatList(p.type); B.idx[p.type] = Math.max(0, ps.findIndex(q => q.id === id)); B.sel = id; B.pt = T; brGo('confirm') }
+function brCycle(t, d) { B.idx[t] += d; sfx.swap(); const p = seatPilot(t); voice(p.type, 'pick'); B.pt = T; brFaces() }
+function brFaces() { document.querySelectorAll('.face1').forEach(b => b.classList.toggle('on', b.dataset.id === (seatPilot(pilot(b.dataset.id).type) || {}).id)) }
+function briefSel(id) { const p = pilot(id); if (!p) return; if (!B) briefing(); const ps = seatList(p.type); B.idx[p.type] = Math.max(0, ps.findIndex(q => q.id === id)); B.sel = id; B.ct = T; B.pt = T + .45; brGo('confirm'); DLG.pi = DLG.pages.length - 1; DLG.n = 1e9 }
 // camera: room pixels -> stage pixels
 function brCam() { const c = B.cam, z = c.z, s = BR_K * z; return { s, ox: 180 - c.x * s, oy: (B.hs || 360) / 2 - c.y * s } }
 function brToRoom(x, y) { const c = brCam(); return [(x - c.ox) / c.s, (y - c.oy) / c.s] }
@@ -1727,7 +1761,12 @@ function drawBrief() {
   if (sprOk(BRI.room)) cx.drawImage(BRI.room, 0, 0, 1254, 1254);
   const pose = B.step === 'type' ? 3 : B.step === 'confirm' ? 2 : 1, im = BRI['orp' + pose];
   if (sprOk(im)) { const h = 330, w = h * im.width / im.height; cx.drawImage(im, 1105 - w * ORP_AX[pose], 935 - h, w, h) }
-  for (const t of KINDS) { const p = seatList(t).length ? seatPilot(t) : null; if (p) drawBriefPilot(p, SEATS[t].x, SEATS[t].y, B.sel === p.id && (B.step === 'confirm')) }
+  for (const t of KINDS) { const p = seatList(t).length ? seatPilot(t) : null; if (!p) continue;
+    const chosen = B.step === 'confirm' && B.sel === p.id, ct = T - B.ct;
+    if (!chosen) { drawEasel(p, SEATS[t].x, SEATS[t].y, 0); continue }
+    // chosen: the easel tips back and away, then your pilot is there in his chair and stands up to report
+    if (ct < .45) drawEasel(p, SEATS[t].x, SEATS[t].y, ct / .45);
+    else { cx.save(); cx.globalAlpha = Math.min(1, (ct - .45) / .25); drawBriefPilot(p, SEATS[t].x, SEATS[t].y, true); cx.restore() } }
   if (B.step === 'type') { const S2 = SEATS[KINDS[B.ti]], age = T - B.st;
     // the rest of the room dims; the aircraft's chalk drawing and its seat stay lit; a ding of light on the drawing
     const fx0 = (S2.dx + S2.x) / 2, g = cx.createRadialGradient(fx0, 790, 140, fx0, 790, 330); g.addColorStop(0, 'rgba(12,8,4,0)'); g.addColorStop(1, 'rgba(12,8,4,.72)');
@@ -1748,6 +1787,16 @@ function drawPreviews(t) {
   const ks = r2.w / W, S3 = 560 * ks, off = (T * 50 * ks) % S3; if (sprOk(TI.sea)) for (let y = r2.y + off - S3; y < r2.y + r2.h; y += S3) cx.drawImage(TI.sea, r2.x + (r2.w - S3) / 2, y, S3, S3 + .5);
   const lp = (T % 3) / 3, sway = Math.sin(lp * Math.PI * 2) * r2.w * .16;
   cx.translate(r2.x + r2.w / 2 + sway, r2.y + r2.h * .56); cx.scale(ks * 1.25, ks * 1.25); drawCraft(d, 0, 0, T); cx.restore();
+}
+function drawEasel(p, px, py, out) {   // stand-in board until the easel art is drawn: the pilot's own NFT picture
+  const z = 1 / BR_K, sc = .98 * z;
+  cx.save(); cx.translate(px, py + out * 30 * z); cx.rotate(-out * .5); cx.globalAlpha *= 1 - out; cx.scale(sc, sc * (1 - out * .3));
+  cx.fillStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.ellipse(0, 2, 34, 7, 0, 0, 7); cx.fill();
+  cx.strokeStyle = '#2b2118'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-22, 0); cx.lineTo(-13, -44); cx.moveTo(22, 0); cx.lineTo(13, -44); cx.stroke();
+  cx.fillStyle = '#fff8e7'; cx.beginPath(); cx.roundRect(-44, -140, 88, 100, 10); cx.fill(); cx.stroke();
+  cx.save(); cx.beginPath(); cx.roundRect(-38, -134, 76, 76, 7); cx.clip(); cx.fillStyle = '#9ee8ff'; cx.fill(); if (p.token != null) { const im = pfp(p.token); if (im.complete && im.naturalWidth) cx.drawImage(im, -38, -134, 76, 76) } cx.restore();
+  cx.strokeStyle = '#2b2118'; cx.lineWidth = 2; cx.beginPath(); cx.roundRect(-38, -134, 76, 76, 7); cx.stroke();
+  cx.restore();
 }
 function drawBriefPilot(p, px, py, picked) {
   const pa = p.token != null && PILOT_ART[p.token], z = 1 / BR_K;
@@ -1984,10 +2033,12 @@ ui.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; audio();
   const a = b.dataset.act, id = b.dataset.id, p = id && pilot(id);
   if (a === 'titleGo') { ui.classList.remove('clear'); showHangarOrStart() }
+  else if (a === 'dlgTap') { if (!e.target.closest('.rep')) dlgTap() }
+  else if (a === 'dlgRe') { dlgReplay() }
   else if (a === 'bNext') { if (B.step === 'intro') brGo('type', 0); else if (B.step === 'type' && B.ti < 2) brGo('type', B.ti + 1); else brGo('choose') }
   else if (a === 'bBack') { B.sel = null; brGo('intro') }
   else if (a === 'bNot') { B.sel = null; brGo('choose') }
-  else if (a === 'bFace') { const p = pilot(id), ps = seatList(p.type); B.idx[p.type] = ps.findIndex(q => q.id === id); voice(p.type, 'pick'); B.pt = T; briefPanel() }
+  else if (a === 'bFace') { const p = pilot(id), ps = seatList(p.type); B.idx[p.type] = ps.findIndex(q => q.id === id); voice(p.type, 'pick'); sfx.swap(); B.pt = T; brFaces() }
   else if (a === 'pickLeader') { voice(pilot(id).type, 'ok'); nameFlow(id) }
   else if (a === 'restart') startFlow();
   else if (a === 'confirmNames') {
@@ -2033,7 +2084,7 @@ ui.addEventListener('change', e => {
 
 /* ================= loop ================= */
 function frame(now) {
-  const dt = Math.min(.05, (now - last) / 1000); last = now; dtLast = dt;
+  const dt = Math.min(.05, (now - last) / 1000); last = now; dtLast = dt; if (view === 'brief') dlgTick(dt);
   if (state === 'play' || state === 'dead') update(dt);
   else { T += dt; bgY = (bgY + dt * 40) % 720;
     rev.t += dt;
