@@ -45,7 +45,7 @@ input{font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:9px;
 .up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 </style>
 <div id="ui"></div>
-<script>window.ART_V="bfe7145a";
+<script>window.ART_V="138cc995";
 {
 /* ================= setup ================= */
 const W = 360, H = 640, NT = "https://www.nibblethis.wtf", SCR = 70;
@@ -293,7 +293,7 @@ function noise(dur, vol) {
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
   const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = n; g.gain.value = vol * sfxVol; s.connect(g); g.connect(ac.destination); s.start();
 }
-const SFX_SRC = {"alarm": "@264", "bomb": "@265", "boom": "@266", "bossDie": "@267", "canL": "@268", "canS": "@269", "cas1": "@270", "cas2": "@271", "cas3": "@272", "chatter": "@273", "chute": "@274", "click": "@275", "collect": "@276", "cough1": "@277", "cough2": "@278", "cough3": "@279", "crashB": "@280", "crashS": "@281", "deflect": "@282", "eFire1": "@283", "eFire2": "@284", "eFire3": "@285", "eFire4": "@286", "engDie": "@287", "equip": "@288", "gunB1": "@289", "gunB2": "@290", "gunB3": "@291", "gunF1": "@292", "gunF2": "@293", "gunF3": "@294", "gunH1": "@295", "gunH2": "@296", "gunH3": "@297", "hat": "@298", "hitBig": "@299", "hitE1": "@300", "hitE2": "@301", "hitE3": "@302", "hitP1": "@303", "hitP2": "@304", "hitP3": "@305", "lowHp": "@306", "paper": "@307", "popA": "@308", "popB": "@309", "radioOff": "@310", "radioOn": "@311", "ratchet": "@312", "shieldUp": "@313", "splashB": "@314", "splashS": "@315", "stamp": "@316", "static": "@317", "thud": "@318", "whiz1": "@319", "whiz2": "@320", "whiz3": "@321", "whiz4": "@322"};
+const SFX_SRC = {"vo_bear_ok": "@264", "vo_bear_pick": "@265", "vo_cock_ok": "@266", "vo_cock_pick": "@267", "vo_rac_ok": "@268", "vo_rac_pick": "@269", "alarm": "@270", "bomb": "@271", "boom": "@272", "bossDie": "@273", "canL": "@274", "canS": "@275", "cas1": "@276", "cas2": "@277", "cas3": "@278", "chatter": "@279", "chute": "@280", "click": "@281", "collect": "@282", "cough1": "@283", "cough2": "@284", "cough3": "@285", "crashB": "@286", "crashS": "@287", "deflect": "@288", "eFire1": "@289", "eFire2": "@290", "eFire3": "@291", "eFire4": "@292", "engDie": "@293", "equip": "@294", "gunB1": "@295", "gunB2": "@296", "gunB3": "@297", "gunF1": "@298", "gunF2": "@299", "gunF3": "@300", "gunH1": "@301", "gunH2": "@302", "gunH3": "@303", "hat": "@304", "hitBig": "@305", "hitE1": "@306", "hitE2": "@307", "hitE3": "@308", "hitP1": "@309", "hitP2": "@310", "hitP3": "@311", "lowHp": "@312", "paper": "@313", "popA": "@314", "popB": "@315", "radioOff": "@316", "radioOn": "@317", "ratchet": "@318", "shieldUp": "@319", "splashB": "@320", "splashS": "@321", "stamp": "@322", "static": "@323", "thud": "@324", "whiz1": "@325", "whiz2": "@326", "whiz3": "@327", "whiz4": "@328"};
 // real sound effects (GEAUX's picks, Dec 21; tools/sfx_make2.py): one round per volley so the guns follow the fire rate.
 // Until a sound has loaded, the old synthesized stand-in plays instead.
 const sfxBufs = {}, sfxLoading = {}, sfxLast = {}, sfxCount = {};
@@ -328,6 +328,13 @@ function engCough(dt) {
   F.coughT = (F.coughT ?? 1.2) - dt; if (F.coughT > 0) return; F.coughT = rnd(2.6, 4.6);
   if (!sp(['cough1', 'cough2', 'cough3'], .5)) return;
   if (eng) { const t = ac.currentTime, g = eng.g.gain, v = MUS[eng.k].g; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v * .25, t + .06); g.linearRampToValueAtTime(v, t + .7) }
+}
+// pilot voices (GEAUX, Dec 21): picked = first line, confirmed (deployed / made Squad Leader) = second line; a new line cuts the last one
+let voN = null;
+function voice(type, k) {
+  const b = sfxBufs['vo_' + type + '_' + k]; if (!ac || !b || muted || sfxVol <= 0) return;
+  if (voN) try { voN.stop() } catch (e) {}
+  const s0 = ac.createBufferSource(), g = ac.createGain(); s0.buffer = b; g.gain.value = .9; s0.connect(g); g.connect(fxOut || ac.destination); s0.start(); voN = s0; sfxCount['vo_' + type + '_' + k] = (sfxCount['vo_' + type + '_' + k] || 0) + 1;
 }
 const GUNS = { cock: ['gunF1', 'gunF2', 'gunF3'], bear: ['gunB1', 'gunB2', 'gunB3'], rac: ['gunH1', 'gunH2', 'gunH3'] };
 const sfx = {
@@ -1766,7 +1773,7 @@ function bindSwipe() {
     if (view === 'office') { if (Math.abs(d) > 30) turnWall(d < 0 ? 1 : -1); else { const r = st.getBoundingClientRect(), k = r.width / W; officeTap((e.clientX - r.left) / k, (e.clientY - r.top) / k) } return }
     if (Math.abs(d) > 30) goSel(sel + (d < 0 ? 1 : -1)); else if (view === 'hangar' && sel === -1) enterOffice() });
 }
-function goSel(i) { const n = roster().length; if (view === 'visitor') { sel = (i + n) % n; sfx.swap(); visitorHome(true); return } if (view === 'office') return; const s0 = sel; sel = clamp(i, -1, n - 1); if (sel !== s0) sfx.swap(); hangar(true) }
+function goSel(i) { const n = roster().length; if (view === 'visitor') { sel = (i + n) % n; sfx.swap(); visitorHome(true); return } if (view === 'office') return; const s0 = sel; sel = clamp(i, -1, n - 1); if (sel !== s0) { sfx.swap(); if (sel >= 0) voice(roster()[sel].type, 'pick') } hangar(true) }
 function visitorHome(keep) {
   state = 'ui'; F = null; buildBg(0); sel = clamp(sel, 0, DEMO.length - 1);
   const p = DEMO[sel], t = TYPES[p.type];
@@ -1857,7 +1864,7 @@ ui.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; audio();
   const a = b.dataset.act, id = b.dataset.id, p = id && pilot(id);
   if (a === 'titleGo') { ui.classList.remove('clear'); showHangarOrStart() }
-  else if (a === 'pickLeader') nameFlow(id);
+  else if (a === 'pickLeader') { voice(pilot(id).type, 'ok'); nameFlow(id) }
   else if (a === 'restart') startFlow();
   else if (a === 'confirmNames') {
     const sq = document.getElementById('sqn').value.trim(), sl = document.getElementById('sln').value.trim();
@@ -1866,7 +1873,7 @@ ui.addEventListener('click', e => {
     const others = ['cock', 'bear', 'rac'].filter(t => t !== p.type).map(t => S.pilots.find(q => q.type === t)).filter(Boolean);
     S.deployed = [id, ...others.map(q => q.id)].slice(0, 3); S.lead = id; save(); hangar();
   }
-  else if (a === 'deploy') { if (S.deployed.length < 3) S.deployed.push(id); if (!S.lead) S.lead = id; hangar(true); if (a !== 'up') pulse = 1 }
+  else if (a === 'deploy') { if (S.deployed.length < 3) { S.deployed.push(id); voice(p.type, 'ok') } if (!S.lead) S.lead = id; hangar(true); if (a !== 'up') pulse = 1 }
   else if (a === 'undeploy') { S.deployed = S.deployed.filter(x => x !== id); if (S.lead === id) S.lead = S.deployed[0] || null; hangar(true); if (a !== 'up') pulse = 1 }
   else if (a === 'lead') { S.lead = id; hangar(true); if (a !== 'up') pulse = 1 }
   else if (a === 'up') { const k = b.dataset.k; if (p.pts > 0 && p.up[k] < 5) { p.pts--; p.up[k]++; sfx.get() } hangar(true); if (a !== 'up') pulse = 1 }
