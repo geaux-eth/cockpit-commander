@@ -3,24 +3,21 @@
   "updated": "Dec 21",
   "prompts": [
     {
-      "id": "orp-point",
-      "title": "Orpington pointing",
-      "for": "Briefing Room: Orpington behind his lectern points at the chalkboard",
-      "tool": "ChatGPT",
-      "refs": [
-        ["Ref 1", "Orpington approved poses", "/home/claude/refs/q1/Ref 1 - Orpington approved poses.png"],
-        ["Ref 2", "Orpington #1358", "/home/claude/refs/q1/Ref 2 - Orpington 1358.png"]
-      ],
-      "prompt": "Draw 3 more poses of Commander Buff Orpington for the same set as Ref 1. Landscape 1536 × 1024: 3 frames side by side in one row, each frame the same width, flat magenta #FF00FF background everywhere.\n\nMatch Ref 1 EXACTLY: the same character, the same drawing style and line weight, the same colours, the same size and framing (a bust from the chest up, cut off straight at the bottom edge of the frame), his head the same size and in the same place in every frame, facing us the way it does in Ref 1. Only his arm and his eyes change.\n\nHIM, exactly as in Ref 1 and Ref 2: rusty-brown leather pilot helmet with stitched seams, a cream crown panel and a stitched brown brim; goggles pushed up on top with silver rims and purple lenses; the dark-brown ear flap with the silver snap on OUR LEFT, the peach chin strap with holes hanging on OUR LEFT, the silver buckle on OUR RIGHT; white and cream feathers; angry eyes half under the brim; yellow beak CLOSED in a frown (he never talks); red-orange wattle; dark-green T-shirt with mustard-yellow sleeve bands and collar; white cartoon gloves like Ref 1.\n\nIN EVERY FRAME he holds a sturdy wooden pointer stick (about as long as his arm, thick enough to read at a small size, with a small brass cap on its tip) in the hand on OUR LEFT and points it to OUR LEFT. That arm is raised above his chest, never below it, because the bottom of the frame will be hidden behind a lectern. His other arm stays down, out of the frame. His eyes glance to OUR LEFT along the pointer. The whole pointer stays inside the frame.\n1. Pointing far to OUR LEFT, arm fully stretched, the pointer nearly level at shoulder height.\n2. Pointing to OUR LEFT and up, arm half stretched, the pointer angled up.\n3. Pointing up and to OUR LEFT, elbow bent, the pointer raised steeply beside his head."
-    },
-    {
       "id": "gnome-chute",
       "title": "The Gnome's parachute",
       "for": "In flight: every Gnome you shoot down bails out",
       "tool": "ChatGPT",
       "refs": [
-        ["Ref 1", "Gnome #347", "/home/claude/refs/q2/Ref 1 - Gnome 347.png"],
-        ["Ref 2", "Mushroom fleet", "/home/claude/refs/q2/Ref 2 - Mushroom fleet.png"]
+        [
+          "Ref 1",
+          "Gnome #347",
+          "/home/claude/refs/q2/Ref 1 - Gnome 347.png"
+        ],
+        [
+          "Ref 2",
+          "Mushroom fleet",
+          "/home/claude/refs/q2/Ref 2 - Mushroom fleet.png"
+        ]
       ],
       "prompt": "Draw a Mushroom Gnome floating down under a parachute, as a sheet of 6 frames for a top-down flying game. Landscape 1536 × 1024: 2 rows of 3 frames, each frame 512 × 512, all the same size. Flat cyan #00FFFF background everywhere. No text.\n\nCAMERA: seen from high above and a little in front, the same camera as the mushroom balloons at the bottom of Ref 2: the round canopy fills the top of the frame and the Gnome hangs below it, clearly visible.\n\nTHE GNOME, exactly like Gnome #347 in Ref 1 and the pilots in Ref 2 (bold even black outlines, flat colours with one soft shade, the Nibbles style): grey-tan face, big bushy white eyebrows, yellow eyes with black pupils, a big fluffy white beard, a purple neckerchief, a slate-grey flight tunic, small boots. He holds the two front harness straps with both hands and looks annoyed, never hurt. PG: no injuries.\n\nTHE PARACHUTE: a round WWII-style cream silk canopy with a few panel seams, four to six thick shroud lines from the canopy edge down to his harness. Simple, chunky shapes: the whole thing must still read at about 40 pixels wide in the game, so no thin details.\n\nTHE 6 FRAMES:\n- TOP ROW, wearing his red mushroom cap with cream spots, a green leaf on its side and pink gills under the brim (exactly like Ref 1):\n  1. The canopy just popping open above him, small and crumpled.\n  2. Canopy full, swinging gently to OUR LEFT.\n  3. Canopy full, swinging gently to OUR RIGHT.\n- BOTTOM ROW, the same three frames, but his mushroom cap has been knocked off: a bald round head with a few white hair tufts above his ears, an annoyed frown. Everything else identical to the top row.\nThe Gnome and the canopy are the same size and on the same spot in every frame: only the canopy's opening and the swing change."
     },
@@ -30,8 +27,16 @@
       "for": "In flight: the trophy pickup, and the icon beside the hat counter",
       "tool": "ChatGPT",
       "refs": [
-        ["Ref 1", "Gnome #347", "/home/claude/refs/q3/Ref 1 - Gnome 347.png"],
-        ["Ref 2", "Mushroom fleet", "/home/claude/refs/q3/Ref 2 - Mushroom fleet.png"]
+        [
+          "Ref 1",
+          "Gnome #347",
+          "/home/claude/refs/q3/Ref 1 - Gnome 347.png"
+        ],
+        [
+          "Ref 2",
+          "Mushroom fleet",
+          "/home/claude/refs/q3/Ref 2 - Mushroom fleet.png"
+        ]
       ],
       "prompt": "Draw ONE object for a game: the mushroom cap of a Mushroom Gnome, knocked off his head and tumbling through the air, on its own. Square, 1024 × 1024, the cap filling most of the picture, centred. Flat cyan #00FFFF background everywhere, no shadow on it. No text, no Gnome.\n\nTHE CAP, exactly like the one Gnome #347 wears in Ref 1 (bold even black outlines, flat colours with one soft shade, the Nibbles style): a rounded red mushroom cap with large cream spots, a green leaf on one side, and the pink gills showing under its brim. Tipped at an angle so both the top with its spots and the pink gills underneath show. Same style and size of detail as the Gnomes' caps in Ref 2.\n\nSimple, chunky shapes: it must still read at about 30 pixels wide in the game and as a small icon beside the hat counter, so no thin details."
     },
@@ -41,8 +46,16 @@
       "for": "Hangar and Briefing Room: the napping pilot",
       "tool": "ChatGPT",
       "refs": [
-        ["Ref 1", "Bear nap sheet", "/home/claude/refs/q4/Ref 1 - Bear nap sheet.png"],
-        ["Ref 2", "Bear #1189", "/home/claude/refs/q4/Ref 2 - Bear 1189.png"]
+        [
+          "Ref 1",
+          "Bear nap sheet",
+          "/home/claude/refs/q4/Ref 1 - Bear nap sheet.png"
+        ],
+        [
+          "Ref 2",
+          "Bear #1189",
+          "/home/claude/refs/q4/Ref 2 - Bear 1189.png"
+        ]
       ],
       "prompt": "Edit Ref 1. Keep everything in Ref 1 exactly the same: the size, the frames and their order, the bright green background, the chair, his helmet, goggles, chin strap, ears, face, closed eyes, mouth, teeth, belly, body, every pose, the drawing style, the outlines and the colours.\n\nChange ONLY his paws, in every frame, hands and feet: remove all the white claws. He is Bear #1189 (Ref 2): a bear Nibble with no claws.\n- Hands: rounded dark-brown paws with soft, rounded fingers, the same dark brown as his arms. No white tips, no points.\n- Feet: keep the pink pads exactly as they are; the toes are rounded dark-brown bumps with no white claws.\nSame paw sizes and positions as Ref 1; only the claws go."
     },
@@ -52,8 +65,16 @@
       "for": "Hangar and Briefing Room: the pilot springing up when picked",
       "tool": "ChatGPT",
       "refs": [
-        ["Ref 1", "Bear picked sheet", "/home/claude/refs/q5/Ref 1 - Bear picked sheet.png"],
-        ["Ref 2", "Bear #1189", "/home/claude/refs/q5/Ref 2 - Bear 1189.png"]
+        [
+          "Ref 1",
+          "Bear picked sheet",
+          "/home/claude/refs/q5/Ref 1 - Bear picked sheet.png"
+        ],
+        [
+          "Ref 2",
+          "Bear #1189",
+          "/home/claude/refs/q5/Ref 2 - Bear 1189.png"
+        ]
       ],
       "prompt": "Edit Ref 1. Keep everything in Ref 1 exactly the same: the size, the frames and their order, the bright green background, the chair, his helmet, goggles, chin strap, ears, face, eyes, mouth, teeth, belly, body, every pose including the thumbs-up, the drawing style, the outlines and the colours.\n\nChange ONLY his paws, in every frame, hands and feet: remove all the white claws. He is Bear #1189 (Ref 2): a bear Nibble with no claws.\n- Hands: rounded dark-brown paws with soft, rounded fingers, the same dark brown as his arms. No white tips, no points.\n- Feet: keep the pink pads exactly as they are; the toes are rounded dark-brown bumps with no white claws.\nSame paw sizes and positions as Ref 1; only the claws go."
     }
