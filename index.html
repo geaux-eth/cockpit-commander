@@ -198,7 +198,7 @@ let S = null;
 const newPilot = f => ({ id: 'n' + f.token, token: f.token, type: f.type, name: TYPES[f.type].label + ' #' + f.token, lvl: 1, xp: 0, pts: 0, up: { armor: 0, engine: 0, guns: 0 }, paint: 0 });
 const demoP = (id, type, name, o) => Object.assign({ id, token: null, type, name, lvl: 1, xp: 0, pts: 0, up: { armor: 0, engine: 0, guns: 0 }, paint: 0 }, o);
 // Flight School: a visitor flies Orpington's old trainer; the bomber and chopper are shown locked
-const CADET = () => demoP('cadet', 'cock', 'Cadet', { paint: 2, up: { armor: 1, engine: 0, guns: 0 } });
+const CADET = () => demoP('cadet', 'cock', 'Cadet', { up: { armor: 1, engine: 0, guns: 0 } });   // the demo flies the squadron fighter only (GEAUX, Dec 21)
 const DEMO = [demoP('demo-cock', 'cock', 'Your fighter'), demoP('demo-bear', 'bear', 'Your bomber'), demoP('demo-rac', 'rac', 'Your chopper')];
 const roster = () => view === 'visitor' ? DEMO : S ? S.pilots.filter(p => !p.away) : [];
 function freshSave(real) {
@@ -504,13 +504,13 @@ function launch(si, school) {
   audio();
   setTimeout(() => sp('chatter', .3), 700);   // squadron chatter on the radio as you take off
   const st = STAGES[si];
-  const list = school ? [CADET(), demoP('lk-bear', 'bear', 'Bomber', { locked: true }), demoP('lk-rac', 'rac', 'Chopper', { locked: true })] : S.deployed.map(pilot);
+  const list = school ? [CADET()] : S.deployed.map(pilot);
   const crew = list.map(p => ({ p, hp: maxHp(p), max: maxHp(p), down: false, locked: !!p.locked, fireT: 0, xp: 0, lv0: p.lvl }));
   F = { si, st, t: 0, score: 0, downed: 0, spawned: 0, hats: 0, crew, cur: school ? 0 : Math.max(0, S.deployed.indexOf(S.lead)), pow: 1, bombs: 3, shield: 0, inv: 2, form: 0, fireT: 0, bombT: 0, swapT: 0, x: W / 2, y: H - 130, formDone: false, ended: false, loop: school ? 0 : S.loop, leaderXp: 0, school: !!school };
   bullets = []; ebullets = []; enemies = []; items = []; parts = []; texts = []; later = []; radio = []; fx = []; boss = null; flash = 0; shake = 0;
   buildBg(st.bg); spawnQ = makeScript(si, school);
   banner = school ? { t: 2.6, a: 'FLIGHT SCHOOL', b: 'Training flight' } : { t: 2.6, a: si === 7 ? 'FINAL MISSION' : 'MISSION ' + (si + 1), b: st.n };
-  say(school ? "Welcome aboard, cadet. You're flying my old trainer. Show me what you've got against those Mushroom Gnomes!" : st.brief, 6);
+  say(school ? "Welcome aboard, cadet. You're flying one of our fighters. Show me what you've got against those Mushroom Gnomes!" : st.brief, 6);
   hideUI(); state = 'play'; last = performance.now();
 }
 
@@ -1223,6 +1223,8 @@ input{border-color:#220d01;background:#fffaf0}
 .card{border-width:14px;border-image:url(${UIM.panelCard}) 112 fill / 28px stretch;padding:4px 8px 6px;color:var(--ink)}
 .card .note{color:var(--ink);opacity:.75}.card .tag{color:#220d01}
 .card.dep{border-image-source:url(${UIM.panelCard});color:var(--ink)}.card.dep .note{color:var(--ink)}
+.pvs{display:flex;gap:8px;margin:4px 8px 4px}.pvs>div{flex:1;text-align:center;color:#fff8e1;font-weight:900;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-shadow:0 1px 0 #220d01}.pv{height:calc(84px * var(--s,1));border-style:solid;border-width:10px;border-image:url(${UIM.panelCard}) 112 / 12px stretch;margin-bottom:3px}
+.faces{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}.face1{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid #220d01;overflow:hidden;background:#9ee8ff;cursor:pointer;opacity:.75}.face1 img{width:100%;height:100%;display:block}.face1.on{opacity:1;box-shadow:0 0 0 3px #fdd031}
 .cmd{display:block}
 .cmd .face{position:absolute;bottom:100%;margin-bottom:-10px;align-self:auto;z-index:2;pointer-events:none}
 .cmd .face img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 0 rgba(34,13,1,.18))}
@@ -1658,70 +1660,103 @@ function nameFlow(id) {
   <div class="row"><button class="btn" data-act="confirmNames" data-id="${id}">To the Hangar</button><button class="btn alt" data-act="restart">Back</button></div></div>`);
 }
 /* ================= the Briefing Room (Dec 21): where the adventure starts ================= */
-// Orpington never talks: text boxes you tap through. Three seats under the chalkboard: Fighter (Cock), Bomber (Bear), Helicopter (Raccoon).
-const BR_K = W / 1254, ORP_AX = { 1: .451, 2: .531, 3: .59 };
-const SEATS = [{ t: 'cock', x: 295, y: 1062 }, { t: 'bear', x: 640, y: 1062 }, { t: 'rac', x: 970, y: 1062 }];
-const BRIEF_LINES = [
-  { p: 1, t: "Welcome to Eastway Airfield, pilot. The Gnomes have raised an army, by air, land and sea, and they're coming for Franky's apples. This squadron stops them." },
-  { p: 3, f: 'cock', t: "Fighters. Cocks fly them. Fast, with rapid fire straight ahead. Nothing cuts through Gnome fliers quicker." },
-  { p: 3, f: 'bear', t: "Bombers. Bears fly them. Slow and tough, with wide shots, and bombs for targets on land and sea." },
-  { p: 3, f: 'rac', t: "Helicopters. Raccoons fly them. They hover, and their guns turn to aim at the nearest Gnome." },
-  { p: 2, t: "Now pick your Squad Leader. Tap a seat. Swipe a seat to see your other pilots of that kind. Choose well: that choice is permanent." }
-];
-let B = null;
+// The player IS the new Squad Leader; Orpington is recruiting. He never talks: text boxes you tap through.
+// The camera pans and zooms to each aircraft's seat and chalk drawing (ding + light), with two previews: its Hangar picture and a short flying teaser.
+const BR_K = W / 1254, ORP_AX = { 1: .451, 2: .531, 3: .59 }, KINDS = ['cock', 'bear', 'rac'];
+const SEATS = { cock: { x: 295, y: 1062, dx: 425 }, bear: { x: 640, y: 1062, dx: 640 }, rac: { x: 970, y: 1062, dx: 845 } };
+const KIND_TXT = {
+  cock: "Fighters. Cocks fly them. Fast, with rapid fire straight ahead. Nothing cuts through Gnome fliers quicker.",
+  bear: "Bombers. Bears fly them. Slow and tough, with wide shots, and bombs for targets on land and sea.",
+  rac: "Helicopters. Raccoons fly them. They hover, and their guns turn to aim at the nearest Gnome."
+};
+const shopFor = t => 'https://opensea.io/collection/the-nibbles?traits=' + encodeURIComponent(JSON.stringify([{ traitType: 'Accessory', values: [TYPES[t].label + ' Pilot Hat'] }]));
+let B = null, brTile = null, dtLast = 1 / 60;
 function seatList(t) { return roster().filter(p => p.type === t) }
 function seatPilot(t) { const ps = seatList(t); return ps.length ? ps[(B.idx[t] % ps.length + ps.length) % ps.length] : null }
 function briefing() {
-  if (!B) B = { i: 0, phase: 'talk', idx: { cock: 0, bear: 0, rac: 0 }, sel: null, pt: 0 };
+  if (!B) B = { step: 'intro', ti: 0, idx: { cock: 0, bear: 0, rac: 0 }, sel: null, pt: 0, st: T, cam: { x: 627, y: 640, z: 1 } };
   view = 'brief'; briefPanel();
 }
+function brGo(step, ti) { B.step = step; if (ti != null) B.ti = ti; B.st = T; if (step === 'type') sfx.get(); briefPanel() }
 function briefPanel() {
   const say = t => `<div class="say"><b>COMMANDER ORPINGTON</b>${t}</div>`;
-  let body;
-  if (B.phase === 'talk') { const L = BRIEF_LINES[B.i], last = B.i === BRIEF_LINES.length - 1;
-    body = `${say(L.t)}<div class="row"><button class="btn" data-act="bNext">${last ? 'Pick my Squad Leader' : 'Next'}</button>${last ? '' : '<button class="btn alt sm" data-act="bSkip">Skip</button>'}</div>` }
-  else { const p = B.sel && pilot(B.sel);
-    body = p ? `${say(`${esc(p.name)}${p.token != null && !String(p.name).includes('#' + p.token) ? ' #' + p.token : ''}, ${TYPES[p.type].kind.toLowerCase()} pilot. Make him your Squad Leader?`)}<div class="row"><button class="btn" data-act="pickLeader" data-id="${p.id}">Make Squad Leader</button><button class="btn alt sm" data-act="bBack">Briefing again</button></div>`
-      : `${say("Tap a seat to pick your Squad Leader. Swipe a seat to see your other pilots of that kind.")}<div class="row"><button class="btn alt sm" data-act="bBack">Briefing again</button></div>` }
-  showUI(`<div class="stage" id="stage" style="height:calc(360px * var(--s,1))"></div><div class="pan" style="margin-top:0">${body}
+  let body = '', strip = '';
+  if (B.step === 'intro') body = `${say("Welcome to Eastway Airfield. The Gnomes have raised an army, by air, land and sea, and they're coming for Franky's apples. I'm recruiting a Squad Leader. Let me show you what we fly.")}<div class="row"><button class="btn" data-act="bNext">Next</button></div>`;
+  else if (B.step === 'type') { const t = KINDS[B.ti], ps = seatList(t), k = TYPES[t];
+    strip = `<div class="pvs"><div><div class="pv" id="pv1"></div><span>In the Hangar</span></div><div><div class="pv" id="pv2"></div><span>In the air</span></div></div>`;
+    const faces = ps.length > 1 ? `<div class="faces">${ps.map(p => `<button class="face1 ${seatPilot(t).id === p.id ? 'on' : ''}" data-act="bFace" data-id="${p.id}" aria-label="${esc(p.name)}"><img src="${PFP_URL(p.token)}" alt=""></button>`).join('')}</div>` : '';
+    const mine = ps.length ? (ps.length > 1 ? ` You have ${ps.length} ${k.kind.toLowerCase()} pilots.` : '') : ` No ${k.kind.toLowerCase()} pilot has answered the call. Want a ${k.label} to be your Squad Leader? Recruit one now: once you choose, it's for good.`;
+    body = `${say(KIND_TXT[t] + mine)}${faces}<div class="row"><button class="btn" data-act="bNext">${B.ti < 2 ? 'Next' : 'Choose'}</button>${ps.length ? '' : `<a class="btn alt" href="${shopFor(t)}" target="_blank" rel="noopener">Get a ${k.label} pilot</a>`}</div>` }
+  else if (B.step === 'choose') body = `${say("So: which one of you will lead? Your Squad Leader is you. Tap a seat. Not ready to choose? Fly the demo first.")}<div class="row"><button class="btn alt" data-act="school">Fly the demo</button><button class="btn alt sm" data-act="bBack">Briefing again</button></div>`;
+  else if (B.step === 'confirm') { const p = pilot(B.sel);
+    body = `${say(`${esc(p.name)}, ${TYPES[p.type].kind.toLowerCase()} pilot. Your Squad Leader is you, for good: you can't change him later. He always earns a share of XP, and you can still fly every pilot you hold. Ready?`)}<div class="row"><button class="btn" data-act="pickLeader" data-id="${p.id}">I'm sure</button><button class="btn alt" data-act="bNot">Not yet</button></div>` }
+  B.hs = B.step === 'type' ? 262 : B.step === 'confirm' ? 320 : 360;
+  showUI(`<div class="stage" id="stage" style="height:calc(${B.hs}px * var(--s,1))"></div>${strip}<div class="pan" style="margin-top:0">${body}
   ${inMachine ? '' : '<p class="note"><button class="btn sm alt" data-act="visitor">Preview what visitors without a pilot see</button></p>'}</div>`);
   view = 'brief'; ui.classList.add('clear'); bindBrief();
 }
 function bindBrief() {
   const st = document.getElementById('stage'); if (!st) return; let x0 = null, y0 = 0;
   st.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY });
-  st.addEventListener('pointerup', e => { if (x0 === null) return; const r = st.getBoundingClientRect(), k = r.width / W, sx = (x0 - r.left) / k, d = e.clientX - x0; x0 = null;
-    const s = SEATS[sx < 134 ? 0 : sx < 231 ? 1 : 2], ps = seatList(s.t); if (!ps.length) return;
-    if (Math.abs(d) > 30) { if (ps.length < 2) return; const had = B.sel && pilot(B.sel).type === s.t; B.idx[s.t] += d < 0 ? 1 : -1; sfx.swap(); const p = seatPilot(s.t); voice(p.type, 'pick'); if (had) { B.sel = p.id; B.pt = T } briefPanel(); return }
-    B.phase = 'pick'; const p = seatPilot(s.t); if (B.sel !== p.id) { B.sel = p.id; B.pt = T; voice(p.type, 'pick'); sfx.swap() } briefPanel() });
+  st.addEventListener('pointerup', e => { if (x0 === null) return; const r = st.getBoundingClientRect(), k = r.width / W, d = e.clientX - x0;
+    const [rx] = brToRoom((x0 - r.left) / k, (y0 - r.top) / k); x0 = null;
+    if (B.step === 'type') { const t = KINDS[B.ti]; if (Math.abs(d) > 30 && seatList(t).length > 1) { brCycle(t, d < 0 ? 1 : -1) } return }
+    if (B.step !== 'choose') return;
+    const t = rx < 467 ? 'cock' : rx < 805 ? 'bear' : 'rac', ps = seatList(t);
+    if (Math.abs(d) > 30) { if (ps.length > 1) brCycle(t, d < 0 ? 1 : -1); return }
+    if (!ps.length) { brGo('type', KINDS.indexOf(t)); return }
+    const p = seatPilot(t); B.sel = p.id; B.pt = T; voice(p.type, 'pick'); brGo('confirm') });
 }
-function briefSel(id) { const p = pilot(id); if (!p) return; B = B || { i: 0, idx: { cock: 0, bear: 0, rac: 0 }, pt: 0 }; B.phase = 'pick'; const ps = seatList(p.type); B.idx[p.type] = Math.max(0, ps.findIndex(q => q.id === id)); B.sel = id; B.pt = T; briefPanel() }
+function brCycle(t, d) { B.idx[t] += d; sfx.swap(); const p = seatPilot(t); voice(p.type, 'pick'); B.pt = T; if (B.step !== 'choose') briefPanel() }
+function briefSel(id) { const p = pilot(id); if (!p) return; if (!B) briefing(); const ps = seatList(p.type); B.idx[p.type] = Math.max(0, ps.findIndex(q => q.id === id)); B.sel = id; B.pt = T; brGo('confirm') }
+// camera: room pixels -> stage pixels
+function brCam() { const c = B.cam, z = c.z, s = BR_K * z; return { s, ox: 180 - c.x * s, oy: (B.hs || 360) / 2 - c.y * s } }
+function brToRoom(x, y) { const c = brCam(); return [(x - c.ox) / c.s, (y - c.oy) / c.s] }
+function brTarget() {
+  if (B.step === 'type') { const S2 = SEATS[KINDS[B.ti]]; return { x: (S2.dx + S2.x) / 2, y: 790, z: 1.55 } }
+  if (B.step === 'confirm' && B.sel) { const S2 = SEATS[pilot(B.sel).type]; return { x: S2.x, y: 930, z: 1.9 } }
+  return { x: 627, y: 640, z: 1 }
+}
 function drawBrief() {
   cx.fillStyle = '#1b1410'; cx.fillRect(0, 0, W, H);
-  if (sprOk(BRI.room)) cx.drawImage(BRI.room, 0, 0, W, W);
-  const talk = B.phase === 'talk', L = talk ? BRIEF_LINES[B.i] : null, pose = talk ? L.p : B.sel ? 2 : 1, foc = talk && L.f;
-  const im = BRI['orp' + pose]; if (sprOk(im)) { const h = 330 * BR_K, w = h * im.width / im.height; cx.drawImage(im, 1105 * BR_K - w * ORP_AX[pose], 935 * BR_K - h, w, h) }
-  for (const s of SEATS) {
-    const px = s.x * BR_K, py = s.y * BR_K, ps = seatList(s.t), p = ps.length ? seatPilot(s.t) : null, picked = !!p && B.sel === p.id;
-    cx.globalAlpha = foc && foc !== s.t ? .4 : (!talk && B.sel && !picked ? .7 : 1);
-    if (p) drawBriefPilot(p, px, py, picked);
-    // seat label: the kind, then the pilot (code-drawn placeholder tags, like the Hangar's)
-    const lab = p ? (p.token != null ? '#' + p.token : p.name) : 'NO PILOT', kind = TYPES[s.t].kind.toUpperCase();
-    cx.font = '900 9px system-ui,sans-serif'; const tw = Math.max(cx.measureText(kind).width, cx.measureText(lab).width) + 14;
-    cx.fillStyle = picked ? '#e63a2e' : '#ffd166'; cx.strokeStyle = '#2b2118'; cx.lineWidth = 2; cx.beginPath(); cx.roundRect(px - tw / 2, py + 4, tw, 26, 6); cx.fill(); cx.stroke();
-    cx.fillStyle = picked ? '#fff' : '#2b2118'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(kind, px, py + 11.5); cx.font = '700 9px system-ui,sans-serif'; cx.fillText(lab, px, py + 22.5);
-    if (ps.length > 1) { cx.fillStyle = '#fff8e1'; cx.font = '900 10px system-ui,sans-serif'; cx.fillText('‹ ' + ((B.idx[s.t] % ps.length + ps.length) % ps.length + 1) + '/' + ps.length + ' ›', px, py + 40) }
-    cx.globalAlpha = 1;
-  }
+  const tg = brTarget(), c = B.cam, e = Math.min(1, dtLast * 3.2);
+  c.z += (tg.z - c.z) * e; const half = 627 / c.z, halfY = (B.hs || 360) / 2 / (BR_K * c.z);   // keep the view inside the room picture
+  c.x += (clamp(tg.x, half, 1254 - half) - c.x) * e; c.y += (clamp(tg.y, halfY, 1254 - halfY) - c.y) * e;
+  const { s, ox, oy } = brCam();
+  cx.save(); cx.beginPath(); cx.rect(0, 0, W, B.hs || 360); cx.clip(); cx.translate(ox, oy); cx.scale(s, s);
+  if (sprOk(BRI.room)) cx.drawImage(BRI.room, 0, 0, 1254, 1254);
+  const pose = B.step === 'type' ? 3 : B.step === 'confirm' ? 2 : 1, im = BRI['orp' + pose];
+  if (sprOk(im)) { const h = 330, w = h * im.width / im.height; cx.drawImage(im, 1105 - w * ORP_AX[pose], 935 - h, w, h) }
+  for (const t of KINDS) { const p = seatList(t).length ? seatPilot(t) : null; if (p) drawBriefPilot(p, SEATS[t].x, SEATS[t].y, B.sel === p.id && (B.step === 'confirm')) }
+  if (B.step === 'type') { const S2 = SEATS[KINDS[B.ti]], age = T - B.st;
+    // the rest of the room dims; the aircraft's chalk drawing and its seat stay lit; a ding of light on the drawing
+    const fx0 = (S2.dx + S2.x) / 2, g = cx.createRadialGradient(fx0, 790, 140, fx0, 790, 330); g.addColorStop(0, 'rgba(12,8,4,0)'); g.addColorStop(1, 'rgba(12,8,4,.72)');
+    cx.fillStyle = g; cx.fillRect(-200, -200, 1654, 1654);
+    const k = Math.max(0, 1 - age / .9); if (k > 0) { const g2 = cx.createRadialGradient(S2.dx, 545, 10, S2.dx, 545, 170); g2.addColorStop(0, `rgba(255,250,225,${.55 * k})`); g2.addColorStop(1, 'rgba(255,250,225,0)'); cx.fillStyle = g2; cx.fillRect(S2.dx - 200, 345, 400, 400) } }
+  cx.restore();
+  if (B.step === 'type') drawPreviews(KINDS[B.ti]);
+}
+function brRect(id) { const el = document.getElementById(id), st = document.getElementById('stage'); if (!el || !st) return null; const r = el.getBoundingClientRect(), q = st.getBoundingClientRect(), k = q.width / W; return { x: (r.left - q.left) / k, y: (r.top - q.top) / k, w: r.width / k, h: r.height / k } }
+function drawPreviews(t) {
+  const d = DEMO[KINDS.indexOf(t)], r1 = brRect('pv1'), r2 = brRect('pv2'); if (!r1 || !r2) return;
+  // 1) the aircraft parked in the Hangar
+  cx.save(); cx.beginPath(); cx.rect(r1.x, r1.y, r1.w, r1.h); cx.clip(); cx.fillStyle = '#cdb98f'; cx.fillRect(r1.x, r1.y, r1.w, r1.h);
+  const pk = parkArt(d); if (pk && sprOk(pk)) { const k = Math.min(r1.w * .94 / pk.width, r1.h * .9 / pk.height), w = pk.width * k, h = pk.height * k; cx.drawImage(pk, r1.x + (r1.w - w) / 2, r1.y + (r1.h - h) / 2, w, h) }
+  cx.restore();
+  // 2) a short flying teaser: the aircraft over the sea, drifting gently side to side, no enemies
+  cx.save(); cx.beginPath(); cx.rect(r2.x, r2.y, r2.w, r2.h); cx.clip(); cx.fillStyle = '#2f8f9a'; cx.fillRect(r2.x, r2.y, r2.w, r2.h);
+  const ks = r2.w / W, S3 = 560 * ks, off = (T * 50 * ks) % S3; if (sprOk(TI.sea)) for (let y = r2.y + off - S3; y < r2.y + r2.h; y += S3) cx.drawImage(TI.sea, r2.x + (r2.w - S3) / 2, y, S3, S3 + .5);
+  const lp = (T % 3) / 3, sway = Math.sin(lp * Math.PI * 2) * r2.w * .16;
+  cx.translate(r2.x + r2.w / 2 + sway, r2.y + r2.h * .56); cx.scale(ks * 1.25, ks * 1.25); drawCraft(d, 0, 0, T); cx.restore();
 }
 function drawBriefPilot(p, px, py, picked) {
-  const pa = p.token != null && PILOT_ART[p.token];
+  const pa = p.token != null && PILOT_ART[p.token], z = 1 / BR_K;
   if (pa) { const fr = picked && pa.pick ? pilotPick(pa, T - B.pt) : pilotFrame(pa), im = UI[fr];
-    if (sprOk(im)) { const h = 108 * pa.h, w = h * im.width / im.height;
-      cx.fillStyle = 'rgba(30,24,18,.3)'; cx.beginPath(); cx.ellipse(px + 4, py + 1, w * .42, 6, 0, 0, 7); cx.fill();
-      cx.drawImage(im, px - w * pa.ax, py - h * pa.foot, w, h); if (!picked) drawZzz(px - w * pa.ax + w * pa.head[0], py - h * pa.foot + h * pa.head[1]) } return }
+    if (sprOk(im)) { const h = 108 * pa.h * z, w = h * im.width / im.height;
+      cx.fillStyle = 'rgba(30,24,18,.3)'; cx.beginPath(); cx.ellipse(px + 14, py + 3, w * .42, 20, 0, 0, 7); cx.fill();
+      cx.drawImage(im, px - w * pa.ax, py - h * pa.foot, w, h); if (!picked) { cx.save(); cx.translate(px - w * pa.ax + w * pa.head[0], py - h * pa.foot + h * pa.head[1]); cx.scale(z * .8, z * .8); drawZzz(0, 0); cx.restore() } } return }
   const dt = T - B.pt, hop = picked && dt < 1 ? Math.abs(Math.sin(dt * 9)) * 8 * (1 - dt) : 0;
-  cx.save(); cx.translate(px, py - hop); cx.scale(.78, .78);
+  cx.save(); cx.translate(px, py - hop * z); cx.scale(.78 * z, .78 * z);
   cx.fillStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.ellipse(0, 2, 30, 6, 0, 0, 7); cx.fill();
   cx.strokeStyle = '#2b2118'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-20, 0); cx.lineTo(-12, -40); cx.moveTo(20, 0); cx.lineTo(12, -40); cx.stroke();
   cx.fillStyle = '#fff8e7'; cx.beginPath(); cx.roundRect(-40, -128, 80, 92, 10); cx.fill(); cx.stroke();
@@ -1859,7 +1894,7 @@ function visitorHome(keep) {
   const p = DEMO[sel], t = TYPES[p.type];
   const chips = STAGES.map((st, i) => `<div class="chip ${i === 0 ? 'next' : 'lock'}">${i + 1}. ${esc(st.n)}</div>`).join('');
   showUI(`<div class="stage" id="stage"><button class="btn nav ch l" data-act="prev" aria-label="Previous aircraft">‹</button><button class="btn nav ch r" data-act="nextp" aria-label="Next aircraft">›</button></div>
-    <div class="pan" style="margin-top:0">${cmd("No pilot helmet, no squadron. But you can take my old trainer up in Flight School.", 1)}
+    <div class="pan" style="margin-top:0">${cmd("No pilot helmet, no squadron. But you can take a fighter up in Flight School.", 1)}
     <div class="tabs" style="margin-top:8px">${DEMO.map((q, i) => `<button class="btn sm ${i === sel ? '' : 'alt'}" data-act="sel" data-i="${i}">${TYPES[q.type].kind}</button>`).join('')}</div>
     <div class="card"><div class="row"><span class="tag">${t.kind}</span><span class="tag">${t.label}s with a pilot helmet</span></div>
       <p style="margin:6px 0">${t.how}</p><div class="note">Evolves: ${t.craft.join(' → ')}, with new pilot gear at each step. Upgrades: pilot, weapons, aircraft, swag.</div>
@@ -1901,6 +1936,12 @@ function endMission(how) {
   else if (how === 'clear') musSting('win'); else if (how === 'fail') musSting('fail');   // mission won / mission failed stings (GEAUX's picks, Dec 21)
   if (F.school) {
     const clear = how === 'clear', pts = Math.round(F.score), downed = F.downed; F = null; state = 'ui';
+    if (B && S && S.pilots && S.pilots.length && !S.leader) {   // a pilot holder who flew the demo before choosing: back to the Briefing Room
+      showUI(`<div class="pan"><h2>${clear ? 'TRAINING COMPLETE' : 'TRAINING OVER'}</h2>${cmd(clear ? "You've got the stuff. Now, back to the Briefing Room: your squadron needs its leader." : "Not bad for a first flight. Back to the Briefing Room when you're ready to choose.", clear ? 3 : 0)}
+      <div class="row" style="margin:8px 0"><span class="tag">${pts.toLocaleString()} points</span><span class="tag">${downed} Gnomes downed</span></div>
+      <div class="row"><button class="btn" data-act="toBrief">Back to the Briefing Room</button><button class="btn alt" data-act="school">Fly again</button></div></div>`);
+      return;
+    }
     showUI(`<div class="pan"><h2>${clear ? 'TRAINING COMPLETE' : how === 'fail' ? 'CADET DOWN' : 'TRAINING OVER'}</h2>${cmd(clear ? "You've got the stuff, cadet. Come back with a pilot helmet and I'll give you a real squadron." : "Not bad for a first flight, cadet. Come back with a pilot helmet and I'll give you a real squadron.", clear ? 3 : 0)}
       <div class="row" style="margin:8px 0"><span class="tag">${pts.toLocaleString()} points</span><span class="tag">${downed} Gnomes downed</span></div>
       <p class="note">Training flights aren't saved. Pilots level up, evolve their aircraft, fly 8 missions and face the Mage.</p>
@@ -1943,9 +1984,10 @@ ui.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; audio();
   const a = b.dataset.act, id = b.dataset.id, p = id && pilot(id);
   if (a === 'titleGo') { ui.classList.remove('clear'); showHangarOrStart() }
-  else if (a === 'bNext') { if (B.i < BRIEF_LINES.length - 1) { B.i++; sfx.swap() } else B.phase = 'pick'; briefPanel() }
-  else if (a === 'bSkip') { B.phase = 'pick'; briefPanel() }
-  else if (a === 'bBack') { B.phase = 'talk'; B.i = 0; B.sel = null; briefPanel() }
+  else if (a === 'bNext') { if (B.step === 'intro') brGo('type', 0); else if (B.step === 'type' && B.ti < 2) brGo('type', B.ti + 1); else brGo('choose') }
+  else if (a === 'bBack') { B.sel = null; brGo('intro') }
+  else if (a === 'bNot') { B.sel = null; brGo('choose') }
+  else if (a === 'bFace') { const p = pilot(id), ps = seatList(p.type); B.idx[p.type] = ps.findIndex(q => q.id === id); voice(p.type, 'pick'); B.pt = T; briefPanel() }
   else if (a === 'pickLeader') { voice(pilot(id).type, 'ok'); nameFlow(id) }
   else if (a === 'restart') startFlow();
   else if (a === 'confirmNames') {
@@ -1962,6 +2004,7 @@ ui.addEventListener('click', e => {
   else if (a === 'paint') { if (!p.paint2) { if (p.pts > 0) { p.pts--; p.paint2 = true; p.paint = 1 } } else p.paint = 1 - p.paint; hangar(true); if (a !== 'up') pulse = 1 }
   else if (a === 'brief') brief();
   else if (a === 'school') { hideUI(); launch(0, true) }
+  else if (a === 'toBrief') { B.sel = null; B.step = 'choose'; B.st = T; briefing() }
   else if (a === 'visitor') { sel = 0; visitorHome() }
   else if (a === 'office') enterOffice();
   else if (a === 'leaveOffice') { if (zoomK) { zoomK = ''; zoomT = 0; zoomDir = 0; zFrom = zTo = ID_R; zFrame = -1 } ow = owv = 0; owV = 0; officeDir = -1; sfx.swap() }
@@ -1990,7 +2033,7 @@ ui.addEventListener('change', e => {
 
 /* ================= loop ================= */
 function frame(now) {
-  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const dt = Math.min(.05, (now - last) / 1000); last = now; dtLast = dt;
   if (state === 'play' || state === 'dead') update(dt);
   else { T += dt; bgY = (bgY + dt * 40) % 720;
     rev.t += dt;
@@ -2000,7 +2043,7 @@ function frame(now) {
     else if (roster().length) { const n = roster().length; let d = sel - hv; if (d > n / 2) d -= n; if (d < -n / 2) d += n; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; hv = ((hv % n) + n) % n; pulse = Math.max(0, pulse - dt * 1.6) } for (const c of clouds) { c.y += c.v * dt * .5; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } } }
   musTick(); draw(); requestAnimationFrame(frame);
 }
-window.__game = { briefSel: id => briefSel(id), get brief() { return B && { i: B.i, phase: B.phase, sel: B.sel } }, hurt: (e, d, s) => hurt(e, d, s), get sfx() { return { loaded: Object.keys(sfxBufs).length, of: Object.keys(SFX_SRC).length, count: sfxCount } }, get mus() { return { now: musNow, bufs: Object.keys(musBufs), sting: stingUntil > performance.now(), eng: eng && eng.k, engRate: eng && +eng.s.playbackRate.value.toFixed(2), dread: !!dread, ctx: ac && ac.state, gains: Object.fromEntries(Object.entries(musPlay).map(([k, n]) => [k, +n.g.gain.value.toFixed(2)])) } }, get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
+window.__game = { briefSel: id => briefSel(id), dropKind: t => { S.pilots = S.pilots.filter(p => p.type !== t); B = null; briefing() }, get brief() { return B && { step: B.step, ti: B.ti, sel: B.sel } }, hurt: (e, d, s) => hurt(e, d, s), get sfx() { return { loaded: Object.keys(sfxBufs).length, of: Object.keys(SFX_SRC).length, count: sfxCount } }, get mus() { return { now: musNow, bufs: Object.keys(musBufs), sting: stingUntil > performance.now(), eng: eng && eng.k, engRate: eng && +eng.s.playbackRate.value.toFixed(2), dread: !!dread, ctx: ac && ac.state, gains: Object.fromEntries(Object.entries(musPlay).map(([k, n]) => [k, +n.g.gain.value.toFixed(2)])) } }, get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
 showTitle();
 requestAnimationFrame(frame);
 }
