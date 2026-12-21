@@ -1,82 +1,30 @@
 {
-  "title": "Cockpit Commander art prompts",
-  "updated": "Dec 21",
-  "prompts": [
-    {
-      "id": "gnome-chute",
-      "title": "The Gnome's parachute",
-      "for": "In flight: every Gnome you shoot down bails out",
-      "tool": "ChatGPT",
-      "refs": [
-        [
-          "Ref 1",
-          "Gnome #347",
-          "/home/claude/refs/q2/Ref 1 - Gnome 347.png"
-        ],
-        [
-          "Ref 2",
-          "Mushroom fleet",
-          "/home/claude/refs/q2/Ref 2 - Mushroom fleet.png"
-        ]
-      ],
-      "prompt": "Draw a Mushroom Gnome floating down under a parachute, as a sheet of 6 frames for a top-down flying game. Landscape 1536 × 1024: 2 rows of 3 frames, each frame 512 × 512, all the same size. Flat cyan #00FFFF background everywhere. No text.\n\nCAMERA: seen from high above and a little in front, the same camera as the mushroom balloons at the bottom of Ref 2: the round canopy fills the top of the frame and the Gnome hangs below it, clearly visible.\n\nTHE GNOME, exactly like Gnome #347 in Ref 1 and the pilots in Ref 2 (bold even black outlines, flat colours with one soft shade, the Nibbles style): grey-tan face, big bushy white eyebrows, yellow eyes with black pupils, a big fluffy white beard, a purple neckerchief, a slate-grey flight tunic, small boots. He holds the two front harness straps with both hands and looks annoyed, never hurt. PG: no injuries.\n\nTHE PARACHUTE: a round WWII-style cream silk canopy with a few panel seams, four to six thick shroud lines from the canopy edge down to his harness. Simple, chunky shapes: the whole thing must still read at about 40 pixels wide in the game, so no thin details.\n\nTHE 6 FRAMES:\n- TOP ROW, wearing his red mushroom cap with cream spots, a green leaf on its side and pink gills under the brim (exactly like Ref 1):\n  1. The canopy just popping open above him, small and crumpled.\n  2. Canopy full, swinging gently to OUR LEFT.\n  3. Canopy full, swinging gently to OUR RIGHT.\n- BOTTOM ROW, the same three frames, but his mushroom cap has been knocked off: a bald round head with a few white hair tufts above his ears, an annoyed frown. Everything else identical to the top row.\nThe Gnome and the canopy are the same size and on the same spot in every frame: only the canopy's opening and the swing change."
-    },
-    {
-      "id": "gnome-cap",
-      "title": "The Gnome's cap you pick up",
-      "for": "In flight: the trophy pickup, and the icon beside the hat counter",
-      "tool": "ChatGPT",
-      "refs": [
-        [
-          "Ref 1",
-          "Gnome #347",
-          "/home/claude/refs/q3/Ref 1 - Gnome 347.png"
-        ],
-        [
-          "Ref 2",
-          "Mushroom fleet",
-          "/home/claude/refs/q3/Ref 2 - Mushroom fleet.png"
-        ]
-      ],
-      "prompt": "Draw ONE object for a game: the mushroom cap of a Mushroom Gnome, knocked off his head and tumbling through the air, on its own. Square, 1024 × 1024, the cap filling most of the picture, centred. Flat cyan #00FFFF background everywhere, no shadow on it. No text, no Gnome.\n\nTHE CAP, exactly like the one Gnome #347 wears in Ref 1 (bold even black outlines, flat colours with one soft shade, the Nibbles style): a rounded red mushroom cap with large cream spots, a green leaf on one side, and the pink gills showing under its brim. Tipped at an angle so both the top with its spots and the pink gills underneath show. Same style and size of detail as the Gnomes' caps in Ref 2.\n\nSimple, chunky shapes: it must still read at about 30 pixels wide in the game and as a small icon beside the hat counter, so no thin details."
-    },
-    {
-      "id": "bear-nap-claws",
-      "title": "Bear #1189's nap sheet without claws",
-      "for": "Hangar and Briefing Room: the napping pilot",
-      "tool": "ChatGPT",
-      "refs": [
-        [
-          "Ref 1",
-          "Bear nap sheet",
-          "/home/claude/refs/q4/Ref 1 - Bear nap sheet.png"
-        ],
-        [
-          "Ref 2",
-          "Bear #1189",
-          "/home/claude/refs/q4/Ref 2 - Bear 1189.png"
-        ]
-      ],
-      "prompt": "Edit Ref 1. Keep everything in Ref 1 exactly the same: the size, the frames and their order, the bright green background, the chair, his helmet, goggles, chin strap, ears, face, closed eyes, mouth, teeth, belly, body, every pose, the drawing style, the outlines and the colours.\n\nChange ONLY his paws, in every frame, hands and feet: remove all the white claws. He is Bear #1189 (Ref 2): a bear Nibble with no claws.\n- Hands: rounded dark-brown paws with soft, rounded fingers, the same dark brown as his arms. No white tips, no points.\n- Feet: keep the pink pads exactly as they are; the toes are rounded dark-brown bumps with no white claws.\nSame paw sizes and positions as Ref 1; only the claws go."
-    },
-    {
-      "id": "bear-pick-claws",
-      "title": "Bear #1189's picked sheet without claws",
-      "for": "Hangar and Briefing Room: the pilot springing up when picked",
-      "tool": "ChatGPT",
-      "refs": [
-        [
-          "Ref 1",
-          "Bear picked sheet",
-          "/home/claude/refs/q5/Ref 1 - Bear picked sheet.png"
-        ],
-        [
-          "Ref 2",
-          "Bear #1189",
-          "/home/claude/refs/q5/Ref 2 - Bear 1189.png"
-        ]
-      ],
-      "prompt": "Edit Ref 1. Keep everything in Ref 1 exactly the same: the size, the frames and their order, the bright green background, the chair, his helmet, goggles, chin strap, ears, face, eyes, mouth, teeth, belly, body, every pose including the thumbs-up, the drawing style, the outlines and the colours.\n\nChange ONLY his paws, in every frame, hands and feet: remove all the white claws. He is Bear #1189 (Ref 2): a bear Nibble with no claws.\n- Hands: rounded dark-brown paws with soft, rounded fingers, the same dark brown as his arms. No white tips, no points.\n- Feet: keep the pink pads exactly as they are; the toes are rounded dark-brown bumps with no white claws.\nSame paw sizes and positions as Ref 1; only the claws go."
-    }
-  ]
+ "title": "Cockpit Commander art prompts",
+ "updated": "Dec 21",
+ "prompts": [
+  {
+   "id": "gnome-cap-rack",
+   "title": "The Gnome's cap on our hat rack",
+   "for": "Office: the trophy that hangs on a peg (our faded room style)",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Gnome #347 (the cap's design)",
+     "/home/claude/refs/q7/Ref 1 - Gnome 347.png"
+    ],
+    [
+     "Ref 2",
+     "Our hat rack (style, peg)",
+     "/home/claude/refs/q7/Ref 2 - Our hat rack.png"
+    ],
+    [
+     "Ref 3",
+     "How it hangs (like the towels)",
+     "/home/claude/refs/q7/Ref 3 - How it hangs.png"
+    ]
+   ],
+   "prompt": "Draw ONE trophy for a game: the mushroom cap of a Mushroom Gnome, hanging on ONE wooden peg of our hat rack. Square, 1024 × 1024. Flat cyan #00FFFF background everywhere, no wall, no rail board, no shadow on the background. No text, no Gnome.\n\nTHE PEG: exactly one peg from Ref 2: a short round wooden peg with a ball end, tilted up a little, warm medium-brown wood with a few grain lines, bold dark outline. Draw only the peg (no board behind it), at the top centre of the picture.\n\nHOW THE CAP HANGS (most important): like the towels on the hooks in Ref 3. The peg goes inside the cap's band at the back, and the soft cap hangs down from the peg under its own weight: the opening faces us a little, the band is pulled into a soft point where the peg holds it, and the cap's body droops below with a few soft folds. It is a cloth cap that has been taken off and hung up, not a stiff mushroom and not a hat sitting on a head. It hangs straight down, still, never by its tip.\n\nTHE CAP, the same design as the one Gnome #347 wears in Ref 1: a red mushroom cap with a soft droopy tip, big round cream spots, a green leaf with a little stem stitched on its side, and a ring of pink gills around the inside of the band. Draw it in OUR room's style, not the bright PFP style: the same style and colours as Ref 2: bold even dark outlines, flat colours with one soft shade, light paper grain, a faded 1940s palette: a muted brick red, aged cream spots, an olive-green leaf, dusty pink gills. A little worn, like a trophy that has hung on the wall for a while (a small scuff or loose thread, no rips, no damage). No glossy highlights, no bright saturated colour.\n\nSIZE: the cap hangs about as tall as two pegs, and no wider than three pegs, so it fits on our rack without covering the row below. The peg and the cap fill most of the picture, centred."
+  }
+ ]
 }
