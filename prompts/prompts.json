@@ -3,30 +3,6 @@
  "updated": "Dec 21",
  "prompts": [
   {
-   "id": "bear-front-feet",
-   "title": "Bear #1189: feet flat when standing",
-   "for": "Fix for his stand-up sheet (frames 3-6)",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "His stand-up sheet (fix this)",
-     "/home/claude/refs/q11/Ref - Bear stands up.png"
-    ],
-    [
-     "Ref 2",
-     "Bear turnaround (front feet)",
-     "/home/claude/cockpit-commander/art/refs/turnarounds/Bear.png"
-    ],
-    [
-     "Ref 3",
-     "Bear #1189",
-     "/home/claude/refs/q11/Ref - Bear 1189.png"
-    ]
-   ],
-   "prompt": "Redraw the attached sheet (Ref 1) and change ONLY HIS FEET in frames 3, 4, 5 and 6, where he is standing. Keep everything else exactly as it is: the same 6 frames in one row, the same size, the same chair in the same spot, the same pose, face, helmet, goggles, colours and outlines, the same flat bright green #00FF00 background. No text.\n\nTHE FIX: when he stands, his feet stand FLAT ON THE FLOOR. Seen from the front, we see the TOPS of his feet: dark brown fur with short dark toe claws at the front, like the front view of the Bear in Ref 2. We never see the soles: no pink pads at all in frames 3, 4, 5 and 6. Both feet sit on one level line on the floor, pointing a little outward, the same size as now.\n\nFrames 1 and 2 (sitting) stay exactly as they are."
-  },
-  {
    "id": "cock-front",
    "title": "Cock #1358 rises to report (facing left)",
    "for": "Briefing Room, left seat: after you choose him",
