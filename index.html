@@ -45,7 +45,7 @@ input{font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:9px;
 .up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 </style>
 <div id="ui"></div>
-<script>window.ART_V="a9049f11";
+<script>window.ART_V="58df5829";
 {
 /* ================= setup ================= */
 const W = 360, H = 640, NT = "https://www.nibblethis.wtf", SCR = 70;
@@ -265,7 +265,7 @@ function musTick() {
   if (!musOut) { musOut = ac.createGain(); musOut.connect(ac.destination); fxOut = ac.createGain(); fxOut.connect(ac.destination) }
   musOut.gain.value = muted ? 0 : musVol; fxOut.gain.value = muted ? 0 : sfxVol;
   engTick();
-  for (const k in MUS) musLoad(k);
+  for (const k in MUS) musLoad(k); sfxLoadAll();
   const want = state === 'play' || state === 'paused' || state === 'dead' ? 'm1' : view === 'title' ? 'title' : 'hangar';
   if (want !== musNow && musBufs[want] && (want !== 'hangar' || musBufs.radio)) {
     for (const k in musPlay) musStop(musPlay[k], .8); musPlay = {}; musNow = want;
@@ -293,14 +293,40 @@ function noise(dur, vol) {
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
   const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = n; g.gain.value = vol * sfxVol; s.connect(g); g.connect(ac.destination); s.start();
 }
+const SFX_SRC = {"alarm": "@263", "bomb": "@264", "boom": "@265", "bossDie": "@266", "canL": "@267", "canS": "@268", "chute": "@269", "deflect": "@270", "gunB1": "@271", "gunB2": "@272", "gunB3": "@273", "gunF1": "@274", "gunF2": "@275", "gunF3": "@276", "gunH1": "@277", "gunH2": "@278", "gunH3": "@279", "hitBig": "@280", "hitE1": "@281", "hitE2": "@282", "hitE3": "@283", "hitP1": "@284", "hitP2": "@285", "hitP3": "@286", "lowHp": "@287", "popA": "@288", "popB": "@289", "thud": "@290"};
+// real sound effects (GEAUX's picks, Dec 21; tools/sfx_make2.py): one round per volley so the guns follow the fire rate.
+// Until a sound has loaded, the old synthesized stand-in plays instead.
+const sfxBufs = {}, sfxLoading = {}, sfxLast = {}, sfxCount = {};
+function sfxLoadAll() {
+  if (!ac) return;
+  for (const k in SFX_SRC) {
+    if (sfxBufs[k] || sfxLoading[k]) continue; const v = SFX_SRC[k], src = v[0] === '@' ? (window.ART_MAP || {})[v] : v; if (!src) continue; sfxLoading[k] = 1;
+    const get = src.startsWith('data:') ? Promise.resolve(Uint8Array.from(atob(src.slice(src.indexOf(',') + 1)), c => c.charCodeAt(0)).buffer) : fetch(src).then(r => r.arrayBuffer());
+    get.then(b => new Promise((res, rej) => ac.decodeAudioData(b, res, rej))).then(b => { sfxBufs[k] = b }).catch(() => { sfxLoading[k] = 0 });
+  }
+}
+// play a sound: k = name (or a list to pick from), g = gain, gap = least seconds between two plays of the same key
+function sp(k, g, gap, rate) {
+  if (!ac || muted || sfxVol <= 0) return true;
+  const key = Array.isArray(k) ? k[0] : k, name = Array.isArray(k) ? k[Math.floor(Math.random() * k.length)] : k, b = sfxBufs[name];
+  if (!b) return false;
+  const now = ac.currentTime; if (gap && sfxLast[key] && now - sfxLast[key] < gap) return true; sfxLast[key] = now;
+  const s = ac.createBufferSource(), v = ac.createGain(); s.buffer = b; s.playbackRate.value = (rate || 1) * (1 + (Math.random() - .5) * .06);
+  v.gain.value = g; s.connect(v); v.connect(fxOut || ac.destination); if (!fxOut) v.gain.value = g * sfxVol; s.start(); sfxCount[name] = (sfxCount[name] || 0) + 1; return true;
+}
+const GUNS = { cock: ['gunF1', 'gunF2', 'gunF3'], bear: ['gunB1', 'gunB2', 'gunB3'], rac: ['gunH1', 'gunH2', 'gunH3'] };
 const sfx = {
-  shot: () => tone(900, 500, .04, 'square', .02), pop: () => { noise(.18, .25); tone(220, 60, .18, 'triangle', .2) },
-  boom: () => { noise(.6, .5); tone(120, 30, .6, 'sawtooth', .25) }, hit: () => { noise(.25, .4); tone(300, 80, .25, 'square', .2) },
+  shot: (p) => { if (p && (upOf(p).guns === 2 ? sp(p.type === 'bear' ? 'canL' : 'canS', p.type === 'bear' ? .5 : .42) : sp(GUNS[p.type], p.type === 'bear' ? .4 : .32))) return; tone(900, 500, .04, 'square', .02) },
+  pop: () => { if (sp(['popA', 'popB'], .55, .05)) return; noise(.18, .25); tone(220, 60, .18, 'triangle', .2) },
+  boom: () => { if (sp('boom', .75, .08)) return; noise(.6, .5); tone(120, 30, .6, 'sawtooth', .25) },
+  hit: (big) => { if (sp(big ? 'hitBig' : ['hitP1', 'hitP2', 'hitP3'], big ? .85 : .7)) return; noise(.25, .4); tone(300, 80, .25, 'square', .2) },
+  hitE: (shell) => sp(['hitE1', 'hitE2', 'hitE3'], shell ? .38 : .26, .07, shell ? .8 : 1),
+  deflect: (g) => sp('deflect', g || .6, .1), lowHp: () => sp('lowHp', .55), chute: () => sp('chute', .45, .25), bossDie: () => sp('bossDie', 1),
   get: () => { tone(600, 1200, .12, 'triangle', .25); setTimeout(() => tone(900, 1800, .1, 'triangle', .2), 70) },
-  hat: () => tone(1200, 1800, .08, 'triangle', .15), bomb: () => { noise(1, .6); tone(80, 25, 1, 'sawtooth', .35) },
-  warn: () => { tone(440, 440, .2, 'square', .15); setTimeout(() => tone(440, 440, .2, 'square', .15), 300) },
+  hat: () => tone(1200, 1800, .08, 'triangle', .15), bomb: () => { if (sp('bomb', .95)) return; noise(1, .6); tone(80, 25, 1, 'sawtooth', .35) },
+  warn: () => { if (sp('alarm', .7, .5)) return; tone(440, 440, .2, 'square', .15); setTimeout(() => tone(440, 440, .2, 'square', .15), 300) },
   swap: () => { tone(300, 900, .15, 'triangle', .2) }, lvl: () => { [0, 90, 180].forEach((d, i) => setTimeout(() => tone(700 + i * 250, 900 + i * 250, .12, 'triangle', .22), d)) },
-  thud: () => { noise(.25, .3); tone(90, 40, .25, 'sine', .3) },
+  thud: () => { if (sp('thud', .45, .08)) return; noise(.25, .3); tone(90, 40, .25, 'sine', .3) },
   radio: (dur) => {
     if (!ac || muted || sfxVol <= 0) return;
     const d = dur || .2, n = ac.createBuffer(1, ac.sampleRate * d, ac.sampleRate), x = n.getChannelData(0);
@@ -308,7 +334,7 @@ const sfx = {
     const s0 = ac.createBufferSource(), bp = ac.createBiquadFilter(), hp = ac.createBiquadFilter(), g = ac.createGain();
     bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = .9; hp.type = 'highpass'; hp.frequency.value = 500; g.gain.value = .32 * sfxVol;
     s0.buffer = n; s0.connect(bp); bp.connect(hp); hp.connect(g); g.connect(ac.destination); s0.start();
-  }, clink: () => tone(2200, 1800, .05, 'triangle', .08)
+  }, clink: () => { if (sfx.deflect(.3)) return; tone(2200, 1800, .05, 'triangle', .08) }
 };
 
 /* ================= Nibble This bridge ================= */
@@ -613,7 +639,7 @@ function drawFx(under) {
 function drawFire(p, x, y) {
   for (const e of enginePts(p, x, y)) { const im = fxImg('fire', 1 + (Math.floor(T * 14) % 6)); if (sprOk(im)) cx.drawImage(im, e.x - 9, e.y - 2, 18, 18) }
 }
-function chute(x, y, col) { parts.push({ x, y, vx: rnd(-20, 20), vy: 30, life: 2.2, t: 0, r: 0, c: 'chute', col }) }
+function chute(x, y, col) { sfx.chute(); parts.push({ x, y, vx: rnd(-20, 20), vy: 30, life: 2.2, t: 0, r: 0, c: 'chute', col }) }
 function pop(x, y, s) { texts.push({ x, y, s, t: 0 }) }
 
 /* ================= XP ================= */
@@ -649,6 +675,7 @@ function kill(e) {
   e.dead = true; F.score += e.pts; award(e.xp);
   const big = e.r > 20; explode(e.x, e.y, big); if (big) pop(e.x, e.y, '+' + e.pts);
   const isBoss = e.type === 'boss' || e.type === 'robot' || e.type === 'mage';
+  if (isBoss) sfx.bossDie();
   if (!isBoss && F.st.ter !== 'robot' && F.st.ter !== 'vortex') { const sea = BG[F.st.bg].sea, cxx = e.x, cyy = e.y; later.push({ t: e.g ? 0 : .35, f: () => fx.push({ frames: sea ? ['splash1', 'splash2', 'splash3', 'splash4', 'splash5'] : ['dust1', 'dust2', 'dust3', 'dust4', 'dust5'], x: cxx, y: cyy + (e.g ? 0 : 40), t: 0, life: .7, size: e.r > 20 ? 70 : 40, vy: SCR, under: 1 }) }) }
   if (!isBoss) { F.downed++; if (!F.school) cur().p.downed = (cur().p.downed || 0) + 1; chute(e.x, e.y, F.st.c[0]); if (Math.random() < (e.type === 'fly' || e.type === 'dive' ? .3 : .8)) addItem('hat', e.x, e.y) }
   if (e.type === 'gun') addItem(Math.random() < .55 ? 'P' : pickItem(), e.x, e.y);
@@ -676,11 +703,12 @@ function getItem(it) {
   if (it.k === 'H') { const c = cur(); c.hp = Math.min(c.max, c.hp + 2); pop(it.x, it.y, 'REPAIR') }
   if (it.k === 'F') { if (aliveCount() >= 2 || F.school) { F.form = 10; pop(it.x, it.y, 'FORMATION!'); banner = { t: 1.6, a: 'FORMATION!', b: 'The whole squad flies' }; if (F.school) say("That's a full squadron, cadet: a fighter, a bomber and a chopper. Pilots with a helmet fly all three.", 4) } else { F.score += 2000; pop(it.x, it.y, '+2000') } }
 }
-function playerHit() {
+function playerHit(big) {
   if (F.inv > 0) return;
-  if (F.shield > 0) { F.shield = 0; F.inv = 1; burst(F.x, F.y, 20, '#8fe3ff', 160); sfx.hit(); return }
-  const c = cur(); c.hp--; F.inv = 1.4; shake = .5; flash = .35; sfx.hit(); haptic([80, 40, 80]);
-  if (upOf(c.p).armor) { burst(F.x, F.y - 6, 8 + 6 * upOf(c.p).armor, '#ffe9a8', 230); tone(1900, 700, .07, 'square', .07) }   // armor plates: hits clank and spark
+  if (F.shield > 0) { F.shield = 0; F.inv = 1; burst(F.x, F.y, 20, '#8fe3ff', 160); if (!sfx.deflect(.7)) sfx.hit(); return }
+  const c = cur(); c.hp--; F.inv = 1.4; shake = .5; flash = .35; sfx.hit(big); haptic([80, 40, 80]);
+  if (upOf(c.p).armor) { burst(F.x, F.y - 6, 8 + 6 * upOf(c.p).armor, '#ffe9a8', 230); if (!sfx.deflect(.25 + .15 * upOf(c.p).armor)) tone(1900, 700, .07, 'square', .07) }   // armor plates: hits clank, spark and ricochet
+  if (c.hp === 1) sfx.lowHp();   // cockpit warning: one hit left
   if (F.pow > 1) { F.pow--; addItem('P', F.x, F.y - 30) }
   burst(F.x, F.y, 20, '#ff8a5c', 170);
   if (c.hp === 1 && aliveCount() > 1) say(`${c.p.name}, you're smoking! Swap out!`, 3);
@@ -715,7 +743,7 @@ function update(dt) {
   { const vx = (F.x - (F.px ?? F.x)) / Math.max(dt, .001); F.px = F.x; F.bank = (F.bank || 0) + (clamp(vx / 220, -1, 1) - (F.bank || 0)) * Math.min(1, dt * 10) }
   if (F.form > 0) { const [lo, hi] = formBounds(); F.x = clamp(F.x, lo, hi) }
   F.inv = Math.max(0, F.inv - dt); F.shield = Math.max(0, F.shield - dt); F.form = Math.max(0, F.form - dt); F.swapT = Math.max(0, F.swapT - dt);
-  F.fireT -= dt; if (F.fireT <= 0) { F.fireT = rateOf(p); fireStyle(p, F.x, F.y, F.pow); sfx.shot(); F.flashT = .05; F.casT = (F.casT || 0) - 1; if (F.casT <= 0) { F.casT = 4; if (upOf(p).guns === 2) shake = Math.max(shake, .1); fx.push({ frames: upOf(p).guns === 2 ? ['bigCas1', 'bigCas2', 'bigCas3', 'bigCas4'] : ['casings'], x: F.x + rnd(-8, 8), y: F.y + 6, vx: rnd(-40, 40), vy: SCR * 1.4, rot: rnd(0, 7), vr: rnd(-9, 9), t: 0, life: .5, size: 12, under: 1 }) } }
+  F.fireT -= dt; if (F.fireT <= 0) { F.fireT = rateOf(p); fireStyle(p, F.x, F.y, F.pow); sfx.shot(p); F.flashT = .05; F.casT = (F.casT || 0) - 1; if (F.casT <= 0) { F.casT = 4; if (upOf(p).guns === 2) shake = Math.max(shake, .1); fx.push({ frames: upOf(p).guns === 2 ? ['bigCas1', 'bigCas2', 'bigCas3', 'bigCas4'] : ['casings'], x: F.x + rnd(-8, 8), y: F.y + 6, vx: rnd(-40, 40), vy: SCR * 1.4, rot: rnd(0, 7), vr: rnd(-9, 9), t: 0, life: .5, size: 12, under: 1 }) } }
   F.flashT = Math.max(0, (F.flashT || 0) - dt);
   if (p.type === 'bear') { F.bombT -= dt; if (F.bombT <= 0) { F.bombT = .55; dropBomb(p, F.x, F.y) } }
   if (F.form > 0) F.crew.forEach((q, i) => {
@@ -740,7 +768,7 @@ function update(dt) {
     b.x += b.vx * dt; b.y += b.vy * dt;
     for (const e of enemies) {
       if (e.dead || e.y < -10) continue;
-      if (Math.abs(b.x - e.x) < (e.hw || e.r) && Math.abs(b.y - e.y) < (e.hh || e.r)) { hurt(e, b.dmg, b.src); b.gone = true; if (b.shell) { for (const o of enemies) if (o !== e && !o.dead && Math.hypot(o.x - b.x, o.y - b.y) < 30 + (o.r || 0) * .5) hurt(o, b.dmg * .4, b.src); fx.push({ frames: ['shHit1', 'shHit2'], x: b.x, y: b.y, t: 0, life: .2, size: 34 }) } else fx.push({ frames: ['impact1', 'impact2'], x: b.x, y: b.y, t: 0, life: .12, size: 20 }); break }
+      if (Math.abs(b.x - e.x) < (e.hw || e.r) && Math.abs(b.y - e.y) < (e.hh || e.r)) { hurt(e, b.dmg, b.src); b.gone = true; sfx.hitE(b.shell); if (b.shell) { for (const o of enemies) if (o !== e && !o.dead && Math.hypot(o.x - b.x, o.y - b.y) < 30 + (o.r || 0) * .5) hurt(o, b.dmg * .4, b.src); fx.push({ frames: ['shHit1', 'shHit2'], x: b.x, y: b.y, t: 0, life: .2, size: 34 }) } else fx.push({ frames: ['impact1', 'impact2'], x: b.x, y: b.y, t: 0, life: .12, size: 20 }); break }
     }
   }
   bullets = bullets.filter(b => !b.gone && b.y > -20 && b.x > -20 && b.x < W + 20 && b.y < H + 20);
@@ -755,7 +783,7 @@ function update(dt) {
     else if (e.type === 'boss') updateBoss(e, dt);
     else if (e.type === 'robot') updateRobot(e, dt);
     else if (e.type === 'mage') updateMage(e, dt);
-    if (!e.dead && !e.g && Math.hypot(e.x - F.x, e.y - F.y) < e.r * .7 + 6) { playerHit(); if (e.r < 30) hurt(e, 999, null) }
+    if (!e.dead && !e.g && Math.hypot(e.x - F.x, e.y - F.y) < e.r * .7 + 6) { playerHit(true); if (e.r < 30) hurt(e, 999, null) }
   }
   enemies = enemies.filter(e => !e.dead && e.y < H + 80 && e.x > -260 && e.x < W + 260);
 
@@ -764,7 +792,7 @@ function update(dt) {
     if (b.kind === 'mine') { b.t = (b.t || 0) + dt; b.vx = Math.sin(b.t * 2 + b.ph) * 20; if (b.t > 2.4) { b.gone = true; mineBurst(b, toAdd); continue } }
     if (b.kind === 'torp') { b.t = (b.t || 0) + dt; const sp = Math.hypot(b.vx, b.vy), a = Math.atan2(b.vy, b.vx), want = ang(b.x, b.y, F.x, F.y); let d = ((want - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI; const na = a + clamp(d, -1.7 * dt, 1.7 * dt); b.vx = Math.cos(na) * sp; b.vy = Math.sin(na) * sp; if (b.t > 5) { b.gone = true; explode(b.x, b.y, false, 40); continue } }
     b.x += b.vx * dt; b.y += b.vy * dt;
-    if (Math.hypot(b.x - F.x, b.y - F.y) < b.r + (F.shield > 0 ? 18 : 4)) { b.gone = true; if (b.kind === 'mine') mineBurst(b, toAdd); else if (b.kind === 'torp' || b.kind === 'heavy') explode(b.x, b.y, false, 40); else popShot(b); playerHit() }
+    if (Math.hypot(b.x - F.x, b.y - F.y) < b.r + (F.shield > 0 ? 18 : 4)) { b.gone = true; if (b.kind === 'mine') mineBurst(b, toAdd); else if (b.kind === 'torp' || b.kind === 'heavy') explode(b.x, b.y, false, 40); else popShot(b); playerHit(b.kind === 'mine' || b.kind === 'torp' || b.kind === 'heavy') }
   }
   for (const b of toAdd) ebullets.push(b);
   ebullets = ebullets.filter(b => !b.gone && b.y > -30 && b.y < H + 30 && b.x > -30 && b.x < W + 30);
@@ -1860,7 +1888,7 @@ function frame(now) {
     else if (roster().length) { const n = roster().length; let d = sel - hv; if (d > n / 2) d -= n; if (d < -n / 2) d += n; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; hv = ((hv % n) + n) % n; pulse = Math.max(0, pulse - dt * 1.6) } for (const c of clouds) { c.y += c.v * dt * .5; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } } }
   musTick(); draw(); requestAnimationFrame(frame);
 }
-window.__game = { get mus() { return { now: musNow, bufs: Object.keys(musBufs), sting: stingUntil > performance.now(), eng: eng && eng.k, engRate: eng && +eng.s.playbackRate.value.toFixed(2), dread: !!dread, ctx: ac && ac.state, gains: Object.fromEntries(Object.entries(musPlay).map(([k, n]) => [k, +n.g.gain.value.toFixed(2)])) } }, get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
+window.__game = { hurt: (e, d, s) => hurt(e, d, s), get sfx() { return { loaded: Object.keys(sfxBufs).length, of: Object.keys(SFX_SRC).length, count: sfxCount } }, get mus() { return { now: musNow, bufs: Object.keys(musBufs), sting: stingUntil > performance.now(), eng: eng && eng.k, engRate: eng && +eng.s.playbackRate.value.toFixed(2), dread: !!dread, ctx: ac && ac.state, gains: Object.fromEntries(Object.entries(musPlay).map(([k, n]) => [k, +n.g.gain.value.toFixed(2)])) } }, get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
 showTitle();
 requestAnimationFrame(frame);
 }
