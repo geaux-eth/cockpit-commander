@@ -10,7 +10,7 @@ async def main():
         await pg.evaluate("window.__game.briefSel('n44')"); await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(2500)
         for i in range(5): await pg.click('[data-act=nextp]'); await pg.wait_for_timeout(500)
         dep = await pg.query_selector('[data-act=deploy]')
-        if dep: await dep.click(); await pg.wait_for_timeout(500)
+        if dep: await dep.evaluate('b => b.click()'); await pg.wait_for_timeout(500)
         print('count', await pg.evaluate("JSON.stringify(Object.fromEntries(Object.entries(window.__game.sfx.count).filter(([k])=>k.startsWith('vo')||k==='click')))"))
         print('errors', errs); await b.close()
 asyncio.run(main())
