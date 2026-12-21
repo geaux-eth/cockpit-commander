@@ -1256,7 +1256,7 @@ function drawHud() {
   // score, top left — nothing else up top
   stencil(Math.round(F.score).toLocaleString(), 12, 22, 20, '#fff');
   // Gnome hats collected this mission (GEAUX, Dec 21); the hat is a code-drawn stand-in until the hat art comes
-  if (!F.school) { const hx = W - 14, hy = 52; stencil('× ' + F.hats, hx, hy, 18, '#fff', 'right'); const tw = (cx.measureText('× ' + F.hats).width); cx.save(); cx.translate(hx - tw - 16, hy - 2); capIcon(0, 0, 17, F.st.c[0], 1.25); cx.restore() }
+  if (!F.school) { const hx = W - 14, hy = 52; stencil('× ' + F.hats, hx, hy, 18, '#fff', 'right'); const tw = (cx.measureText('× ' + F.hats).width); cx.save(); cx.translate(hx - tw - 16, hy + 1); capIcon(0, 0, 17, F.st.c[0], 1.25); cx.restore() }
   if (boss && !boss.dead && boss.t > 1) { const bw = W - 112, bs = 18 / 85; hslice(UI.trough, 704, 56, 12, bw, 18, [[0, 60, 0], [60, 644, 1], [644, 704, 0]]); cx.fillStyle = '#e63a2e'; cx.fillRect(56 + 54 * bs, 12 + 26 * bs, (bw - 109 * bs) * Math.max(0, boss.hp / boss.maxhp), 33 * bs) }
   // squad tray — collapsed to just the lead pilot; tap him and the dashboard slides out
   const e = F.tray || 0, ee = e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, nW = F.crew.length - 1, PW = nW ? TRAY_DIV + 26 + (nW - 1) * 40 + ringRO(12) + 10 - 8 : TRAY_DIV - 8 + 14;
