@@ -45,7 +45,7 @@ input{font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:9px;
 .up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 </style>
 <div id="ui"></div>
-<script>window.ART_V="efe2db5d";
+<script>window.ART_V="a9049f11";
 {
 /* ================= setup ================= */
 const W = 360, H = 640, NT = "https://www.nibblethis.wtf", SCR = 70;
@@ -216,12 +216,14 @@ function save() {
 
 /* ================= sound ================= */
 let ac = null, sfxVol = .8, muted = false, musVol = .7;
-const MUS_SRC = {"title": "@252","hangar": "@253","radio": "@254","m1": "@255","win": "@256"};
+const MUS_SRC = {"engF": "@252","engB": "@253","engR": "@254","dreadIn": "@255","dreadLoop": "@256","finale": "@257","title": "@258","hangar": "@259","radio": "@260","m1": "@261","win": "@262"};
 // Music (GEAUX's picks, Dec 20): title = the victory fanfare (loops its middle); Hangar = the Sousa march; the office plays the
 // same march quietly through an old radio, in step with the Hangar's, crossfading as you walk in; missions = "The Glorious
 // Stride"; a mission won = the fanfare's last bars. Loops are baked seamless (a = loop start, b = loop end, seconds); g evens out loudness.
 const MUS = { title: { a: 49.482, b: 100.171, g: .5 }, hangar: { a: 1.695, b: 141.897, g: 1.25 }, radio: { a: 1.695, b: 141.897, g: .45 },
-  m1: { a: 1.161, b: 69.335, g: .95 }, win: { once: 1, g: .7 } };
+  m1: { a: 1.161, b: 69.335, g: .95 }, win: { once: 1, g: .7 }, finale: { once: 1, g: .6 },
+  // engines and the Dreadnought go on the sound volume, not the music volume (GEAUX's picks, Dec 20)
+  engF: { a: .03, b: 24.0, g: .2, fx: 1 }, engB: { a: .03, b: 20.0, g: .24, fx: 1 }, engR: { a: .03, b: 6.8, g: .2, fx: 1 }, dreadIn: { once: 1, g: .55, fx: 1 }, dreadLoop: { a: .03, b: 4.4, g: .3, fx: 1 } };
 const musBufs = {}, musLoading = {}; let musOut = null, musNow = null, musPlay = {}, stingUntil = 0, stingN = null;
 function musSrc(k) { const v = MUS_SRC[k]; return typeof v === 'string' && v[0] === '@' ? (window.ART_MAP || {})[v] : v }
 function musLoad(k) {
@@ -229,10 +231,23 @@ function musLoad(k) {
   const get = src.startsWith('data:') ? Promise.resolve(Uint8Array.from(atob(src.slice(src.indexOf(',') + 1)), c => c.charCodeAt(0)).buffer) : fetch(src).then(r => r.arrayBuffer());
   get.then(b => new Promise((res, rej) => ac.decodeAudioData(b, res, rej))).then(b => { musBufs[k] = b }).catch(() => { musLoading[k] = 0 });
 }
+let fxOut = null, eng = null, dread = null, dreadSeen = false;
 function musStart(k, at, off) {
   const m = MUS[k], s = ac.createBufferSource(), g = ac.createGain(); s.buffer = musBufs[k];
-  if (!m.once) { s.loop = true; s.loopStart = m.a; s.loopEnd = m.b }
-  g.gain.value = 0; s.connect(g); g.connect(musOut); s.start(at, off || 0); return { s, g, k };
+  if (!m.once) { s.loop = true; s.loopStart = m.a; s.loopEnd = Math.min(m.b, musBufs[k].duration) }
+  g.gain.value = 0; s.connect(g); g.connect(m.fx ? fxOut : musOut); s.start(at, off || 0); return { s, g, k };
+}
+// engine: the flying pilot's aircraft hums under everything, a little higher with each engine tier; the Dreadnought roars in
+function engTick() {
+  const flying = state === 'play' && F && F.crew && F.crew[F.cur];
+  const p = flying ? F.crew[F.cur].p : null, key = p ? ({ cock: 'engF', bear: 'engB', rac: 'engR' }[p.type] || 'engF') : null;
+  if (key !== (eng && eng.k)) { if (eng) musStop(eng, .3); eng = null; if (key && musBufs[key]) { eng = musStart(key, ac.currentTime + .02); musFade(eng, MUS[key].g, .3) } }
+  if (eng && p) eng.s.playbackRate.value = 1 + .06 * (upOf(p).engine || 0);
+  const big = flying && F.si === 0 && boss && !boss.dead;
+  if (big && !dreadSeen && musBufs.dreadIn) { dreadSeen = true; const n = musStart('dreadIn', ac.currentTime + .02); musFade(n, MUS.dreadIn.g, .05) }
+  if (big && !dread && musBufs.dreadLoop) { dread = musStart('dreadLoop', ac.currentTime + 4); dread.g.gain.setValueAtTime(0, ac.currentTime + 4); dread.g.gain.linearRampToValueAtTime(MUS.dreadLoop.g, ac.currentTime + 8) }
+  if (!big && dread) { musStop(dread, 1.2); dread = null }
+  if (!F || !boss) dreadSeen = false;
 }
 function musFade(n, to, sec) { if (!n) return; const t = ac.currentTime; n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(to, t + sec) }
 function musStop(n, sec) { if (!n) return; musFade(n, 0, sec); try { n.s.stop(ac.currentTime + sec + .05) } catch (e) {} }
@@ -247,8 +262,9 @@ function musSting(k, max) {
 let introDone = false;   // the fanfare opens the game: its first bars play once, the first time the music can start
 function musTick() {
   if (!ac) return;
-  if (!musOut) { musOut = ac.createGain(); musOut.connect(ac.destination) }
-  musOut.gain.value = muted ? 0 : musVol;
+  if (!musOut) { musOut = ac.createGain(); musOut.connect(ac.destination); fxOut = ac.createGain(); fxOut.connect(ac.destination) }
+  musOut.gain.value = muted ? 0 : musVol; fxOut.gain.value = muted ? 0 : sfxVol;
+  engTick();
   for (const k in MUS) musLoad(k);
   const want = state === 'play' || state === 'paused' || state === 'dead' ? 'm1' : view === 'title' ? 'title' : 'hangar';
   if (want !== musNow && musBufs[want] && (want !== 'hangar' || musBufs.radio)) {
@@ -1744,7 +1760,7 @@ function brief() {
 }
 function endMission(how) {
   if (!F || F.done) return; F.done = true; F.ended = true;
-  if (how === 'clear') musSting('win');
+  if (how === 'clear' && F.si === 7) musSting('finale');   // the whole fanfare is for beating the game (GEAUX, Dec 20)
   if (F.school) {
     const clear = how === 'clear', pts = Math.round(F.score), downed = F.downed; F = null; state = 'ui';
     showUI(`<div class="pan"><h2>${clear ? 'TRAINING COMPLETE' : how === 'fail' ? 'CADET DOWN' : 'TRAINING OVER'}</h2>${cmd(clear ? "You've got the stuff, cadet. Come back with a pilot helmet and I'll give you a real squadron." : "Not bad for a first flight, cadet. Come back with a pilot helmet and I'll give you a real squadron.", clear ? 3 : 0)}
@@ -1844,7 +1860,7 @@ function frame(now) {
     else if (roster().length) { const n = roster().length; let d = sel - hv; if (d > n / 2) d -= n; if (d < -n / 2) d += n; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; hv = ((hv % n) + n) % n; pulse = Math.max(0, pulse - dt * 1.6) } for (const c of clouds) { c.y += c.v * dt * .5; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } } }
   musTick(); draw(); requestAnimationFrame(frame);
 }
-window.__game = { get mus() { return { now: musNow, bufs: Object.keys(musBufs), sting: stingUntil > performance.now(), ctx: ac && ac.state, gains: Object.fromEntries(Object.entries(musPlay).map(([k, n]) => [k, +n.g.gain.value.toFixed(2)])) } }, get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
+window.__game = { get mus() { return { now: musNow, bufs: Object.keys(musBufs), sting: stingUntil > performance.now(), eng: eng && eng.k, engRate: eng && +eng.s.playbackRate.value.toFixed(2), dread: !!dread, ctx: ac && ac.state, gains: Object.fromEntries(Object.entries(musPlay).map(([k, n]) => [k, +n.g.gain.value.toFixed(2)])) } }, get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
 showTitle();
 requestAnimationFrame(frame);
 }
