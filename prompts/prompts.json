@@ -3,52 +3,137 @@
  "updated": "Dec 21",
  "prompts": [
   {
-   "id": "cock-wait",
-   "title": "Cock #1358 waits, cocky salute (v3)",
-   "for": "Hangar and Briefing Room: his waiting loop (his stand-up plays when you pick him)",
+   "id": "paper-page",
+   "title": "The Pond Tribune: blank front page",
+   "for": "Intro: the newspaper every photo is printed in (the game adds the headlines, captions and photos)",
    "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "Cock #1358",
-     "/home/claude/refs/q13/Ref - Cock 1358.png"
-    ],
-    [
-     "Ref 2",
-     "His stand-up (match it)",
-     "/home/claude/refs/q13/Ref - Cock stands up.png"
-    ],
-    [
-     "Ref 3",
-     "His chair, turned left",
-     "/home/claude/refs/q13/Ref - Chair turned left.png"
-    ]
-   ],
-   "prompt": "Draw Cock #1358 as a WAITING LOOP: a sheet of 6 animation frames in ONE ROW for a game. A wide picture, the 6 frames side by side, every frame exactly the same size. Flat cyan #00FFFF background everywhere, no floor. No text.\n\nWHAT IT IS: he waits in his chair to be picked and gives us a cocky two-finger salute. When you pick him, his stand-up in Ref 2 plays, so this loop must START and END on Ref 2's frame 1. Match Ref 2 exactly: the same chair, the same size, the same spot in the frame, the same three-quarter turn to OUR LEFT (beak pointing to our left), the same camera a little from above, the same look and colours. The chair is EXACTLY the chair in Ref 3 and Ref 2 and never moves.\n\nHIM, exactly like Ref 1 and Ref 2: white feathers with cream shading, stern heavy-lidded eyes, big yellow beak, red-orange wattle; brown leather flight helmet with dashed stitching, goggles with grey rims and purple lenses pushed up on the helmet; the peach chin strap with holes on HIS RIGHT side, the silver buckle on HIS LEFT side; olive-green T-shirt with mustard cuffs and collar, white gloves, dusty khaki trousers rolled at the ankles, yellow-orange bird feet with small dark claws, flat on the floor.\n\nONLY ONE ARM MOVES: the arm on OUR LEFT. It is the SAME arm in all 6 frames. His other hand, on OUR RIGHT, stays resting on its armrest in all 6 frames, exactly as in Ref 2's frame 1, and never lifts. His body, legs and feet stay exactly as in Ref 2's frame 1 in every frame: he sits upright, he does not lean. Only that one arm and his face change. Every frame is the next step of one smooth motion, clearly different from the frame before it.\n\nTHE 6 FRAMES:\n1. EXACTLY Ref 2's frame 1: sitting upright, both gloved hands on the armrests, a stern half-smile.\n2. The hand on OUR LEFT lifts off its armrest and rises to chest height, two fingers starting to point up.\n3. The same hand's two fingers touch the brim of his helmet in a salute; he winks.\n4. The same hand flicks off the brim and out to OUR LEFT, two fingers pointing out at arm's length, a cocky grin.\n5. The same hand drops halfway back down toward its armrest; eyes open again.\n6. The same hand almost back on its armrest (so it flows straight into frame 1)."
+   "refs": [],
+   "prompt": "Draw a BLANK 1940s newspaper front page for a game, seen flat and straight on, filling the whole image edge to edge. Portrait 2:3.\n\nTHE PAPER: aged cream newsprint, slightly yellowed, a soft horizontal fold line across the middle, a few light creases and worn edges. Black ink only.\n\nTHE LAYOUT, top to bottom:\n1. The masthead across the top in a bold, old-fashioned blackletter newspaper typeface, exactly these words and nothing else: THE POND TRIBUNE\n2. Under it a thin double rule, then a narrow dateline strip filled only with tiny unreadable grey lines.\n3. A wide EMPTY band across the full width: plain blank newsprint (the game prints the headline here).\n4. A big EMPTY photo box across the full width, landscape 4:3: a thin black border with plain blank newsprint inside (the game puts the photo here).\n5. A thin EMPTY strip under the box (for the caption).\n6. The rest of the page: five narrow columns of tiny body text that is NOT readable (fine grey lines that look like small print from a distance), with a few short thick grey bars as sub-headings.\n7. In the bottom right corner of the columns, an EMPTY box with a thin double border, about one and a half columns wide and a little taller than wide, plain blank newsprint inside (for an advertisement).\n\nNo pictures anywhere. No readable words except THE POND TRIBUNE."
   },
   {
-   "id": "rac-wait",
-   "title": "Raccoon #1654 waits, waving to be picked (v2)",
-   "for": "Hangar and Briefing Room: his waiting loop (his stand-up plays when you pick him)",
+   "id": "paper-ad",
+   "title": "Recruiting ad: Squad Leader wanted",
+   "for": "Intro: the ad the camera zooms into at the end (the game adds the words)",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "Raccoon #1654",
-     "/home/claude/refs/q13/Ref - Raccoon 1654.png"
+     "Orpington (his flight helmet)",
+     "/home/claude/refs/intro/Ref - Orpington full body.png"
     ],
     [
      "Ref 2",
-     "His stand-up (match it)",
-     "/home/claude/refs/q13/Ref - Raccoon stands up.png"
+     "Our wing badge",
+     "/home/claude/refs/intro/Ref - Wing badge.png"
     ],
     [
      "Ref 3",
-     "His chair, turned right",
-     "/home/claude/refs/q13/Ref - Chair turned right.png"
+     "Our fighter",
+     "/home/claude/refs/intro/Ref - Squadron fighter.png"
     ]
    ],
-   "prompt": "Draw Raccoon #1654 as a WAITING LOOP: a sheet of 6 animation frames in ONE ROW for a game. A wide picture, the 6 frames side by side, every frame exactly the same size. Flat cyan #00FFFF background everywhere, no floor. No text.\n\nWHAT IT IS: he waits in his chair and waves to get picked. When you pick him, his stand-up in Ref 2 plays, so this loop must START and END on Ref 2's frame 1. Match Ref 2 exactly: the same chair, the same size, the same spot in the frame, the same three-quarter turn to OUR RIGHT (nose pointing to our right), the same camera a little from above, the same look and colours. The chair is EXACTLY the chair in Ref 3 and Ref 2 and never moves.\n\nHIM, exactly like Ref 1 and Ref 2: grey-taupe fur, dark charcoal mask, white eyes with a black X in each, cream-tan muzzle, black nose; his MOUTH STAYS CLOSED in every frame, the same closed smile as Ref 2 (only the two small upper fangs resting over his lip), never open; rusty-brown leather flight helmet with dashed stitching, goggles with salmon-peach rims and purple lenses pushed up on the helmet; the peach chin strap with holes on HIS RIGHT side, the silver buckle on HIS LEFT side; black button-up shirt with a darker cloud pattern and orange buttons; grey pants, red-and-cream sneakers flat on the floor; his ringed tail behind him.\n\nTHIS IS A REAL WAVE: it is always the SAME paw, the one on OUR RIGHT (the paw he gives the thumbs-up with in Ref 2). His other paw, on OUR LEFT, stays resting on its armrest in all 6 frames and never lifts. The waving arm's elbow stays in one spot while the forearm and open paw swing side to side like a windshield wiper. Every frame is the next step of one smooth motion, clearly different from the frame before it.\n\nTHE 6 FRAMES:\n1. EXACTLY Ref 2's frame 1: sitting upright, both paws on the armrests.\n2. The paw on OUR RIGHT lifts off its armrest, open, rising to shoulder height.\n3. That paw up high beside his head, palm toward us, forearm tilted to OUR LEFT.\n4. The same paw, forearm swung over to tilt to OUR RIGHT; he bounces up a little off the seat.\n5. The same paw, forearm swung back to tilt to OUR LEFT; back down on the seat.\n6. The same paw lowering to shoulder height, on its way back to the armrest (so it flows straight into frame 1)."
+   "prompt": "Draw a 1940s newspaper RECRUITING ADVERTISEMENT illustration for a game: black ink on cream newsprint, pen-and-ink engraving style with cross-hatching and bold clean lines, like a wartime \"pilots wanted\" ad. Portrait 3:4, filling the whole image.\n\nA thin decorative double border runs around the whole ad.\nIn the middle: an empty brown leather pilot's flight helmet with its goggles pushed up on top, exactly the helmet Orpington wears in Ref 1 (rounded leather cap, dashed stitching, ear flaps, a chin strap with holes, round goggles), drawn as an object on its own, nobody wearing it. Behind it, spread pilot's wings exactly like Ref 2, and the round N badge (a bold N on a dark circle, as on the fighter in Ref 3) at the centre of the wings.\nA small fighter plane like Ref 3 flies across the top corner, drawn in the same ink style.\nLeave a wide EMPTY band of plain newsprint above the drawing and another below it (the game prints the words there).\n\nBlack ink on cream only. No words, no letters, no numbers anywhere."
+  },
+  {
+   "id": "photo-orchard",
+   "title": "Photo 1: Franky's best crop in years",
+   "for": "Intro page 1: ORCHARD YIELDS BEST CROP IN YEARS",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Franky (green frog, middle)",
+     "/home/claude/refs/intro/Ref - Franky in the cast lineup.png"
+    ],
+    [
+     "Ref 2",
+     "Franky",
+     "/home/claude/refs/intro/Ref - Franky.jpg"
+    ],
+    [
+     "Ref 3",
+     "Franky's apples",
+     "/home/claude/refs/intro/Ref - Franky apples.jpg"
+    ],
+    [
+     "Ref 4",
+     "His boot house and Eastway",
+     "/home/claude/refs/intro/Ref - Eastway and the boot house on the map.png"
+    ]
+   ],
+   "prompt": "Draw Franky the Frog in his apple orchard, as a 1940s newspaper photo.\n\nSTYLE: a real 1940s black-and-white press photograph, as if a newspaper photographer took it in the Nibbles' cartoon world. Greyscale only, no colour at all, no sepia. Old silver-gelatin look: fine film grain, gentle contrast, soft focus toward the edges, a slight dark vignette, a few faint dust specks. Everything keeps its EXACT cartoon look from the references (bold black outlines, chunky shapes, big heads, short legs); it is only seen in black and white, as if photographed. Not a painting, no colour, no text, no captions, no border, no frame, no newspaper around it. Landscape 4:3, the picture fills the whole image.\n\nFRANKY, exactly like Ref 1 (the green frog in the middle) and Ref 2: a round green frog with big round white eyes and black pupils on top of his head, a wide orange mouth, white glove hands, a blue T-shirt, orange shorts, red sneakers with white soles. (In the photo these are only shades of grey, but keep his exact shapes.)\n\nTHE SCENE: a sunny day in his orchard. He stands proudly beside his house, which is a giant old brown leather lace-up boot with round windows, a little door and a stovepipe chimney, exactly like the boot in Ref 4. Round, bushy apple trees all around, heavy with apples. He holds up one big apple toward the camera with a big happy open-mouthed grin; a wooden crate full of apples sits at his feet. The apples are exactly like Ref 3: round, a short stem and one leaf.\n\nTHE SHOT: a medium shot at his eye level, like a local-news photo of a proud farmer with his harvest. Only Franky in the photo, no other characters."
+  },
+  {
+   "id": "photo-camp",
+   "title": "Photo 2: Gnome army gathers in the hills",
+   "for": "Intro page 2: GNOME ARMY GATHERS IN THE HILLS",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Gnome turnaround",
+     "/home/claude/refs/intro/Ref - Gnome turnaround.png"
+    ],
+    [
+     "Ref 2",
+     "Mushroom Gnome #347",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome 347.png"
+    ],
+    [
+     "Ref 3",
+     "Mushroom Gnome fleet",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+    ]
+   ],
+   "prompt": "Draw a huge Gnome army camp in the hills, as a 1940s newspaper photo taken secretly from far away.\n\nSTYLE: a real 1940s black-and-white press photograph, as if a newspaper photographer took it in the Nibbles' cartoon world. Greyscale only, no colour at all, no sepia. Old silver-gelatin look: fine film grain, gentle contrast, soft focus toward the edges, a slight dark vignette, a few faint dust specks. Everything keeps its EXACT cartoon look from the references (bold black outlines, chunky shapes, big heads, short legs); it is only seen in black and white, as if photographed. Not a painting, no colour, no text, no captions, no border, no frame, no newspaper around it. Landscape 4:3, the picture fills the whole image.\nThis one is extra grainy and a little blurred, like a long-lens spy photo taken from behind a ridge: a few out-of-focus branches and grass in the near foreground.\n\nTHE GNOMES, exactly like Ref 1 and Ref 2: small, only 2 heads tall, a pointed cap (many wear the round spotted mushroom cap with a leaf from Ref 2), heavy white brows, yellow eyes, a big bushy beard, a coat with buttons, boots. Hundreds of them, tiny in the distance, marching in long lines and working.\n\nTHE CAMP, at dusk in a wide valley: rows of tents shaped like spotted mushroom caps; round spotted mushroom blimps (exactly like the round blimps in Ref 3, seen from the side) being filled and tied down with ropes; rows of Gnome gliders and biplanes like Ref 3 parked on the grass; campfire smoke. Tall banners on poles with six simple emblems: a mushroom, a pine tree, a horned helmet, a cog wheel, a sun, a crescent moon (the six Gnome clans).\n\nNo leader, no wizard, no one on a stage: just the army gathering. No text."
+  },
+  {
+   "id": "photo-armada",
+   "title": "Photo 3: the Gnome armada on the move",
+   "for": "Intro page 3: GNOME ARMADA ON THE MOVE",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Mushroom Gnome fleet",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+    ],
+    [
+     "Ref 2",
+     "Mushroom Gnome #347 (the pilots)",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome 347.png"
+    ]
+   ],
+   "prompt": "Draw the Mushroom Gnome armada flying over the countryside, as a 1940s newspaper photo taken from the ground.\n\nSTYLE: a real 1940s black-and-white press photograph, as if a newspaper photographer took it in the Nibbles' cartoon world. Greyscale only, no colour at all, no sepia. Old silver-gelatin look: fine film grain, gentle contrast, soft focus toward the edges, a slight dark vignette, a few faint dust specks. Everything keeps its EXACT cartoon look from the references (bold black outlines, chunky shapes, big heads, short legs); it is only seen in black and white, as if photographed. Not a painting, no colour, no text, no captions, no border, no frame, no newspaper around it. Landscape 4:3, the picture fills the whole image.\n\nTHE CRAFT, exactly the ones in Ref 1, but seen from below and from the side as they fly over (Ref 1 shows them from above): cap gliders with spotted mushroom-cap wings, small mushroom biplanes, big round spotted mushroom blimps with a gondola underneath, and one big long-winged mushroom bomber. Tiny Gnome pilots like Ref 2 in the cockpits. Dozens of them in loose formation, filling the sky, the nearest big and close, the rest smaller and smaller into the distance.\n\nTHE SHOT: looking up from a hillside. In the foreground only the tops of round apple trees and a wooden fence against the sky. Dramatic clouds. A wartime \"they're coming\" photo. No people on the ground, no text."
+  },
+  {
+   "id": "photo-orpington",
+   "title": "Photo 4: Commander Orpington at Eastway",
+   "for": "Intro page 4: EASTWAY ON ALERT, Commander Orpington calls up every pilot",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Orpington",
+     "/home/claude/refs/intro/Ref - Orpington full body.png"
+    ],
+    [
+     "Ref 2",
+     "Cock turnaround (body proportions)",
+     "/home/claude/refs/intro/Ref - Cock turnaround.png"
+    ],
+    [
+     "Ref 3",
+     "Our fighter",
+     "/home/claude/refs/intro/Ref - Squadron fighter.png"
+    ],
+    [
+     "Ref 4",
+     "Eastway Airfield on the map",
+     "/home/claude/refs/intro/Ref - Eastway and the boot house on the map.png"
+    ]
+   ],
+   "prompt": "Draw Commander Orpington at Eastway Airfield, as a 1940s newspaper photo.\n\nSTYLE: a real 1940s black-and-white press photograph, as if a newspaper photographer took it in the Nibbles' cartoon world. Greyscale only, no colour at all, no sepia. Old silver-gelatin look: fine film grain, gentle contrast, soft focus toward the edges, a slight dark vignette, a few faint dust specks. Everything keeps its EXACT cartoon look from the references (bold black outlines, chunky shapes, big heads, short legs); it is only seen in black and white, as if photographed. Not a painting, no colour, no text, no captions, no border, no frame, no newspaper around it. Landscape 4:3, the picture fills the whole image.\n\nORPINGTON, exactly like Ref 1, with the body proportions of Ref 2 (3½ heads tall, short legs): white feathers, stern heavy-lidded eyes, big beak, wattle; brown leather flight helmet with dashed stitching, round goggles pushed up on the helmet; the chin strap with holes on HIS RIGHT side, the buckle on HIS LEFT side; T-shirt with banded cuffs and collar, white gloves, trousers rolled at the ankles, bird feet with small dark claws flat on the ground. He stands with his arms crossed, stern, looking straight at the camera.\n\nTHE SCENE: on the concrete apron at Eastway, the squadron's fighter parked behind him, exactly the plane in Ref 3 (a single-engine prop fighter, worn paint patches, a pale nose cowling, the bold N on a dark circle on its side), three-quarter view. The round-roofed hangar with the N over its door and a striped windsock behind, like Ref 4. TRUE SCALE: he is small next to the plane; the top of his helmet comes up to about the bottom of its wing.\n\nTHE SHOT: a full-body shot at his chest height, like an official press photo of a commanding officer. Only Orpington in the photo. No text."
   }
  ]
 }
