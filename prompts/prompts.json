@@ -3,6 +3,30 @@
  "updated": "Dec 21",
  "prompts": [
   {
+   "id": "clan-aircraft",
+   "title": "The six Gnome clan aircraft (side views) — design sheet",
+   "for": "Intro photos 2 and 3 (I composite them into the sky) and the start of each clan's fleet",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Our fighter (the Nibbles aircraft style)",
+     "/home/claude/refs/intro/Ref - Our fighter side view.png"
+    ],
+    [
+     "Ref 2",
+     "Mushroom Gnome craft (enemy style)",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+    ],
+    [
+     "Ref 3",
+     "Plain Gnome PFPs (pilot faces)",
+     "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
+    ]
+   ],
+   "prompt": "Draw a game reference sheet: the SIX GNOME CLAN AIRCRAFT for a 1940s-style air war game, each shown exactly from the side, flying level, nose pointing right, on a flat magenta #FF00FF background. Two rows of three, well spaced, every aircraft whole, none touching. No text, no labels, no emblems or roundels on any aircraft.\n\nTHE STYLE: the chunky Nibbles cartoon style of our own fighter in Ref 1 and the Gnome craft in Ref 2: bold even black outlines, flat colours with one darker step, chunky rounded shapes, simple panel lines, rivets and patches. They are Gnome-built: wood, canvas and riveted tin, a little homemade but real working warplanes, inspired by real 1930s-1940s aircraft. Faded 1940s colours, never bright neon. Real WWII-style guns where a craft has guns (machine guns, a cannon), never toys. Each has a small Gnome pilot in an open cockpit with flying goggles: a plain Gnome face exactly like Ref 3 (knitted cap, big white frowning brows, big mostly-black eyes, white moustache and beard). No light source, no shading, no glow.\n\nTHE SIX, one per clan, each clearly its own design:\n1. MUSHROOM CLAN: a stubby single-engine fighter whose engine cowling and wing tips are shaped like a red spotted mushroom cap, the same family as the craft in Ref 2.\n2. FOREST CLAN: a biplane built from logs and bark, its wings shaped like two big flat leaves with veins, a carved wooden propeller, a few twigs and leaves on the struts.\n3. VIKING CLAN: a long war zeppelin: a grey canvas envelope above a hanging wooden longship hull, round painted shields lined along the hull's side, a curled dragon-head prow at the front, propellers on outriggers.\n4. STEAM CLAN: a heavy twin-engine bomber made of brass and iron: boiler-shaped engines with tall smokestacks puffing little flat steam clouds, pipes and pressure gauges along the fuselage, a gunner's turret on top.\n5. LIGHT MAGIC CLAN: a sleek single-wing fighter-glider with wings like long pale crystal shards, a pointed white-and-gold body, a small sun-disc spinner on the nose.\n6. DARK MAGIC CLAN: a night bomber with ribbed bat-shaped wings in dark purple-grey, a hunched black body, and thin wisps of purple smoke trailing behind it.\n\nSIZES, all at one scale: the fighters (1, 2, 5) about the same size; the bombers (4, 6) about twice as long; the zeppelin (3) the longest of all, about three times a fighter's length. Every craft flies level and is seen exactly side-on: never tilted, never banking, never from below or the front. Landscape 3:2."
+  },
+  {
    "id": "photo-armada",
    "title": "Photo 3: the Gnome armada on the move (mixed clans, all side-on, wide)",
    "for": "Intro page 3: GNOME ARMADA ON THE MOVE",
