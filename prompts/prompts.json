@@ -1,5 +1,54 @@
 {
  "title": "Cockpit Commander art prompts",
  "updated": "Dec 21",
- "prompts": []
+ "prompts": [
+  {
+   "id": "cock-wait",
+   "title": "Cock #1358 waits, playing it cool",
+   "for": "Hangar and Briefing Room: his waiting loop (his stand-up plays when you pick him)",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Cock #1358",
+     "/home/claude/refs/q13/Ref - Cock 1358.png"
+    ],
+    [
+     "Ref 2",
+     "His stand-up (match it)",
+     "/home/claude/refs/q13/Ref - Cock stands up.png"
+    ],
+    [
+     "Ref 3",
+     "His chair, turned left",
+     "/home/claude/refs/q13/Ref - Chair turned left.png"
+    ]
+   ],
+   "prompt": "Draw Cock #1358 as a WAITING LOOP: a sheet of 6 animation frames in ONE ROW for a game. A wide picture, the 6 frames side by side, every frame exactly the same size. Flat cyan #00FFFF background everywhere, no floor. No text.\n\nWHAT IT IS: he waits in his chair to be picked, playing it cool. This loop plays until you choose him; then his stand-up in Ref 2 plays. So match Ref 2 exactly: the same chair, the same size, the same spot in the frame, the same three-quarter turn to OUR LEFT (beak pointing to our left), the same camera a little from above, the same look and colours. The chair is EXACTLY the chair in Ref 3 and in Ref 2, unmoved in all 6 frames.\n\nHIM, exactly like Ref 1 and Ref 2: white feathers with cream shading, stern heavy-lidded eyes, big yellow beak, red-orange wattle; brown leather flight helmet with dashed stitching, goggles with grey rims and purple lenses pushed up on the helmet; the peach chin strap with holes on HIS RIGHT side, the silver buckle on HIS LEFT side; olive-green T-shirt with mustard cuffs and collar, white gloves, dusty khaki trousers rolled at the ankles, yellow-orange bird feet with small dark claws.\n\nTHE POSE: leaning back in the chair, cool and relaxed: one gloved hand tucked behind his head, the other arm resting on the armrest, legs stretched out and crossed at the ankles, a confident half-smile.\n\nTHE 6 FRAMES (a gentle loop: frame 6 flows back into frame 1):\n1. Leaning back, relaxed, eyes half-closed.\n2. The same, chest rising a little (a slow breath).\n3. He lifts his free hand and gives a small two-finger salute off the brim of his helmet, with a sly smile.\n4. Hand back on the armrest, a slight nod.\n5. Leaning back again, chest settling.\n6. The same as frame 1.\nOnly small movements: the chair, his size and his place never change."
+  },
+  {
+   "id": "rac-wait",
+   "title": "Raccoon #1654 waits, waving to be picked",
+   "for": "Hangar and Briefing Room: his waiting loop (his stand-up plays when you pick him)",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Raccoon #1654",
+     "/home/claude/refs/q13/Ref - Raccoon 1654.png"
+    ],
+    [
+     "Ref 2",
+     "His stand-up (match it)",
+     "/home/claude/refs/q13/Ref - Raccoon stands up.png"
+    ],
+    [
+     "Ref 3",
+     "His chair, turned right",
+     "/home/claude/refs/q13/Ref - Chair turned right.png"
+    ]
+   ],
+   "prompt": "Draw Raccoon #1654 as a WAITING LOOP: a sheet of 6 animation frames in ONE ROW for a game. A wide picture, the 6 frames side by side, every frame exactly the same size. Flat cyan #00FFFF background everywhere, no floor. No text.\n\nWHAT IT IS: he waits in his chair and waves to get picked. This loop plays until you choose him; then his stand-up in Ref 2 plays. So match Ref 2 exactly: the same chair, the same size, the same spot in the frame, the same three-quarter turn to OUR RIGHT (nose pointing to our right), the same camera a little from above, the same look and colours. The chair is EXACTLY the chair in Ref 3 and in Ref 2, unmoved in all 6 frames.\n\nHIM, exactly like Ref 1 and Ref 2: grey-taupe fur, dark charcoal mask, white eyes with a black X in each, cream-tan muzzle, black nose, a big grin showing only his two upper fangs; rusty-brown leather flight helmet with dashed stitching, goggles with salmon-peach rims and purple lenses pushed up on the helmet; the peach chin strap with holes on HIS RIGHT side, the silver buckle on HIS LEFT side; black button-up shirt with a darker cloud pattern and orange buttons; grey pants, red-and-cream sneakers; his ringed tail behind him.\n\nTHE POSE: sitting forward on the edge of the chair, eager, one paw raised high and waving at us, the other paw on the armrest, feet swinging a little.\n\nTHE 6 FRAMES (a lively loop: frame 6 flows back into frame 1):\n1. Paw up, waving to OUR LEFT, big grin.\n2. Paw waving to OUR RIGHT, a little bounce up off the seat.\n3. Paw waving to OUR LEFT again, back down on the seat.\n4. Paw waving to OUR RIGHT, a little bounce up.\n5. Paw waving to OUR LEFT, grin wider.\n6. Paw waving to OUR RIGHT, back down (flows into frame 1).\nThe chair never moves; only he bounces and waves."
+  }
+ ]
 }
