@@ -4,17 +4,17 @@
  "prompts": [
   {
    "id": "photo-orchard",
-   "title": "Photo 1: fix the background apples only (edit of the pick)",
+   "title": "Photo 1: fix the trees only (edit of the latest)",
    "for": "Intro page 1: ORCHARD YIELDS BEST CROP IN YEARS",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "The pick: keep everything",
-     "/home/claude/refs/intro/Ref - Franky photo pick.png"
+     "Latest: keep Franky, crates and pile",
+     "/home/claude/refs/intro/Ref - Franky photo latest.png"
     ]
    ],
-   "prompt": "Edit Ref 1. Keep EVERYTHING in it exactly as it is: Franky, his pose and face, both crates and every apple in them, the pile of apples at his feet, the apple he holds, the branch and apple at the top left, the trees, bushes, hills, clouds, the grey tones, the grain and the framing. Do not remove, add or move anything else.\n\nChange only one thing: the apples hanging on the two trees in the background are too big for how far away those trees are. Redraw just those apples smaller, in proportion to their distance, so they shrink the way the trees do:\n- On the bigger tree on the right: each apple about one third the size of the apple Franky holds up (now they are about half).\n- On the smaller, further tree in the middle: each apple about one quarter the size of the apple Franky holds.\nKeep the same number of apples on each tree, in the same places, still clearly drawn as apples (a short stem, a rounded shape a little wider at the top, a clean outline), not dots.\n\nSame size picture, same black-and-white 1940s photo look, no colour, no text."
+   "prompt": "Edit Ref 1. Keep Franky EXACTLY as he is (pose, face, the apple he holds, his size and place), keep both crates and every apple in them, keep the pile of apples at his feet, keep the bushes in the bottom corners, the far hills, pines and clouds, the grey tones, the grain and the framing. Do not move or redraw any of those.\n\nChange only the trees:\n1. THE TREE HE STANDS UNDER (top left): its branches carry a good crop, not one lonely apple. Add about seven more apples hanging along its branches and among its leaves across the top of the picture, each the same size as the apple already hanging there, each drawn as a real apple (short stem, rounded shape a little wider at the top, some with a leaf, a clean outline).\n2. REMOVE the two small trees in the background on the right (the far middle one and the one on the right with tiny apples). Where they were, there is only the flat grass, the far bushes and the hills.\n3. ADD ONE big apple tree close behind the right-hand crate, just behind Franky's level: a thick trunk standing behind the right crate, its big rounded canopy filling the upper right of the picture and overlapping the top-right edge. It is heavy with apples: about twelve, each about the same size as the apple hanging on the left tree, clearly drawn as apples, spread through the canopy. No other trees with small apples anywhere.\n\nThe trees are drawn like the tree he stands under: a chunky trunk with a few dashed lines, puffy canopy made of big round lobes, a bold outline. Same black-and-white 1940s photo look, same size picture, no colour, no text."
   },
   {
    "id": "photo-camp",
@@ -107,6 +107,49 @@
     ]
    ],
    "prompt": "Using Cock #1358's PFP (Ref 1) and our full-body version of him (Ref 2) for his exact identity, traits, clothing and colouring of his whole body, and the Cock turnaround (Ref 3) only for build, proportions and anatomy (ignore the teal blazer and grey trousers worn on the sheet: he does not wear them), create a 1940s black-and-white newspaper photo of Commander Orpington standing in front of the squadron's fighter at Eastway Airfield.\n\nORPINGTON, exactly as in Ref 1 and Ref 2: about 3½ heads tall; white feathers; stern, heavy-lidded eyes exactly as in Ref 1; a big beak and a wattle; a brown leather flight helmet with dashed stitching and round goggles pushed up on it; the chin strap with holes on HIS RIGHT side and the buckle on HIS LEFT side; a T-shirt with banded cuffs and collar; trousers rolled at the ankles; bird feet with small dark claws, flat on the ground. Tubular rubber-hose limbs with no visible elbows or knees. His hands are white four-finger gloves, clear and separate, never lumps or extra fingers. Nothing added to his outfit. He stands with his arms crossed, stern, turned three-quarters toward the viewer's right, exactly the way his PFP faces.\n\nCAMERA: an eye-level, three-quarter full-body shot at his chest height. Orpington stands in the left third of the frame and fills about half its height. Behind him, filling the right two thirds, the squadron's fighter exactly as in Ref 4, three-quarter view, nose toward the left, the N roundel on its side exactly as in Ref 4 (its only marking). TRUE SCALE: the top of his helmet comes up to about the bottom of the wing. Further back, the round-roofed hangar with the N over its door and a striped windsock, like Ref 5. In the nearest layer, the corner of a wooden crate overlaps the bottom-left edge, crisp with its outline.\n\nLIGHT: there is no light source in this scene. Keep the characters and the world flat, one black outline, no glow, no rim light, no cheek blush and no soft shading on any character or prop; only the sky may grade gently. No sun in the sky, no beams, no rays, no cones of light, no dark vignette.\n\nTHE WORLD, in Fordenad's background style turned into black and white: build the background from a few big masses with one clear focal point. Sky: a light grey that grades gently lighter toward the horizon, maybe one broad soft diagonal band a little lighter. Clouds: a few big puffy masses of round lobes in pale warm grey, slightly darker on their lower lobes, NO black outline, cropped by the frame edge or banked low along the horizon; far clouds pale and see-through. Foliage: puffy cloud-like clusters of round lobes, each mass in two or three tones of one grey with a lighter lobe shape on its top, neighbouring masses in clearly different greys, a bold outline and a few short curved strokes and dashes inside; trunks a darker grey with a couple of dashed lines; pines are simple stacked cones with lobed edges. Buildings and props are wobbly, rounded and slightly leaning; wood shows a few swirling grain lines. Ground: one flat mid grey with a slightly darker band through it and two or three outlined pebbles or small tufts at most. Frame it with big masses overlapping the left and right edges in the foreground, larger and darker, the scene opening up in the middle. Depth: each layer further back is lighter and hazier with a thinner or no outline; the farthest trees and hills are soft pale silhouettes with no outline, like the soft painted distance of Porco Rosso.\n\nFINISH: every character, object and prop is drawn in the same flat 2D cartoon style and line weight as the character sheets, never a glossy 3D render, and every object is drawn as itself with care, never simplified into blobs or plain circles. The whole frame stays in sharp focus with no depth-of-field blur; anything crossing the near edge is as crisp as the rest, with its outline. Then age it as a 1940s black-and-white press photo: greyscale only, a light even film grain, the slightly lifted blacks and soft contrast of an old print, a few faint dust specks. No colour, no sepia, no vignette, no blur. No lettering, signage or symbols anywhere in the frame, except the N roundels on the plane and the hangar exactly as in Ref 4 and Ref 5. Suitable for a teen audience. Landscape 4:3, the picture fills the whole image, no border, no frame, no newspaper around it.\n\nOnly Orpington in the photo."
+  },
+  {
+   "id": "pu-shield",
+   "title": "Shield on our aircraft (replaces the spinning ring)",
+   "for": "In flight: the Shield power-up around the flying plane (idle shimmer + break)",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Our three aircraft from above",
+     "/home/claude/refs/pu/Ref - Our three aircraft from above.png"
+    ],
+    [
+     "Ref 2",
+     "Current shield: what NOT to do",
+     "/home/claude/refs/pu/Ref - Current shield (what NOT to do).png"
+    ],
+    [
+     "Ref 3",
+     "Our effect style",
+     "/home/claude/refs/pu/Ref - Our effect style.png"
+    ]
+   ],
+   "prompt": "Draw a game effect sheet: the SHIELD that surrounds our aircraft in a top-down WWII shooter. Two rows on a flat magenta #FF00FF background, every frame the same size, the shield centred in each frame. No aircraft in the frames, no text.\n\nWHAT IT REPLACES: Ref 2, a bright cyan ring with a spinning sparkle. It looks cheap and sci-fi. Nothing like it: no thin ring, no sparkle stars, no bright cyan.\n\nTHE LOOK: a soft protective bubble seen from straight above, an upright oval a little taller than wide, big enough to hold any of the planes in Ref 1 with a little room around them. Drawn in our effect style (Ref 3): chunky shapes, one bold dark outline on the outer edge only, flat colour. A pale, faded sea-teal tint across the whole bubble at low strength so the plane shows clearly through it, a slightly stronger teal band just inside the edge, and one soft cream crescent highlight on the upper left. Muted 1940s colours, never neon, no glow, no light rays.\n\nROW 1, IDLE (6 frames, a seamless loop): the bubble gently breathes (a tiny bit bigger, then smaller) while the cream highlight slides slowly along the upper-left edge and back. Frame 6 flows into frame 1. The highlight never spins all the way round.\nROW 2, BREAK (5 frames), when it takes a hit: 1. the bubble dents in on the lower side; 2. cracks spread across it like thin glass; 3. it bursts into chunky outlined teal shards flying outward; 4. the shards smaller and fading; 5. only a few tiny shards left."
+  },
+  {
+   "id": "pu-burst",
+   "title": "Power-up grab flash (one row per pickup)",
+   "for": "In flight: the flash on the plane the moment it grabs a power-up",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Our effect style",
+     "/home/claude/refs/pu/Ref - Our effect style.png"
+    ],
+    [
+     "Ref 2",
+     "Our three aircraft from above (for size)",
+     "/home/claude/refs/pu/Ref - Our three aircraft from above.png"
+    ]
+   ],
+   "prompt": "Draw a game effect sheet: the FLASH that plays on our aircraft the moment it grabs a power-up, for a top-down WWII shooter. Five rows, five frames each, on a flat magenta #FF00FF background, every frame the same size, the effect centred in each frame. No aircraft in the frames, no text, no letters.\n\nTHE STYLE: exactly our effect style in Ref 1: chunky cartoon shapes, one bold even dark outline, flat colour with one darker step, small white wedge highlights. Muted 1940s colours, never neon, no glow, no light rays. Each flash is about as wide as the fighter in Ref 2.\n\nTHE MOTION, the same in every row (5 frames): 1. a small bright star-shaped pop in the centre; 2. it opens into a chunky ring of short outlined spikes; 3. the ring widens and the spikes break into small outlined chips flying outward; 4. the chips further out and smaller; 5. a few last tiny chips.\n\nTHE ROWS (colour of the pop, spikes and chips):\n1. Weapons power-up: brass gold with cream highlights, the chips shaped like little bullet casings.\n2. Shield: faded sea teal with cream highlights, round chips.\n3. Repair: olive green with cream highlights, the chips shaped like tiny bolts and nuts.\n4. Bomb: muted brick red with cream highlights, round chips.\n5. Formation: sunset peach and gold, the chips shaped like tiny five-pointed stars."
   }
  ]
 }
