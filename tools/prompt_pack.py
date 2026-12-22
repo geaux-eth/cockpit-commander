@@ -23,10 +23,22 @@ for i, p in enumerate(data['prompts']):
         refs.append(f'''<figure><button class="pic" data-full="{full}" aria-label="See {html.escape(tag)} big"><img src="{thumb}" alt="{html.escape(tag)}: {html.escape(name)}" loading="lazy"></button>
 <figcaption><b>{html.escape(tag)}</b> {html.escape(name)}</figcaption><div class="row"><button class="small" data-img="{full}">Copy</button><a class="small" href="{full}" target="_blank" rel="noopener">Open</a></div></figure>''')
     cards.append(f'''<article id="{p['id']}" class="card"><header><span class="num">Prompt {i + 1} of {N}</span><h2>{html.escape(p['title'])}</h2><p class="for">{html.escape(p['for'])} · {html.escape(p['tool'])}</p>
-<label class="done"><input type="checkbox" id="done-{p['id']}"> Done</label></header>
+<label class="done"><input type="checkbox" class="chk" data-id="p-{p['id']}" data-def="{1 if p.get('done') else 0}"> Done</label></header>
 <button class="copy" data-txt="t{i}">Copy prompt</button>
 <h3>Its references ({len(refs)})</h3><div class="refs">{''.join(refs)}</div>
 <details><summary>Read the prompt</summary><pre id="t{i}">{html.escape(p['prompt'])}</pre></details></article>''')
+esc = html.escape
+def snd(x):
+    look = f'<div class="look"><span>Look for: <b>{esc(x["look"])}</b></span><button class="small cpy" data-t="{esc(x["look"])}">Copy</button></div>' if x['look'] else ''
+    return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="s-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b><small>{esc(x["for"])}</small></span></label>{look}</li>'
+open_s = [x for x in data.get('sounds', []) if not x['done']]; done_s = [x for x in data.get('sounds', []) if x['done']]
+sounds = f"""<section id="sounds"><h2 class="sec">Sounds <span class="cnt" data-sec="s"></span></h2><p class="note">{esc(data.get('sounds_note', ''))}</p>
+<ul class="list">{''.join(snd(x) for x in open_s)}</ul>
+<details class="dn"><summary>Already in the game ({len(done_s)})</summary><ul class="list">{''.join(snd(x) for x in done_s)}</ul></details></section>"""
+def td(x):
+    return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="t-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b> <i class="who {x["who"].lower()}">{esc(x["who"])}</i><small>{esc(x["note"])}</small></span></label></li>'
+todo = f"""<section id="todo"><h2 class="sec">Everything else <span class="cnt" data-sec="t"></span></h2><p class="note">Who's on each one is marked. Tick it when it's done; I see the ticks too.</p>
+<ul class="list">{''.join(td(x) for x in data.get('todo', []))}</ul></section>"""
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(data['title'])}</title>
 <meta name="claude:search" content="Art prompt pack for the game Cockpit Commander. Each numbered card has one image-generation prompt with a copy button and its own reference pictures right below it, which can be seen big, copied or opened. A checklist of prompts to run in order, styled like the game's teal and cream panels.">
@@ -54,10 +66,19 @@ figcaption{{font-size:14px;line-height:1.3;min-height:2.6em}}.row{{display:flex;
 details{{margin-top:12px}}summary{{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Inter,sans-serif;background:light-dark(#fff8ea,#141d1f);border:2px solid var(--line);border-radius:10px;padding:12px;margin:0}}
 .box{{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:14px;z-index:9}}.box.on{{display:flex}}.box img{{max-width:100%;max-height:100%;background:#fff;border-radius:8px}}
 .box button{{position:absolute;top:12px;right:12px;width:48px;height:48px;background:var(--gold)}}
+.nav{{position:sticky;top:0;z-index:5;display:flex;gap:6px;max-width:760px;margin:auto;padding:8px 12px;background:var(--bg)}}.nav a{{flex:1;text-align:center;font:700 14px Inter,sans-serif;color:#2b2118;background:var(--gold);border:3px solid var(--line);border-radius:12px;padding:8px 4px;text-decoration:none;min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px}}
+section{{display:grid;gap:12px;scroll-margin-top:66px}}.cards{{display:grid;gap:16px}}.sec{{color:var(--gold);font-size:28px;margin:10px 2px 0}}.cnt{{font:700 13px Inter,sans-serif;background:var(--red);color:#fff;border-radius:99px;padding:1px 8px;vertical-align:middle}}.cnt:empty{{display:none}}
+.note{{color:#fbf1dc;opacity:.9;margin:-6px 2px 0;font-size:15px}}
+.list{{list-style:none;margin:0;padding:0;display:grid;gap:10px}}.item{{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 3px 0 #0006}}.item.isdone{{opacity:.55}}.item.isdone b{{text-decoration:line-through}}
+.tick{{display:flex;gap:12px;align-items:flex-start;cursor:pointer}}.tick input{{width:24px;height:24px;flex:none;margin-top:2px;accent-color:#2f7d3a}}.tick span{{display:grid;gap:2px}}.tick small{{color:var(--soft);font-size:14px;line-height:1.35}}
+.look{{display:flex;gap:8px;align-items:center;margin:8px 0 0 36px;font-size:14px}}.look span{{flex:1}}.look .small{{flex:none;padding:0 14px}}
+.who{{justify-self:start;font:700 12px Inter,sans-serif;font-style:normal;border-radius:99px;padding:1px 8px;vertical-align:middle;background:#2f7d3a;color:#fff}}.who.claude{{background:#c47a1c}}
+.dn{{background:#0003;border-radius:14px;padding:0 12px 12px;color:#fbf1dc}}.dn .list{{margin-top:4px}}.dn .item{{color:var(--ink)}}
 .toast{{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2b2118;color:#fbf1dc;padding:10px 16px;border-radius:10px;font-weight:700;display:none;z-index:10;max-width:90vw;text-align:center}}.toast.on{{display:block}}
 </style>
-<div class="top"><h1>{html.escape(data['title'])}</h1><p>Run them in order. For each one: Copy prompt, paste it into ChatGPT, then attach its references (Copy image and paste, or hold a picture to save it). Updated {html.escape(data['updated'])}.</p></div>
-<main>{''.join(cards)}</main>
+<div class="top"><h1>{html.escape(data['title'])}</h1><p>Prompts first, then sounds, then everything else. For a prompt: Copy prompt, paste it into ChatGPT, then attach its references (Copy image and paste, or hold a picture to save it). Updated {html.escape(data['updated'])}.</p></div>
+<nav class="nav"><a href="#prompts">Prompts <span class="cnt" data-sec="p" data-n="1"></span></a><a href="#sounds">Sounds <span class="cnt" data-sec="s" data-n="1"></span></a><a href="#todo">Other <span class="cnt" data-sec="t" data-n="1"></span></a></nav>
+<main><section id="prompts"><h2 class="sec">Prompts <span class="cnt" data-sec="p"></span></h2><div class="cards">{''.join(cards)}</div></section>{sounds}{todo}</main>
 <div class="box" id="box"><img id="boxImg" alt=""><button id="boxX" aria-label="Close">✕</button></div><div class="toast" id="toast"></div>
 <script>
 {{
@@ -69,7 +90,19 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 document.querySelectorAll('[data-img]').forEach(b=>b.addEventListener('click',async()=>{{try{{await navigator.clipboard.write([new ClipboardItem({{'image/png':fetch(b.dataset.img).then(r=>r.blob())}})]);flash(b,'Copied ✓')}}catch(e){{say('This app won\\'t copy pictures: tap Open, or hold the picture to save it')}}}}));
 const box=$('#box'),bi=$('#boxImg');document.querySelectorAll('.pic').forEach(b=>b.addEventListener('click',()=>{{bi.src=b.dataset.full;box.classList.add('on')}}));
 const shut=()=>box.classList.remove('on');$('#boxX').addEventListener('click',shut);box.addEventListener('click',e=>{{if(e.target===box)shut()}});addEventListener('keydown',e=>{{if(e.key==='Escape')shut()}});
-document.querySelectorAll('.done input').forEach(c=>{{const card=c.closest('.card');let v=false;try{{v=localStorage.getItem(c.id)==='1'}}catch(e){{}}c.checked=v;card.classList.toggle('isdone',v);c.addEventListener('change',()=>{{card.classList.toggle('isdone',c.checked);try{{localStorage.setItem(c.id,c.checked?'1':'0')}}catch(e){{}}}})}});
+document.querySelectorAll('.cpy').forEach(b=>b.addEventListener('click',async()=>{{(await copyText(b.dataset.t))?flash(b,'Copied ✓'):say('Copy was blocked')}}));
+// done ticks: kept in the artifact's database so they follow you to every device and Claude can read them; this browser only if it's unavailable
+const chks=[...document.querySelectorAll('.chk')],byId={{}};chks.forEach(c=>byId[c.dataset.id]=c);
+const box2=c=>c.closest('.card,.item');
+const counts=()=>{{for(const k of ['p','s','t']){{const n=chks.filter(c=>c.dataset.id[0]===k&&!c.checked).length;document.querySelectorAll('.cnt[data-sec='+k+']').forEach(e=>e.textContent=n?(e.dataset.n?n:n+' open'):'')}}}};
+const show=(c,v)=>{{c.checked=v;box2(c).classList.toggle('isdone',v)}};
+const local=id=>{{try{{const v=localStorage.getItem('cc-'+id);return v===null?null:v==='1'}}catch(e){{return null}}}};
+chks.forEach(c=>{{const l=local(c.dataset.id);show(c,l===null?c.dataset.def==='1':l)}});counts();
+let db=null;
+chks.forEach(c=>c.addEventListener('change',async()=>{{show(c,c.checked);counts();try{{localStorage.setItem('cc-'+c.dataset.id,c.checked?'1':'0')}}catch(e){{}}
+  if(db){{try{{await db.doc('done/'+c.dataset.id).set({{id:c.dataset.id,done:c.checked,at:Date.now()}})}}catch(e){{say('Could not save that tick: try again')}}}}}}));
+(async()=>{{try{{if(!window.claude||!claude.use)return;db=await claude.use('db');if(!db)return;
+  db.collection('done').onSnapshot(snap=>{{for(const d of snap.docs){{const v=d.data();const c=byId[v&&v.id];if(c&&typeof v.done==='boolean'&&c!==document.activeElement)show(c,v.done)}}counts()}},()=>{{}})}}catch(e){{}}}})();
 }}
 </script></body></html>'''
 open(out + '/index.html', 'w').write(page)

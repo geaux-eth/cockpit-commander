@@ -1,5 +1,5 @@
 {
- "title": "Cockpit Commander art prompts",
+ "title": "Cockpit Commander to-do",
  "updated": "2026-12-22",
  "prompts": [
   {
@@ -127,6 +127,368 @@
     ]
    ],
    "prompt": "Using the seven Gnome PFPs in Ref 2 for the Gnomes' identities, hats, clothing and colouring, and the Gnome turnaround (Ref 1) only for build, proportions and anatomy (ignore the tan beanie and green coat worn on that sheet), and the craft in Ref 3 exactly, create a 1940s black-and-white newspaper photo, taken secretly from a hillside, of a Gnome army camp gathering in a valley.\n\nTHE GNOMES are an army getting ready, determined and busy, not cute or smiling at the camera. Built like Ref 1: exactly 2 heads tall, a big head, a big bushy beard, heavy brows, a short chunky body, short tubular rubber-hose arms and legs with no visible elbows or knees, boots, plain grey hands with the sheet's finger count, never lumps or extra fingers, no tail. TWELVE Gnomes in all, each one a different clan from Ref 2, never all the same Gnome: a red wizard hat with gold stars and a shaggy fur collar with a gold medallion; a purple wizard hat wrapped in swirling dark magic smoke; a brown leather cap with goggles, a monocle and steam puffing from the ears; an orange spotted mushroom cap with a fur collar; a red-and-cream striped cap with a buckle and a leaf sprig and a wood-grain beard; a glowing yellow hat; a brown spotted cap. Beards from grey-white and cream to dark blue-black, skin from pale grey to dark brown. Mushroom caps are only two of the twelve.\n\nWHAT THEY ARE DOING, in small natural groups, never standing in rows facing us. Exactly twelve Gnomes in the whole picture, no extra Gnomes in the background; it must not look like a busy hidden-object picture. The focal point is the marching line:\n- Four march in a short line along a dirt path through the middle of the camp, one behind the other, seen from the side.\n- Three haul on a rope that holds down a round spotted blimp (exactly like the round blimps in Ref 3), leaning back as they pull.\n- Two carry a wooden crate between them toward a tent.\n- Two sit by a small campfire with flat, outlined smoke puffs.\n- One stands on a stack of crates pointing the way, partly hidden behind a tent.\nThe nearest Gnomes are about as tall as a tent's doorway; groups further back are smaller.\n\nTHE CAMP: four plain canvas army tents overlapping each other, nothing painted on them; TWO war blimps exactly like the round blimps in Ref 3 (a round spotted envelope with a wooden gondola hull and engines underneath), seen from the side, one tied down low behind the tents and one floating a little higher on its rope. They are NOT hot-air balloons and have no baskets. THREE Gnome gliders from Ref 3 parked on the grass at the far edge of the camp, partly hidden behind a tent. Six tall banners on poles, each with one simple emblem (a mushroom, a pine tree, a horned helmet, a cog wheel, a sun, a crescent moon), planted at different spots around the camp, some beside tents and some further back, at different angles and partly overlapped; never lined up in a row. These six emblems are the only symbols in the picture. No leader, nobody on a stage.\n\nCAMERA, landscape 4:3: looking down into the valley from a hillside, a little above the camp. In the nearest layer, tall grass and the end of a leafy oak branch (no fruit on it) cross the bottom edge and the left side, crisp with their outlines. No apples or apple trees anywhere in this picture. The camp fills the middle of the picture, things overlapping each other in layers; rounded hills behind it get paler and hazier toward the top.\n\nLIGHT: there is no light source in this scene. Keep the characters and the world flat, one black outline, no glow, no rim light, no cheek blush and no soft shading on any character or prop; only the sky may grade gently. No sun in the sky, no beams, no rays, no dark vignette. The campfire is a flat, hard-edged flame shape with no light around it.\n\nTHE WORLD, in Fordenad's background style turned into black and white: a few big masses with one clear focal point (the camp). Sky: light grey grading gently lighter toward the horizon. Clouds: a few big puffy masses of round lobes in pale warm grey, slightly darker on their lower lobes, NO black outline, banked low along the horizon. Trees and bushes: puffy cloud-like clusters of big round lobes in two or three tones of one grey with a lighter lobe on top, a bold outline and a few short curved strokes inside; pines are simple stacked cones with lobed edges. Ground: one flat mid grey with a slightly darker band and a few small tufts. Each layer further back is lighter and hazier with a thinner or no outline; the farthest hills are soft pale shapes with no outline, like the soft painted distance of Porco Rosso.\n\nFINISH: everything drawn in the same flat 2D cartoon style and line weight as the character sheets, never a glossy 3D render, and every object drawn as itself with care, never simplified into blobs. The whole frame in sharp focus, no blur. Age it as a 1940s black-and-white press photo: greyscale only, a light even film grain, the slightly lifted blacks and soft contrast of an old print, a few faint dust specks. No colour, no sepia, no vignette. No lettering or signs. The picture fills the whole image, no border."
+  }
+ ],
+ "sounds_note": "Real WWII sounds, never toys. You find them (freesound and the like), drop them here in chat, and I trim, level and wire them in.",
+ "sounds": [
+  {
+   "id": "won-sting",
+   "name": "Mission won sting",
+   "for": "Plays on MISSION CLEAR, before the debrief. The full fanfare is saved for beating the Mage.",
+   "look": "short brass fanfare sting, military victory, 3 to 6 seconds",
+   "done": false
+  },
+  {
+   "id": "failed-taps",
+   "name": "Mission failed",
+   "for": "Plays when your last pilot goes down.",
+   "look": "bugle taps, short, solemn, 4 to 8 seconds",
+   "done": false
+  },
+  {
+   "id": "pickup",
+   "name": "Power-up grab",
+   "for": "Grabbing a power-up in flight (now a code beep). Pairs with the new grab-flash art.",
+   "look": "rifle bolt load, metal latch clack, short",
+   "done": false
+  },
+  {
+   "id": "armor-clang",
+   "name": "Armor hit clang",
+   "for": "Bullets hitting a plane with armor plates (Workshop armor tiers II and III).",
+   "look": "bullet hitting steel plate, ricochet clang",
+   "done": false
+  },
+  {
+   "id": "plate-clunk",
+   "name": "Armor plate clunk",
+   "for": "Fitting an armor upgrade in the Workshop.",
+   "look": "heavy metal plate drop, clunk, bolt",
+   "done": false
+  },
+  {
+   "id": "level-up",
+   "name": "Level-up medal clink",
+   "for": "A pilot levels up (now a code beep).",
+   "look": "medal clink, small brass coin drop, chime",
+   "done": false
+  },
+  {
+   "id": "fighter-dive",
+   "name": "Mushroom fighter dive",
+   "for": "The new Mushroom fighters weaving in (a quick prop whine as each pair arrives).",
+   "look": "small prop plane flyby, dive whine, short",
+   "done": false
+  },
+  {
+   "id": "formation",
+   "name": "Formation flyby",
+   "for": "When the whole squad flies together (the Formation power-up).",
+   "look": "warplane formation flyby, several propeller planes pass overhead",
+   "done": false
+  },
+  {
+   "id": "swipe",
+   "name": "Swipe whoosh",
+   "for": "Swiping between Hangar bays and office walls.",
+   "look": "paper whoosh, soft air swish, short",
+   "done": false
+  },
+  {
+   "id": "teletype",
+   "name": "Cork-board teletype",
+   "for": "A new mission coming in on the office cork board.",
+   "look": "teletype machine, 1940s, short burst",
+   "done": false
+  },
+  {
+   "id": "takeoff",
+   "name": "Engine start and takeoff",
+   "for": "Leaving the Hangar for a mission.",
+   "look": "WWII prop engine start, cough and catch, takeoff roll",
+   "done": false
+  },
+  {
+   "id": "revs",
+   "name": "Hangar engine revs",
+   "for": "A deployed pilot's plane revs once when he's picked in the Hangar.",
+   "look": "radial engine rev, short blip",
+   "done": false
+  },
+  {
+   "id": "bear-snore",
+   "name": "Bear snore and startle",
+   "for": "Bear #1189 napping in his chair, and his jolt awake.",
+   "look": "cartoon snore loop, startled snort",
+   "done": false
+  },
+  {
+   "id": "paper-spin",
+   "name": "Newspaper spin-in",
+   "for": "Each Pond Tribune front page spinning in (intro).",
+   "look": "newspaper spin whoosh, printing press thump",
+   "done": false
+  },
+  {
+   "id": "d-gunF",
+   "name": "Fighter machine guns",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-gunB",
+   "name": "Bomber turret guns",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-gunH",
+   "name": "Helicopter gun",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-cannon",
+   "name": "Tier III 20mm cannon",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-hitE",
+   "name": "Bullet hits on Gnome craft",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-boom",
+   "name": "Small and big explosions",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-chute",
+   "name": "Parachute opening",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-hitP",
+   "name": "Bullets hitting our plane",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-deflect",
+   "name": "Shield deflect",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-lowHp",
+   "name": "Low-health buzzer",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-engDie",
+   "name": "Shot-down sputter and dive",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-bomb",
+   "name": "Bomb whistle and blast",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-alarm",
+   "name": "Air-raid siren (boss)",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-eFire",
+   "name": "Enemy guns and flak",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-bossDie",
+   "name": "Boss death chain",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-radio",
+   "name": "Radio click and static",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-splash",
+   "name": "Splash and ground crash",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-cas",
+   "name": "Shell casings",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-ratchet",
+   "name": "Workshop ratchet",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-stamp",
+   "name": "Workshop stamp",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-click",
+   "name": "UI toggle click",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-hat",
+   "name": "Hat pickup",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-shieldUp",
+   "name": "Shield up",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-voices",
+   "name": "Pilot voices",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-engines",
+   "name": "The three engines",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  },
+  {
+   "id": "d-music",
+   "name": "Music",
+   "for": "In the game.",
+   "look": "",
+   "done": true
+  }
+ ],
+ "todo": [
+  {
+   "id": "pilot-badge",
+   "name": "Pick the pilot badge",
+   "who": "GEAUX",
+   "note": "Three prototypes sent Dec 22: cockpit gauge, minimal row, minimal cockpit. Then I write the art prompt for the pick.",
+   "done": false
+  },
+  {
+   "id": "bomb-special",
+   "name": "Decide the 'bomb' special",
+   "who": "GEAUX",
+   "note": "It isn't dropped or fired: it hits the whole screen at once (double-tap, or the A button). Pick a name, icon and on-screen effect so it reads clearly.",
+   "done": false
+  },
+  {
+   "id": "orp-lines",
+   "name": "Rewrite Orpington's lines",
+   "who": "GEAUX",
+   "note": "All his in-flight, briefing and debrief lines, once the art is finished.",
+   "done": false
+  },
+  {
+   "id": "photo2-sky",
+   "name": "Put the armada into Photo 2's sky",
+   "who": "Claude",
+   "note": "After Photo 3 comes back right, so pages 2 and 3 show the same aircraft.",
+   "done": false
+  },
+  {
+   "id": "intro-build",
+   "name": "Build the newspaper intro",
+   "who": "Claude",
+   "note": "Pages spin in, camera drifts, headlines set in a period typeface, zoom into the ad, then the Briefing Room. Needs Photos 3 and 4.",
+   "done": false
+  },
+  {
+   "id": "photo1-fit",
+   "name": "Fit Photo 1 into the wide photo box",
+   "who": "Claude",
+   "note": "Photo 1 is 4:3; the paper's box is about 1.84:1.",
+   "done": false
+  },
+  {
+   "id": "shield-art",
+   "name": "Wire in the new shield and grab flash",
+   "who": "Claude",
+   "note": "After the two power-up prompts come back.",
+   "done": false
+  },
+  {
+   "id": "pickups",
+   "name": "Drawn pickups",
+   "who": "Claude",
+   "note": "Replace the code-drawn letter circles (P, F, bombs) with drawn pickups: I write the prompt.",
+   "done": false
+  },
+  {
+   "id": "clan-fleets",
+   "name": "Clan fleets for missions 2 to 6",
+   "who": "Claude",
+   "note": "Forest, Viking, Steam, Light and Dark aircraft in their missions, from the new turnarounds.",
+   "done": false
+  },
+  {
+   "id": "mushroom-fighter",
+   "name": "Mushroom fighter in Mission 1",
+   "who": "Claude",
+   "note": "In the game since v0.53.",
+   "done": true
+  },
+  {
+   "id": "hud-hats-radio",
+   "name": "Hats under the score, small radio",
+   "who": "Claude",
+   "note": "In the game Dec 22.",
+   "done": true
   }
  ]
 }
