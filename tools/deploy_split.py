@@ -43,6 +43,26 @@ src=re.sub(r"data:image/webp;base64,[A-Za-z0-9+/=]{2000,}",lambda m:recode(m.gro
 v=hashlib.sha1(json.dumps(art,sort_keys=True).encode()).hexdigest()[:8]
 src=src.replace('<script>','<script>window.ART_V="'+v+'";',1)
 os.makedirs(out,exist_ok=True)
+# link preview for the live page (GEAUX, Dec 22): the cartridge picture at its own size, 1600 x 1000
+OG = """<title>COCKPIT COMMANDER</title>
+<meta name="description" content="A WWII Nibbles flying shooter. Pick your Squad Leader, lead your squadron and hold off the Gnome air force.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="COCKPIT COMMANDER">
+<meta property="og:title" content="COCKPIT COMMANDER">
+<meta property="og:description" content="A WWII Nibbles flying shooter. Pick your Squad Leader, lead your squadron and hold off the Gnome air force.">
+<meta property="og:url" content="https://geaux-eth.github.io/cockpit-commander/">
+<meta property="og:image" content="https://geaux-eth.github.io/cockpit-commander/og.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="COCKPIT COMMANDER logo with Commander Orpington saluting over the sea">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="COCKPIT COMMANDER">
+<meta name="twitter:description" content="A WWII Nibbles flying shooter. Pick your Squad Leader, lead your squadron and hold off the Gnome air force.">
+<meta name="twitter:image" content="https://geaux-eth.github.io/cockpit-commander/og.jpg">"""
+assert src.count('<title>Cockpit Commander prototype</title>') == 1
+src = src.replace('<title>Cockpit Commander prototype</title>', OG)
+from PIL import Image as _I
+_I.open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'art', 'cartridge-1600.png')).convert('RGB').save(os.path.join(out, 'og.jpg'), quality=88, optimize=True)
 open(os.path.join(out,'index.html'),'w').write(src)
 import shutil
 if os.path.isdir(os.path.join(out,'a')): shutil.rmtree(os.path.join(out,'a'))
