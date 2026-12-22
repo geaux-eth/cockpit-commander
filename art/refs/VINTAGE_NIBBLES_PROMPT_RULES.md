@@ -21,6 +21,8 @@ Harvested from a real Nibble This scene prompt (art/refs/misc/nibble_this_scene_
 - Hands keep the sheet's shape and finger count at any size or angle: a hand near the lens is the same simple hand drawn bigger, fingers clear inside one clean outline; never round lumps, melted, blurred or extra fingers. Name the hand type (Cock and Franky: white four-finger gloves; Gnome: plain grey hands; Bear: brown hands, no claws).
 - Species facts that models get wrong: say them (Gecko: no ears, no fangs, slit pupils, one tail low behind the hips; Franky: a wide mouth, never a beak; Gnome: no tail; tails appear once, in the right place).
 
+- Gnome faces (GEAUX, Dec 22: "the gnome faces look awful"): spell the face out every time and make Gnomes big enough to show it: hat low on big puffy white brows that sit right on the eyes, a narrow grey band with two big close-set eyes (the PFP's eye trait), the huge beard starting right under the eyes and covering the lower face, no cheeks, no glasses, no human nose or grin, a round grey ear. Small background Gnomes come out with generic human faces.
+
 ## 4. Light
 - No light source: characters and world flat, one black outline, no glow, no rim light, no cheek blush, no soft shading on any character or prop. Only the sky may grade gently.
 - No sun in the sky. No beams, rays or cones of light, no dark vignette. Liquids and flames are flat with one hard darker step and small white wedge highlights.
