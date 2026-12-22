@@ -509,7 +509,7 @@ function launch(si, school) {
   const list = school ? [CADET()] : S.deployed.map(pilot);
   const crew = list.map(p => ({ p, hp: maxHp(p), max: maxHp(p), down: false, locked: !!p.locked, fireT: 0, xp: 0, lv0: p.lvl }));
   F = { si, st, t: 0, score: 0, downed: 0, spawned: 0, hats: 0, crew, cur: school ? 0 : Math.max(0, S.deployed.indexOf(S.lead)), pow: 1, bombs: 3, shield: 0, inv: 2, form: 0, fireT: 0, bombT: 0, swapT: 0, x: W / 2, y: H - 130, formDone: false, ended: false, loop: school ? 0 : S.loop, leaderXp: 0, school: !!school };
-  bullets = []; ebullets = []; enemies = []; items = []; parts = []; texts = []; later = []; radio = []; fx = []; boss = null; flash = 0; shake = 0;
+  bullets = []; ebullets = []; enemies = []; items = []; parts = []; texts = []; later = []; radio = []; radK = 0; fx = []; boss = null; flash = 0; shake = 0;
   buildBg(st.bg); spawnQ = makeScript(si, school);
   banner = school ? { t: 2.6, a: 'FLIGHT SCHOOL', b: 'Training flight' } : { t: 2.6, a: si === 7 ? 'FINAL MISSION' : 'MISSION ' + (si + 1), b: st.n };
   say(school ? "Welcome aboard, cadet. You're flying one of our fighters. Show me what you've got against those Mushroom Gnomes!" : st.brief, 6);
@@ -764,7 +764,8 @@ function update(dt) {
   bgY = (bgY + dt * SCR) % 720; paintY = (paintY + dt * SCR) % 560;
   for (const c of clouds) { c.y += c.v * dt; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } }
   if (banner) { banner.t -= dt; if (banner.t <= 0) banner = null }
-  if (radio.length) { const m = radio[0]; m.age += dt; if (m.t > 0) { m.t -= dt; if (m.t <= 0) sfx.radio(.16) } else { m.out += dt; if (m.out >= .3) { radio.shift(); if (radio.length) later.push({ t: .2, f: () => sfx.radio(.22) }) } } }
+  radK = radio.length ? Math.min(1, radK + dt / .3) : Math.max(0, radK - dt / .35);
+  if (radio.length) { const m = radio[0]; if (radK >= .6) m.age += dt; if (m.t > 0) { m.t -= dt; if (m.t <= 0) sfx.radio(.16) } else { m.out += dt; if (m.out >= .3) { radio.shift(); if (radio.length) later.push({ t: .2, f: () => sfx.radio(.22) }) } } }
   flash = Math.max(0, flash - dt * 2); shake = Math.max(0, shake - dt);
   if (state === 'dead') { stepParts(dt); return }
   const c = cur(), p = c.p;
@@ -1266,18 +1267,24 @@ function plate(x, y, w, h, r) { cx.fillStyle = HUDC.panel; cx.strokeStyle = HUDC
   cx.fillStyle = HUDC.edge; [[x + 5, y + 5], [x + w - 5, y + 5], [x + 5, y + h - 5], [x + w - 5, y + h - 5]].forEach(([a, b]) => { cx.beginPath(); cx.arc(a, b, 1.3, 0, 7); cx.fill() }) }
 function bezel(x, y, r, on) { cx.fillStyle = HUDC.dark; cx.beginPath(); cx.arc(x, y, r + 4, 0, 7); cx.fill(); cx.strokeStyle = on ? HUDC.gold : HUDC.edge; cx.lineWidth = on ? 3 : 2; cx.beginPath(); cx.arc(x, y, r + 3, 0, 7); cx.stroke() }
 function stencil(t, x, y, size, col, al) { cx.font = '900 ' + size + 'px "Arial Narrow",system-ui,sans-serif'; cx.fillStyle = col; cx.textAlign = al || 'left'; cx.textBaseline = 'middle'; if (cx.letterSpacing !== undefined) cx.letterSpacing = '1px'; cx.fillText(t, x, y); if (cx.letterSpacing !== undefined) cx.letterSpacing = '0px' }
+// the radio rests small and quiet in the corner and grows into the full set when a message comes in (GEAUX, Dec 22)
+const RADIO_REST = { x: W - 17, bot: H - 10, h: 30, a: .72 };
+let radK = 0;
 function drawRadioSet(talking) {
   const lit = talking && (T * 4 % 1) < .55, img = lit ? UI.radio1 : UI.radio0; if (!sprOk(img)) return;
-  const hh = RADIO.h * (lit ? 300 : 294) / 294, w = hh * img.naturalWidth / img.naturalHeight, x0 = RADIO.x - w / 2, top = RADIO.bot - hh;
-  cx.drawImage(img, x0, top, w, hh);
+  const k = radK < 1 ? 1 - Math.pow(1 - radK, 3) * (1 - 2.2 * radK * (1 - radK)) : 1, R = RADIO_REST;
+  const H0 = R.h + (RADIO.h - R.h) * k, X0 = R.x + (RADIO.x - R.x) * k, B0 = R.bot + (RADIO.bot - R.bot) * k;
+  const hh = H0 * (lit ? 300 : 294) / 294, w = hh * img.naturalWidth / img.naturalHeight, x0 = X0 - w / 2, top = B0 - hh;
+  cx.globalAlpha = R.a + (1 - R.a) * Math.min(1, radK * 2); cx.drawImage(img, x0, top, w, hh); cx.globalAlpha = 1;
+  if (radK < .98) return;
   if (talking) { const lx = x0 + w * 116 / 146, ly = top + hh * 6 / 300, ph = T * 1.6 % 1; cx.strokeStyle = 'rgba(253,208,49,' + (.85 - ph * .85) + ')'; cx.lineWidth = 2; cx.beginPath(); cx.arc(lx, ly, 6 + ph * 11, -1.3, -.1); cx.stroke() }
 }
 function drawHud() {
   const c = cur();
   // score, top left — nothing else up top
   stencil(Math.round(F.score).toLocaleString(), 12, 22, 20, '#fff');
-  // Gnome hats collected this mission (GEAUX, Dec 21); the hat is a code-drawn stand-in until the hat art comes
-  if (!F.school) { const hx = W - 14, hy = 52; stencil('× ' + F.hats, hx, hy, 18, '#fff', 'right'); const tw = (cx.measureText('× ' + F.hats).width); cx.save(); cx.translate(hx - tw - 16, hy + 1); capIcon(0, 0, 17, F.st.c[0], 1.25); cx.restore() }
+  // Gnome hats collected this mission (GEAUX, Dec 21), under the score
+  if (!F.school) { const hy = 47; cx.save(); cx.translate(22, hy + 1); capIcon(0, 0, 17, F.st.c[0], 1.25); cx.restore(); stencil('× ' + F.hats, 36, hy, 16, '#fff') }   // under the score (GEAUX, Dec 22)
   if (boss && !boss.dead && boss.t > 1) { const bw = W - 112, bs = 18 / 85; hslice(UI.trough, 704, 56, 12, bw, 18, [[0, 60, 0], [60, 644, 1], [644, 704, 0]]); cx.fillStyle = '#e63a2e'; cx.fillRect(56 + 54 * bs, 12 + 26 * bs, (bw - 109 * bs) * Math.max(0, boss.hp / boss.maxhp), 33 * bs) }
   // squad tray — collapsed to just the lead pilot; tap him and the dashboard slides out
   const e = F.tray || 0, ee = e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, nW = F.crew.length - 1, PW = nW ? TRAY_DIV + 26 + (nW - 1) * 40 + ringRO(12) + 10 - 8 : TRAY_DIV - 8 + 14;
@@ -2128,7 +2135,7 @@ function frame(now) {
     else if (roster().length) { const n = roster().length; let d = sel - hv; if (d > n / 2) d -= n; if (d < -n / 2) d += n; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; hv = ((hv % n) + n) % n; pulse = Math.max(0, pulse - dt * 1.6) } for (const c of clouds) { c.y += c.v * dt * .5; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } } }
   musTick(); draw(); requestAnimationFrame(frame);
 }
-window.__game = { briefSel: id => briefSel(id), dropKind: t => { S.pilots = S.pilots.filter(p => p.type !== t); B = null; briefing() }, get brief() { return B && { step: B.step, ti: B.ti, sel: B.sel } }, hurt: (e, d, s) => hurt(e, d, s), get sfx() { return { loaded: Object.keys(sfxBufs).length, of: Object.keys(SFX_SRC).length, count: sfxCount } }, get mus() { return { now: musNow, bufs: Object.keys(musBufs), sting: stingUntil > performance.now(), eng: eng && eng.k, engRate: eng && +eng.s.playbackRate.value.toFixed(2), dread: !!dread, ctx: ac && ac.state, gains: Object.fromEntries(Object.entries(musPlay).map(([k, n]) => [k, +n.g.gain.value.toFixed(2)])) } }, get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
+window.__game = { briefSel: id => briefSel(id), say: (t, d) => say(t, d), get radio() { return radio.length }, get radK() { return radK }, dropKind: t => { S.pilots = S.pilots.filter(p => p.type !== t); B = null; briefing() }, get brief() { return B && { step: B.step, ti: B.ti, sel: B.sel } }, hurt: (e, d, s) => hurt(e, d, s), get sfx() { return { loaded: Object.keys(sfxBufs).length, of: Object.keys(SFX_SRC).length, count: sfxCount } }, get mus() { return { now: musNow, bufs: Object.keys(musBufs), sting: stingUntil > performance.now(), eng: eng && eng.k, engRate: eng && +eng.s.playbackRate.value.toFixed(2), dread: !!dread, ctx: ac && ac.state, gains: Object.fromEntries(Object.entries(musPlay).map(([k, n]) => [k, +n.g.gain.value.toFixed(2)])) } }, get artReady() { return ART_READY }, loadPuppets: l => loadPuppets(l), get PUPS() { return PUPS }, get rev() { return rev }, startRev: i => startRev(roster()[i]), get eb() { return ebullets }, get en() { return enemies }, clearSky() { enemies.length = 0; ebullets.length = 0; items.length = 0; spawnQ.length = 0 }, get TT() { return TT }, draw, launchSchool: () => launch(0, true), visitorHome, retire: id => { pilot(id).away = true; S.deployed = S.deployed.filter(x => x !== id) }, syncSquadron, get held() { return held }, get boss() { return boss }, goSel, get hv() { return hv }, get S() { return S }, get F() { return F }, get state() { return state }, launch, step: update, hangar, endMission, swapTo, setS: v => { S = migrateSave(v) } };
 showTitle();
 requestAnimationFrame(frame);
 }
