@@ -4,17 +4,17 @@
  "prompts": [
   {
    "id": "photo-orchard",
-   "title": "Photo 1: fix the trees only (edit of the latest)",
+   "title": "Photo 1: thin out the tree apples (edit of v7)",
    "for": "Intro page 1: ORCHARD YIELDS BEST CROP IN YEARS",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "Latest: keep Franky, crates and pile",
-     "/home/claude/refs/intro/Ref - Franky photo latest.png"
+     "v7: keep everything but the tree apples",
+     "/home/claude/refs/intro/Ref - Franky photo v7.png"
     ]
    ],
-   "prompt": "Edit Ref 1. Keep Franky EXACTLY as he is (pose, face, the apple he holds, his size and place), keep both crates and every apple in them, keep the pile of apples at his feet, keep the bushes in the bottom corners, the far hills, pines and clouds, the grey tones, the grain and the framing. Do not move or redraw any of those.\n\nChange only the trees:\n1. THE TREE HE STANDS UNDER (top left): its branches carry a good crop, not one lonely apple. Add about seven more apples hanging along its branches and among its leaves across the top of the picture, each the same size as the apple already hanging there, each drawn as a real apple (short stem, rounded shape a little wider at the top, some with a leaf, a clean outline).\n2. REMOVE the two small trees in the background on the right (the far middle one and the one on the right with tiny apples). Where they were, there is only the flat grass, the far bushes and the hills.\n3. ADD ONE big apple tree close behind the right-hand crate, just behind Franky's level: a thick trunk standing behind the right crate, its big rounded canopy filling the upper right of the picture and overlapping the top-right edge. It is heavy with apples: about twelve, each about the same size as the apple hanging on the left tree, clearly drawn as apples, spread through the canopy. No other trees with small apples anywhere.\n\nThe trees are drawn like the tree he stands under: a chunky trunk with a few dashed lines, puffy canopy made of big round lobes, a bold outline. Same black-and-white 1940s photo look, same size picture, no colour, no text."
+   "prompt": "Edit Ref 1. Keep EVERYTHING exactly as it is: Franky, the apple he holds, both crates and every apple in them, the pile at his feet, both trees' trunks, branches and canopies, the bushes, hills, clouds, grey tones, grain and framing.\n\nChange only the apples hanging on the two trees. Right now there are far too many and they are too big; it looks overloaded.\n1. THE TREE AT THE TOP LEFT (the one he stands under): keep only FOUR hanging apples, spread out along the branch, each about two thirds the size of the apple Franky holds. Where the removed apples were, show the leaves and canopy lobes instead.\n2. THE BIG TREE ON THE RIGHT: keep only SIX apples, scattered through the canopy with plenty of leafy canopy between them, each about half the size of the apple Franky holds, since that tree stands further back than the crates.\nEvery remaining apple stays a real apple (short stem, rounded shape a little wider at the top, some with a leaf, a clean outline).\n\nSame black-and-white 1940s photo look, same size picture, no colour, no text."
   },
   {
    "id": "photo-camp",
