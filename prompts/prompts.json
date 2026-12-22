@@ -3,28 +3,207 @@
  "updated": "Dec 21",
  "prompts": [
   {
-   "id": "clan-aircraft",
-   "title": "The six Gnome clan aircraft (side views) — design sheet",
-   "for": "Intro photos 2 and 3 (I composite them into the sky) and the start of each clan's fleet",
+   "id": "steam-redesign",
+   "title": "Steam Clan bomber: redesign (the first one looked bad)",
+   "for": "Replaces aircraft 4 on the clan sheet",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "Our fighter (the Nibbles aircraft style)",
-     "/home/claude/refs/intro/Ref - Our fighter side view.png"
+     "The clan aircraft sheet (style to match)",
+     "/home/claude/refs/intro/Ref - Clan aircraft sheet.png"
     ],
     [
      "Ref 2",
-     "Mushroom Gnome craft (enemy style)",
-     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+     "The old Steam bomber (don't copy)",
+     "/home/claude/refs/intro/Ref - Clan steam side.png"
     ],
     [
      "Ref 3",
+     "Our bomber (proportions)",
+     "/home/claude/refs/intro/Ref - Our bomber.png"
+    ],
+    [
+     "Ref 4",
+     "Plain Gnome PFPs (pilot face)",
+     "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
+    ]
+   ],
+   "prompt": "Redesign ONE aircraft and draw it exactly from the side, flying level, nose pointing right, on a flat magenta #FF00FF background: the STEAM CLAN heavy bomber for a 1940s-style air war game. Ref 1 is the clan sheet it belongs to: match its style, outline weight, faded colours and the size of its pilot, and keep it clearly the same family as the other five. Ref 2 is the old Steam bomber (bottom left of Ref 1), which looked bad: cluttered, lumpy, engines hanging under the body, bombs dangling, no clear shape. Do not copy it.\n\nTHE NEW DESIGN: a clean, strong, readable silhouette of a real 1940s twin-engine medium bomber, with the proportions of our own bomber in Ref 3 (a long rounded fuselage, a glazed nose with a nose gunner, a cockpit canopy, a dorsal gun turret on top, two engines on the wings, a twin-finned tail, landing gear tucked up), but built by Steam Gnomes:\n- the body is riveted brass and dark iron plates;\n- each engine on the wing is a round boiler drum with a propeller at the front and ONE short smokestack on top puffing a small flat steam cloud;\n- a couple of copper pipes run along the fuselage with one or two small pressure gauges near the cockpit;\n- bombs stay hidden inside closed bomb-bay doors under the belly; nothing hangs below the aircraft;\n- real WWII-style guns: twin machine guns in the top turret and in the glazed nose, never toys.\nA small Gnome pilot in the cockpit wears flying goggles and a brown leather cap, with the plain Gnome face of Ref 4 (big white frowning brows, big mostly-black eyes, white moustache and beard). No emblems, no roundels, no text.\n\nChunky Nibbles cartoon style exactly like Ref 1: bold even black outlines, flat faded 1940s colours with one darker step, panel lines and rivets, no light source, no shading, no glow. Every part sits where it would on a real bomber; nothing floats or sticks out at odd angles. About twice the length of the fighters in Ref 1. Landscape 3:2."
+  },
+  {
+   "id": "craft-mushroom",
+   "title": "Turnaround: Mushroom Clan Fighter",
+   "for": "Every angle of one clan aircraft: photos, and the top-down flying sprite for its mission",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "This aircraft (from the clan sheet)",
+     "/home/claude/refs/intro/Ref - Clan mushroom side.png"
+    ],
+    [
+     "Ref 2",
+     "Our bomber sheet (layout of the views)",
+     "/home/claude/refs/intro/Ref - Our bomber.png"
+    ],
+    [
+     "Ref 3",
+     "Mushroom fleet (top-down style)",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+    ],
+    [
+     "Ref 4",
      "Plain Gnome PFPs (pilot faces)",
      "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
     ]
    ],
-   "prompt": "Draw a game reference sheet: the SIX GNOME CLAN AIRCRAFT for a 1940s-style air war game, each shown exactly from the side, flying level, nose pointing right, on a flat magenta #FF00FF background. Two rows of three, well spaced, every aircraft whole, none touching. No text, no labels, no emblems or roundels on any aircraft.\n\nTHE STYLE: the chunky Nibbles cartoon style of our own fighter in Ref 1 and the Gnome craft in Ref 2: bold even black outlines, flat colours with one darker step, chunky rounded shapes, simple panel lines, rivets and patches. They are Gnome-built: wood, canvas and riveted tin, a little homemade but real working warplanes, inspired by real 1930s-1940s aircraft. Faded 1940s colours, never bright neon. Real WWII-style guns where a craft has guns (machine guns, a cannon), never toys. Each has a small Gnome pilot in an open cockpit with flying goggles: a plain Gnome face exactly like Ref 3 (knitted cap, big white frowning brows, big mostly-black eyes, white moustache and beard). No light source, no shading, no glow.\n\nTHE SIX, one per clan, each clearly its own design:\n1. MUSHROOM CLAN: a stubby single-engine fighter whose engine cowling and wing tips are shaped like a red spotted mushroom cap, the same family as the craft in Ref 2.\n2. FOREST CLAN: a biplane built from logs and bark, its wings shaped like two big flat leaves with veins, a carved wooden propeller, a few twigs and leaves on the struts.\n3. VIKING CLAN: a long war zeppelin: a grey canvas envelope above a hanging wooden longship hull, round painted shields lined along the hull's side, a curled dragon-head prow at the front, propellers on outriggers.\n4. STEAM CLAN: a heavy twin-engine bomber made of brass and iron: boiler-shaped engines with tall smokestacks puffing little flat steam clouds, pipes and pressure gauges along the fuselage, a gunner's turret on top.\n5. LIGHT MAGIC CLAN: a sleek single-wing fighter-glider with wings like long pale crystal shards, a pointed white-and-gold body, a small sun-disc spinner on the nose.\n6. DARK MAGIC CLAN: a night bomber with ribbed bat-shaped wings in dark purple-grey, a hunched black body, and thin wisps of purple smoke trailing behind it.\n\nSIZES, all at one scale: the fighters (1, 2, 5) about the same size; the bombers (4, 6) about twice as long; the zeppelin (3) the longest of all, about three times a fighter's length. Every craft flies level and is seen exactly side-on: never tilted, never banking, never from below or the front. Landscape 3:2."
+   "prompt": "Draw a TURNAROUND SHEET of one aircraft: the MUSHROOM CLAN fighter (number 1 on the sheet) shown in Ref 1, the stubby single-engine fighter with the red spotted mushroom-cap cowling and wing tips. It must be EXACTLY the same aircraft as in Ref 1: same shapes, parts, colours, wear, patches and pilot, only seen from other angles. Flat magenta #FF00FF background. No text, no labels, no emblems or roundels.\n\nFOUR VIEWS, laid out like the views on our own bomber sheet in Ref 2, every view at the same scale and well spaced:\n1. SIDE: exactly as in Ref 1, level, nose pointing right.\n2. THREE-QUARTER FRONT: flying toward us and to our left, seen slightly from below and from the front-left, the way it looks diving at someone on the ground.\n3. FRONT: head-on, level, as if it is flying straight at us.\n4. TOP-DOWN: seen from directly above, flying UP the page (nose at the top), level, wings flat, exactly like the top-down views in Ref 2 and Ref 3. This view is used as the game's flying sprite, so it is clean, centred and symmetrical, with its propellers or rotors drawn as hubs only (no blades) if it has them.\n\nTHE STYLE, exactly as in Ref 1: the chunky Nibbles cartoon style, bold even black outlines, flat faded 1940s colours with one darker step, chunky rounded shapes, panel lines, rivets and patches. Real WWII-style guns, never toys. The small Gnome pilot in his open cockpit wears flying goggles and has the plain Gnome face of Ref 4 (knitted cap, big white frowning brows, big mostly-black eyes, white moustache and beard), shown in every view where the cockpit can be seen. No light source, no shading, no glow. Landscape 3:2."
+  },
+  {
+   "id": "craft-forest",
+   "title": "Turnaround: Forest Clan Biplane",
+   "for": "Every angle of one clan aircraft: photos, and the top-down flying sprite for its mission",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "This aircraft (from the clan sheet)",
+     "/home/claude/refs/intro/Ref - Clan forest side.png"
+    ],
+    [
+     "Ref 2",
+     "Our bomber sheet (layout of the views)",
+     "/home/claude/refs/intro/Ref - Our bomber.png"
+    ],
+    [
+     "Ref 3",
+     "Mushroom fleet (top-down style)",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+    ],
+    [
+     "Ref 4",
+     "Plain Gnome PFPs (pilot faces)",
+     "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
+    ]
+   ],
+   "prompt": "Draw a TURNAROUND SHEET of one aircraft: the FOREST CLAN biplane (number 2 on the sheet) shown in Ref 1, the log-and-bark biplane with leaf-shaped wings and a carved wooden propeller. It must be EXACTLY the same aircraft as in Ref 1: same shapes, parts, colours, wear, patches and pilot, only seen from other angles. Flat magenta #FF00FF background. No text, no labels, no emblems or roundels.\n\nFOUR VIEWS, laid out like the views on our own bomber sheet in Ref 2, every view at the same scale and well spaced:\n1. SIDE: exactly as in Ref 1, level, nose pointing right.\n2. THREE-QUARTER FRONT: flying toward us and to our left, seen slightly from below and from the front-left, the way it looks diving at someone on the ground.\n3. FRONT: head-on, level, as if it is flying straight at us.\n4. TOP-DOWN: seen from directly above, flying UP the page (nose at the top), level, wings flat, exactly like the top-down views in Ref 2 and Ref 3. This view is used as the game's flying sprite, so it is clean, centred and symmetrical, with its propellers or rotors drawn as hubs only (no blades) if it has them.\n\nTHE STYLE, exactly as in Ref 1: the chunky Nibbles cartoon style, bold even black outlines, flat faded 1940s colours with one darker step, chunky rounded shapes, panel lines, rivets and patches. Real WWII-style guns, never toys. The small Gnome pilot in his open cockpit wears flying goggles and has the plain Gnome face of Ref 4 (knitted cap, big white frowning brows, big mostly-black eyes, white moustache and beard), shown in every view where the cockpit can be seen. No light source, no shading, no glow. Landscape 3:2."
+  },
+  {
+   "id": "craft-viking",
+   "title": "Turnaround: Viking Clan War Zeppelin",
+   "for": "Every angle of one clan aircraft: photos, and the top-down flying sprite for its mission",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "This aircraft (from the clan sheet)",
+     "/home/claude/refs/intro/Ref - Clan viking side.png"
+    ],
+    [
+     "Ref 2",
+     "Our bomber sheet (layout of the views)",
+     "/home/claude/refs/intro/Ref - Our bomber.png"
+    ],
+    [
+     "Ref 3",
+     "Mushroom fleet (top-down style)",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+    ],
+    [
+     "Ref 4",
+     "Plain Gnome PFPs (pilot faces)",
+     "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
+    ]
+   ],
+   "prompt": "Draw a TURNAROUND SHEET of one aircraft: the VIKING CLAN war zeppelin (number 3 on the sheet) shown in Ref 1, the war zeppelin with a longship hull, round shields along its side and a dragon-head prow. It must be EXACTLY the same aircraft as in Ref 1: same shapes, parts, colours, wear, patches and pilot, only seen from other angles. Flat magenta #FF00FF background. No text, no labels, no emblems or roundels.\n\nFOUR VIEWS, laid out like the views on our own bomber sheet in Ref 2, every view at the same scale and well spaced:\n1. SIDE: exactly as in Ref 1, level, nose pointing right.\n2. THREE-QUARTER FRONT: flying toward us and to our left, seen slightly from below and from the front-left, the way it looks diving at someone on the ground.\n3. FRONT: head-on, level, as if it is flying straight at us.\n4. TOP-DOWN: seen from directly above, flying UP the page (nose at the top), level, wings flat, exactly like the top-down views in Ref 2 and Ref 3. This view is used as the game's flying sprite, so it is clean, centred and symmetrical, with its propellers or rotors drawn as hubs only (no blades) if it has them.\n\nTHE STYLE, exactly as in Ref 1: the chunky Nibbles cartoon style, bold even black outlines, flat faded 1940s colours with one darker step, chunky rounded shapes, panel lines, rivets and patches. Real WWII-style guns, never toys. The small Gnome pilot in his open cockpit wears flying goggles and has the plain Gnome face of Ref 4 (knitted cap, big white frowning brows, big mostly-black eyes, white moustache and beard), shown in every view where the cockpit can be seen. No light source, no shading, no glow. Landscape 3:2."
+  },
+  {
+   "id": "craft-steam",
+   "title": "Turnaround: Steam Clan bomber (after the redesign is approved)",
+   "for": "Every angle of one clan aircraft: photos, and the top-down flying sprite for its mission",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "The new Steam bomber (attach the approved redesign)",
+     "/home/claude/refs/intro/Ref - Clan steam side.png"
+    ],
+    [
+     "Ref 2",
+     "Our bomber sheet (layout of the views)",
+     "/home/claude/refs/intro/Ref - Our bomber.png"
+    ],
+    [
+     "Ref 3",
+     "Mushroom fleet (top-down style)",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+    ],
+    [
+     "Ref 4",
+     "Plain Gnome PFPs (pilot faces)",
+     "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
+    ]
+   ],
+   "prompt": "Draw a TURNAROUND SHEET of one aircraft: the STEAM CLAN bomber (number 4 on the sheet) shown in Ref 1, the brass-and-iron twin-engine bomber with boiler engines, smokestacks, pipes and a top turret. It must be EXACTLY the same aircraft as in Ref 1: same shapes, parts, colours, wear, patches and pilot, only seen from other angles. Flat magenta #FF00FF background. No text, no labels, no emblems or roundels.\n\nFOUR VIEWS, laid out like the views on our own bomber sheet in Ref 2, every view at the same scale and well spaced:\n1. SIDE: exactly as in Ref 1, level, nose pointing right.\n2. THREE-QUARTER FRONT: flying toward us and to our left, seen slightly from below and from the front-left, the way it looks diving at someone on the ground.\n3. FRONT: head-on, level, as if it is flying straight at us.\n4. TOP-DOWN: seen from directly above, flying UP the page (nose at the top), level, wings flat, exactly like the top-down views in Ref 2 and Ref 3. This view is used as the game's flying sprite, so it is clean, centred and symmetrical, with its propellers or rotors drawn as hubs only (no blades) if it has them.\n\nTHE STYLE, exactly as in Ref 1: the chunky Nibbles cartoon style, bold even black outlines, flat faded 1940s colours with one darker step, chunky rounded shapes, panel lines, rivets and patches. Real WWII-style guns, never toys. The small Gnome pilot in his open cockpit wears flying goggles and has the plain Gnome face of Ref 4 (knitted cap, big white frowning brows, big mostly-black eyes, white moustache and beard), shown in every view where the cockpit can be seen. No light source, no shading, no glow. Landscape 3:2."
+  },
+  {
+   "id": "craft-light",
+   "title": "Turnaround: Light Magic Clan Fighter-Glider",
+   "for": "Every angle of one clan aircraft: photos, and the top-down flying sprite for its mission",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "This aircraft (from the clan sheet)",
+     "/home/claude/refs/intro/Ref - Clan light side.png"
+    ],
+    [
+     "Ref 2",
+     "Our bomber sheet (layout of the views)",
+     "/home/claude/refs/intro/Ref - Our bomber.png"
+    ],
+    [
+     "Ref 3",
+     "Mushroom fleet (top-down style)",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+    ],
+    [
+     "Ref 4",
+     "Plain Gnome PFPs (pilot faces)",
+     "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
+    ]
+   ],
+   "prompt": "Draw a TURNAROUND SHEET of one aircraft: the LIGHT MAGIC CLAN fighter-glider (number 5 on the sheet) shown in Ref 1, the sleek fighter-glider with crystal-shard wings and a sun-disc spinner. It must be EXACTLY the same aircraft as in Ref 1: same shapes, parts, colours, wear, patches and pilot, only seen from other angles. Flat magenta #FF00FF background. No text, no labels, no emblems or roundels.\n\nFOUR VIEWS, laid out like the views on our own bomber sheet in Ref 2, every view at the same scale and well spaced:\n1. SIDE: exactly as in Ref 1, level, nose pointing right.\n2. THREE-QUARTER FRONT: flying toward us and to our left, seen slightly from below and from the front-left, the way it looks diving at someone on the ground.\n3. FRONT: head-on, level, as if it is flying straight at us.\n4. TOP-DOWN: seen from directly above, flying UP the page (nose at the top), level, wings flat, exactly like the top-down views in Ref 2 and Ref 3. This view is used as the game's flying sprite, so it is clean, centred and symmetrical, with its propellers or rotors drawn as hubs only (no blades) if it has them.\n\nTHE STYLE, exactly as in Ref 1: the chunky Nibbles cartoon style, bold even black outlines, flat faded 1940s colours with one darker step, chunky rounded shapes, panel lines, rivets and patches. Real WWII-style guns, never toys. The small Gnome pilot in his open cockpit wears flying goggles and has the plain Gnome face of Ref 4 (knitted cap, big white frowning brows, big mostly-black eyes, white moustache and beard), shown in every view where the cockpit can be seen. No light source, no shading, no glow. Landscape 3:2."
+  },
+  {
+   "id": "craft-dark",
+   "title": "Turnaround: Dark Magic Clan Night Bomber",
+   "for": "Every angle of one clan aircraft: photos, and the top-down flying sprite for its mission",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "This aircraft (from the clan sheet)",
+     "/home/claude/refs/intro/Ref - Clan dark side.png"
+    ],
+    [
+     "Ref 2",
+     "Our bomber sheet (layout of the views)",
+     "/home/claude/refs/intro/Ref - Our bomber.png"
+    ],
+    [
+     "Ref 3",
+     "Mushroom fleet (top-down style)",
+     "/home/claude/refs/intro/Ref - Mushroom Gnome fleet.png"
+    ],
+    [
+     "Ref 4",
+     "Plain Gnome PFPs (pilot faces)",
+     "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
+    ]
+   ],
+   "prompt": "Draw a TURNAROUND SHEET of one aircraft: the DARK MAGIC CLAN night bomber (number 6 on the sheet) shown in Ref 1, the bat-winged night bomber trailing wisps of purple smoke. It must be EXACTLY the same aircraft as in Ref 1: same shapes, parts, colours, wear, patches and pilot, only seen from other angles. Flat magenta #FF00FF background. No text, no labels, no emblems or roundels.\n\nFOUR VIEWS, laid out like the views on our own bomber sheet in Ref 2, every view at the same scale and well spaced:\n1. SIDE: exactly as in Ref 1, level, nose pointing right.\n2. THREE-QUARTER FRONT: flying toward us and to our left, seen slightly from below and from the front-left, the way it looks diving at someone on the ground.\n3. FRONT: head-on, level, as if it is flying straight at us.\n4. TOP-DOWN: seen from directly above, flying UP the page (nose at the top), level, wings flat, exactly like the top-down views in Ref 2 and Ref 3. This view is used as the game's flying sprite, so it is clean, centred and symmetrical, with its propellers or rotors drawn as hubs only (no blades) if it has them.\n\nTHE STYLE, exactly as in Ref 1: the chunky Nibbles cartoon style, bold even black outlines, flat faded 1940s colours with one darker step, chunky rounded shapes, panel lines, rivets and patches. Real WWII-style guns, never toys. The small Gnome pilot in his open cockpit wears flying goggles and has the plain Gnome face of Ref 4 (knitted cap, big white frowning brows, big mostly-black eyes, white moustache and beard), shown in every view where the cockpit can be seen. No light source, no shading, no glow. Landscape 3:2."
   },
   {
    "id": "photo-armada",
