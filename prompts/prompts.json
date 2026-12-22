@@ -4,37 +4,17 @@
  "prompts": [
   {
    "id": "photo-orchard",
-   "title": "Photo 1: Franky's best crop in years (v5, Nibble This rules)",
+   "title": "Photo 1: fix the background apples only (edit of the pick)",
    "for": "Intro page 1: ORCHARD YIELDS BEST CROP IN YEARS",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "Franky turnaround (official)",
-     "/home/claude/refs/intro/Ref - Franky turnaround.png"
-    ],
-    [
-     "Ref 2",
-     "Franky expressions (official)",
-     "/home/claude/refs/intro/Ref - Franky expressions.png"
-    ],
-    [
-     "Ref 3",
-     "Last version (his pose and grin only)",
-     "/home/claude/refs/intro/Ref - Franky photo v1.png"
-    ],
-    [
-     "Ref 4",
-     "Franky's apples",
-     "/home/claude/refs/intro/Ref - Franky apples.jpg"
-    ],
-    [
-     "Ref 5",
-     "Franky world style",
-     "/home/claude/refs/intro/Ref - Franky world style.jpg"
+     "The pick: keep everything",
+     "/home/claude/refs/intro/Ref - Franky photo pick.png"
     ]
    ],
-   "prompt": "Using Franky the Frog's official turnaround (Ref 1) and expression sheet (Ref 2) for his exact look, build, proportions and anatomy, create a 1940s black-and-white newspaper photo of Franky proudly holding up an apple from a record harvest in his apple orchard.\n\nFRANKY, exactly as in Ref 1: about 2½ heads tall; a big round head with a bumpy top, wider than his body; big round eyes with black notched pupils sitting on top of his head; a wide mouth that wraps his lower face like a big lip, never a beak; a sleeveless tank top, shorts, thin tubular rubber-hose legs and arms with no muscle definition and no visible elbows or knees; chunky shoes. His hands are white four-finger cartoon gloves exactly as on Ref 1, the same simple hand at any size or angle, fingers clear and separate inside one clean outline: never round lumps, melted, blurred, or with extra fingers. His face is the happy open-mouthed grin of Ref 2's second head. His pose is like Ref 3: one hand on his hip, the other holding an apple up high.\n\nCAMERA: an eye-level, slightly three-quarter shot. Franky stands in the left-centre third of the frame and fills about two thirds of its height. Stage the depth in flat overlapping layers: Franky large in the nearest layer; two wooden crates filled to the top with apples, one on each side of him; a small loose pile of about a dozen apples at his feet; behind him, two or three apple trees with a few apples on each; a low branch of an apple tree crosses the top corner of the frame in front of everything.\n\nTHE APPLES, exactly like Ref 4, each drawn one by one: a rounded apple shape a little wider at the top, a small dip where a short stem sits, a leaf on some of them, one small highlight. Keep the count low (two crates and about a dozen loose, a few on each tree) so every apple is drawn properly.\n\nLIGHT: there is no light source in this scene. Keep the characters and the world flat, one black outline, no glow, no rim light, no cheek blush and no soft shading on any character or prop; only the sky may grade gently. No sun in the sky, no beams, no rays, no cones of light, no dark vignette.\n\nTHE WORLD, in Fordenad's background style turned into black and white: build the background from a few big masses with one clear focal point. Sky: a light grey that grades gently lighter toward the horizon, maybe one broad soft diagonal band a little lighter. Clouds: a few big puffy masses of round lobes in pale warm grey, slightly darker on their lower lobes, NO black outline, cropped by the frame edge or banked low along the horizon; far clouds pale and see-through. Foliage: puffy cloud-like clusters of round lobes, each mass in two or three tones of one grey with a lighter lobe shape on its top, neighbouring masses in clearly different greys, a bold outline and a few short curved strokes and dashes inside; trunks a darker grey with a couple of dashed lines; pines are simple stacked cones with lobed edges. Buildings and props are wobbly, rounded and slightly leaning; wood shows a few swirling grain lines. Ground: one flat mid grey with a slightly darker band through it and two or three outlined pebbles or small tufts at most. Frame it with big masses overlapping the left and right edges in the foreground, larger and darker, the scene opening up in the middle. Depth: each layer further back is lighter and hazier with a thinner or no outline; the farthest trees and hills are soft pale silhouettes with no outline, like the soft painted distance of Porco Rosso.\n\nFINISH: every character, object and prop is drawn in the same flat 2D cartoon style and line weight as the character sheets, never a glossy 3D render, and every object is drawn as itself with care, never simplified into blobs or plain circles. The whole frame stays in sharp focus with no depth-of-field blur; anything crossing the near edge is as crisp as the rest, with its outline. Then age it as a 1940s black-and-white press photo: greyscale only, a light even film grain, the slightly lifted blacks and soft contrast of an old print, a few faint dust specks. No colour, no sepia, no vignette, no blur. No lettering, signage or symbols anywhere in the frame. Suitable for a teen audience. Landscape 4:3, the picture fills the whole image, no border, no frame, no newspaper around it.\n\nOnly Franky in the photo, no other characters, no house."
+   "prompt": "Edit Ref 1. Keep EVERYTHING in it exactly as it is: Franky, his pose and face, both crates and every apple in them, the pile of apples at his feet, the apple he holds, the branch and apple at the top left, the trees, bushes, hills, clouds, the grey tones, the grain and the framing. Do not remove, add or move anything else.\n\nChange only one thing: the apples hanging on the two trees in the background are too big for how far away those trees are. Redraw just those apples smaller, in proportion to their distance, so they shrink the way the trees do:\n- On the bigger tree on the right: each apple about one third the size of the apple Franky holds up (now they are about half).\n- On the smaller, further tree in the middle: each apple about one quarter the size of the apple Franky holds.\nKeep the same number of apples on each tree, in the same places, still clearly drawn as apples (a short stem, a rounded shape a little wider at the top, a clean outline), not dots.\n\nSame size picture, same black-and-white 1940s photo look, no colour, no text."
   },
   {
    "id": "photo-camp",
