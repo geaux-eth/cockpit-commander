@@ -3,86 +3,38 @@
  "updated": "Dec 21",
  "prompts": [
   {
-   "id": "paper-page",
-   "title": "The Pond Tribune: blank front page (v2, cartoon)",
-   "for": "Intro: the newspaper every photo is printed in (the game adds the headlines, captions and photos)",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "Layout to keep (too realistic)",
-     "/home/claude/refs/intro/Ref - Paper layout v1.png"
-    ],
-    [
-     "Ref 2",
-     "Office cork board (drawn paper notes)",
-     "/home/claude/refs/intro/Ref - Office cork board.png"
-    ],
-    [
-     "Ref 3",
-     "Franky world style",
-     "/home/claude/refs/intro/Ref - Franky world style.jpg"
-    ]
-   ],
-   "prompt": "Redraw Ref 1 as a CARTOON newspaper front page for a game. Keep Ref 1's layout exactly, but change its style completely: Ref 1 looks like a real scanned newspaper, and that is too realistic. It must look DRAWN, in the same cartoon style as the paper notes pinned on the cork board in Ref 2 and the Franky world in Ref 3.\n\nTHE STYLE: bold, even black outlines around everything (the paper's edge, every box, every rule); flat colours with only one soft shade; chunky, simplified shapes; a light paper grain. A faded 1940s palette: aged cream paper, a warmer tan toward the edges, dark brown-black ink. No photographic texture, no realistic stains, no realistic torn fibres.\n\nTHE PAPER: one flat sheet seen straight on, filling the whole image, portrait 2:3, with a thick dark outline all round. A few simple drawn details only: one soft fold line across the middle, two or three small chunky nicks in the edge, one curled corner.\n\nTHE LAYOUT, exactly as in Ref 1, top to bottom:\n1. The masthead across the top: exactly the words THE POND TRIBUNE, in a bold, chunky cartoon version of an old blackletter newspaper typeface, dark ink with a clean shape (spelled exactly so, nothing else in the masthead).\n2. A double rule, then a narrow dateline strip of short drawn dashes (not words).\n3. A wide EMPTY band: plain cream paper (the game prints the headline here).\n4. A big EMPTY photo box across the full width, landscape: a bold outline with plain cream paper inside.\n5. A thin EMPTY caption strip under the box, outlined.\n6. Five columns of body text drawn the cartoon way: rows of simple rounded dark lines of uneven length (like the lines on the cork-board notes in Ref 2), never letters; a few short, thick bars as sub-headings; bold column rules.\n7. In the bottom right corner, the EMPTY ad box with a bold double outline, plain cream paper inside, the same size and place as in Ref 1.\n\nNo pictures. No readable words except THE POND TRIBUNE."
-  },
-  {
-   "id": "paper-ad",
-   "title": "Recruiting ad: Squad Leader wanted",
-   "for": "Intro: the ad the camera zooms into at the end (the game adds the words)",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "Orpington (his flight helmet)",
-     "/home/claude/refs/intro/Ref - Orpington full body.png"
-    ],
-    [
-     "Ref 2",
-     "Our wing badge",
-     "/home/claude/refs/intro/Ref - Wing badge.png"
-    ],
-    [
-     "Ref 3",
-     "Our fighter",
-     "/home/claude/refs/intro/Ref - Squadron fighter.png"
-    ]
-   ],
-   "prompt": "Draw a 1940s newspaper RECRUITING ADVERTISEMENT illustration for a game: black ink on cream newsprint, drawn in the Nibbles cartoon style: bold, even outlines, chunky simplified shapes, flat ink with only a little simple hatching for shade (not a realistic engraving), like a wartime \"pilots wanted\" ad. Portrait 3:4, filling the whole image.\n\nA thin decorative double border runs around the whole ad.\nIn the middle: an empty brown leather pilot's flight helmet with its goggles pushed up on top, exactly the helmet Orpington wears in Ref 1 (rounded leather cap, dashed stitching, ear flaps, a chin strap with holes, round goggles), drawn as an object on its own, nobody wearing it. Behind it, spread pilot's wings exactly like Ref 2, and the round N badge (a bold N on a dark circle, as on the fighter in Ref 3) at the centre of the wings.\nA small fighter plane like Ref 3 flies across the top corner, drawn in the same ink style.\nLeave a wide EMPTY band of plain newsprint above the drawing and another below it (the game prints the words there).\n\nBlack ink on cream only. No words, no letters, no numbers anywhere."
-  },
-  {
    "id": "photo-orchard",
-   "title": "Photo 1: Franky's best crop in years",
+   "title": "Photo 1: Franky's best crop in years (v2, official refs)",
    "for": "Intro page 1: ORCHARD YIELDS BEST CROP IN YEARS",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "Franky (green frog, middle)",
-     "/home/claude/refs/intro/Ref - Franky in the cast lineup.png"
+     "Franky turnaround (official)",
+     "/home/claude/refs/intro/Ref - Franky turnaround.png"
     ],
     [
      "Ref 2",
-     "Franky",
-     "/home/claude/refs/intro/Ref - Franky.jpg"
+     "Franky expressions (official)",
+     "/home/claude/refs/intro/Ref - Franky expressions.png"
     ],
     [
      "Ref 3",
-     "Franky's apples",
-     "/home/claude/refs/intro/Ref - Franky apples.jpg"
+     "Franky's boot house (the game's hub)",
+     "/home/claude/refs/intro/Ref - Franky's boot house.png"
     ],
     [
      "Ref 4",
-     "His boot house and Eastway",
-     "/home/claude/refs/intro/Ref - Eastway and the boot house on the map.png"
+     "Franky world style",
+     "/home/claude/refs/intro/Ref - Franky world style.jpg"
     ],
     [
      "Ref 5",
-     "Franky world style",
-     "/home/claude/refs/intro/Ref - Franky world style.jpg"
+     "Franky's apples",
+     "/home/claude/refs/intro/Ref - Franky apples.jpg"
     ]
    ],
-   "prompt": "Draw Franky the Frog in his apple orchard, as a 1940s newspaper photo.\n\nSTYLE: a black-and-white 1940s newspaper photo, DRAWN in the Nibbles cartoon style, not photographic: bold, even black outlines, chunky shapes, flat greys with only one soft shade each (whites, light, mid and dark greys, black), a light film grain over it, slightly soft toward the edges, a gentle vignette. It should read as an old b&w press photo at a glance, but it is clearly a cartoon drawing, like the Franky world in Ref 5 turned to greyscale. Everything keeps its EXACT cartoon look from the references (big heads, short legs). No colour, no sepia, no realistic textures, no text, no captions, no border, no frame, no newspaper around it. Landscape 4:3, the picture fills the whole image.\n\nFRANKY, exactly like Ref 1 (the green frog in the middle) and Ref 2: a round green frog with big round white eyes and black pupils on top of his head, a wide orange mouth, white glove hands, a blue T-shirt, orange shorts, red sneakers with white soles. (In the photo these are only shades of grey, but keep his exact shapes.)\n\nTHE SCENE: a sunny day in his orchard. He stands proudly beside his house, which is a giant old brown leather lace-up boot with round windows, a little door and a stovepipe chimney, exactly like the boot in Ref 4. Round, bushy apple trees all around, heavy with apples. He holds up one big apple toward the camera with a big happy open-mouthed grin; a wooden crate full of apples sits at his feet. The apples are exactly like Ref 3: round, a short stem and one leaf.\n\nTHE SHOT: a medium shot at his eye level, like a local-news photo of a proud farmer with his harvest. Only Franky in the photo, no other characters."
+   "prompt": "Draw Franky the Frog with his apple harvest beside his boot house, as a 1940s newspaper photo.\n\nSTYLE: a black-and-white 1940s newspaper photo, DRAWN in the Nibbles cartoon style, not photographic: bold, even black outlines, chunky shapes, flat greys with only one soft shade each (whites, light, mid and dark greys, black), a light film grain over it, slightly soft toward the edges, a gentle vignette. It should read as an old b&w press photo at a glance, but it is clearly a cartoon drawing, like the Franky world in Ref 4 turned to greyscale. Everything keeps its EXACT cartoon look from the references (big heads, short legs). No colour, no sepia, no realistic textures, no text, no captions, no border, no frame, no newspaper around it. Landscape 4:3, the picture fills the whole image.\n\nFRANKY, exactly as in his official turnaround sheet (Ref 1), body proportions included: about 2½ heads tall, a big round green head with a bumpy top, wider than his body; big white eyes with black pupils sitting on top of his head; a wide orange mouth like a big rounded beak-lip; a sleeveless blue tank top, orange shorts, thin green legs, white four-finger glove hands, chunky red-orange shoes. His face is the big happy open-mouthed grin from Ref 2 (the second head). (In the photo all of this is shades of grey, but his shapes stay exact.)\n\nHIS HOUSE, exactly the boot house in Ref 3: a giant old brown leather boot with a lighter toe cap and a patch on it, round eyelets up the side, a round spoked window, the top of the boot wrapped in rope, a lantern hanging from a pole, a clothesline with a sock and spotted shorts pegged on it; it sits on a big lily pad at the edge of the water, with reeds around it. Behind it on the bank: round, bushy apple trees heavy with apples (the apples exactly like Ref 5: round, a short stem and one leaf).\n\nTHE SCENE: a sunny day. Franky stands on the lily pad in front of his boot house, proudly holding one big apple up toward the camera; a wooden crate full of apples sits at his feet.\n\nTHE SHOT: a medium shot at his eye level, the boot house filling the frame behind him, like a local-news photo of a proud farmer with his harvest. Only Franky in the photo, no other characters. No text."
   },
   {
    "id": "photo-camp",
