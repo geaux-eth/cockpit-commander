@@ -4,17 +4,32 @@
  "prompts": [
   {
    "id": "photo-orchard",
-   "title": "Photo 1: thin out the tree apples (edit of v7)",
+   "title": "Photo 1: Franky's best crop in years (fresh full prompt)",
    "for": "Intro page 1: ORCHARD YIELDS BEST CROP IN YEARS",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "v7: keep everything but the tree apples",
-     "/home/claude/refs/intro/Ref - Franky photo v7.png"
+     "Franky turnaround (official)",
+     "/home/claude/refs/intro/Ref - Franky turnaround.png"
+    ],
+    [
+     "Ref 2",
+     "Franky expressions (official)",
+     "/home/claude/refs/intro/Ref - Franky expressions.png"
+    ],
+    [
+     "Ref 3",
+     "How Franky, the crates and pile should look",
+     "/home/claude/refs/intro/Ref - Franky crates and pile (the look).png"
+    ],
+    [
+     "Ref 4",
+     "Franky's apples",
+     "/home/claude/refs/intro/Ref - Franky apples.jpg"
     ]
    ],
-   "prompt": "Edit Ref 1. Keep EVERYTHING exactly as it is: Franky, the apple he holds, both crates and every apple in them, the pile at his feet, both trees' trunks, branches and canopies, the bushes, hills, clouds, grey tones, grain and framing.\n\nChange only the apples hanging on the two trees. Right now there are far too many and they are too big; it looks overloaded.\n1. THE TREE AT THE TOP LEFT (the one he stands under): keep only FOUR hanging apples, spread out along the branch, each about two thirds the size of the apple Franky holds. Where the removed apples were, show the leaves and canopy lobes instead.\n2. THE BIG TREE ON THE RIGHT: keep only SIX apples, scattered through the canopy with plenty of leafy canopy between them, each about half the size of the apple Franky holds, since that tree stands further back than the crates.\nEvery remaining apple stays a real apple (short stem, rounded shape a little wider at the top, some with a leaf, a clean outline).\n\nSame black-and-white 1940s photo look, same size picture, no colour, no text."
+   "prompt": "Using Franky the Frog's official turnaround (Ref 1) and expression sheet (Ref 2) for his exact look, build and anatomy, and Ref 3 for how Franky, the two crates and the pile of apples should look in this picture, create a 1940s black-and-white newspaper photo of Franky proudly showing off his apple harvest in his orchard.\n\nFRANKY, exactly as in Ref 1 and as he appears in Ref 3: about 2½ heads tall; a big round head with a bumpy top, wider than his body; big round eyes with black notched pupils on top of his head; a wide mouth that wraps his lower face like a big lip, never a beak; a sleeveless tank top, shorts, thin tubular rubber-hose arms and legs with no visible elbows or knees; chunky shoes; white four-finger cartoon gloves, fingers clear and separate, never lumps or extra fingers. The happy open-mouthed grin of Ref 2's second head. One hand on his hip, the other holding a big apple up high beside his head.\n\nTHE PICTURE, landscape 4:3, eye level:\n- Franky stands just left of centre and fills about two thirds of the picture's height.\n- A wooden crate full of apples on each side of him, and a small loose pile of about eight apples at his feet, exactly as in Ref 3.\n- LEFT: the trunk of an apple tree stands at the left edge, and one thick branch arches over Franky across the top of the picture. FOUR apples hang from that branch, spaced apart. Each is about as wide as one of Franky's eyes.\n- RIGHT: ONE big apple tree stands just behind the right-hand crate, close to Franky: its thick trunk rises behind that crate and its big rounded canopy fills the upper right corner and runs off the top and right edges. EIGHT apples hang in that canopy, spread out with leafy canopy between them. Each is about as wide as one of Franky's eyes, the same size as the apples on the left branch.\n- No other trees. Behind everything only flat grass, low bushes, rounded hills and a few small pines, getting paler with distance.\n- Low leafy bushes overlap the bottom-left and bottom-right corners in front of everything.\n\nTHE APPLES, every one drawn as a real apple like Ref 4: a rounded shape a little wider at the top, a small dip where a short stem sits, a leaf on some, one small highlight, a clean outline. Never plain circles or dots.\n\nLIGHT: there is no light source in this scene. Keep the characters and the world flat, one black outline, no glow, no rim light, no cheek blush and no soft shading on any character or prop; only the sky may grade gently. No sun in the sky, no beams, no rays, no dark vignette.\n\nTHE WORLD, in Fordenad's background style turned into black and white: a few big masses with one clear focal point (Franky). Sky: light grey grading gently lighter toward the horizon. Clouds: a few big puffy masses of round lobes in pale warm grey, slightly darker on their lower lobes, NO black outline, cropped by the frame edge or banked low along the horizon. Tree canopies: puffy, cloud-like clusters of big round lobes in two or three tones of one grey with a lighter lobe on top, a bold outline and a few short curved strokes inside; trunks a darker grey with a couple of dashed lines; pines are simple stacked cones with lobed edges. Ground: one flat mid grey with a slightly darker band and two or three small tufts. Each layer further back is lighter and hazier with a thinner or no outline; the farthest hills are soft pale shapes with no outline, like the soft painted distance of Porco Rosso.\n\nFINISH: everything drawn in the same flat 2D cartoon style and line weight as the character sheets, never a glossy 3D render. The whole frame in sharp focus, no blur. Age it as a 1940s black-and-white press photo: greyscale only, a light even film grain, the slightly lifted blacks and soft contrast of an old print, a few faint dust specks. No colour, no sepia, no vignette. Only Franky, no other characters, no house, no lettering or signs. The picture fills the whole image, no border."
   },
   {
    "id": "photo-camp",
