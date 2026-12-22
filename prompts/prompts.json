@@ -4,7 +4,7 @@
  "prompts": [
   {
    "id": "photo-orchard",
-   "title": "Photo 1: Franky's best crop in years (v2, official refs)",
+   "title": "Photo 1: Franky's best crop in years (v3, just him and the apples)",
    "for": "Intro page 1: ORCHARD YIELDS BEST CROP IN YEARS",
    "tool": "ChatGPT",
    "refs": [
@@ -20,21 +20,16 @@
     ],
     [
      "Ref 3",
-     "Franky's boot house (the game's hub)",
-     "/home/claude/refs/intro/Ref - Franky's boot house.png"
-    ],
-    [
-     "Ref 4",
      "Franky world style",
      "/home/claude/refs/intro/Ref - Franky world style.jpg"
     ],
     [
-     "Ref 5",
+     "Ref 4",
      "Franky's apples",
      "/home/claude/refs/intro/Ref - Franky apples.jpg"
     ]
    ],
-   "prompt": "Draw Franky the Frog with his apple harvest beside his boot house, as a 1940s newspaper photo.\n\nSTYLE: a black-and-white 1940s newspaper photo, DRAWN in the Nibbles cartoon style, not photographic: bold, even black outlines, chunky shapes, flat greys with only one soft shade each (whites, light, mid and dark greys, black), a light film grain over it, slightly soft toward the edges, a gentle vignette. It should read as an old b&w press photo at a glance, but it is clearly a cartoon drawing, like the Franky world in Ref 4 turned to greyscale. Everything keeps its EXACT cartoon look from the references (big heads, short legs). No colour, no sepia, no realistic textures, no text, no captions, no border, no frame, no newspaper around it. Landscape 4:3, the picture fills the whole image.\n\nFRANKY, exactly as in his official turnaround sheet (Ref 1), body proportions included: about 2½ heads tall, a big round green head with a bumpy top, wider than his body; big white eyes with black pupils sitting on top of his head; a wide orange mouth like a big rounded beak-lip; a sleeveless blue tank top, orange shorts, thin green legs, white four-finger glove hands, chunky red-orange shoes. His face is the big happy open-mouthed grin from Ref 2 (the second head). (In the photo all of this is shades of grey, but his shapes stay exact.)\n\nHIS HOUSE, exactly the boot house in Ref 3: a giant old brown leather boot with a lighter toe cap and a patch on it, round eyelets up the side, a round spoked window, the top of the boot wrapped in rope, a lantern hanging from a pole, a clothesline with a sock and spotted shorts pegged on it; it sits on a big lily pad at the edge of the water, with reeds around it. Behind it on the bank: round, bushy apple trees heavy with apples (the apples exactly like Ref 5: round, a short stem and one leaf).\n\nTHE SCENE: a sunny day. Franky stands on the lily pad in front of his boot house, proudly holding one big apple up toward the camera; a wooden crate full of apples sits at his feet.\n\nTHE SHOT: a medium shot at his eye level, the boot house filling the frame behind him, like a local-news photo of a proud farmer with his harvest. Only Franky in the photo, no other characters. No text."
+   "prompt": "Draw Franky the Frog surrounded by a huge apple harvest, as a 1940s newspaper photo.\n\nSTYLE: a black-and-white 1940s newspaper photo, DRAWN in the Nibbles cartoon style, not photographic: bold, even black outlines, chunky shapes, flat greys with only one soft shade each (whites, light, mid and dark greys, black), a light film grain over it, slightly soft toward the edges, a gentle vignette. It should read as an old b&w press photo at a glance, but it is clearly a cartoon drawing, like the Franky world in Ref 3 turned to greyscale. Everything keeps its EXACT cartoon look from the references (big heads, short legs). No colour, no sepia, no realistic textures, no text, no captions, no border, no frame, no newspaper around it. Landscape 4:3, the picture fills the whole image.\n\nFRANKY, exactly as in his official turnaround sheet (Ref 1), body proportions included: about 2½ heads tall, a big round green head with a bumpy top, wider than his body; big white eyes with black pupils sitting on top of his head; a wide orange mouth like a big rounded lip; a sleeveless blue tank top, orange shorts, thin green legs, white four-finger glove hands, chunky red-orange shoes. His face is the big happy open-mouthed grin from Ref 2 (the second head). (In the photo all of this is shades of grey, but his shapes stay exact.)\n\nTHE SCENE: Franky stands in the middle of a HUGE haul of apples: heaps and heaps of apples piled higher than him on both sides, wooden crates stacked up full and overflowing, apples spilling around his feet. He proudly holds one big apple up toward the camera. A bushy apple tree or two in the background. The apples are exactly like Ref 4: round, a short stem and one leaf. A sunny day.\n\nTHE SHOT: a medium shot at his eye level, the apples filling the frame around him, like a local-news photo of a proud farmer with a record crop. Only Franky in the photo, no other characters, no house. No text."
   },
   {
    "id": "photo-camp",
