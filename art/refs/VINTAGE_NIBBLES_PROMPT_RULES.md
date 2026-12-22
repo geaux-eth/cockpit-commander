@@ -34,6 +34,7 @@ Harvested from a real Nibble This scene prompt (art/refs/misc/nibble_this_scene_
 - Ground: one warm flat colour (VINTAGE: dusty khaki or sun-faded grass) with a slightly darker band and two or three outlined pebbles or tufts at most.
 - Framing: big, darker masses (foliage, rocks, walls) overlap the left and right edges in the foreground; the scene opens up in the middle.
 - Depth: each layer further back is lighter, cooler and bluer with a thinner or no outline; the farthest trees and hills are soft blue-green silhouettes with no outline. This soft painted distance is where Porco Rosso comes in.
+- Fruit, flowers and other things in trees GROW in them (GEAUX, Dec 22): hanging on stems from twigs, in little overlapping clusters, many partly hidden behind leaves or canopy lobes, at different heights, never evenly spaced and never sitting on top like stickers.
 - Keep counts of small things low (a dozen apples, not hundreds): every object drawn as itself, never lazy circles or blobs.
 
 ## 6. Finish and limits
