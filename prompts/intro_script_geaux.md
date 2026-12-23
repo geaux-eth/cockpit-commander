@@ -73,3 +73,5 @@ Which will you choose?
 Before we begin, you must choose your Squad Leader. He will captain your squadron from the first mission to the last. This decision is permanent and can't be undone, so choose wisely.
 
 Notes: GEAUX doesn't like "That's you." (Dec 23). Timberwatch is IN The Piney Woods (GEAUX, Dec 23).
+
+Narrator: Commander Orpington reads all of it, movie and Briefing Room, as one continuous piece (GEAUX, Dec 23).
