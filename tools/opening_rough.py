@@ -43,12 +43,22 @@ def hangar(pose,gray):
     if gray: f=cv2.convertScaleAbs(f,alpha=.86,beta=10)
     over(f,spr('parked/fighter.png',w=600,gray=gray),500,690); o=spr(f'brief/orp_full/{pose}.png',h=640,gray=gray); over(f,o,205 if pose=='pose1' else 195,800); return f
 HB,HB2,HC=hangar('pose1',1),hangar('pose2',1),hangar('pose2',0); RM=rd('brief/room_v10.png')
-T1,T2,T3,T4,T5,T6=[cap(x) for x in (['Franky had never collected','so many apples.'],['Then the Gnomes came.'],['And they want','every last one.'],['Eastway has the planes.'],['But what it needs','is pilots.'],['And someone','to lead them.'])]
+T1,T2,T3,T4,T5,T6=[cap(x) for x in (['2026 was a good year','for Franky.'],['Then the Gnomes came.'],['And they want','every last one.'],['Eastway has the planes.'],['But what it needs','is pilots.'],['And someone','to lead them.'])]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); D=np.hypot(xx-205,yy-560)
+T1b,TM,TE=cap(['He had never collected','so many apples.']),cap(['Word of his amazing exploits','spread far and wide.'],46),cap(['A little too far.'])
 def s1(t,n):
-    z=ez(t/5.2); q=max(0,t-3.4); sh=min(1,q/1.4)*3.2; f=view(P1,560+rng.normal(0,1)*sh*.5,560+rng.normal(0,1)*sh*.5-20*z,1070-150*z)
-    if q>0: X=-500+q*900; m=np.exp(-((xx-X-(yy-600)*.25)/210)**2)[...,None]*.55*min(1,q); f=(f*(1-m)).astype(np.uint8)
-    return grain(text(f,T1,tk(t,.5,3.4)),n)
+    z=ez(t/7.4); f=text(view(P1,556,560-20*z,1070-190*z),T1,tk(t,.4,3.3)); return grain(text(f,T1b,tk(t,3.7,7.05)),n)
+# word travels: light spreads over the campaign map from Franky's boot house to the Gnome lands (never show the Vortex)
+MP=g3(cv2.convertScaleAbs(rd('map/map6_labels.png',0),alpha=1.12,beta=8)); BOOT=(1190,690)
+def sm(t,n):
+    k=ez((t-.7)/3.6); cx,cy,h=1185+(785-1185)*k,665+(420-665)*k,430+(700-430)*k; f=view(MP,cx,cy,h); s_=H/h; bx,by_=W/2+(BOOT[0]-cx)*s_,H/2+(BOOT[1]-cy)*s_
+    r=(70+760*ez((t-.2)/3.9))*s_; d=np.hypot(xx-bx,yy-by_)-r+14*np.sin(np.arctan2(yy-by_,xx-bx)*7); lit=np.clip(-d/(60*s_),0,1); edge=np.exp(-(d/(26*s_))**2)*.38*(1-ez((t-3.9)/.6))
+    return grain(text(np.clip(f*(.30+.70*lit+edge)[...,None],0,255).astype(np.uint8),TM,tk(t,.5,4.9)),n)
+OF=rd('intro/photo2_officers_final.png').astype(np.float32); k_=np.minimum(OF[...,2],OF[...,0])-OF[...,1]; oa=np.clip((200-k_)/130,0,1)[...,None]; _y,_x=np.mgrid[0:oa.shape[0],0:oa.shape[1]]; oa[(_x>=868)&(_y<479+(_x-868)*.86)]=0; _n,_l=cv2.connectedComponents((oa[...,0]>.4).astype(np.uint8)); oa[cv2.dilate((_l==_l[350,740]).astype(np.uint8),np.ones((3,3)))==0]=0; OF=OF*oa+0*(1-oa); ol=OF@np.float32([.114,.587,.299]); gb=np.linspace(96,150,OF.shape[0])[:,None]
+OFF=g3(np.clip((32+ol*.76)*oa[...,0]+gb*(1-oa[...,0]),0,255).astype(np.uint8))
+def se(t,n):
+    f=view(OFF,734,352-10*t,672-55*t); q=ez((t-.05)/.9)   # the light reaches him from the right, where the news came from
+    m=np.clip((xx-(W+260)+q*(W+620))/240,0,1); return grain(text((f*(.16+.84*m)[...,None]).astype(np.uint8),TE,tk(t,.9,2.6)),n)
 def s2(t,n):
     f=SKY.copy()
     for sp,x,y,v,b in FL: over(f,sp,x+v*t,y+b*np.sin(t*2.1+x))
@@ -66,10 +76,14 @@ def s6(t,n):
     if k<1: f=text(f,T6,tk(t,.7,3.4))
     if k>0: f=cv2.addWeighted(f,1-k,view(RM,640,627,1254-120*ez((t-3.5)/2)),k,0)
     return f
-S=[(s1,5.0),(s2,5.4),(s3,5.6),(s4,3.6),(s5,3.0),(s6,5.4)]
+S=[(s1,7.4),(sm,5.2),(se,2.9),(s2,5.4),(s3,5.6),(s4,3.6),(s5,3.0),(s6,5.4)]
+if len(sys.argv)>1 and sys.argv[1]=='eye':
+    cv2.imwrite('eye.png',np.hstack([se(1.0,1),se(2.7,1)])); sys.exit()
 if len(sys.argv)>1 and sys.argv[1]=='still':
-    ts=[(0,2.),(0,4.3),(1,1.2),(1,3.2),(1,4.4),(2,.2),(2,2.4),(2,5.),(3,2),(4,1.5),(5,1.3),(5,2.6)]; R=[cv2.resize(S[i][0](t,3),(300,533)) for i,t in ts]; cv2.imwrite('/home/claude/work/film/st.png',np.vstack([np.hstack(R[:6]),np.hstack(R[6:])])); sys.exit()
+    ts=[(0,2.),(0,5.5),(1,.4),(1,1.6),(1,2.6),(1,4.4),(2,.4),(2,.7),(2,2.),(3,2.5),(4,5),(7,2.)]; R=[cv2.resize(S[i][0](t,3),(300,533)) for i,t in ts]; cv2.imwrite('/home/claude/work/film/st.png',np.vstack([np.hstack(R[:6]),np.hstack(R[6:])])); sys.exit()
+ONLY=[int(x) for x in sys.argv[1:]]
 for i,(fn,d) in enumerate(S):
+    if ONLY and i not in ONLY: continue
     o=f'/home/claude/work/film/s{i}.mp4'; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','20','-preset','veryfast','-pix_fmt','yuv420p',o+'.tmp.mp4'],stdin=subprocess.PIPE)
     for n in range(round(d*FPS)): p.stdin.write(fn(n/FPS,n).tobytes())
     p.stdin.close(); assert p.wait()==0; os.rename(o+'.tmp.mp4',o); print(i,'ok',flush=True)
