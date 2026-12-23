@@ -25,7 +25,7 @@ async def main():
         for i,x in enumerate(fr): x.resize((800,500),Image.LANCZOS).save(f'{d}/{i:02d}.png')
         import subprocess, shutil
         G=f'{R}/art/cartridge.gif'; subprocess.run(['ffmpeg','-v','error','-y','-framerate','100/18','-i',f'{d}/%02d.png','-vf','split[a][b];[a]palettegen=max_colors=255:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle','-loop','0',G],check=True)
-        if shutil.which('gifsicle'): subprocess.run(['gifsicle','-O3','--lossy=90','--colors=176','-b',G],check=True)
+        if shutil.which('gifsicle'): subprocess.run(['gifsicle','-O3','--lossy=20','-b',G],check=True)
         print(errs,os.path.getsize(f'{R}/art/cartridge.gif')//1024,'KB'); await b.close()
     os.unlink(f.name)
 asyncio.run(main())
