@@ -3,90 +3,6 @@
  "updated": "2026-12-23",
  "prompts": [
   {
-   "id": "photo-armada",
-   "title": "Photo 3: the Gnome armada on the move (v3: aircraft from the clan sample sheet)",
-   "for": "Intro page 3: GNOME ARMADA ON THE MOVE",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "Clan aircraft sample sheet: the six designs, side view on top, three-quarter view below",
-     "/home/claude/refs/intro/Ref - Clan aircraft sample sheet (side and three-quarter).png"
-    ],
-    [
-     "Ref 2",
-     "Photo 2 final: style and finish to match",
-     "/home/claude/refs/intro/Ref - Photo 2 final (match this style and the aircraft).png"
-    ],
-    [
-     "Ref 3",
-     "Photo 1 final: style and finish to match",
-     "/home/claude/refs/intro/Ref - Photo 1 final (match this style).png"
-    ],
-    [
-     "Ref 4",
-     "Plain Gnome PFPs (pilot faces)",
-     "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
-    ]
-   ],
-   "prompt": "Using the aircraft sample sheet (Ref 1) for the exact design of every aircraft, the second and first photos of this series (Ref 2 and Ref 3) for the drawing style, line weight, grey tones and photo finish to match, and the plain Gnome PFPs in Ref 4 for the faces of the pilots, create a WIDE 16:9 1940s black-and-white newspaper photo, taken from a low hill, of the Gnome air armada crossing the sky toward Eastway.\n\nTHE AIRCRAFT: Ref 1 shows the six warplanes of the six Gnome clans, each in its own cell, its side view on top and its three-quarter view below. Draw every aircraft as one of these six designs exactly, same shape, parts and markings, never a new design, never a generic plane:\n1. Mushroom Clan fighter (top left): a stubby single-wing fighter; red body with cream patches; its wings and tail are red mushroom caps covered in big round cream spots; a yellow cowling ring, a cream nose cone and a dark two-blade propeller; a Gnome pilot in a red spotted cap and goggles in the open cockpit.\n2. Forest Clan biplane (top middle): its body is a bark-covered log with the cut rings showing at the nose, two big green leaf wings held by wooden struts, a wooden propeller, spoked wooden wheels and a leafy sprig at the tail.\n3. Viking Clan war zeppelin (top right): a long patched canvas envelope with rope bands and small propellers on side pylons; hanging under it, a Viking longship with a row of round shields along its side and a carved dragon head at the prow; a Gnome in a horned helmet beside a mounted gun.\n4. Steam Clan bomber (bottom left, top drawing): a long riveted dark-iron bomber banded with brass plates, twin rounded tail fins, a big barrel-shaped brass engine with a two-blade propeller under each wing, three short brass smokestacks puffing round clouds of steam (one on its back, one by the cockpit, one on the engine), a domed gun turret with twin guns on top, two round gauges and a copper pipe along its side, a Gnome pilot in a leather cap and goggles in the cockpit, and a rounded glass-panelled nose with twin guns.\n5. Light Clan fighter (bottom middle): a sleek cream single-wing fighter whose wings and tail are pale faceted crystal edged in gold, a gold cowling and a gold three-blade propeller; a Gnome in a gold cap.\n6. Dark Clan night bomber (bottom right): a riveted dark grey-purple bomber with huge ribbed bat wings, twin engines with propellers, a row of bombs hanging beneath it and wisps of smoke curling behind; a Gnome in a pointed wizard hat.\nRef 1 draws every design at the same size; in the photo they keep their true sizes: the zeppelin is the biggest, then the Steam bomber and the Dark night bomber, then the Forest biplane, and the three fighters are the smallest (each fighter about a third of the zeppelin's length). No apples or fruit anywhere on any aircraft. The aircraft carry no emblems, roundels, letters or markings beyond what Ref 1 shows.\n\nTHE ANGLES, the most important rule: every aircraft flies level from left to right, never banking, tilted, diving, seen from below, from above or head-on. Each is drawn at exactly one of the two angles in Ref 1: either its side view (nose pointing right) or its three-quarter view (nose to the right and turned slightly toward us), copied exactly from its cell.\n\nTHE PICTURE, the sky filling the top two thirds, exactly this many aircraft:\n- NEAREST, big and in full detail: the Viking war zeppelin in side view, high in the upper left, about a quarter of the picture's width long; and the Steam bomber in side view just right of centre, a little lower, about a fifth of the picture's width. The Gnome pilots in their cockpits have the faces of Ref 4: cap low, thick white frowning brows, two big tall oval eyes that are mostly black with a thin rim and a white glint, a grey mask of skin back to a round ear, a small round nose, a white moustache into a huge beard.\n- MIDDLE DISTANCE, smaller and a shade paler: the Dark night bomber in three-quarter view at the right; two Mushroom fighters in three-quarter view flying side by side below the zeppelin; two Forest biplanes in side view in the centre; two Light fighters in three-quarter view at the upper right.\n- FAR AWAY, near the horizon: eight small pale silhouettes of the same six kinds in two loose V formations, no outline, like the soft painted distance of Porco Rosso.\nSeventeen aircraft in all, every one of them one of the six designs, the clans mixed together, never one clan.\n- BELOW: rolling farmland and low hills with a few pines, getting paler and hazier with distance.\n- IN FRONT OF EVERYTHING, at the bottom: a wooden field fence running across the picture, and the tops of round leafy bushes overlapping the bottom-left and bottom-right corners, darker and crisp with their outlines.\n- No apples or apple trees, no people or characters on the ground, no houses.\n\nLIGHT: there is no light source in this scene. Keep everything flat, one black outline, no glow, no rim light, no cheek blush and no soft shading on any character, aircraft or prop; only the sky may grade gently. No sun in the sky, no beams, no rays, no cones of light, no dark vignette.\n\nTHE WORLD, in Fordenad's background style turned into black and white, matching Ref 2 and Ref 3: a few big masses with one clear focal point (the zeppelin and the Steam bomber, the armada behind them). Sky: light grey grading gently lighter toward the horizon. Clouds: a few big puffy masses of round lobes in pale warm grey, slightly darker on their lower lobes, NO black outline, banked low along the horizon, some aircraft flying in front of them. Bushes and trees: puffy cloud-like clusters of big round lobes in two or three tones of one grey with a lighter lobe on top, a bold outline and a few short curved strokes inside; pines are simple stacked cones with lobed edges. Ground: flat greys with a slightly darker band and a few small tufts. Each layer further back is lighter and hazier with a thinner or no outline.\n\nFINISH: every character, aircraft and prop is drawn in the same flat 2D cartoon style, bold solid unbroken outlines and line weight as the reference sheets and Photos 1 and 2, never a glossy 3D render, and every object is drawn as itself with care, never simplified into blobs or plain circles. The whole frame stays in sharp focus with no depth-of-field blur; anything crossing the near edge is as crisp as the rest, with its outline. Age it exactly like Photos 1 and 2, a 1940s black-and-white press photo: greyscale only, a light even film grain, the slightly lifted blacks and soft contrast of an old print, a few faint dust specks. No colour, no sepia, no vignette, no blur. No lettering or signs anywhere. Wide 16:9 landscape, the picture fills the whole image, no border, no newspaper around it.",
-   "done": true
-  },
-  {
-   "id": "photo-orpington",
-   "title": "Photo 4: Commander Orpington at Eastway (v4: Hangar refs, wide)",
-   "for": "Intro page 4: EASTWAY ON ALERT, Commander Orpington calls up every pilot",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "Cock #1358's PFP (Orpington)",
-     "/home/claude/refs/intro/Ref - Cock 1358 PFP.png"
-    ],
-    [
-     "Ref 2",
-     "Orpington full body (our version)",
-     "/home/claude/refs/intro/Ref - Orpington full body.png"
-    ],
-    [
-     "Ref 3",
-     "Cock turnaround (build only)",
-     "/home/claude/refs/intro/Ref - Cock turnaround.png"
-    ],
-    [
-     "Ref 4",
-     "Our fighter, parked, three-quarter view",
-     "/home/claude/refs/intro/Ref - Our fighter parked, three-quarter.png"
-    ],
-    [
-     "Ref 5",
-     "The Hangar: doors, N sign, steel arches",
-     "/home/claude/refs/intro/Ref - Hangar doors and N sign.png"
-    ],
-    [
-     "Ref 6",
-     "The Hangar: windsock and control tower outside",
-     "/home/claude/refs/intro/Ref - Hangar with windsock and tower.png"
-    ],
-    [
-     "Ref 7",
-     "Eastway on the map: the round-roofed hangar from outside",
-     "/home/claude/refs/intro/Ref - Eastway and the boot house on the map.png"
-    ],
-    [
-     "Ref 8",
-     "Photo 2 final: style and finish to match",
-     "/home/claude/refs/intro/Ref - Photo 2 final (match this style and the aircraft).png"
-    ],
-    [
-     "Ref 9",
-     "Photo 1 final: style and finish to match",
-     "/home/claude/refs/intro/Ref - Photo 1 final (match this style).png"
-    ]
-   ],
-   "prompt": "Using Cock #1358's PFP (Ref 1) and our full-body version of him (Ref 2) for his exact identity, traits, clothing and colouring of his whole body, the Cock turnaround (Ref 3) only for build, proportions and anatomy (ignore the teal blazer and grey trousers worn on the sheet: he does not wear them), our parked fighter (Ref 4) for the aircraft, the Hangar pictures (Ref 5, Ref 6) and Eastway on the map (Ref 7) for the airfield, and the first two photos of this series (Ref 8, Ref 9) for the drawing style and photo finish to match, create a WIDE 16:9 1940s black-and-white newspaper photo of Commander Orpington on the apron at Eastway Airfield, in front of the squadron's hangar.\n\nORPINGTON, exactly as in Ref 1 and Ref 2: about 3½ heads tall; white feathers; stern, heavy-lidded eyes exactly as in Ref 1; a big yellow beak and a red wattle; a brown leather flight helmet with dashed stitching and round purple-lensed goggles pushed up on it; the chin strap with holes on HIS RIGHT side and the buckle on HIS LEFT side; a green T-shirt with a cream band on each sleeve and a cream collar; khaki trousers rolled at the ankles; yellow bird feet with small dark claws, flat on the ground. Tubular rubber-hose limbs with no visible elbows or knees. His hands are white four-finger gloves, clear and separate, never lumps or extra fingers. Nothing added to his outfit. He stands with his arms crossed, stern, turned three-quarters toward the viewer's right, exactly as in Ref 2.\n\nTHE FIGHTER, exactly as in Ref 4: an olive-green single-seat fighter with tan worn patches, rivets and panel seams, a yellow nose cowling, a dark three-blade propeller with yellow tips, a bubble canopy, a radio mast with its wire, and a yellow N on a black circle on the side and on each wing (its only markings). Parked on its wheels at the same three-quarter front view as Ref 4, nose toward the lower left, slightly from above.\n\nTHE HANGAR, from outside: the same hangar as Ref 5 and Ref 6, the round-roofed steel hangar of Ref 7. A tall arched roof of riveted steel panels; two huge sliding steel doors with X-braced panels on a top rail, rolled wide open; above the doorway the round N sign (a yellow N on a black circle with a yellow rim). Through the open doors we see inside: the steel truss arches and two hanging lamps, the cream riveted walls with a teal-grey band along the bottom, the concrete floor with painted bay lines, a stack of wooden crates and a rolling ladder by the door. It reads clearly as a steel and concrete military hangar, never a barn and never tropical.\n\nCAMERA AND LAYOUT: an eye-level, three-quarter full-body shot at his chest height.\n- Orpington stands in the left third of the frame, his full body filling about half its height.\n- The fighter is parked in the right half, nearer than the hangar. TRUE SCALE: Orpington standing is about two and a half times as tall as the fighter's main wheel, so the top of his helmet comes up to about the propeller hub.\n- The hangar fills the background across the middle, its open doors behind and between the two of them, the N sign above.\n- To the right of the hangar, further back: the striped windsock on its pole and the control tower as in Ref 6, low hills and the runway beyond.\n- Nearest layer: the corner of one wooden crate overlaps the bottom-left edge and a coiled hose lies on the concrete at the bottom right, crisp with their outlines.\n- Only Orpington in the photo: no other characters, no Gnomes, no other aircraft.\n\nLIGHT: there is no light source in this scene. Keep everything flat, one black outline, no glow, no rim light, no cheek blush and no soft shading on any character, aircraft or prop; only the sky may grade gently. No sun in the sky, no beams, no rays, no cones of light, no dark vignette.\n\nTHE WORLD, in Fordenad's background style turned into black and white, matching Ref 8 and Ref 9: a few big masses with one clear focal point (Orpington and the fighter, the hangar framing them). Sky: light grey grading gently lighter toward the horizon. Clouds: a few big puffy masses of round lobes in pale warm grey, slightly darker on their lower lobes, NO black outline, banked low along the horizon. Trees beside the hangar: puffy cloud-like clusters of round lobes in two or three tones of one grey with a lighter lobe on top, a bold outline and a few short curved strokes inside; pines are simple stacked cones with lobed edges. The hangar and the props are drawn with Nibbles bold even outlines and chunky shapes, a little wobbly and rounded, with rivets, seams and chipped paint. Ground: flat concrete slabs in one mid grey with a few seams and oil spots, grass at the edges with a few tufts. Each layer further back is lighter and hazier with a thinner or no outline; the farthest hills are soft pale shapes, like the soft painted distance of Porco Rosso.\n\nFINISH: every character, aircraft and prop is drawn in the same flat 2D cartoon style, bold solid unbroken outlines and line weight as the reference sheets and Photos 1 and 2, never a glossy 3D render, and every object is drawn as itself with care, never simplified into blobs or plain circles. The whole frame stays in sharp focus with no depth-of-field blur; anything crossing the near edge is as crisp as the rest, with its outline. Age it exactly like Photos 1 and 2, a 1940s black-and-white press photo: greyscale only, a light even film grain, the slightly lifted blacks and soft contrast of an old print, a few faint dust specks. No colour, no sepia, no vignette, no blur. No lettering, signage or symbols anywhere in the frame except the N signs on the fighter and above the hangar doors exactly as in Ref 4 and Ref 5. Suitable for a teen audience. Wide 16:9 landscape, the picture fills the whole image, no border, no frame, no newspaper around it."
-  },
-  {
    "id": "pu-shield",
    "title": "Shield on our aircraft (replaces the spinning ring)",
    "for": "In flight: the Shield power-up around the flying plane (idle shimmer + break)",
@@ -133,10 +49,17 @@
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
   {
-   "id": "sounds7",
-   "name": "Make seven sounds from your files",
+   "id": "opening",
+   "name": "New opening",
    "who": "Claude",
-   "note": "Swipe, takeoff, engine revs, fighter dive, flyby, siren, newspaper spin. They're in the Sounds list.",
+   "note": "Rough cut sent Dec 23. Waiting to hear if the story is right before I build it.",
+   "done": false
+  },
+  {
+   "id": "sounds6",
+   "name": "Make six sounds from your files",
+   "who": "Claude",
+   "note": "Swipe, takeoff, engine revs, fighter dive, flyby, siren. They're in the Sounds list.",
    "done": false
   },
   {
@@ -144,13 +67,6 @@
    "name": "Recut the big explosion frames",
    "who": "Claude",
    "note": "Their edges are clipped in the game.",
-   "done": false
-  },
-  {
-   "id": "intro-build",
-   "name": "Build the newspaper intro",
-   "who": "Claude",
-   "note": "Pages spin in, the camera drifts over them, then zooms into the ad. Waiting on the page 4 picture.",
    "done": false
   },
   {
@@ -180,13 +96,6 @@
    "who": "Claude",
    "note": "Once the art is finished. Nothing for you to do yet.",
    "done": false
-  },
-  {
-   "id": "photo2-sky",
-   "name": "Clan aircraft in the officers picture",
-   "who": "Claude",
-   "note": "Done Dec 23.",
-   "done": true
   },
   {
    "id": "mushroom-fighter",
@@ -1060,18 +969,6 @@
      "made": true,
      "file": "prompts/snd/typing.mp3",
      "unused": false
-    },
-    {
-     "id": "paper-spin",
-     "name": "Newspaper spin-in",
-     "for": "Each front page of the intro",
-     "src": "will use rustling-a-newspaper and the whoosh",
-     "done": false,
-     "who": "Claude",
-     "look": "",
-     "made": false,
-     "file": "",
-     "unused": false
     }
    ]
   },
@@ -1153,82 +1050,7 @@
      "img": "prompts/picks/bomb_big.png"
     }
    ]
-  },
-  {
-   "id": "page2",
-   "name": "Newspaper page 2: is this right?",
-   "q": "The three officers with the army. The old plain blimps and planes are gone and all six clans' aircraft are in the sky.",
-   "now": "",
-   "big": "prompts/picks/page2.png",
-   "shape": "none",
-   "options": [
-    {
-     "id": "ok",
-     "name": "Looks right",
-     "text": "",
-     "img": ""
-    },
-    {
-     "id": "fix",
-     "name": "Needs work",
-     "text": "Say what in the note",
-     "img": ""
-    }
-   ]
-  },
-  {
-   "id": "page3",
-   "name": "Newspaper page 3: is this right?",
-   "q": "The armada picture you made this morning.",
-   "now": "",
-   "big": "prompts/picks/page3.png",
-   "shape": "none",
-   "options": [
-    {
-     "id": "ok",
-     "name": "Looks right",
-     "text": "",
-     "img": ""
-    },
-    {
-     "id": "fix",
-     "name": "Needs work",
-     "text": "Say what in the note",
-     "img": ""
-    }
-   ]
   }
  ],
- "pages": [
-  {
-   "n": "Page 1",
-   "img": "prompts/picks/page1.png",
-   "st": "Finished",
-   "ok": 1
-  },
-  {
-   "n": "Page 2",
-   "img": "prompts/picks/page2.png",
-   "st": "Check it",
-   "ok": 1
-  },
-  {
-   "n": "Page 3",
-   "img": "prompts/picks/page3.png",
-   "st": "Check it",
-   "ok": 1
-  },
-  {
-   "n": "Page 4",
-   "img": "prompts/picks/page4.png",
-   "st": "Needs a picture",
-   "ok": 0
-  },
-  {
-   "n": "The ad",
-   "img": "prompts/picks/ad.png",
-   "st": "Finished",
-   "ok": 1
-  }
- ]
+ "pages": []
 }

@@ -58,7 +58,6 @@ def td(x):
     return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="t-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b><small>{esc(x["note"])}</small></span></label></li>'
 pages = ''.join(f'<div class="pg">{pimg(g["img"], g["n"], "pgp")}<div><b>{esc(g["n"])}</b><i class="who {"" if g["ok"] else "need"}">{esc(g["st"])}</i></div></div>' for g in data['pages'])
 todo = f"""<section id="picks"><h2 class="sec">Your picks <span class="cnt" data-sec="k"></span></h2><p class="note">Tap a picture to see it big. Tap Pick this and I get your answer; you can change it any time.</p>{''.join(pick(p) for p in data['picks'])}</section>
-<section id="paper"><h2 class="sec">Newspaper intro</h2><p class="note">The pages in order. Page 4's prompt is up in Prompts: Commander Orpington at Eastway.</p><div class="pgs">{pages}</div></section>
 <section id="todo"><h2 class="sec">Claude's list <span class="cnt" data-sec="t"></span></h2><p class="note">Nothing here needs you.</p>
 <ul class="list">{''.join(td(x) for x in data.get('todo', []))}</ul></section>"""
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -115,7 +114,7 @@ section{{display:grid;gap:12px;scroll-margin-top:66px}}.cards{{display:grid;gap:
 .toast{{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2b2118;color:#fbf1dc;padding:10px 16px;border-radius:10px;font-weight:700;display:none;z-index:10;max-width:90vw;text-align:center}}.toast.on{{display:block}}
 </style>
 <div class="top"><h1>{html.escape(data['title'])}</h1><p>Prompts, sounds, your picks, then everything else. For a prompt: Copy prompt, paste it into ChatGPT, then attach its references (Copy image and paste, or hold a picture to save it). Updated {html.escape(data['updated'])}.</p></div>
-<nav class="nav"><a href="#prompts">Prompts <span class="cnt" data-sec="p" data-n="1"></span></a><a href="#sounds">Sounds <span class="cnt" data-sec="s" data-n="1"></span></a><a href="#picks">Picks <span class="cnt" data-sec="k" data-n="1"></span></a><a href="#paper">Other</a></nav>
+<nav class="nav"><a href="#prompts">Prompts <span class="cnt" data-sec="p" data-n="1"></span></a><a href="#sounds">Sounds <span class="cnt" data-sec="s" data-n="1"></span></a><a href="#picks">Picks <span class="cnt" data-sec="k" data-n="1"></span></a><a href="#todo">Other</a></nav>
 <main><section id="prompts"><h2 class="sec">Prompts <span class="cnt" data-sec="p"></span></h2><div class="cards">{''.join(cards)}</div></section>{sounds}{todo}</main>
 <div class="box" id="box"><img id="boxImg" alt=""><button id="boxX" aria-label="Close">✕</button></div><div class="toast" id="toast"></div>
 <script>
