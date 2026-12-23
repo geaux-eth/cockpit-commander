@@ -1,5 +1,5 @@
 {
- "title": "Cockpit Commander to-do",
+ "title": "Squad Leader to-do",
  "updated": "2026-12-23",
  "prompts": [
   {
@@ -130,6 +130,13 @@
    "name": "Your Briefing Room script and plane videos",
    "who": "Claude",
    "note": "Done Dec 23.",
+   "done": true
+  },
+  {
+   "id": "rename",
+   "name": "New name and logo: Squad Leader",
+   "who": "Claude",
+   "note": "Done Dec 23. Title screen, cartridge picture, link preview and page name.",
    "done": true
   }
  ],

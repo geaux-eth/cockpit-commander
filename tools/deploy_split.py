@@ -27,9 +27,8 @@ mid=re.sub(r"data:image/webp;base64,[A-Za-z0-9+/=]+",lambda m:later(m.group(0)),
 src=src[:a]+mid+src[b:]
 # UIK entries, both "key": "data" inside the object and UIK.key = 'data' lines
 def uik(m):
-    key,uri=m.group(2),m.group(4)
-    if LATER.match(key) and key not in TEMPLATE: return m.group(1)+m.group(3)+later(uri)+m.group(5)
-    return m.group(1)+m.group(3)+recode(uri)+m.group(5)
+    key,uri=m.group(2),m.group(4); head=m.group(1)+m.group(3) if m.group(1).startswith('UIK.') else m.group(1)+key+m.group(3)   # the object form keeps its key outside group 1
+    return head+(later(uri) if LATER.match(key) and key not in TEMPLATE else recode(uri))+m.group(5)
 src=re.sub(r"(UIK\.(\w+) = )(')(data:image/webp;base64,[A-Za-z0-9+/=]+)(')",uik,src)
 ua=src.index('const UIK = {'); ub=src.index('\n',ua)
 line=re.sub(r'(")(\w+)(": ")(data:image/webp;base64,[A-Za-z0-9+/=]+)(")',uik,src[ua:ub])
@@ -48,25 +47,29 @@ v=hashlib.sha1(json.dumps(art,sort_keys=True).encode()).hexdigest()[:8]
 src=src.replace('<script>','<script>window.ART_V="'+v+'";',1)
 os.makedirs(out,exist_ok=True)
 # link preview for the live page (GEAUX, Dec 22): the cartridge picture at its own size, 1600 x 1000
-OG = """<title>COCKPIT COMMANDER</title>
-<meta name="description" content="A WWII Nibbles flying shooter. Pick your Squad Leader, lead your squadron and hold off the Gnome air force.">
+OG = """<title>SQUAD LEADER</title>
+<meta name="description" content="A WWII Nibbles flying shooter. Choose your pilot, lead your squadron and hold off the Gnome air force.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="COCKPIT COMMANDER">
-<meta property="og:title" content="COCKPIT COMMANDER">
-<meta property="og:description" content="A WWII Nibbles flying shooter. Pick your Squad Leader, lead your squadron and hold off the Gnome air force.">
+<meta property="og:site_name" content="SQUAD LEADER">
+<meta property="og:title" content="SQUAD LEADER">
+<meta property="og:description" content="A WWII Nibbles flying shooter. Choose your pilot, lead your squadron and hold off the Gnome air force.">
 <meta property="og:url" content="https://geaux-eth.github.io/cockpit-commander/">
 <meta property="og:image" content="https://geaux-eth.github.io/cockpit-commander/og.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1000">
-<meta property="og:image:alt" content="COCKPIT COMMANDER logo with Commander Orpington saluting over the sea">
+<meta property="og:image:alt" content="SQUAD LEADER logo with Commander Orpington saluting over the sea">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="COCKPIT COMMANDER">
-<meta name="twitter:description" content="A WWII Nibbles flying shooter. Pick your Squad Leader, lead your squadron and hold off the Gnome air force.">
+<meta name="twitter:title" content="SQUAD LEADER">
+<meta name="twitter:description" content="A WWII Nibbles flying shooter. Choose your pilot, lead your squadron and hold off the Gnome air force.">
 <meta name="twitter:image" content="https://geaux-eth.github.io/cockpit-commander/og.jpg">"""
-assert src.count('<title>Cockpit Commander prototype</title>') == 1
-src = src.replace('<title>Cockpit Commander prototype</title>', OG)
+assert src.count('<title>Squad Leader prototype</title>') == 1
+src = src.replace('<title>Squad Leader prototype</title>', OG)
 from PIL import Image as _I
 _I.open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'art', 'cartridge-1600.png')).convert('RGB').save(os.path.join(out, 'og.jpg'), quality=88, optimize=True)
+# every named picture in the master must still have its name in the build (Dec 23: names were lost and the live page had no button art)
+names=lambda t:set(re.findall(r'"?(\w+)"?\s*[:=]\s*["\'](?:data:image/|@\d)',t)); lost=names(open(sys.argv[1]).read())-names(src)
+assert not lost, ('pictures that lost their name in the build', sorted(lost)[:20])
+assert '"": "' not in src, 'a picture with an empty name'
 open(os.path.join(out,'index.html'),'w').write(src)
 import shutil
 if os.path.isdir(os.path.join(out,'a')): shutil.rmtree(os.path.join(out,'a'))

@@ -62,7 +62,7 @@ todo = f"""<section id="picks"><h2 class="sec">Your picks <span class="cnt" data
 <ul class="list">{''.join(td(x) for x in data.get('todo', []))}</ul></section>"""
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(data['title'])}</title>
-<meta name="claude:search" content="Art prompt pack for the game Cockpit Commander. Each numbered card has one image-generation prompt with a copy button and its own reference pictures right below it, which can be seen big, copied or opened. Below them, every sound in the game by category with a play button and a done or not done mark, then choices to make with pictures and a Pick button, and a to-do list. A checklist of prompts to run in order, styled like the game's teal and cream panels.">
+<meta name="claude:search" content="Art prompt pack for the game Squad Leader. Each numbered card has one image-generation prompt with a copy button and its own reference pictures right below it, which can be seen big, copied or opened. Below them, every sound in the game by category with a play button and a done or not done mark, then choices to make with pictures and a Pick button, and a to-do list. A checklist of prompts to run in order, styled like the game's teal and cream panels.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:light dark;--bg:#0f4650;--card:light-dark(#fbf1dc,#1d2b2e);--ink:light-dark(#2b2118,#f3ead6);--soft:light-dark(#6b5a44,#b9ad96);--red:#d93a2b;--gold:#f2b632;--line:light-dark(#2b2118,#0a0f10)}}
