@@ -43,9 +43,9 @@ def hangar(pose,gray):
     if gray: f=cv2.convertScaleAbs(f,alpha=.86,beta=10)
     over(f,spr('parked/fighter.png',w=600,gray=gray),500,690); o=spr(f'brief/orp_full/{pose}.png',h=640,gray=gray); over(f,o,205 if pose=='pose1' else 195,800); return f
 HB,HB2,HC=hangar('pose1',1),hangar('pose2',1),hangar('pose2',0); RM=rd('brief/room_v10.png')
-T1,T2,T3,T4,T5,T6=[cap(x) for x in (['2026 was a good year','for Franky.'],['Then the Gnomes came.'],['And they want','every last one.'],['Eastway has the planes.'],['But what it needs','is pilots.'],['And someone','to lead them.'])]
+T1,T2,T3,T4,T5,T6=[cap(x) for x in (['2026 was a good year','for Franky.'],['Gnomes came from every','corner of the land.'],['\u201cBring back','every last apple.\u201d'],['Eastway has the planes.'],['But what it needs','is pilots.'],['And someone','to lead them.'])]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); D=np.hypot(xx-205,yy-560)
-T1b,TM,TE=cap(['He had never collected','so many apples.']),cap(['Word of his amazing exploits','spread far and wide.'],46),cap(['A little too far.'])
+T1b,TM,TE=cap(['He had never collected','so many apples.']),cap(['Word of his amazing exploits','spread far and wide.'],46),cap(['By morning,','the orders were out.'])
 def s1(t,n):
     z=ez(t/7.4); f=text(view(P1,556,560-20*z,1070-190*z),T1,tk(t,.4,3.3)); return grain(text(f,T1b,tk(t,3.7,7.05)),n)
 # word travels: light spreads over the campaign map from Franky's boot house to the Gnome lands (never show the Vortex)
@@ -54,6 +54,14 @@ def sm(t,n):
     k=ez((t-.7)/3.6); cx,cy,h=1185+(785-1185)*k,665+(420-665)*k,430+(700-430)*k; f=view(MP,cx,cy,h); s_=H/h; bx,by_=W/2+(BOOT[0]-cx)*s_,H/2+(BOOT[1]-cy)*s_
     r=(70+760*ez((t-.2)/3.9))*s_; d=np.hypot(xx-bx,yy-by_)-r+14*np.sin(np.arctan2(yy-by_,xx-bx)*7); lit=np.clip(-d/(60*s_),0,1); edge=np.exp(-(d/(26*s_))**2)*.38*(1-ez((t-3.9)/.6))
     return grain(text(np.clip(f*(.30+.70*lit+edge)[...,None],0,255).astype(np.uint8),TM,tk(t,.5,4.9)),n)
+TV=cap(['Far enough to reach','the wrong ears.'])
+# the far corner of the map: the light arrives, and something swallows it. No name, no plate, no Mage: only a nod
+ML=cv2.convertScaleAbs(rd('map/map6_labels.png',0),alpha=1.1,beta=0).astype(np.float32)
+def vx(t,n):
+    cx,cy,h=207-4*t,182,296-13*t; s_=h/H; X=(xx-W/2)*s_+cx; Y=(yy-H/2)*s_+cy; dx,dy=X-203,(Y-176)/.52; r=np.hypot(dx,dy); a=np.arctan2(dy,dx)-(.25+.42*t)*np.exp(-(r/112)**2)
+    f=cv2.remap(ML,(203+r*np.cos(a)).astype(np.float32),(176+r*np.sin(a)*.52).astype(np.float32),cv2.INTER_CUBIC)
+    P=(203-cx)/s_+W/2,(176-cy)/s_+H/2; d=np.hypot(xx-P[0],(yy-P[1])*1.25); q=ez((t-.1)/1.0); arrive=np.clip((xx-(W+200)+q*(W+500))/260,0,1); R_=1500-1390*ez((t-1.2)/1.5); keep=np.clip((R_-d)/(60+R_*.35),0,1)
+    return grain(text(g3(np.clip(f*(.17+.75*arrive*keep),0,255).astype(np.uint8)),TV,tk(t,.9,3.5)),n)
 OF=rd('intro/photo2_officers_final.png').astype(np.float32); k_=np.minimum(OF[...,2],OF[...,0])-OF[...,1]; oa=np.clip((200-k_)/130,0,1)[...,None]; _y,_x=np.mgrid[0:oa.shape[0],0:oa.shape[1]]; oa[(_x>=868)&(_y<479+(_x-868)*.86)]=0; _n,_l=cv2.connectedComponents((oa[...,0]>.4).astype(np.uint8)); oa[cv2.dilate((_l==_l[350,740]).astype(np.uint8),np.ones((3,3)))==0]=0; OF=OF*oa+0*(1-oa); ol=OF@np.float32([.114,.587,.299]); gb=np.linspace(96,150,OF.shape[0])[:,None]
 OFF=g3(np.clip((32+ol*.76)*oa[...,0]+gb*(1-oa[...,0]),0,255).astype(np.uint8))
 def se(t,n):
@@ -76,7 +84,9 @@ def s6(t,n):
     if k<1: f=text(f,T6,tk(t,.7,3.4))
     if k>0: f=cv2.addWeighted(f,1-k,view(RM,640,627,1254-120*ez((t-3.5)/2)),k,0)
     return f
-S=[(s1,7.4),(sm,5.2),(se,2.9),(s2,5.4),(s3,5.6),(s4,3.6),(s5,3.0),(s6,5.4)]
+S=[(s1,7.4),(sm,5.2),(vx,3.8),(se,2.9),(s2,5.4),(s3,5.6),(s4,3.6),(s5,3.0),(s6,5.4)]
+if len(sys.argv)>1 and sys.argv[1]=='new':
+    cv2.imwrite('eye.png',cv2.resize(np.hstack([vx(.5,1),vx(1.2,1),vx(2.0,2),vx(3.2,3),se(2.3,1),s2(3,1),s3(5,1)]),(1890,480),interpolation=cv2.INTER_AREA)); sys.exit()
 if len(sys.argv)>1 and sys.argv[1]=='eye':
     cv2.imwrite('eye.png',np.hstack([se(1.0,1),se(2.7,1)])); sys.exit()
 if len(sys.argv)>1 and sys.argv[1]=='still':
