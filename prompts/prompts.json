@@ -50,9 +50,9 @@
  "todo": [
   {
    "id": "opening",
-   "name": "New opening",
+   "name": "Opening movie",
    "who": "Claude",
-   "note": "Rough cut sent Dec 23. Waiting to hear if the story is right before I build it.",
+   "note": "Sent Dec 23 with your script. Say it's right and I'll put it in the game before the Briefing Room.",
    "done": false
   },
   {
@@ -109,6 +109,27 @@
    "name": "Hats under the score, small radio",
    "who": "Claude",
    "note": "Done Dec 22.",
+   "done": true
+  },
+  {
+   "id": "hud-a",
+   "name": "New flight screen (option A)",
+   "who": "Claude",
+   "note": "Done Dec 23. Face with a health ring, one bomb with a count, and the face flips to a radio when Orpington calls.",
+   "done": true
+  },
+  {
+   "id": "orp-box",
+   "name": "New text box for Orpington in flight",
+   "who": "Claude",
+   "note": "Done Dec 23. The same box as the Briefing Room.",
+   "done": true
+  },
+  {
+   "id": "brief-script",
+   "name": "Your Briefing Room script and plane videos",
+   "who": "Claude",
+   "note": "Done Dec 23.",
    "done": true
   }
  ],
