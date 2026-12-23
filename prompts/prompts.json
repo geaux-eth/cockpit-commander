@@ -29,7 +29,8 @@
      "/home/claude/refs/intro/Ref - Plain Gnome PFPs (faces).png"
     ]
    ],
-   "prompt": "Using the aircraft sample sheet (Ref 1) for the exact design of every aircraft, the second and first photos of this series (Ref 2 and Ref 3) for the drawing style, line weight, grey tones and photo finish to match, and the plain Gnome PFPs in Ref 4 for the faces of the pilots, create a WIDE 16:9 1940s black-and-white newspaper photo, taken from a low hill, of the Gnome air armada crossing the sky toward Eastway.\n\nTHE AIRCRAFT: Ref 1 shows the six warplanes of the six Gnome clans, each in its own cell, its side view on top and its three-quarter view below. Draw every aircraft as one of these six designs exactly, same shape, parts and markings, never a new design, never a generic plane:\n1. Mushroom Clan fighter (top left): a stubby single-wing fighter; red body with cream patches; its wings and tail are red mushroom caps covered in big round cream spots; a yellow cowling ring, a cream nose cone and a dark two-blade propeller; a Gnome pilot in a red spotted cap and goggles in the open cockpit.\n2. Forest Clan biplane (top middle): its body is a bark-covered log with the cut rings showing at the nose, two big green leaf wings held by wooden struts, a wooden propeller, spoked wooden wheels and a leafy sprig at the tail.\n3. Viking Clan war zeppelin (top right): a long patched canvas envelope with rope bands and small propellers on side pylons; hanging under it, a Viking longship with a row of round shields along its side and a carved dragon head at the prow; a Gnome in a horned helmet beside a mounted gun.\n4. Steam Clan bomber (bottom left, top drawing): a long riveted dark-iron bomber banded with brass plates, twin rounded tail fins, a big barrel-shaped brass engine with a two-blade propeller under each wing, three short brass smokestacks puffing round clouds of steam (one on its back, one by the cockpit, one on the engine), a domed gun turret with twin guns on top, two round gauges and a copper pipe along its side, a Gnome pilot in a leather cap and goggles in the cockpit, and a rounded glass-panelled nose with twin guns.\n5. Light Clan fighter (bottom middle): a sleek cream single-wing fighter whose wings and tail are pale faceted crystal edged in gold, a gold cowling and a gold three-blade propeller; a Gnome in a gold cap.\n6. Dark Clan night bomber (bottom right): a riveted dark grey-purple bomber with huge ribbed bat wings, twin engines with propellers, a row of bombs hanging beneath it and wisps of smoke curling behind; a Gnome in a pointed wizard hat.\nRef 1 draws every design at the same size; in the photo they keep their true sizes: the zeppelin is the biggest, then the Steam bomber and the Dark night bomber, then the Forest biplane, and the three fighters are the smallest (each fighter about a third of the zeppelin's length). No apples or fruit anywhere on any aircraft. The aircraft carry no emblems, roundels, letters or markings beyond what Ref 1 shows.\n\nTHE ANGLES, the most important rule: every aircraft flies level from left to right, never banking, tilted, diving, seen from below, from above or head-on. Each is drawn at exactly one of the two angles in Ref 1: either its side view (nose pointing right) or its three-quarter view (nose to the right and turned slightly toward us), copied exactly from its cell.\n\nTHE PICTURE, the sky filling the top two thirds, exactly this many aircraft:\n- NEAREST, big and in full detail: the Viking war zeppelin in side view, high in the upper left, about a quarter of the picture's width long; and the Steam bomber in side view just right of centre, a little lower, about a fifth of the picture's width. The Gnome pilots in their cockpits have the faces of Ref 4: cap low, thick white frowning brows, two big tall oval eyes that are mostly black with a thin rim and a white glint, a grey mask of skin back to a round ear, a small round nose, a white moustache into a huge beard.\n- MIDDLE DISTANCE, smaller and a shade paler: the Dark night bomber in three-quarter view at the right; two Mushroom fighters in three-quarter view flying side by side below the zeppelin; two Forest biplanes in side view in the centre; two Light fighters in three-quarter view at the upper right.\n- FAR AWAY, near the horizon: eight small pale silhouettes of the same six kinds in two loose V formations, no outline, like the soft painted distance of Porco Rosso.\nSeventeen aircraft in all, every one of them one of the six designs, the clans mixed together, never one clan.\n- BELOW: rolling farmland and low hills with a few pines, getting paler and hazier with distance.\n- IN FRONT OF EVERYTHING, at the bottom: a wooden field fence running across the picture, and the tops of round leafy bushes overlapping the bottom-left and bottom-right corners, darker and crisp with their outlines.\n- No apples or apple trees, no people or characters on the ground, no houses.\n\nLIGHT: there is no light source in this scene. Keep everything flat, one black outline, no glow, no rim light, no cheek blush and no soft shading on any character, aircraft or prop; only the sky may grade gently. No sun in the sky, no beams, no rays, no cones of light, no dark vignette.\n\nTHE WORLD, in Fordenad's background style turned into black and white, matching Ref 2 and Ref 3: a few big masses with one clear focal point (the zeppelin and the Steam bomber, the armada behind them). Sky: light grey grading gently lighter toward the horizon. Clouds: a few big puffy masses of round lobes in pale warm grey, slightly darker on their lower lobes, NO black outline, banked low along the horizon, some aircraft flying in front of them. Bushes and trees: puffy cloud-like clusters of big round lobes in two or three tones of one grey with a lighter lobe on top, a bold outline and a few short curved strokes inside; pines are simple stacked cones with lobed edges. Ground: flat greys with a slightly darker band and a few small tufts. Each layer further back is lighter and hazier with a thinner or no outline.\n\nFINISH: every character, aircraft and prop is drawn in the same flat 2D cartoon style, bold solid unbroken outlines and line weight as the reference sheets and Photos 1 and 2, never a glossy 3D render, and every object is drawn as itself with care, never simplified into blobs or plain circles. The whole frame stays in sharp focus with no depth-of-field blur; anything crossing the near edge is as crisp as the rest, with its outline. Age it exactly like Photos 1 and 2, a 1940s black-and-white press photo: greyscale only, a light even film grain, the slightly lifted blacks and soft contrast of an old print, a few faint dust specks. No colour, no sepia, no vignette, no blur. No lettering or signs anywhere. Wide 16:9 landscape, the picture fills the whole image, no border, no newspaper around it."
+   "prompt": "Using the aircraft sample sheet (Ref 1) for the exact design of every aircraft, the second and first photos of this series (Ref 2 and Ref 3) for the drawing style, line weight, grey tones and photo finish to match, and the plain Gnome PFPs in Ref 4 for the faces of the pilots, create a WIDE 16:9 1940s black-and-white newspaper photo, taken from a low hill, of the Gnome air armada crossing the sky toward Eastway.\n\nTHE AIRCRAFT: Ref 1 shows the six warplanes of the six Gnome clans, each in its own cell, its side view on top and its three-quarter view below. Draw every aircraft as one of these six designs exactly, same shape, parts and markings, never a new design, never a generic plane:\n1. Mushroom Clan fighter (top left): a stubby single-wing fighter; red body with cream patches; its wings and tail are red mushroom caps covered in big round cream spots; a yellow cowling ring, a cream nose cone and a dark two-blade propeller; a Gnome pilot in a red spotted cap and goggles in the open cockpit.\n2. Forest Clan biplane (top middle): its body is a bark-covered log with the cut rings showing at the nose, two big green leaf wings held by wooden struts, a wooden propeller, spoked wooden wheels and a leafy sprig at the tail.\n3. Viking Clan war zeppelin (top right): a long patched canvas envelope with rope bands and small propellers on side pylons; hanging under it, a Viking longship with a row of round shields along its side and a carved dragon head at the prow; a Gnome in a horned helmet beside a mounted gun.\n4. Steam Clan bomber (bottom left, top drawing): a long riveted dark-iron bomber banded with brass plates, twin rounded tail fins, a big barrel-shaped brass engine with a two-blade propeller under each wing, three short brass smokestacks puffing round clouds of steam (one on its back, one by the cockpit, one on the engine), a domed gun turret with twin guns on top, two round gauges and a copper pipe along its side, a Gnome pilot in a leather cap and goggles in the cockpit, and a rounded glass-panelled nose with twin guns.\n5. Light Clan fighter (bottom middle): a sleek cream single-wing fighter whose wings and tail are pale faceted crystal edged in gold, a gold cowling and a gold three-blade propeller; a Gnome in a gold cap.\n6. Dark Clan night bomber (bottom right): a riveted dark grey-purple bomber with huge ribbed bat wings, twin engines with propellers, a row of bombs hanging beneath it and wisps of smoke curling behind; a Gnome in a pointed wizard hat.\nRef 1 draws every design at the same size; in the photo they keep their true sizes: the zeppelin is the biggest, then the Steam bomber and the Dark night bomber, then the Forest biplane, and the three fighters are the smallest (each fighter about a third of the zeppelin's length). No apples or fruit anywhere on any aircraft. The aircraft carry no emblems, roundels, letters or markings beyond what Ref 1 shows.\n\nTHE ANGLES, the most important rule: every aircraft flies level from left to right, never banking, tilted, diving, seen from below, from above or head-on. Each is drawn at exactly one of the two angles in Ref 1: either its side view (nose pointing right) or its three-quarter view (nose to the right and turned slightly toward us), copied exactly from its cell.\n\nTHE PICTURE, the sky filling the top two thirds, exactly this many aircraft:\n- NEAREST, big and in full detail: the Viking war zeppelin in side view, high in the upper left, about a quarter of the picture's width long; and the Steam bomber in side view just right of centre, a little lower, about a fifth of the picture's width. The Gnome pilots in their cockpits have the faces of Ref 4: cap low, thick white frowning brows, two big tall oval eyes that are mostly black with a thin rim and a white glint, a grey mask of skin back to a round ear, a small round nose, a white moustache into a huge beard.\n- MIDDLE DISTANCE, smaller and a shade paler: the Dark night bomber in three-quarter view at the right; two Mushroom fighters in three-quarter view flying side by side below the zeppelin; two Forest biplanes in side view in the centre; two Light fighters in three-quarter view at the upper right.\n- FAR AWAY, near the horizon: eight small pale silhouettes of the same six kinds in two loose V formations, no outline, like the soft painted distance of Porco Rosso.\nSeventeen aircraft in all, every one of them one of the six designs, the clans mixed together, never one clan.\n- BELOW: rolling farmland and low hills with a few pines, getting paler and hazier with distance.\n- IN FRONT OF EVERYTHING, at the bottom: a wooden field fence running across the picture, and the tops of round leafy bushes overlapping the bottom-left and bottom-right corners, darker and crisp with their outlines.\n- No apples or apple trees, no people or characters on the ground, no houses.\n\nLIGHT: there is no light source in this scene. Keep everything flat, one black outline, no glow, no rim light, no cheek blush and no soft shading on any character, aircraft or prop; only the sky may grade gently. No sun in the sky, no beams, no rays, no cones of light, no dark vignette.\n\nTHE WORLD, in Fordenad's background style turned into black and white, matching Ref 2 and Ref 3: a few big masses with one clear focal point (the zeppelin and the Steam bomber, the armada behind them). Sky: light grey grading gently lighter toward the horizon. Clouds: a few big puffy masses of round lobes in pale warm grey, slightly darker on their lower lobes, NO black outline, banked low along the horizon, some aircraft flying in front of them. Bushes and trees: puffy cloud-like clusters of big round lobes in two or three tones of one grey with a lighter lobe on top, a bold outline and a few short curved strokes inside; pines are simple stacked cones with lobed edges. Ground: flat greys with a slightly darker band and a few small tufts. Each layer further back is lighter and hazier with a thinner or no outline.\n\nFINISH: every character, aircraft and prop is drawn in the same flat 2D cartoon style, bold solid unbroken outlines and line weight as the reference sheets and Photos 1 and 2, never a glossy 3D render, and every object is drawn as itself with care, never simplified into blobs or plain circles. The whole frame stays in sharp focus with no depth-of-field blur; anything crossing the near edge is as crisp as the rest, with its outline. Age it exactly like Photos 1 and 2, a 1940s black-and-white press photo: greyscale only, a light even film grain, the slightly lifted blacks and soft contrast of an old print, a few faint dust specks. No colour, no sepia, no vignette, no blur. No lettering or signs anywhere. Wide 16:9 landscape, the picture fills the whole image, no border, no newspaper around it.",
+   "done": true
   },
   {
    "id": "photo-orpington",
@@ -132,80 +133,73 @@
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
   {
-   "id": "pilot-badge",
-   "name": "Pick the pilot badge",
-   "who": "GEAUX",
-   "note": "Three prototypes sent Dec 22: cockpit gauge, minimal row, minimal cockpit. Then I write the art prompt for the pick.",
-   "done": false
-  },
-  {
-   "id": "bomb-special",
-   "name": "Decide the 'bomb' special",
-   "who": "GEAUX",
-   "note": "It isn't dropped or fired: it hits the whole screen at once (double-tap, or the A button). Pick a name, icon and on-screen effect so it reads clearly.",
-   "done": false
-  },
-  {
-   "id": "orp-lines",
-   "name": "Rewrite Orpington's lines",
-   "who": "GEAUX",
-   "note": "All his in-flight, briefing and debrief lines, once the art is finished.",
-   "done": false
-  },
-  {
-   "id": "photo2-sky",
-   "name": "Put the armada into Photo 2's sky",
+   "id": "sounds7",
+   "name": "Make seven sounds from your files",
    "who": "Claude",
-   "note": "After Photo 3 comes back right, so pages 2 and 3 show the same aircraft.",
+   "note": "Swipe, takeoff, engine revs, fighter dive, flyby, siren, newspaper spin. They're in the Sounds list.",
+   "done": false
+  },
+  {
+   "id": "boom-frames",
+   "name": "Recut the big explosion frames",
+   "who": "Claude",
+   "note": "Their edges are clipped in the game.",
    "done": false
   },
   {
    "id": "intro-build",
    "name": "Build the newspaper intro",
    "who": "Claude",
-   "note": "Pages spin in, camera drifts, headlines set in a period typeface, zoom into the ad, then the Briefing Room. Needs Photos 3 and 4.",
-   "done": false
-  },
-  {
-   "id": "photo1-fit",
-   "name": "Fit Photo 1 into the wide photo box",
-   "who": "Claude",
-   "note": "Photo 1 is 4:3; the paper's box is about 1.84:1.",
+   "note": "Pages spin in, the camera drifts over them, then zooms into the ad. Waiting on the page 4 picture.",
    "done": false
   },
   {
    "id": "shield-art",
-   "name": "Wire in the new shield and grab flash",
+   "name": "Put in the new shield and grab flash",
    "who": "Claude",
-   "note": "After the two power-up prompts come back.",
+   "note": "Waiting on those two pictures (in Prompts).",
    "done": false
   },
   {
    "id": "pickups",
-   "name": "Drawn pickups",
+   "name": "Prompt for drawn power-ups",
    "who": "Claude",
-   "note": "Replace the code-drawn letter circles (P, F, bombs) with drawn pickups: I write the prompt.",
+   "note": "To replace the lettered circles.",
    "done": false
   },
   {
    "id": "clan-fleets",
-   "name": "Clan fleets for missions 2 to 6",
+   "name": "Clan aircraft in missions 2 to 6",
    "who": "Claude",
-   "note": "Forest, Viking, Steam, Light and Dark aircraft in their missions, from the new turnarounds.",
+   "note": "Forest, Viking, Steam, Light and Dark, from your turnarounds.",
    "done": false
+  },
+  {
+   "id": "orp-lines",
+   "name": "List every Orpington line for you to rewrite",
+   "who": "Claude",
+   "note": "Once the art is finished. Nothing for you to do yet.",
+   "done": false
+  },
+  {
+   "id": "photo2-sky",
+   "name": "Clan aircraft in the officers picture",
+   "who": "Claude",
+   "note": "Done Dec 23.",
+   "done": true
   },
   {
    "id": "mushroom-fighter",
    "name": "Mushroom fighter in Mission 1",
    "who": "Claude",
-   "note": "In the game since v0.53.",
+   "note": "Done Dec 22.",
    "done": true
   },
   {
    "id": "hud-hats-radio",
    "name": "Hats under the score, small radio",
    "who": "Claude",
-   "note": "In the game Dec 22.",
+   "note": "Done Dec 22.",
    "done": true
   }
  ],
@@ -1109,6 +1103,132 @@
      "unused": true
     }
    ]
+  }
+ ],
+ "picks": [
+  {
+   "id": "pilot-badge",
+   "name": "Which pilot badge?",
+   "q": "What replaces the big porthole at the bottom left of the flight screen. Each picture shows 2 of 4 health and 2 of 3 bombs. These are rough mock-ups; the one you pick gets real drawn art.",
+   "now": "prompts/picks/badge_port.png",
+   "shape": "wide",
+   "options": [
+    {
+     "id": "gauge",
+     "name": "Cockpit gauge",
+     "text": "The needle is health, his face sits on the rim",
+     "img": "prompts/picks/badge_gauge.png"
+    },
+    {
+     "id": "row",
+     "name": "Minimal row",
+     "text": "Just health lights and bombs, no face",
+     "img": "prompts/picks/badge_row.png"
+    },
+    {
+     "id": "mini",
+     "name": "Minimal cockpit",
+     "text": "A half dial, no face",
+     "img": "prompts/picks/badge_mini.png"
+    }
+   ]
+  },
+  {
+   "id": "bomb-special",
+   "name": "What should the double-tap special be?",
+   "q": "Right now the screen flashes white and everything on it gets hit, with nothing to show why. Its little bomb icons also look like the Bear's falling bombs.",
+   "now": "prompts/picks/bomb_now.png",
+   "shape": "tall",
+   "options": [
+    {
+     "id": "strike",
+     "name": "Air Strike",
+     "text": "Orpington calls in a formation of Eastway bombers that sweeps the screen. Icon: a red signal flare.",
+     "img": "prompts/picks/bomb_strike.png"
+    },
+    {
+     "id": "big",
+     "name": "One big bomb",
+     "text": "Your plane drops one huge bomb and you see it blow. Icon: a new one, nothing like the Bear's bombs.",
+     "img": "prompts/picks/bomb_big.png"
+    }
+   ]
+  },
+  {
+   "id": "page2",
+   "name": "Newspaper page 2: is this right?",
+   "q": "The three officers with the army. The old plain blimps and planes are gone and all six clans' aircraft are in the sky.",
+   "now": "",
+   "big": "prompts/picks/page2.png",
+   "shape": "none",
+   "options": [
+    {
+     "id": "ok",
+     "name": "Looks right",
+     "text": "",
+     "img": ""
+    },
+    {
+     "id": "fix",
+     "name": "Needs work",
+     "text": "Say what in the note",
+     "img": ""
+    }
+   ]
+  },
+  {
+   "id": "page3",
+   "name": "Newspaper page 3: is this right?",
+   "q": "The armada picture you made this morning.",
+   "now": "",
+   "big": "prompts/picks/page3.png",
+   "shape": "none",
+   "options": [
+    {
+     "id": "ok",
+     "name": "Looks right",
+     "text": "",
+     "img": ""
+    },
+    {
+     "id": "fix",
+     "name": "Needs work",
+     "text": "Say what in the note",
+     "img": ""
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "n": "Page 1",
+   "img": "prompts/picks/page1.png",
+   "st": "Finished",
+   "ok": 1
+  },
+  {
+   "n": "Page 2",
+   "img": "prompts/picks/page2.png",
+   "st": "Check it",
+   "ok": 1
+  },
+  {
+   "n": "Page 3",
+   "img": "prompts/picks/page3.png",
+   "st": "Check it",
+   "ok": 1
+  },
+  {
+   "n": "Page 4",
+   "img": "prompts/picks/page4.png",
+   "st": "Needs a picture",
+   "ok": 0
+  },
+  {
+   "n": "The ad",
+   "img": "prompts/picks/ad.png",
+   "st": "Finished",
+   "ok": 1
   }
  ]
 }

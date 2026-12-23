@@ -15,6 +15,9 @@ def add_ref(path):   # same picture used twice = one file
     full = f'refs/{h}.png'; im.save(out + '/' + full)
     t = im.copy(); t.thumbnail((480, 480)); thumb = f'thumbs/{h}.webp'; t.save(out + '/' + thumb, quality=82)
     seen[h] = (full, thumb); return seen[h]
+def pic(path):   # pictures for picks and pages: a big WebP and a phone-size one
+    h = hashlib.sha1(open(os.path.join(ROOT, path), 'rb').read()).hexdigest()[:10]; im = Image.open(os.path.join(ROOT, path)).convert('RGB')
+    full, th = f'refs/{h}.webp', f'thumbs/{h}-m.webp'; im.save(out + '/' + full, quality=88); t = im.copy(); t.thumbnail((760, 1200)); t.save(out + '/' + th, quality=84); return full, th
 N = len(data['prompts']); cards = []
 for i, p in enumerate(data['prompts']):
     refs = []
@@ -44,13 +47,23 @@ def snd(x):
 cats = ''.join(f'<details class="cat" open><summary>{esc(c["name"])} <span class="cc"></span></summary><ul class="list">{"".join(snd(x) for x in c["items"])}</ul></details>' for c in data['sound_cats'])
 sounds = f"""<section id="sounds"><h2 class="sec">Sounds <span class="cnt" data-sec="s"></span></h2><p class="note">{esc(data.get('sounds_note', ''))}</p>
 <div class="flt" role="group" aria-label="Show"><button data-f="all" class="on">All</button><button data-f="open">Not done</button><button data-f="made">Made by Claude</button></div>{cats}</section>"""
+def pimg(f, alt, cls='pk'):   # a tap-to-enlarge picture for the picks and pages
+    full, th = pic(f); return f'<button class="pic {cls}" data-full="{full}" aria-label="See it big: {esc(alt)}"><img src="{th}" alt="{esc(alt)}" loading="lazy"></button>'
+def pick(p):
+    now = f'<div class="now">{pimg(p["now"], "Now")}<small>What it is now</small></div>' if p.get('now') else ''
+    big = pimg(p['big'], p['name'], 'pgbig') if p.get('big') else ''
+    opts = ''.join(f'<div class="opt" data-o="{o["id"]}">{pimg(o["img"], o["name"]) if o["img"] else ""}<b>{esc(o["name"])}</b>{f"<small>{esc(o['text'])}</small>" if o["text"] else ""}<button class="pickb" data-o="{o["id"]}">Pick this</button></div>' for o in p['options'])
+    return f'<article class="card pick {p["shape"]}" data-pick="{p["id"]}"><h3 class="pq">{esc(p["name"])}</h3><p class="ptx">{esc(p["q"])}</p>{big}{now}<div class="opts">{opts}</div><label class="nt">Note (or a mix)<textarea rows="2" id="note-{p["id"]}" placeholder="Anything you want different"></textarea></label><p class="pst" role="status"></p></article>'
 def td(x):
-    return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="t-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b> <i class="who {x["who"].lower()}">{esc(x["who"])}</i><small>{esc(x["note"])}</small></span></label></li>'
-todo = f"""<section id="todo"><h2 class="sec">Everything else <span class="cnt" data-sec="t"></span></h2><p class="note">Who's on each one is marked. Tick it when it's done; I see the ticks too.</p>
+    return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="t-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b><small>{esc(x["note"])}</small></span></label></li>'
+pages = ''.join(f'<div class="pg">{pimg(g["img"], g["n"], "pgp")}<div><b>{esc(g["n"])}</b><i class="who {"" if g["ok"] else "need"}">{esc(g["st"])}</i></div></div>' for g in data['pages'])
+todo = f"""<section id="picks"><h2 class="sec">Your picks <span class="cnt" data-sec="k"></span></h2><p class="note">Tap a picture to see it big. Tap Pick this and I get your answer; you can change it any time.</p>{''.join(pick(p) for p in data['picks'])}</section>
+<section id="paper"><h2 class="sec">Newspaper intro</h2><p class="note">The pages in order. Page 4's prompt is up in Prompts: Commander Orpington at Eastway.</p><div class="pgs">{pages}</div></section>
+<section id="todo"><h2 class="sec">Claude's list <span class="cnt" data-sec="t"></span></h2><p class="note">Nothing here needs you.</p>
 <ul class="list">{''.join(td(x) for x in data.get('todo', []))}</ul></section>"""
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(data['title'])}</title>
-<meta name="claude:search" content="Art prompt pack for the game Cockpit Commander. Each numbered card has one image-generation prompt with a copy button and its own reference pictures right below it, which can be seen big, copied or opened. Below them, every sound in the game by category with a play button and a done or not done mark, then a to-do list. A checklist of prompts to run in order, styled like the game's teal and cream panels.">
+<meta name="claude:search" content="Art prompt pack for the game Cockpit Commander. Each numbered card has one image-generation prompt with a copy button and its own reference pictures right below it, which can be seen big, copied or opened. Below them, every sound in the game by category with a play button and a done or not done mark, then choices to make with pictures and a Pick button, and a to-do list. A checklist of prompts to run in order, styled like the game's teal and cream panels.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:light dark;--bg:#0f4650;--card:light-dark(#fbf1dc,#1d2b2e);--ink:light-dark(#2b2118,#f3ead6);--soft:light-dark(#6b5a44,#b9ad96);--red:#d93a2b;--gold:#f2b632;--line:light-dark(#2b2118,#0a0f10)}}
@@ -91,10 +104,18 @@ section{{display:grid;gap:12px;scroll-margin-top:66px}}.cards{{display:grid;gap:
 .stl{{cursor:pointer;position:relative}}.stl input{{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}}.st{{display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:700;text-align:center}}.st svg{{width:30px;height:30px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}}.st svg.y circle{{fill:#2f7d3a}}.st svg.y path{{stroke:#fff}}.st svg.n circle{{stroke:var(--red);stroke-dasharray:4 5}}.st em{{font-style:normal}}
 .stl .y,.stl input:checked+.st .n{{display:none}}.stl input:checked+.st .y{{display:block}}.stl input:focus-visible+.st{{outline:3px solid var(--gold);border-radius:8px}}.st.off{{color:var(--soft)}}
 .who.need{{background:var(--red)}}.who.code{{background:#5a4a8a}}.snd .look{{margin-left:0}}
+.nav a{{font-size:13px;gap:3px}}.nav .cnt{{padding:1px 6px}}
+.pick{{display:grid;gap:12px}}.pq{{margin:0;font:400 24px/1.1 "Lilita One",Inter,sans-serif}}.ptx{{margin:0;font-size:15px}}
+.pick .pic,.pg .pic{{aspect-ratio:auto;width:100%;background:none;border-radius:10px}}.pick .pic img{{object-fit:cover}}.wide .pk img{{aspect-ratio:440/300}}.tall .pk img{{aspect-ratio:780/1000;object-position:50% 20%}}
+.now{{display:grid;gap:4px;justify-items:center}}.wide .now .pic{{width:min(100%,260px)}}.tall .now .pic{{width:min(100%,190px)}}.now small,.opt small{{color:var(--soft);font-size:14px;line-height:1.35}}
+.opts{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}.wide .opts{{grid-template-columns:1fr}}@media(min-width:640px){{.wide .opts{{grid-template-columns:repeat(3,minmax(0,1fr))}}}}
+.opt{{display:flex;flex-direction:column;gap:4px;border:3px solid #0000;border-radius:14px;padding:6px}}.opt b{{font-size:17px}}.pickb{{min-height:48px;margin-top:auto;background:var(--gold);color:#2b2118}}.opt.sel{{border-color:#2f7d3a}}.opt.sel .pickb{{background:#2f7d3a;color:#fff}}
+.nt{{display:grid;gap:4px;font-weight:700;font-size:14px}}.nt textarea{{font:16px/1.4 Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;background:light-dark(#fff8ea,#141d1f);color:var(--ink);resize:vertical}}.pst{{margin:0;font-size:14px;font-weight:700;color:light-dark(#2f7d3a,#7fce8a)}}.pst:empty{{display:none}}
+.pgs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;color:#fbf1dc}}.pg{{display:grid;gap:6px;align-content:start}}.pg>div{{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}}
 .toast{{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2b2118;color:#fbf1dc;padding:10px 16px;border-radius:10px;font-weight:700;display:none;z-index:10;max-width:90vw;text-align:center}}.toast.on{{display:block}}
 </style>
-<div class="top"><h1>{html.escape(data['title'])}</h1><p>Prompts first, then sounds, then everything else. For a prompt: Copy prompt, paste it into ChatGPT, then attach its references (Copy image and paste, or hold a picture to save it). Updated {html.escape(data['updated'])}.</p></div>
-<nav class="nav"><a href="#prompts">Prompts <span class="cnt" data-sec="p" data-n="1"></span></a><a href="#sounds">Sounds <span class="cnt" data-sec="s" data-n="1"></span></a><a href="#todo">Other <span class="cnt" data-sec="t" data-n="1"></span></a></nav>
+<div class="top"><h1>{html.escape(data['title'])}</h1><p>Prompts, sounds, your picks, then everything else. For a prompt: Copy prompt, paste it into ChatGPT, then attach its references (Copy image and paste, or hold a picture to save it). Updated {html.escape(data['updated'])}.</p></div>
+<nav class="nav"><a href="#prompts">Prompts <span class="cnt" data-sec="p" data-n="1"></span></a><a href="#sounds">Sounds <span class="cnt" data-sec="s" data-n="1"></span></a><a href="#picks">Picks <span class="cnt" data-sec="k" data-n="1"></span></a><a href="#paper">Other</a></nav>
 <main><section id="prompts"><h2 class="sec">Prompts <span class="cnt" data-sec="p"></span></h2><div class="cards">{''.join(cards)}</div></section>{sounds}{todo}</main>
 <div class="box" id="box"><img id="boxImg" alt=""><button id="boxX" aria-label="Close">✕</button></div><div class="toast" id="toast"></div>
 <script>
@@ -122,14 +143,22 @@ document.querySelectorAll('.flt button').forEach(b=>b.addEventListener('click',(
 // done ticks: kept in the artifact's database so they follow you to every device and Claude can read them; this browser only if it's unavailable
 const chks=[...document.querySelectorAll('.chk')],byId={{}};chks.forEach(c=>byId[c.dataset.id]=c);
 const box2=c=>c.closest('.card,.item');
-const counts=()=>{{filter();for(const k of ['p','s','t']){{const n=chks.filter(c=>c.dataset.id[0]===k&&!c.checked).length;document.querySelectorAll('.cnt[data-sec='+k+']').forEach(e=>e.textContent=n?(e.dataset.n?n:n+' open'):'')}}}};
+const counts=()=>{{filter();for(const k of ['p','s','t','k']){{const n=k==='k'?document.querySelectorAll('.pick:not([data-ch])').length:chks.filter(c=>c.dataset.id[0]===k&&!c.checked).length;document.querySelectorAll('.cnt[data-sec='+k+']').forEach(e=>e.textContent=n?(e.dataset.n?n:n+' open'):'')}}}};
 const show=(c,v)=>{{c.checked=v;box2(c).classList.toggle('isdone',v)}};
 const local=id=>{{try{{const v=localStorage.getItem('cc-'+id);return v===null?null:v==='1'}}catch(e){{return null}}}};
 chks.forEach(c=>{{const l=local(c.dataset.id);show(c,l===null?c.dataset.def==='1':l)}});counts();
 let db=null;
+// picks: one record each in the database (picks/<id>), this browser as a fallback
+const pk={{}};const showPick=(el,v)=>{{const c=v.choice||'';c?el.dataset.ch=c:delete el.dataset.ch;el.querySelectorAll('.opt').forEach(o=>{{const on=o.dataset.o===c;o.classList.toggle('sel',on);o.querySelector('.pickb').textContent=on?'Picked ✓':'Pick this'}});const t=el.querySelector('textarea');if(t!==document.activeElement)t.value=v.note||''}};
+const savePick=async el=>{{const id=el.dataset.pick,v={{id,choice:el.dataset.ch||'',note:el.querySelector('textarea').value.slice(0,2000),at:Date.now()}},st=el.querySelector('.pst');pk[id]=v;try{{localStorage.setItem('cc-pick-'+id,JSON.stringify(v))}}catch(e){{}}
+  if(!db){{st.textContent='Saved on this device only: tell Claude in chat too';return}}try{{await db.doc('picks/'+id).set(v);st.textContent='Saved. Claude can see it.'}}catch(e){{st.textContent='Could not save: try again, or tell Claude in chat'}}}};
+document.querySelectorAll('.pick').forEach(el=>{{try{{const v=JSON.parse(localStorage.getItem('cc-pick-'+el.dataset.pick));if(v)showPick(el,v)}}catch(e){{}}let tm;
+  el.querySelectorAll('.pickb').forEach(b=>b.addEventListener('click',()=>{{const c=el.dataset.ch===b.dataset.o?'':b.dataset.o;showPick(el,{{choice:c,note:el.querySelector('textarea').value}});counts();savePick(el)}}));
+  el.querySelector('textarea').addEventListener('input',()=>{{clearTimeout(tm);tm=setTimeout(()=>savePick(el),700)}});el.querySelector('textarea').addEventListener('blur',()=>{{if(tm){{clearTimeout(tm);tm=0;savePick(el)}}}})}});counts();
 chks.forEach(c=>c.addEventListener('change',async()=>{{show(c,c.checked);counts();try{{localStorage.setItem('cc-'+c.dataset.id,c.checked?'1':'0')}}catch(e){{}}
   if(db){{try{{await db.doc('done/'+c.dataset.id).set({{id:c.dataset.id,done:c.checked,at:Date.now()}})}}catch(e){{say('Could not save that tick: try again')}}}}}}));
 (async()=>{{try{{if(!window.claude||!claude.use)return;db=await claude.use('db');if(!db)return;
+  db.collection('picks').onSnapshot(snap=>{{for(const d of snap.docs){{const v=d.data(),el=v&&document.querySelector('.pick[data-pick="'+CSS.escape(d.id)+'"]');if(el)showPick(el,v)}}counts()}},()=>{{}});
   db.collection('done').onSnapshot(snap=>{{for(const d of snap.docs){{const v=d.data();const c=byId[v&&v.id];if(c&&typeof v.done==='boolean'&&c!==document.activeElement)show(c,v.done)}}counts()}},()=>{{}})}}catch(e){{}}}})();
 }}
 </script></body></html>'''
