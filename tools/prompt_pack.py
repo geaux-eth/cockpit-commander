@@ -29,8 +29,9 @@ for i, p in enumerate(data['prompts']):
 <details><summary>Read the prompt</summary><pre id="t{i}">{html.escape(p['prompt'])}</pre></details></article>''')
 esc = html.escape
 def snd(x):
+    who = f' <i class="who {x["who"].lower()}">{esc(x["who"])}</i>' if x.get('who') and not x['done'] else ''
     look = f'<div class="look"><span>Look for: <b>{esc(x["look"])}</b></span><button class="small cpy" data-t="{esc(x["look"])}">Copy</button></div>' if x['look'] else ''
-    return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="s-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b><small>{esc(x["for"])}</small></span></label>{look}</li>'
+    return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="s-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b>{who}<small>{esc(x["for"])}</small></span></label>{look}</li>'
 open_s = [x for x in data.get('sounds', []) if not x['done']]; done_s = [x for x in data.get('sounds', []) if x['done']]
 sounds = f"""<section id="sounds"><h2 class="sec">Sounds <span class="cnt" data-sec="s"></span></h2><p class="note">{esc(data.get('sounds_note', ''))}</p>
 <ul class="list">{''.join(snd(x) for x in open_s)}</ul>
