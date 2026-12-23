@@ -64,10 +64,10 @@
   },
   {
    "id": "boom-frames",
-   "name": "Recut the big explosion frames",
+   "name": "Explosions recut, no more squares left behind",
    "who": "Claude",
-   "note": "Their edges are clipped in the game.",
-   "done": false
+   "note": "Done Dec 23. Fire and smoke only; a propeller and a wheel spin off the big ones.",
+   "done": true
   },
   {
    "id": "shield-art",
