@@ -43,7 +43,7 @@ def hangar(pose,gray):
     if gray: f=cv2.convertScaleAbs(f,alpha=.86,beta=10)
     over(f,spr('parked/fighter.png',w=600,gray=gray),500,690); o=spr(f'brief/orp_full/{pose}.png',h=640,gray=gray); over(f,o,205 if pose=='pose1' else 195,800); return f
 HB,HB2,HC=hangar('pose1',1),hangar('pose2',1),hangar('pose2',0); RM=rd('brief/room_v10.png')
-T1,T2,T3,T4,T5,T6=[cap(x) for x in (['It was a good year','for apples.'],['Then the Gnomes came.'],['They want every apple','Franky grows.'],['Eastway has the planes.','It has the pilots.'],["What it doesn't have",'is a leader.'],['Until now.'])]
+T1,T2,T3,T4,T5,T6=[cap(x) for x in (['Franky had never collected','so many apples.'],['Then the Gnomes came.'],['And they want','every last one.'],['Eastway has the planes.'],['But what it needs','is pilots.'],['And someone','to lead them.'])]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); D=np.hypot(xx-205,yy-560)
 def s1(t,n):
     z=ez(t/5.2); q=max(0,t-3.4); sh=min(1,q/1.4)*3.2; f=view(P1,560+rng.normal(0,1)*sh*.5,560+rng.normal(0,1)*sh*.5-20*z,1070-150*z)
@@ -56,7 +56,8 @@ def s2(t,n):
 def s3(t,n):
     p=ez(t/3.0); q=ez((t-2.7)/1.7); cx=1330+(400-1330)*p; cx=cx+(505-cx)*q; cy=470+(735-470)*q; h=938+(430-938)*q
     return grain(text(view(P2,cx,cy,h),T3,tk(t,2.5,5.2)),n)
-def s4(t,n): return grain(text(view(HB,360,640+0*t,1280-90*ez(t/3.6)),T4,tk(t,.4,3.2)),n)
+def s4(t,n):
+    k=ez((t-1.0)/2.2); return grain(text(view(HB,505+(360-505)*k,690+(640-690)*k,730+(1230-730)*k),T4,tk(t,.3,3.2)),n)
 def s5(t,n): return grain(text(view(HB,222,600,560-40*t/3),T5,tk(t,.35,2.7)),n)
 def s6(t,n):
     if t<.35: return grain(view(HB,360,640,1190),n)
