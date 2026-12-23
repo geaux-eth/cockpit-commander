@@ -37,3 +37,39 @@ Raccoon pilot helicopters.
 Before we begin, you must choose your Squad Leader. You Squad Leader will captain your squadron from the start of the game to the finish. This decision is permanent and can't be undone, so choose wisely.
 
 (Tour of each aircraft now possible. This is where users see which pilot hat Nibbles they have in their wallets, which allow them to choose a Squad Leader. Also when they can view a quick demo of each plane in the game: not play it, but watch a quick video.)
+
+---
+
+# Working version (Claude's edits on his draft, Dec 23; waiting for his OK)
+
+## Movie
+It was a good year for Franky.
+Never before had he collected so many apples.
+
+Word of it traveled far beyond The Pond.
+Past Maple Meadow and The Piney Woods,
+past the mushroom kingdom of Agarica
+and the scorched walls of Crying Sun Canyon,
+beyond Gloomwater and The Frozen Daggers,
+until the legend of Franky's apples was known throughout the land.
+
+To a frog, apples are currency.
+To a gnome, they are power.
+No apples, no magic.
+
+Then, driven by an unseen force, gnomes from all across the land began to gather.
+United, they descended on The Pond to take the one thing they needed:
+Franky's apples.
+
+## Orpington
+Eastway Airfield is Franky's last line of defense. I'm Commander Orpington.
+Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pilot them.
+
+Cocks pilot fighters. Nothing brings down a Gnome flier faster. But they can't take many hits, and they struggle against targets on the ground.
+Bears pilot bombers. A bomber won't outrun anything, but it will still be flying when the others have gone down. Its guns sweep wide, and its bombs are made for tanks and ships.
+Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest Gnome. Even when a raccoon is busy dodging, he's still hitting his target.
+
+Which will you choose?
+Before we begin, you must choose your Squad Leader. He will captain your squadron from the first mission to the last. This decision is permanent and can't be undone, so choose wisely.
+
+Notes: GEAUX doesn't like "That's you." (Dec 23). Timberwatch is IN The Piney Woods (GEAUX, Dec 23).

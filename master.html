@@ -425,6 +425,11 @@ function keyEvent(code, down) {
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (!e.repeat) keyEvent(e.code, true); if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault() });
 addEventListener('keyup', e => keyEvent(e.code, false));
 let drag = null, lastTap = 0;
+// Finger steering (Dec 23): the finger moves a target and the plane chases it at its own top speed, so fast, slow and engine tiers count on
+// phones too. The target never gets more than LEAD seconds of flying ahead, so turning back is instant and a slow plane feels heavy, not laggy.
+const TOUCH_K = 2, LEAD = .13;
+function leash() { const t = F.to, m = spdOf(cur().p) * TOUCH_K * LEAD; t.x = clamp(t.x, 14, W - 14); t.y = clamp(t.y, 70, H - 90); const dx = t.x - F.x, dy = t.y - F.y, d = Math.hypot(dx, dy); if (d > m) { t.x = F.x + dx / d * m; t.y = F.y + dy / d * m } }
+function chase(dt) { const t = F.to; if (!t) return; const dx = t.x - F.x, dy = t.y - F.y, d = Math.hypot(dx, dy), s = spdOf(cur().p) * TOUCH_K * dt; if (d <= s) { F.x = t.x; F.y = t.y; F.to = null } else { F.x += dx / d * s; F.y += dy / d * s } }
 function lp(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H } }
 cv.addEventListener('pointerdown', e => {
   audio(); if (state !== 'play') return;
@@ -438,7 +443,7 @@ cv.addEventListener('pointerdown', e => {
 });
 cv.addEventListener('pointermove', e => {
   if (!drag || state !== 'play') return;
-  const p = lp(e); F.x = clamp(F.x + (p.x - drag.x) * 1.4, 14, W - 14); F.y = clamp(F.y + (p.y - drag.y) * 1.4, 70, H - 90); drag = p;
+  const p = lp(e), t = F.to || (F.to = { x: F.x, y: F.y }); t.x += (p.x - drag.x) * 1.4; t.y += (p.y - drag.y) * 1.4; drag = p; leash();
 });
 const up = () => drag = null; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !caps.includes('pause')) pause(false) });
@@ -635,7 +640,7 @@ function swapTo(i) {
   if (F && F.crew[i] && F.crew[i].locked) { say(`Pilots only, cadet. Get a pilot helmet to fly the ${F.crew[i].p.name.toLowerCase()}.`, 3); return }
   if (!F || i === F.cur || !F.crew[i] || F.crew[i].down || F.swapT > 0) return;
   F.swapFx = { t: 0, out: cur().p, x: F.x, y: F.y, dir: F.x < W / 2 ? 1 : -1 };
-  F.cur = i; F.swapT = 1; F.inv = Math.max(F.inv, .7); sfx.swap(); haptic([20, 20, 20]);
+  F.cur = i; F.to = null; F.swapT = 1; F.inv = Math.max(F.inv, .7); sfx.swap(); haptic([20, 20, 20]);
   burst(F.x, F.y, 10, '#ffffff', 120); F.callout = { t: 0, name: cur().p.name, kind: TYPES[cur().p.type].kind };
 }
 function swapNext() { if (!F) return; for (let k = 1; k <= F.crew.length; k++) { const i = (F.cur + k) % F.crew.length; if (!F.crew[i].down && !F.crew[i].locked) return swapTo(i) } if (F.school) swapTo(1) }
@@ -753,7 +758,7 @@ function grounded() {
   const next = F.crew.findIndex(q => !q.down && !q.locked);
   if (next < 0) { F.ended = true; state = 'dead'; later.push({ t: 1.6, f: () => endMission('fail') }); return }
   say(`${c.p.name} is down and grounded for this mission! ${F.crew[next].p.name}, you've got the lead!`, 3.5);
-  F.cur = next; F.inv = 2.2; F.swapT = 0; F.form = 0; F.callout = { t: 0, name: cur().p.name, kind: TYPES[cur().p.type].kind }; F.inFx = 0;
+  F.cur = next; F.to = null; F.inv = 2.2; F.swapT = 0; F.form = 0; F.callout = { t: 0, name: cur().p.name, kind: TYPES[cur().p.type].kind }; F.inFx = 0;
 }
 
 /* ================= update ================= */
@@ -770,13 +775,14 @@ function update(dt) {
   if (state === 'dead') { stepParts(dt); return }
   const c = cur(), p = c.p;
   let mx = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0), my = (keys.ArrowDown || keys.KeyS ? 1 : 0) - (keys.ArrowUp || keys.KeyW ? 1 : 0);
-  if (mx || my) { const l = Math.hypot(mx, my), s = spdOf(p); F.x = clamp(F.x + mx / l * s * dt, 14, W - 14); F.y = clamp(F.y + my / l * s * dt, 70, H - 90) }
+  chase(dt);
+  if (mx || my) { F.to = null; const l = Math.hypot(mx, my), s = spdOf(p); F.x = clamp(F.x + mx / l * s * dt, 14, W - 14); F.y = clamp(F.y + my / l * s * dt, 70, H - 90) }
   if (F.swapFx) { F.swapFx.t += dt; if (F.swapFx.t > .7) F.swapFx = null }
   if (F.callout) { F.callout.t += dt; if (F.callout.t > 1.6) F.callout = null }
   F.tray = F.tray || 0; if (F.trayWant) { F.trayIdle = (F.trayIdle || 0) + dt; if (F.trayIdle > 4) F.trayWant = false } F.tray += ((F.trayWant ? 1 : 0) - F.tray) * (1 - Math.pow(.00002, dt));
   F.crew.forEach((q, i) => { if (!q.slot) return; const tg = slotOf(i), k = 1 - Math.pow(.0004, dt); q.slot.x += (tg.x - q.slot.x) * k; q.slot.y += (tg.y - q.slot.y) * k; q.slot.r += (tg.r - q.slot.r) * k });
   { const vx = (F.x - (F.px ?? F.x)) / Math.max(dt, .001); F.px = F.x; F.bank = (F.bank || 0) + (clamp(vx / 220, -1, 1) - (F.bank || 0)) * Math.min(1, dt * 10) }
-  if (F.form > 0) { const [lo, hi] = formBounds(); F.x = clamp(F.x, lo, hi) }
+  if (F.form > 0) { const [lo, hi] = formBounds(); F.x = clamp(F.x, lo, hi); if (F.to) F.to.x = clamp(F.to.x, lo, hi) }
   F.inv = Math.max(0, F.inv - dt); F.shield = Math.max(0, F.shield - dt); F.form = Math.max(0, F.form - dt); F.swapT = Math.max(0, F.swapT - dt);
   engCough(dt);
   F.fireT -= dt; if (F.fireT <= 0) { F.fireT = rateOf(p); fireStyle(p, F.x, F.y, F.pow); sfx.shot(p); F.flashT = .05; F.casT = (F.casT || 0) - 1; if (F.casT <= 0) { F.casT = 4; sp(['cas1', 'cas2', 'cas3'], upOf(p).guns === 2 ? .22 : .14, .5); if (upOf(p).guns === 2) shake = Math.max(shake, .1); fx.push({ frames: upOf(p).guns === 2 ? ['bigCas1', 'bigCas2', 'bigCas3', 'bigCas4'] : ['casings'], x: F.x + rnd(-8, 8), y: F.y + 6, vx: rnd(-40, 40), vy: SCR * 1.4, rot: rnd(0, 7), vr: rnd(-9, 9), t: 0, life: .5, size: 12, under: 1 }) } }
