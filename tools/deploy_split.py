@@ -38,6 +38,10 @@ src=src[:ua]+line+src[ub:]
 def aud(m):
     b=base64.b64decode(m.group(1)); n[0]+=1; k='@'+str(n[0]); name='a/'+hashlib.sha1(b).hexdigest()[:12]+'.mp3'; files[name]=b; art[k]=name; return '"'+k+'"'
 src=re.sub(r'"data:audio/mpeg;base64,([A-Za-z0-9+/=]+)"',aud,src)
+# the Briefing Room's flying videos: plain files, fetched only when the room asks for them
+def vid(m):
+    b=base64.b64decode(m.group(1)); name='a/'+hashlib.sha1(b).hexdigest()[:12]+'.mp4'; files[name]=b; return '"'+name+'"'
+src=re.sub(r'"data:video/mp4;base64,([A-Za-z0-9+/=]+)"',vid,src)
 # everything else still inline: re-encode too
 src=re.sub(r"data:image/webp;base64,[A-Za-z0-9+/=]{2000,}",lambda m:recode(m.group(0)),src)
 v=hashlib.sha1(json.dumps(art,sort_keys=True).encode()).hexdigest()[:8]

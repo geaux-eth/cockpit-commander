@@ -1004,33 +1004,6 @@
  ],
  "picks": [
   {
-   "id": "pilot-badge",
-   "name": "Which pilot badge?",
-   "q": "What replaces the big porthole at the bottom left of the flight screen. Each picture shows 2 of 4 health and 2 of 3 bombs. These are rough mock-ups; the one you pick gets real drawn art.",
-   "now": "prompts/picks/badge_port.png",
-   "shape": "wide",
-   "options": [
-    {
-     "id": "gauge",
-     "name": "Cockpit gauge",
-     "text": "The needle is health, his face sits on the rim",
-     "img": "prompts/picks/badge_gauge.png"
-    },
-    {
-     "id": "row",
-     "name": "Minimal row",
-     "text": "Just health lights and bombs, no face",
-     "img": "prompts/picks/badge_row.png"
-    },
-    {
-     "id": "mini",
-     "name": "Minimal cockpit",
-     "text": "A half dial, no face",
-     "img": "prompts/picks/badge_mini.png"
-    }
-   ]
-  },
-  {
    "id": "bomb-special",
    "name": "What should the double-tap special be?",
    "q": "Right now the screen flashes white and everything on it gets hit, with nothing to show why. Its little bomb icons also look like the Bear's falling bombs.",

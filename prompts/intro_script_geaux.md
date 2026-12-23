@@ -40,7 +40,7 @@ Before we begin, you must choose your Squad Leader. You Squad Leader will captai
 
 ---
 
-# Working version (Claude's edits on his draft, Dec 23; waiting for his OK)
+# Working version (his draft with light edits; APPROVED by GEAUX Dec 23)
 
 ## Movie
 It was a good year for Franky.
