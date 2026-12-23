@@ -28,21 +28,29 @@ for i, p in enumerate(data['prompts']):
 <h3>Its references ({len(refs)})</h3><div class="refs">{''.join(refs)}</div>
 <details><summary>Read the prompt</summary><pre id="t{i}">{html.escape(p['prompt'])}</pre></details></article>''')
 esc = html.escape
+os.makedirs(out + '/snd', exist_ok=True)
+ICO = '<span class="st"><svg class="y" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M6.5 12.5l3.8 3.8 7.4-8"/></svg><svg class="n" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg><em class="y">Done</em><em class="n">Not done</em></span>'
 def snd(x):
-    who = f' <i class="who {x["who"].lower()}">{esc(x["who"])}</i>' if x.get('who') and not x['done'] else ''
+    u = ''
+    if x['file']:
+        u = f"snd/{x['id']}-{hashlib.md5(open(x['file'], 'rb').read()).hexdigest()[:6]}.mp3"; shutil.copy(x['file'], out + '/' + u)
+    play = f'<button class="play" data-u="{u}" aria-label="Play {esc(x["name"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5v14l11-7z"/><path class="sq" d="M7 7h10v10H7z"/></svg></button>' if u else '<span class="play none">No sound yet</span>'
+    tags = ''
+    if x['made']: tags += '<i class="who code">Made by Claude</i>'
+    if x['who']: tags += '<i class="who {}">{}</i>'.format(*(('need', 'Needs your file') if x['who'] == 'GEAUX' else ('claude', "Claude's turn")))
     look = f'<div class="look"><span>Look for: <b>{esc(x["look"])}</b></span><button class="small cpy" data-t="{esc(x["look"])}">Copy</button></div>' if x['look'] else ''
-    return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="s-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b>{who}<small>{esc(x["for"])}</small></span></label>{look}</li>'
-open_s = [x for x in data.get('sounds', []) if not x['done']]; done_s = [x for x in data.get('sounds', []) if x['done']]
+    st = '<span class="st off">Not used</span>' if x['unused'] else f'<label class="stl"><input type="checkbox" class="chk" data-id="s-{x["id"]}" data-def="{1 if x["done"] else 0}" aria-label="{esc(x["name"])} done">{ICO}</label>'
+    return f'<li class="item snd" data-made="{int(x["made"])}"><div class="sr">{play}<div class="sx"><b>{esc(x["name"])}</b>{f"<small>{esc(x['for'])}</small>" if x["for"] else ""}<small class="src">{esc(x["src"])}</small>{f"<div class=tags>{tags}</div>" if tags else ""}</div>{st}</div>{look}</li>'
+cats = ''.join(f'<details class="cat" open><summary>{esc(c["name"])} <span class="cc"></span></summary><ul class="list">{"".join(snd(x) for x in c["items"])}</ul></details>' for c in data['sound_cats'])
 sounds = f"""<section id="sounds"><h2 class="sec">Sounds <span class="cnt" data-sec="s"></span></h2><p class="note">{esc(data.get('sounds_note', ''))}</p>
-<ul class="list">{''.join(snd(x) for x in open_s)}</ul>
-<details class="dn"><summary>Already in the game ({len(done_s)})</summary><ul class="list">{''.join(snd(x) for x in done_s)}</ul></details></section>"""
+<div class="flt" role="group" aria-label="Show"><button data-f="all" class="on">All</button><button data-f="open">Not done</button><button data-f="made">Made by Claude</button></div>{cats}</section>"""
 def td(x):
     return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="t-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b> <i class="who {x["who"].lower()}">{esc(x["who"])}</i><small>{esc(x["note"])}</small></span></label></li>'
 todo = f"""<section id="todo"><h2 class="sec">Everything else <span class="cnt" data-sec="t"></span></h2><p class="note">Who's on each one is marked. Tick it when it's done; I see the ticks too.</p>
 <ul class="list">{''.join(td(x) for x in data.get('todo', []))}</ul></section>"""
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(data['title'])}</title>
-<meta name="claude:search" content="Art prompt pack for the game Cockpit Commander. Each numbered card has one image-generation prompt with a copy button and its own reference pictures right below it, which can be seen big, copied or opened. A checklist of prompts to run in order, styled like the game's teal and cream panels.">
+<meta name="claude:search" content="Art prompt pack for the game Cockpit Commander. Each numbered card has one image-generation prompt with a copy button and its own reference pictures right below it, which can be seen big, copied or opened. Below them, every sound in the game by category with a play button and a done or not done mark, then a to-do list. A checklist of prompts to run in order, styled like the game's teal and cream panels.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:light dark;--bg:#0f4650;--card:light-dark(#fbf1dc,#1d2b2e);--ink:light-dark(#2b2118,#f3ead6);--soft:light-dark(#6b5a44,#b9ad96);--red:#d93a2b;--gold:#f2b632;--line:light-dark(#2b2118,#0a0f10)}}
@@ -75,6 +83,14 @@ section{{display:grid;gap:12px;scroll-margin-top:66px}}.cards{{display:grid;gap:
 .look{{display:flex;gap:8px;align-items:center;margin:8px 0 0 36px;font-size:14px}}.look span{{flex:1}}.look .small{{flex:none;padding:0 14px}}
 .who{{justify-self:start;font:700 12px Inter,sans-serif;font-style:normal;border-radius:99px;padding:1px 8px;vertical-align:middle;background:#2f7d3a;color:#fff}}.who.claude{{background:#c47a1c}}
 .dn{{background:#0003;border-radius:14px;padding:0 12px 12px;color:#fbf1dc}}.dn .list{{margin-top:4px}}.dn .item{{color:var(--ink)}}
+.flt{{display:flex;gap:6px}}.flt button{{flex:1;min-height:44px;font-size:14px;background:var(--card);color:var(--ink);padding:0 6px}}.flt .on{{background:var(--gold);color:#2b2118}}
+.cat{{margin:0}}.cat summary{{color:#fbf1dc;font-size:18px;gap:8px}}.cc{{font-size:13px;font-weight:600;opacity:.8}}
+.item.snd.isdone{{opacity:1}}.item.snd.isdone b{{text-decoration:none}}.item[hidden],.cat[hidden]{{display:none}}
+.sr{{display:grid;grid-template-columns:52px minmax(0,1fr) 62px;gap:12px;align-items:center}}.sx{{display:grid;gap:1px}}.sx b{{line-height:1.25}}.sx small{{color:var(--soft);font-size:14px;line-height:1.35}}.sx .src{{font-size:13px;opacity:.8;overflow-wrap:anywhere}}.tags{{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}}
+.play{{width:52px;height:52px;border-radius:50%;background:var(--gold);padding:0}}.play svg{{width:26px;height:26px;fill:#2b2118}}.play .sq,.play.on .tri{{display:none}}.play.on .sq{{display:block}}.play.on{{background:var(--red)}}.play.on svg{{fill:#fff}}.play.wait{{opacity:.5}}.play.none{{background:none;color:var(--soft);font-size:12px;line-height:1.15;display:grid;place-items:center;text-align:center;border:2px dashed var(--soft)}}
+.stl{{cursor:pointer;position:relative}}.stl input{{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}}.st{{display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:700;text-align:center}}.st svg{{width:30px;height:30px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}}.st svg.y circle{{fill:#2f7d3a}}.st svg.y path{{stroke:#fff}}.st svg.n circle{{stroke:var(--red);stroke-dasharray:4 5}}.st em{{font-style:normal}}
+.stl .y,.stl input:checked+.st .n{{display:none}}.stl input:checked+.st .y{{display:block}}.stl input:focus-visible+.st{{outline:3px solid var(--gold);border-radius:8px}}.st.off{{color:var(--soft)}}
+.who.need{{background:var(--red)}}.who.code{{background:#5a4a8a}}.snd .look{{margin-left:0}}
 .toast{{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2b2118;color:#fbf1dc;padding:10px 16px;border-radius:10px;font-weight:700;display:none;z-index:10;max-width:90vw;text-align:center}}.toast.on{{display:block}}
 </style>
 <div class="top"><h1>{html.escape(data['title'])}</h1><p>Prompts first, then sounds, then everything else. For a prompt: Copy prompt, paste it into ChatGPT, then attach its references (Copy image and paste, or hold a picture to save it). Updated {html.escape(data['updated'])}.</p></div>
@@ -92,10 +108,21 @@ document.querySelectorAll('[data-img]').forEach(b=>b.addEventListener('click',as
 const box=$('#box'),bi=$('#boxImg');document.querySelectorAll('.pic').forEach(b=>b.addEventListener('click',()=>{{bi.src=b.dataset.full;box.classList.add('on')}}));
 const shut=()=>box.classList.remove('on');$('#boxX').addEventListener('click',shut);box.addEventListener('click',e=>{{if(e.target===box)shut()}});addEventListener('keydown',e=>{{if(e.key==='Escape')shut()}});
 document.querySelectorAll('.cpy').forEach(b=>b.addEventListener('click',async()=>{{(await copyText(b.dataset.t))?flash(b,'Copied ✓'):say('Copy was blocked')}}));
+// sounds: one player; short ones are fetched ahead so they start at once
+const au=new Audio(),blobs={{}};let cur=null,want=0;
+const get=u=>blobs[u]||(blobs[u]=fetch(u).then(r=>{{if(!r.ok)throw 0;return r.blob()}}).then(b=>URL.createObjectURL(new Blob([b],{{type:'audio/mpeg'}}))).catch(e=>{{delete blobs[u];throw e}}));
+const stop=()=>{{au.pause();if(cur)cur.classList.remove('on','wait');cur=null}};au.addEventListener('ended',stop);
+document.querySelectorAll('button.play').forEach(b=>b.addEventListener('click',async()=>{{const same=cur===b;stop();const id=++want;if(same)return;cur=b;b.classList.add('on','wait');
+  if(!au.dataset.un){{au.dataset.un=1;au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';au.play().catch(()=>{{}})}}
+  try{{const u=await get(b.dataset.u);if(id!==want)return;au.src=u;await au.play();b.classList.remove('wait')}}catch(e){{if(id===want){{stop();say('Could not play that one: tap it again')}}}}}}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{io.unobserve(e.target);get(e.target.dataset.u).catch(()=>{{}})}}}}),{{rootMargin:'300px'}});
+const BIG=/^snd\\/(title|hangar|office-radio|m1|finale)-/;document.querySelectorAll('button.play').forEach(b=>{{if(!BIG.test(b.dataset.u))io.observe(b)}});
+let flt='all';const filter=()=>document.querySelectorAll('.cat').forEach(c=>{{let n=0,d=0,t=0;c.querySelectorAll('.snd').forEach(i=>{{const k=i.querySelector('.chk');if(k){{t++;d+=k.checked}}const v=flt==='all'||(flt==='open'?k&&!k.checked:i.dataset.made==='1');i.hidden=!v;n+=v}});c.hidden=!n;c.querySelector('.cc').textContent=t?d+' of '+t+' done':''}});
+document.querySelectorAll('.flt button').forEach(b=>b.addEventListener('click',()=>{{flt=b.dataset.f;document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));filter()}}));
 // done ticks: kept in the artifact's database so they follow you to every device and Claude can read them; this browser only if it's unavailable
 const chks=[...document.querySelectorAll('.chk')],byId={{}};chks.forEach(c=>byId[c.dataset.id]=c);
 const box2=c=>c.closest('.card,.item');
-const counts=()=>{{for(const k of ['p','s','t']){{const n=chks.filter(c=>c.dataset.id[0]===k&&!c.checked).length;document.querySelectorAll('.cnt[data-sec='+k+']').forEach(e=>e.textContent=n?(e.dataset.n?n:n+' open'):'')}}}};
+const counts=()=>{{filter();for(const k of ['p','s','t']){{const n=chks.filter(c=>c.dataset.id[0]===k&&!c.checked).length;document.querySelectorAll('.cnt[data-sec='+k+']').forEach(e=>e.textContent=n?(e.dataset.n?n:n+' open'):'')}}}};
 const show=(c,v)=>{{c.checked=v;box2(c).classList.toggle('isdone',v)}};
 const local=id=>{{try{{const v=localStorage.getItem('cc-'+id);return v===null?null:v==='1'}}catch(e){{return null}}}};
 chks.forEach(c=>{{const l=local(c.dataset.id);show(c,l===null?c.dataset.def==='1':l)}});counts();

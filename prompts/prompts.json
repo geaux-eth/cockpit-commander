@@ -129,307 +129,7 @@
    "prompt": "Using the seven Gnome PFPs in Ref 2 for the Gnomes' identities, hats, clothing and colouring, and the Gnome turnaround (Ref 1) only for build, proportions and anatomy (ignore the tan beanie and green coat worn on that sheet), and the craft in Ref 3 exactly, create a 1940s black-and-white newspaper photo, taken secretly from a hillside, of a Gnome army camp gathering in a valley.\n\nTHE GNOMES are an army getting ready, determined and busy, not cute or smiling at the camera. Built like Ref 1: exactly 2 heads tall, a big head, a big bushy beard, heavy brows, a short chunky body, short tubular rubber-hose arms and legs with no visible elbows or knees, boots, plain grey hands with the sheet's finger count, never lumps or extra fingers, no tail. TWELVE Gnomes in all, each one a different clan from Ref 2, never all the same Gnome: a red wizard hat with gold stars and a shaggy fur collar with a gold medallion; a purple wizard hat wrapped in swirling dark magic smoke; a brown leather cap with goggles, a monocle and steam puffing from the ears; an orange spotted mushroom cap with a fur collar; a red-and-cream striped cap with a buckle and a leaf sprig and a wood-grain beard; a glowing yellow hat; a brown spotted cap. Beards from grey-white and cream to dark blue-black, skin from pale grey to dark brown. Mushroom caps are only two of the twelve.\n\nWHAT THEY ARE DOING, in small natural groups, never standing in rows facing us. Exactly twelve Gnomes in the whole picture, no extra Gnomes in the background; it must not look like a busy hidden-object picture. The focal point is the marching line:\n- Four march in a short line along a dirt path through the middle of the camp, one behind the other, seen from the side.\n- Three haul on a rope that holds down a round spotted blimp (exactly like the round blimps in Ref 3), leaning back as they pull.\n- Two carry a wooden crate between them toward a tent.\n- Two sit by a small campfire with flat, outlined smoke puffs.\n- One stands on a stack of crates pointing the way, partly hidden behind a tent.\nThe nearest Gnomes are about as tall as a tent's doorway; groups further back are smaller.\n\nTHE CAMP: four plain canvas army tents overlapping each other, nothing painted on them; TWO war blimps exactly like the round blimps in Ref 3 (a round spotted envelope with a wooden gondola hull and engines underneath), seen from the side, one tied down low behind the tents and one floating a little higher on its rope. They are NOT hot-air balloons and have no baskets. THREE Gnome gliders from Ref 3 parked on the grass at the far edge of the camp, partly hidden behind a tent. Six tall banners on poles, each with one simple emblem (a mushroom, a pine tree, a horned helmet, a cog wheel, a sun, a crescent moon), planted at different spots around the camp, some beside tents and some further back, at different angles and partly overlapped; never lined up in a row. These six emblems are the only symbols in the picture. No leader, nobody on a stage.\n\nCAMERA, landscape 4:3: looking down into the valley from a hillside, a little above the camp. In the nearest layer, tall grass and the end of a leafy oak branch (no fruit on it) cross the bottom edge and the left side, crisp with their outlines. No apples or apple trees anywhere in this picture. The camp fills the middle of the picture, things overlapping each other in layers; rounded hills behind it get paler and hazier toward the top.\n\nLIGHT: there is no light source in this scene. Keep the characters and the world flat, one black outline, no glow, no rim light, no cheek blush and no soft shading on any character or prop; only the sky may grade gently. No sun in the sky, no beams, no rays, no dark vignette. The campfire is a flat, hard-edged flame shape with no light around it.\n\nTHE WORLD, in Fordenad's background style turned into black and white: a few big masses with one clear focal point (the camp). Sky: light grey grading gently lighter toward the horizon. Clouds: a few big puffy masses of round lobes in pale warm grey, slightly darker on their lower lobes, NO black outline, banked low along the horizon. Trees and bushes: puffy cloud-like clusters of big round lobes in two or three tones of one grey with a lighter lobe on top, a bold outline and a few short curved strokes inside; pines are simple stacked cones with lobed edges. Ground: one flat mid grey with a slightly darker band and a few small tufts. Each layer further back is lighter and hazier with a thinner or no outline; the farthest hills are soft pale shapes with no outline, like the soft painted distance of Porco Rosso.\n\nFINISH: everything drawn in the same flat 2D cartoon style and line weight as the character sheets, never a glossy 3D render, and every object drawn as itself with care, never simplified into blobs. The whole frame in sharp focus, no blur. Age it as a 1940s black-and-white press photo: greyscale only, a light even film grain, the slightly lifted blacks and soft contrast of an old print, a few faint dust specks. No colour, no sepia, no vignette. No lettering or signs. The picture fills the whole image, no border."
   }
  ],
- "sounds_note": "GEAUX = I still need a file from you: drop it in chat and I'll trim, level and wire it in. Claude = I can make it from files you already sent. Real WWII sounds, never toys.",
- "sounds": [
-  {
-   "id": "level-up",
-   "name": "Level-up medal clink",
-   "for": "A pilot levels up (now a code beep).",
-   "look": "medal clink, small brass coin drop, chime",
-   "done": false,
-   "who": "GEAUX"
-  },
-  {
-   "id": "teletype",
-   "name": "Cork-board teletype",
-   "for": "A new mission coming in on the office cork board.",
-   "look": "teletype machine, 1940s, short burst",
-   "done": false,
-   "who": "GEAUX"
-  },
-  {
-   "id": "bear-snore",
-   "name": "Bear snore and startle",
-   "for": "Bear #1189 napping in his chair, and his jolt awake.",
-   "look": "cartoon snore loop, startled snort",
-   "done": false,
-   "who": "GEAUX"
-  },
-  {
-   "id": "bomb-whistle",
-   "name": "Falling bomb whistle",
-   "for": "The Bear's bombs on the way down, before the blast.",
-   "look": "WWII bomb falling whistle, 1 to 2 seconds",
-   "done": false,
-   "who": "GEAUX"
-  },
-  {
-   "id": "swipe",
-   "name": "Swipe whoosh",
-   "for": "Swiping between Hangar bays (now a click). From your whoosh file.",
-   "look": "",
-   "done": false,
-   "who": "Claude"
-  },
-  {
-   "id": "takeoff",
-   "name": "Engine start and takeoff",
-   "for": "Leaving the Hangar (now only radio chatter). From your engine-starting file and each plane's engine.",
-   "look": "",
-   "done": false,
-   "who": "Claude"
-  },
-  {
-   "id": "revs",
-   "name": "Hangar engine revs",
-   "for": "Three barks when you arrive at a bay or fit an engine (now code-made). From your real engine files.",
-   "look": "",
-   "done": false,
-   "who": "Claude"
-  },
-  {
-   "id": "fighter-dive",
-   "name": "Mushroom fighter dive",
-   "for": "Each pair arriving. From your small propeller flybys.",
-   "look": "",
-   "done": false,
-   "who": "Claude"
-  },
-  {
-   "id": "formation",
-   "name": "Formation flyby",
-   "for": "The whole squad flying together. From the same two flybys, layered.",
-   "look": "",
-   "done": false,
-   "who": "Claude"
-  },
-  {
-   "id": "siren",
-   "name": "Air-raid siren",
-   "for": "You sent one and it isn't used yet. For the bigger attacks or the boss.",
-   "look": "",
-   "done": false,
-   "who": "Claude"
-  },
-  {
-   "id": "paper-spin",
-   "name": "Newspaper spin-in",
-   "for": "Each front page of the intro. From your newspaper rustle and whoosh.",
-   "look": "",
-   "done": false,
-   "who": "Claude"
-  },
-  {
-   "id": "won-sting",
-   "name": "Mission won sting",
-   "for": "Plays on MISSION CLEAR, from your victory-bell fanfare.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "failed-taps",
-   "name": "Mission failed sting",
-   "for": "Plays when your last pilot goes down, from your cinematic awards fanfare.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "pickup",
-   "name": "Power-up grab",
-   "for": "P = item-equip, Bomb and Formation = item-collected, Shield = shield-guard, Repair = ratchet.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "armor-clang",
-   "name": "Armor hit clang",
-   "for": "Armored planes add a ricochet (your 22-ricochet file), louder with each armor tier.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-gunF",
-   "name": "Fighter machine guns",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-gunB",
-   "name": "Bomber turret guns",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-gunH",
-   "name": "Helicopter gun",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-cannon",
-   "name": "Tier III 20mm cannon",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-hitE",
-   "name": "Bullet hits on Gnome craft",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-boom",
-   "name": "Small and big explosions",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-chute",
-   "name": "Parachute opening",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-hitP",
-   "name": "Bullets hitting our plane",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-deflect",
-   "name": "Shield deflect",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-lowHp",
-   "name": "Low-health buzzer",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-engDie",
-   "name": "Shot-down sputter and dive",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-bomb",
-   "name": "Bomb blast",
-   "for": "The blast only. A falling-bomb whistle isn't in yet.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-alarm",
-   "name": "Boss alarm",
-   "for": "The Dreadnought warning, from your beep-warning file.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-eFire",
-   "name": "Enemy guns and flak",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-bossDie",
-   "name": "Boss death chain",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-radio",
-   "name": "Radio click and static",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-splash",
-   "name": "Splash and ground crash",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-cas",
-   "name": "Shell casings",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-ratchet",
-   "name": "Workshop ratchet",
-   "for": "Fitting any upgrade, armor included: ratchet, then stamp. Also the Repair pickup.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-stamp",
-   "name": "Workshop stamp",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-click",
-   "name": "UI toggle click",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-hat",
-   "name": "Hat pickup",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-shieldUp",
-   "name": "Shield pickup",
-   "for": "From your shield-guard file.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-voices",
-   "name": "Pilot voices",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-engines",
-   "name": "The three engines",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  },
-  {
-   "id": "d-music",
-   "name": "Music",
-   "for": "In the game.",
-   "look": "",
-   "done": true
-  }
- ],
+ "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
   {
    "id": "pilot-badge",
@@ -507,6 +207,908 @@
    "who": "Claude",
    "note": "In the game Dec 22.",
    "done": true
+  }
+ ],
+ "sound_cats": [
+  {
+   "name": "Music",
+   "items": [
+    {
+     "id": "title",
+     "name": "Title fanfare",
+     "for": "Opens the game, then loops on the title screen",
+     "src": "alex-morgan-victory",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "audio/title.mp3",
+     "unused": false
+    },
+    {
+     "id": "hangar",
+     "name": "Hangar march",
+     "for": "Loops in the Hangar",
+     "src": "nesrality-marching-music-the-glory-of-the-yankee-navy",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "audio/hangar.mp3",
+     "unused": false
+    },
+    {
+     "id": "office-radio",
+     "name": "Office radio",
+     "for": "The same march through an old radio, in the office",
+     "src": "the Hangar march, with my radio effect on it",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "audio/radio.mp3",
+     "unused": false
+    },
+    {
+     "id": "m1",
+     "name": "Mission music",
+     "for": "Every mission for now",
+     "src": "jean-paul-v-the-glorious-stride-song-1",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "audio/mission1.mp3",
+     "unused": false
+    },
+    {
+     "id": "won-sting",
+     "name": "Mission won",
+     "for": "MISSION CLEAR",
+     "src": "emand_edroff-victory-bell-success-fanfare",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/won-sting.mp3",
+     "unused": false
+    },
+    {
+     "id": "failed-taps",
+     "name": "Mission failed",
+     "for": "Your last pilot goes down",
+     "src": "pietix-cinematic-awards-fanfare-8",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/failed-taps.mp3",
+     "unused": false
+    },
+    {
+     "id": "finale",
+     "name": "Full fanfare",
+     "for": "Only when the Mage is beaten",
+     "src": "alex-morgan-victory",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "audio/finale.mp3",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Our guns and bombs",
+   "items": [
+    {
+     "id": "gunF",
+     "name": "Fighter machine guns",
+     "for": "",
+     "src": "dragon-studio-machine-gun-sfx-631486",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/gunF.mp3",
+     "unused": false
+    },
+    {
+     "id": "gunB",
+     "name": "Bomber turret guns",
+     "for": "",
+     "src": "dragon-studio-machine-gun-653000",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/gunB.mp3",
+     "unused": false
+    },
+    {
+     "id": "gunH",
+     "name": "Helicopter gun",
+     "for": "",
+     "src": "dennish18-machine-gun",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/gunH.mp3",
+     "unused": false
+    },
+    {
+     "id": "canS",
+     "name": "20mm cannon, fighter and helicopter",
+     "for": "Guns tier III",
+     "src": "magiazzz-cannon_shot_1",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/canS.mp3",
+     "unused": false
+    },
+    {
+     "id": "canL",
+     "name": "20mm cannon, bomber",
+     "for": "Guns tier III",
+     "src": "magiazzz-cannon_shot_1",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/canL.mp3",
+     "unused": false
+    },
+    {
+     "id": "cas",
+     "name": "Shell casings",
+     "for": "Spent rounds dropping while you fire",
+     "src": "bouncing-shell-casings-various-sizes",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/cas.mp3",
+     "unused": false
+    },
+    {
+     "id": "thud",
+     "name": "Bombs landing",
+     "for": "The Bear's bombs and shells hitting the ground",
+     "src": "boom-copyright-free + jumping-on-wooden-plate",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/thud.mp3",
+     "unused": false
+    },
+    {
+     "id": "bomb-whistle",
+     "name": "Falling bomb whistle",
+     "for": "The Bear's bombs on the way down",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "WWII bomb falling whistle, 1 to 2 seconds",
+     "made": false,
+     "file": "",
+     "unused": false
+    },
+    {
+     "id": "bomb",
+     "name": "The bomb special",
+     "for": "The full-screen blast (double-tap)",
+     "src": "huge-explosion + boom-copyright-free",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/bomb.mp3",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Hits and armor",
+   "items": [
+    {
+     "id": "hitE",
+     "name": "Our bullets hitting a Gnome craft",
+     "for": "",
+     "src": "bullet-ricochet",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/hitE.mp3",
+     "unused": false
+    },
+    {
+     "id": "hitP",
+     "name": "Bullets hitting our plane",
+     "for": "",
+     "src": "bullet-hits-the-car",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/hitP.mp3",
+     "unused": false
+    },
+    {
+     "id": "hitBig",
+     "name": "Big hit on our plane",
+     "for": "Shells, torpedoes, mines and rams",
+     "src": "bullet-hit + boom-copyright-free",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/hitBig.mp3",
+     "unused": false
+    },
+    {
+     "id": "armor-clang",
+     "name": "Armor hit clang",
+     "for": "Armored planes: tier I, II, then III (louder each tier)",
+     "src": "bullet-hits-the-car + 22-ricochet",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/armor-clang.mp3",
+     "unused": false
+    },
+    {
+     "id": "deflect",
+     "name": "Shield deflect",
+     "for": "The shield turning a round away",
+     "src": "22-ricochet",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/deflect.mp3",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Explosions and crashes",
+   "items": [
+    {
+     "id": "pop",
+     "name": "Small explosion",
+     "for": "A Gnome craft goes down",
+     "src": "small-explosion + wooden-plate + boom-copyright-free",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/pop.mp3",
+     "unused": false
+    },
+    {
+     "id": "boom",
+     "name": "Big explosion",
+     "for": "A big Gnome craft or one of our planes",
+     "src": "large-explosion + wooden-plate + boom-copyright-free",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/boom.mp3",
+     "unused": false
+    },
+    {
+     "id": "bossDie",
+     "name": "Boss death chain",
+     "for": "The Dreadnought going down",
+     "src": "huge-explosion + large-explosion + boom-copyright-free",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/bossDie.mp3",
+     "unused": false
+    },
+    {
+     "id": "splashS",
+     "name": "Small splash",
+     "for": "A small wreck into the sea",
+     "src": "water-splash-102492",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/splashS.mp3",
+     "unused": false
+    },
+    {
+     "id": "splashB",
+     "name": "Big splash",
+     "for": "A big wreck into the sea",
+     "src": "universfield-water-splash-02",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/splashB.mp3",
+     "unused": false
+    },
+    {
+     "id": "crashS",
+     "name": "Small ground crash",
+     "for": "A small wreck on land",
+     "src": "light-metal-crash",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/crashS.mp3",
+     "unused": false
+    },
+    {
+     "id": "crashB",
+     "name": "Big ground crash",
+     "for": "A big wreck on land",
+     "src": "car-crash + light-metal-crash",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/crashB.mp3",
+     "unused": false
+    },
+    {
+     "id": "chute",
+     "name": "Parachute opening",
+     "for": "Every bail-out",
+     "src": "drawer-open + whooshspace + fabric-rustling",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/chute.mp3",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Engines and planes",
+   "items": [
+    {
+     "id": "engF",
+     "name": "Fighter engine",
+     "for": "Hums under the music while you fly",
+     "src": "prop-plane",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/engF.mp3",
+     "unused": false
+    },
+    {
+     "id": "engB",
+     "name": "Bomber engine",
+     "for": "Hums under the music while you fly",
+     "src": "propellerwav",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/engB.mp3",
+     "unused": false
+    },
+    {
+     "id": "engR",
+     "name": "Helicopter rotor",
+     "for": "Hums under the music while you fly",
+     "src": "helicopter-rotor-sound-effectpart-2",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/engR.mp3",
+     "unused": false
+    },
+    {
+     "id": "cough",
+     "name": "Engine misfire",
+     "for": "Every few seconds on your last hit",
+     "src": "bubble-engine-starting",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/cough.mp3",
+     "unused": false
+    },
+    {
+     "id": "engDie",
+     "name": "Shot down",
+     "for": "The engine winding down, falling junk",
+     "src": "stationary-petrol-gas-engine-2 + stuff-falling-down-02",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/engDie.mp3",
+     "unused": false
+    },
+    {
+     "id": "revs",
+     "name": "Hangar engine revs",
+     "for": "Arriving at a bay or fitting an engine (tier I, II, then III)",
+     "src": "No file: code I wrote",
+     "done": false,
+     "who": "Claude",
+     "look": "",
+     "made": true,
+     "file": "prompts/snd/revs.mp3",
+     "unused": false
+    },
+    {
+     "id": "takeoff",
+     "name": "Engine start and takeoff",
+     "for": "Leaving the Hangar for a mission",
+     "src": "will use bubble-engine-starting and each plane's engine",
+     "done": false,
+     "who": "Claude",
+     "look": "",
+     "made": false,
+     "file": "",
+     "unused": false
+    },
+    {
+     "id": "formation",
+     "name": "Formation flyby",
+     "for": "The whole squad flying together",
+     "src": "will use small-propeller-plane-flyby 2 and 3",
+     "done": false,
+     "who": "Claude",
+     "look": "",
+     "made": false,
+     "file": "",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Enemies and the boss",
+   "items": [
+    {
+     "id": "eFire",
+     "name": "Enemy guns",
+     "for": "Gnome craft firing, quieter further away",
+     "src": "rapid-fire-sub-machine-gun-distant",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/eFire.mp3",
+     "unused": false
+    },
+    {
+     "id": "whiz",
+     "name": "Bullets whizzing past",
+     "for": "Near misses",
+     "src": "visceralbulletimpacts",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/whiz.mp3",
+     "unused": false
+    },
+    {
+     "id": "alarm",
+     "name": "Boss warning",
+     "for": "WARNING, just before the boss",
+     "src": "beep-warning",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/alarm.mp3",
+     "unused": false
+    },
+    {
+     "id": "siren",
+     "name": "Air-raid siren",
+     "for": "Not in the game yet",
+     "src": "air-raid-siren-sound-effect (cut and ready)",
+     "done": false,
+     "who": "Claude",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/siren.mp3",
+     "unused": false
+    },
+    {
+     "id": "dreadIn",
+     "name": "Dreadnought arrives",
+     "for": "",
+     "src": "kalsstockmedia small-propeller-plane-flyby 2 + 3, slowed down",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/dreadIn.mp3",
+     "unused": false
+    },
+    {
+     "id": "dreadLoop",
+     "name": "Dreadnought drone",
+     "for": "Low drone while it lives",
+     "src": "kalsstockmedia small-propeller-plane-flyby 3, slowed down",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/dreadLoop.mp3",
+     "unused": false
+    },
+    {
+     "id": "fighter-dive",
+     "name": "Mushroom fighter dive",
+     "for": "Each pair arriving",
+     "src": "will use small-propeller-plane-flyby 2 and 3",
+     "done": false,
+     "who": "Claude",
+     "look": "",
+     "made": false,
+     "file": "",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Cockpit and radio",
+   "items": [
+    {
+     "id": "radio",
+     "name": "Radio click and static",
+     "for": "Before, under and after Orpington's lines",
+     "src": "radio-glitch-sound + radio-beep-2 + fm-radio-static",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/radio.mp3",
+     "unused": false
+    },
+    {
+     "id": "chatter",
+     "name": "Squadron radio chatter",
+     "for": "Taking off",
+     "src": "military-radio-communication",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/chatter.mp3",
+     "unused": false
+    },
+    {
+     "id": "lowHp",
+     "name": "Last-hit warning",
+     "for": "One hit left",
+     "src": "autopilot-disconnected-warn",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/lowHp.mp3",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Power-ups and pickups",
+   "items": [
+    {
+     "id": "equip",
+     "name": "P power-up",
+     "for": "Guns get stronger",
+     "src": "item-equip",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/equip.mp3",
+     "unused": false
+    },
+    {
+     "id": "shieldUp",
+     "name": "Shield",
+     "for": "",
+     "src": "shield-guard",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/shieldUp.mp3",
+     "unused": false
+    },
+    {
+     "id": "collect",
+     "name": "Bomb +1 and Formation",
+     "for": "Both use this one",
+     "src": "item-collected-1",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/collect.mp3",
+     "unused": false
+    },
+    {
+     "id": "ratchet",
+     "name": "Repair",
+     "for": "Also in the Workshop",
+     "src": "rachet-1",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/ratchet.mp3",
+     "unused": false
+    },
+    {
+     "id": "hat",
+     "name": "Gnome hat",
+     "for": "Catching a falling hat",
+     "src": "fabric-rustling",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/hat.mp3",
+     "unused": false
+    },
+    {
+     "id": "level-up",
+     "name": "Level up",
+     "for": "A pilot levels up",
+     "src": "No file: code I wrote",
+     "done": false,
+     "who": "GEAUX",
+     "look": "medal clink, small brass coin drop, chime",
+     "made": true,
+     "file": "prompts/snd/level-up.mp3",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Hangar, office and Workshop",
+   "items": [
+    {
+     "id": "click",
+     "name": "Button click",
+     "for": "Buttons, changing pilots, swiping between bays",
+     "src": "milanwulf-toggle-button-off",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/click.mp3",
+     "unused": false
+    },
+    {
+     "id": "paper",
+     "name": "Paper rustle",
+     "for": "Office walls and close-ups",
+     "src": "rustling-a-newspaper",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/paper.mp3",
+     "unused": false
+    },
+    {
+     "id": "workshop",
+     "name": "Fitting an upgrade",
+     "for": "Ratchet, then stamp",
+     "src": "rachet-1 + traditional-stamp",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/workshop.mp3",
+     "unused": false
+    },
+    {
+     "id": "swipe",
+     "name": "Hangar swipe whoosh",
+     "for": "Swiping between bays (a button click for now)",
+     "src": "will use whooshspace-shipwhizwizflybywooshswipe",
+     "done": false,
+     "who": "Claude",
+     "look": "",
+     "made": false,
+     "file": "",
+     "unused": false
+    },
+    {
+     "id": "teletype",
+     "name": "Cork-board teletype",
+     "for": "A new mission coming in",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "teletype machine, 1940s, short burst",
+     "made": false,
+     "file": "",
+     "unused": false
+    },
+    {
+     "id": "bear-snore",
+     "name": "Bear snore and startle",
+     "for": "Napping in his chair, then his jolt awake",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "cartoon snore loop, startled snort",
+     "made": false,
+     "file": "",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Pilot voices",
+   "items": [
+    {
+     "id": "vo_bear_pick",
+     "name": "Bear, picked",
+     "for": "",
+     "src": "male-yawn-effect",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/vo_bear_pick.mp3",
+     "unused": false
+    },
+    {
+     "id": "vo_bear_ok",
+     "name": "Bear, confirmed",
+     "for": "",
+     "src": "huh-002",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/vo_bear_ok.mp3",
+     "unused": false
+    },
+    {
+     "id": "vo_cock_pick",
+     "name": "Cock, picked",
+     "for": "",
+     "src": "mrstokes302-hey-sfx",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/vo_cock_pick.mp3",
+     "unused": false
+    },
+    {
+     "id": "vo_cock_ok",
+     "name": "Cock, confirmed",
+     "for": "",
+     "src": "mrstokes302-thats-ok-sfx (just the \"okay\")",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/vo_cock_ok.mp3",
+     "unused": false
+    },
+    {
+     "id": "vo_rac_pick",
+     "name": "Raccoon, picked",
+     "for": "",
+     "src": "saboteurcomics-yeahhh",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/vo_rac_pick.mp3",
+     "unused": false
+    },
+    {
+     "id": "vo_rac_ok",
+     "name": "Raccoon, confirmed",
+     "for": "",
+     "src": "saboteurcomics-yeah-boi",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/vo_rac_ok.mp3",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Intro and Briefing Room",
+   "items": [
+    {
+     "id": "brief-chime",
+     "name": "Aircraft chime",
+     "for": "Orpington moving on to each aircraft",
+     "src": "No file: code I wrote",
+     "done": false,
+     "who": "GEAUX",
+     "look": "small brass desk bell, single ding",
+     "made": true,
+     "file": "prompts/snd/brief-chime.mp3",
+     "unused": false
+    },
+    {
+     "id": "typing",
+     "name": "Dialogue typing",
+     "for": "Letters typing out in every dialogue box",
+     "src": "No file: code I wrote",
+     "done": false,
+     "who": "GEAUX",
+     "look": "typewriter key, one soft click",
+     "made": true,
+     "file": "prompts/snd/typing.mp3",
+     "unused": false
+    },
+    {
+     "id": "paper-spin",
+     "name": "Newspaper spin-in",
+     "for": "Each front page of the intro",
+     "src": "will use rustling-a-newspaper and the whoosh",
+     "done": false,
+     "who": "Claude",
+     "look": "",
+     "made": false,
+     "file": "",
+     "unused": false
+    }
+   ]
+  },
+  {
+   "name": "Sent, but not used",
+   "items": [
+    {
+     "id": "shock",
+     "name": "Electric shock",
+     "for": "No use for it yet",
+     "src": "electric-shock",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/shock.mp3",
+     "unused": true
+    },
+    {
+     "id": "steam",
+     "name": "Steam engine loop",
+     "for": "Saved for the Steam Gnomes, mission 4",
+     "src": "steam-engine-loop",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/steam.mp3",
+     "unused": true
+    }
+   ]
   }
  ]
 }
