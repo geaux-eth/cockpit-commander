@@ -54,18 +54,18 @@ OG = """<title>SQUAD LEADER</title>
 <meta property="og:title" content="SQUAD LEADER">
 <meta property="og:description" content="A WWII Nibbles flying shooter. Choose your pilot, lead your squadron and hold off the Gnome air force.">
 <meta property="og:url" content="https://geaux-eth.github.io/cockpit-commander/">
-<meta property="og:image" content="https://geaux-eth.github.io/cockpit-commander/og.jpg">
+<meta property="og:image" content="https://geaux-eth.github.io/cockpit-commander/link-squad-leader.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1000">
 <meta property="og:image:alt" content="SQUAD LEADER logo with Commander Orpington saluting over the sea">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SQUAD LEADER">
 <meta name="twitter:description" content="A WWII Nibbles flying shooter. Choose your pilot, lead your squadron and hold off the Gnome air force.">
-<meta name="twitter:image" content="https://geaux-eth.github.io/cockpit-commander/og.jpg">"""
+<meta name="twitter:image" content="https://geaux-eth.github.io/cockpit-commander/link-squad-leader.jpg">"""
 assert src.count('<title>Squad Leader prototype</title>') == 1
 src = src.replace('<title>Squad Leader prototype</title>', OG)
 from PIL import Image as _I
-_I.open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'art', 'cartridge-1600.png')).convert('RGB').save(os.path.join(out, 'og.jpg'), quality=88, optimize=True)
+_I.open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'art', 'cartridge-1600.png')).convert('RGB').save(os.path.join(out, 'link-squad-leader.jpg'), quality=88, optimize=True)
 # every named picture in the master must still have its name in the build (Dec 23: names were lost and the live page had no button art)
 names=lambda t:set(re.findall(r'"?(\w+)"?\s*[:=]\s*["\'](?:data:image/|@\d)',t)); lost=names(open(sys.argv[1]).read())-names(src)
 assert not lost, ('pictures that lost their name in the build', sorted(lost)[:20])
