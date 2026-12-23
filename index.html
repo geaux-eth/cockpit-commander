@@ -684,10 +684,11 @@ function drawFx(under) {
     if (!!f.under !== under) continue;
     const u = f.t / f.life;
     if (f.k === 'debris') { const im = SPR.fx[f.im]; if (!sprOk(im)) continue; const z = f.size * (1 - .6 * u); cx.save(); cx.globalAlpha = Math.min(1, (1 - u) * 4); cx.translate(f.x, f.y); cx.rotate(f.rot); cx.drawImage(im, -z / 2, -z / 2, z, z); cx.restore(); continue }
-    const fn = f.frames && f.frames[clamp(Math.floor(u * f.frames.length), 0, f.frames.length - 1)]; if (f.frames && !fn) { if (!drawFx.warned) { drawFx.warned = 1; console.warn('fx without a frame', JSON.stringify(f)) } continue }
+    // a splash opens, then spreads and fades as one ring; the sheet's last two frames broke into four corner pieces that read as a square (GEAUX, Dec 23)
+    const fn = f.frames && f.frames[f.ripple ? (u < .16 ? 0 : u < .34 ? 1 : 2) : clamp(Math.floor(u * f.frames.length), 0, f.frames.length - 1)]; if (f.frames && !fn) { if (!drawFx.warned) { drawFx.warned = 1; console.warn('fx without a frame', JSON.stringify(f)) } continue }
     const im = f.frames ? (fn.includes(':') ? SPR[fn.split(':')[0]][fn.split(':')[1]] : SPR.fx[fn]) : fxImg(f.k, Math.min(f.n, 1 + Math.floor(u * f.n))); if (!sprOk(im)) continue;
     if (f.rot !== undefined && f.k !== 'debris') { cx.save(); cx.translate(f.x, f.y); cx.rotate(f.rot); cx.drawImage(im, -f.size / 2, -f.size / 2, f.size, f.size); cx.restore(); continue }
-    const ww = f.size, hh = f.size * im.naturalHeight / im.naturalWidth; if (u > .72) cx.globalAlpha = Math.max(0, (1 - u) / .28);   // the last picture fades out instead of blinking off
+    const gr = f.ripple ? 1 + .3 * Math.max(0, u - .34) : 1, ww = f.size * gr, hh = ww * im.naturalHeight / im.naturalWidth; if (f.ripple) cx.globalAlpha = u > .42 ? Math.pow((1 - u) / .58, 1.3) : 1; else if (u > .72) cx.globalAlpha = Math.max(0, (1 - u) / .28);   // the last picture fades out instead of blinking off
     cx.drawImage(im, f.x - ww / 2, f.y - hh / 2, ww, hh); cx.globalAlpha = 1;
   }
 }
@@ -731,7 +732,7 @@ function kill(e) {
   const big = e.r > 20; explode(e.x, e.y, big); if (big) pop(e.x, e.y, '+' + e.pts);
   const isBoss = e.type === 'boss' || e.type === 'robot' || e.type === 'mage';
   if (isBoss) sfx.bossDie();
-  if (!isBoss && F.st.ter !== 'robot' && F.st.ter !== 'vortex') { const sea = BG[F.st.bg].sea, cxx = e.x, cyy = e.y; later.push({ t: e.g ? 0 : .35, f: () => (sp(sea ? (e.r > 20 ? 'splashB' : 'splashS') : (e.r > 20 ? 'crashB' : 'crashS'), sea ? .45 : .35, .12), fx.push({ frames: sea ? ['splash1', 'splash2', 'splash3', 'splash4', 'splash5'] : ['dust1', 'dust2', 'dust3', 'dust4', 'dust5'], x: cxx, y: cyy + (e.g ? 0 : 40), t: 0, life: .7, size: e.r > 20 ? 70 : 40, vy: SCR, under: 1 })) }) }
+  if (!isBoss && F.st.ter !== 'robot' && F.st.ter !== 'vortex') { const sea = BG[F.st.bg].sea, cxx = e.x, cyy = e.y; later.push({ t: e.g ? 0 : .35, f: () => (sp(sea ? (e.r > 20 ? 'splashB' : 'splashS') : (e.r > 20 ? 'crashB' : 'crashS'), sea ? .45 : .35, .12), fx.push({ ripple: 1, frames: sea ? ['splash1', 'splash2', 'splash3'] : ['dust1', 'dust2', 'dust3'], x: cxx, y: cyy + (e.g ? 0 : 40), t: 0, life: .7, size: e.r > 20 ? 70 : 40, vy: SCR, under: 1 })) }) }
   if (!isBoss) { F.downed++; if (!F.school) cur().p.downed = (cur().p.downed || 0) + 1; const capOff = Math.random() < (e.type === 'fly' || e.type === 'dive' || e.type === 'fighter' ? .3 : .8); chute(e.x, e.y, F.st.c[0], capOff); if (capOff) addItem('hat', e.x, e.y) }
   if (e.type === 'gun') addItem(Math.random() < .55 ? 'P' : pickItem(), e.x, e.y);
   if (e.type === 'tank' && Math.random() < .08) addItem(pickItem(), e.x, e.y);
@@ -1729,7 +1730,7 @@ const KIND_TXT = {
   rac: "Raccoons pilot helicopters.|The guns are light, but they turn on their own to find the nearest Gnome.|Even when a raccoon is busy dodging, he's still hitting his target."
 };
 // a short video of each aircraft in real play (tools/fly_clips.py): plays in the "In the air" frame, tap it to watch it big
-const FLY = {cock: "a/a14dae9a9b1b.mp4", bear: "a/320a1b5b34da.mp4", rac: "a/1e62fe9f8b99.mp4"};
+const FLY = {cock: "a/bb006af5e95a.mp4", bear: "a/2bc5d7289d88.mp4", rac: "a/e8eaa512883d.mp4"};
 const flyUrl = {}; function flySrc(t) { const d = FLY[t]; if (!d.startsWith('data:')) return d; if (!flyUrl[t]) { const b = atob(d.split(',')[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); flyUrl[t] = URL.createObjectURL(new Blob([u], { type: 'video/mp4' })) } return flyUrl[t] }
 const flyTag = t => `<video src="${flySrc(t)}" muted autoplay loop playsinline onplaying="this.classList.add('on')"></video>`;
 function flyBig(on) { const st = document.getElementById('stage'); if (!st) return; const o = document.getElementById('flyb'); if (o) o.remove(); if (!on) return;
