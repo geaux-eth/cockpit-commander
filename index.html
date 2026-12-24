@@ -81,9 +81,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 /* ================= data ================= */
 const TYPES = {
-  cock: { label: 'Cock', kind: 'Fighter', craft: ['Prop Fighter', 'Heavy Fighter', 'Ace Fighter'], hp: 4, spd: 320, rate: .08, sc: 1, paints: [['#e63946', '#f4e3c1'], ['#2f6fd6', '#ffd166'], ['#2a9d8f', '#f4e3c1']], how: 'Fast. Rapid fire straight ahead.' },
+  cock: { label: 'Cock', kind: 'Fighter', craft: ['Prop Fighter', 'Heavy Fighter', 'Ace Fighter'], hp: 4, spd: 320, rate: .08, sc: 1, paints: [['#e63946', '#f4e3c1'], ['#2f6fd6', '#ffd166'], ['#2a9d8f', '#f4e3c1']], how: 'The fastest. Strong guns that fire straight ahead.' },
   bear: { label: 'Bear', kind: 'Bomber', craft: ['Light Bomber', 'Heavy Bomber', 'Sky Fortress'], hp: 7, spd: 215, rate: .16, sc: 1.25, paints: [['#6d7a52', '#e9dcb8'], ['#8a5a3c', '#f2c14e']], how: 'Slow and tough. Wide shots, drops bombs on land and sea targets.' },
-  rac: { label: 'Raccoon', kind: 'Helicopter', craft: ['Scout Chopper', 'Gunship', 'Heavy Gunship'], hp: 5, spd: 270, rate: .1, sc: 1.1, paints: [['#3e6a7d', '#dfe7ea'], ['#3a3a3a', '#ff9f1c']], how: 'Hovers. Guns turn to aim at the nearest Gnome.' }
+  rac: { label: 'Raccoon', kind: 'Helicopter', craft: ['Scout Helicopter', 'Gunship', 'Heavy Gunship'], hp: 5, spd: 270, rate: .1, sc: 1.1, paints: [['#3e6a7d', '#dfe7ea'], ['#3a3a3a', '#ff9f1c']], how: 'Light guns that aim themselves at the nearest Gnome.' }
 };
 const KIND = { cock: 'fighter', bear: 'bomber', rac: 'chopper' };
 // Test squadron: real pilot-helmet Nibbles from the collection. In the real game the squadron is the player's own.
@@ -93,12 +93,12 @@ const TEST_SQUAD = [
 const STAGES = [
   { n: 'Agarica', foe: 'Mushroom Gnomes', ter: 'air', bg: 0, weak: 'cock', boss: 'blimp', c: ['#c0392b', '#f5e6c8'], brief: "Mushroom Gnomes are flying for Franky's apple vault in cap gliders, gunships and bombers. Fighters cut through them fastest.", bw: "That's the Mushroom Dreadnought! Knock out its engines and keep clear of those turrets!" },
   { n: 'Timberwatch', foe: 'Forest Gnomes', ter: 'land', bg: 1, weak: 'bear', boss: 'fort', c: ['#2f6b34', '#a3c86b'], brief: "Forest Gnomes are hiding tanks under the treetops. Bring a bomber and dig 'em out.", bw: "Treetop fortress dead ahead. Bombs away!" },
-  { n: 'The Frozen Daggers', foe: 'Viking Gnomes', ter: 'sea', bg: 2, weak: 'rac', boss: 'longship', c: ['#7a5230', '#d9b56a'], brief: "Viking Gnomes are rowing longships across the water. A chopper's guns track those boats.", bw: "That's their flagship. Sink it!" },
+  { n: 'The Frozen Daggers', foe: 'Viking Gnomes', ter: 'sea', bg: 2, weak: 'rac', boss: 'longship', c: ['#7a5230', '#d9b56a'], brief: "Viking Gnomes are rowing longships across the water. A helicopter's guns track those boats.", bw: "That's their flagship. Sink it!" },
   { n: 'Crying Sun Canyon', foe: 'Steam Gnomes', ter: 'land', bg: 3, weak: 'cock', boss: 'zeppelin', c: ['#5c5c5c', '#c9a26b'], brief: "Steam Gnomes are puffing through the canyon on trains and bombers. Fighters outrun the smoke.", bw: "Steam zeppelin coming in hot!" },
-  { n: 'Aetheris', foe: 'Light Magic Gnomes', ter: 'air', bg: 4, weak: 'rac', boss: 'castle', c: ['#e0b100', '#fff3b0'], brief: "Light Magic Gnomes zip around in sparkle craft. A chopper's guns keep up with them.", bw: "A whole sky castle! Keep moving!" },
+  { n: 'Aetheris', foe: 'Light Magic Gnomes', ter: 'air', bg: 4, weak: 'rac', boss: 'castle', c: ['#e0b100', '#fff3b0'], brief: "Light Magic Gnomes zip around in sparkle craft. A helicopter's guns keep up with them.", bw: "A whole sky castle! Keep moving!" },
   { n: 'Gloomwater', foe: 'Dark Magic Gnomes', ter: 'land', bg: 5, weak: null, boss: 'airship', c: ['#4a1f70', '#c77dff'], brief: "Dark Magic Gnomes. Purple smoke, nasty tricks, no weak spot. Fly smart, pilots.", bw: "Dark airship! Stay out of that smoke!" },
-  { n: 'Prodesta', foe: 'The Robot Gnome', ter: 'robot', bg: 6, weak: 'bear', boss: 'robot', c: ['#8d99ae', '#edf2f4'], brief: "The Mage's ultimate henchman, the Robot Gnome. He transforms, and it's just you and him. Bombers crack that armor.", bw: "Here he comes!" },
-  { n: 'The Vortex', foe: 'The Mage', ter: 'vortex', bg: 7, weak: null, boss: 'mage', c: ['#3c096c', '#e0aaff'], brief: "This is it, the Mage himself. His shield only breaks to one kind of aircraft at a time. You'll need a fighter, a bomber and a chopper up there.", bw: "The Mage! Watch his shield and swap to match it!" }
+  { n: 'Prodesta', foe: 'The Robot Gnome', ter: 'robot', bg: 6, weak: 'bear', boss: 'robot', c: ['#8d99ae', '#edf2f4'], brief: "The Robot Gnome. He transforms, and it's just you and him. Bombers crack that armor.", bw: "Here he comes!" },
+  { n: 'The Vortex', foe: 'The Mage', ter: 'vortex', bg: 7, weak: null, boss: 'mage', c: ['#3c096c', '#e0aaff'], brief: "This is it, the Mage himself. His shield only breaks to one kind of aircraft at a time. You'll need a fighter, a bomber and a helicopter up there.", bw: "The Mage! Watch his shield and swap to match it!" }
 ];
 // Real Nibble pictures (from the collection's image server). Embedded for the Commander and the test squadron so they show
 // anywhere; any other Nibble loads from the server.
@@ -215,7 +215,7 @@ const newPilot = f => ({ id: 'n' + f.token, token: f.token, type: f.type, name: 
 const demoP = (id, type, name, o) => Object.assign({ id, token: null, type, name, lvl: 1, xp: 0, pts: 0, up: { armor: 0, engine: 0, guns: 0 }, paint: 0 }, o);
 // Flight School: a visitor flies Orpington's old trainer; the bomber and chopper are shown locked
 const CADET = () => demoP('cadet', 'cock', 'Cadet', { up: { armor: 1, engine: 0, guns: 0 } });   // the demo flies the squadron fighter only (GEAUX, Dec 21)
-const DEMO = [demoP('demo-cock', 'cock', 'Your fighter'), demoP('demo-bear', 'bear', 'Your bomber'), demoP('demo-rac', 'rac', 'Your chopper')];
+const DEMO = [demoP('demo-cock', 'cock', 'Your fighter'), demoP('demo-bear', 'bear', 'Your bomber'), demoP('demo-rac', 'rac', 'Your helicopter')];
 const roster = () => view === 'visitor' ? DEMO : S ? S.pilots.filter(p => !p.away) : [];
 function freshSave(real) {
   return {
@@ -381,6 +381,7 @@ const sfx = {
 
 /* ================= Nibble This bridge ================= */
 const inMachine = window.parent !== window;
+const TESTING = /[?&]test\b/.test(location.search);   // GEAUX's test buttons show only at .../cockpit-commander/?test (Dec 24)
 let caps = [];
 function toNT(m) { if (inMachine) try { parent.postMessage(m, NT) } catch (e) {} }
 function nibbles(ev, id) { toNT({ type: 'nibbles-event', ev, id }) }
@@ -747,7 +748,7 @@ function kill(e) {
     later.push({ t: 3.6, f: () => endMission('clear') });
   }
 }
-function mageSay(ph) { say(['His shield only breaks to a FIGHTER! Get a Cock up there!', 'Shield changed! Only a BOMBER can crack it now!', 'Last shield! Only a CHOPPER gets through!'][ph], 4) }
+function mageSay(ph) { say(['His shield only breaks to a FIGHTER! Get a Cock up there!', 'Shield changed! Only a BOMBER can crack it now!', 'Last shield! Only a HELICOPTER gets through!'][ph], 4) }
 function pickItem() { const r = Math.random(); return r < .35 ? 'P' : r < .55 ? 'S' : r < .75 ? 'B' : 'H' }
 function addItem(k, x, y) { items.push({ k, x, y, vx: rnd(-40, 40), vy: rnd(-90, -40), t: 0 }) }
 function getItem(it) {
@@ -757,7 +758,7 @@ function getItem(it) {
   if (it.k === 'S') { F.shield = 8; pop(it.x, it.y, 'SHIELD') }
   if (it.k === 'B') { F.bombs = Math.min(5, F.bombs + 1); pop(it.x, it.y, 'BOMB +1') }
   if (it.k === 'H') { const c = cur(); c.hp = Math.min(c.max, c.hp + 2); pop(it.x, it.y, 'REPAIR') }
-  if (it.k === 'F') { if (aliveCount() >= 2 || F.school) { F.form = 10; pop(it.x, it.y, 'FORMATION!'); banner = { t: 1.6, a: 'FORMATION!', b: 'The whole squad flies' }; if (F.school) say("That's a full squadron, cadet: a fighter, a bomber and a chopper. Pilots with a helmet fly all three.", 4) } else { F.score += 2000; pop(it.x, it.y, '+2000') } }
+  if (it.k === 'F') { if (aliveCount() >= 2 || F.school) { F.form = 10; pop(it.x, it.y, 'FORMATION!'); banner = { t: 1.6, a: 'FORMATION!', b: 'The whole squad flies' }; if (F.school) say("That's a full squadron, cadet: a fighter, a bomber and a helicopter. Pilots with a helmet fly all three.", 4) } else { F.score += 2000; pop(it.x, it.y, '+2000') } }
 }
 function playerHit(big) {
   if (F.inv > 0) return;
@@ -1126,7 +1127,7 @@ function draw() {
   for (const t of texts) { cx.globalAlpha = Math.max(0, 1 - t.t); txt(t.s, t.x, t.y, 13, '#ffe66d'); cx.globalAlpha = 1 }
   drawHud();
   if (F.callout) { const t = F.callout.t, inK = Math.min(1, t / .2), outK = Math.max(0, (t - 1.3) / .3), x = -200 + 210 * (1 - (1 - inK) ** 3) - outK * 230;
-    hslice(UI.barB, 678, x, 50, 200, 44, [[0, 50, 0], [50, 628, 1], [628, 678, 0]]); stencil(F.callout.kind.toUpperCase() + ' TAKING THE LEAD', x + 26, 64, 9, '#0b4a52'); stencil(F.callout.name.toUpperCase(), x + 26, 79, 15, '#220d01') }
+    hslice(UI.barB, 678, x, 64, 200, 44, [[0, 50, 0], [50, 628, 1], [628, 678, 0]]); stencil(F.callout.kind.toUpperCase() + ' TAKES THE LEAD', x + 26, 79, 8, '#0b4a52'); stencil(F.callout.name.toUpperCase(), x + 26, 92, 14, '#220d01') }
   if (banner) { cx.globalAlpha = Math.min(1, banner.t * 2); txt(banner.a, W / 2, H * .36, 36, banner.a === 'WARNING' ? '#ff4d6d' : '#ffe66d'); txt(banner.b, W / 2, H * .36 + 34, 17, '#fff'); cx.globalAlpha = 1 }
 }
 /* HUD — placeholder pieces in the cockpit-panel direction (olive enamel, brass bezels, cream stencil text).
@@ -1320,7 +1321,7 @@ function drawHud() {
   stencil(Math.round(F.score).toLocaleString(), 12, 22, 20, '#fff');
   // Gnome hats collected this mission (GEAUX, Dec 21), under the score
   if (!F.school) { const hy = 47; cx.save(); cx.translate(22, hy + 1); capIcon(0, 0, 17, F.st.c[0], 1.25); cx.restore(); stencil('× ' + F.hats, 36, hy, 16, '#fff') }   // under the score (GEAUX, Dec 22)
-  if (boss && !boss.dead && boss.t > 1) { const bw = W - 112, bs = 18 / 85; hslice(UI.trough, 704, 56, 12, bw, 18, [[0, 60, 0], [60, 644, 1], [644, 704, 0]]); cx.fillStyle = '#e63a2e'; cx.fillRect(56 + 54 * bs, 12 + 26 * bs, (bw - 109 * bs) * Math.max(0, boss.hp / boss.maxhp), 33 * bs) }
+  if (boss && !boss.dead && boss.t > 1) { const bx0 = 116, bw = W - bx0 - 10, bs = 18 / 85; hslice(UI.trough, 704, bx0, 13, bw, 18, [[0, 60, 0], [60, 644, 1], [644, 704, 0]]); cx.fillStyle = '#e63a2e'; cx.fillRect(bx0 + 54 * bs, 13 + 26 * bs, (bw - 109 * bs) * Math.max(0, boss.hp / boss.maxhp), 33 * bs) }
   // squad tray — collapsed to just the lead pilot; tap him and the dashboard slides out
   const e = F.tray || 0, ee = e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, nW = F.crew.length - 1, PW = nW ? TRAY_DIV + 26 + (nW - 1) * 40 + ringRO(12) + 10 - 8 : TRAY_DIV - 8 + 14;
   F.crew.forEach((q, i) => { if (!q.slot) q.slot = { ...slotOf(i) } });
@@ -1328,9 +1329,9 @@ function drawHud() {
     cx.save(); cx.beginPath(); cx.rect(8, H - 84, 70 + (PW - 70) * ee, 80); cx.clip();
     cx.translate(-(1 - ee) * (PW - 70), 0);
     drawPanel(8, H - 78, PW, 64, nW ? TRAY_DIV : 0);
-    stencil(c.p.name.toUpperCase(), 86, H - 63, 12, '#fff8e1');
-    stencil(TYPES[c.p.type].kind.toUpperCase(), 86, H - 52, 8, '#fdd031');
-    bombCount(86, H - 32);
+    stencil(c.p.name.toUpperCase(), 86, H - 60, 11, '#fff8e1');
+    stencil(TYPES[c.p.type].kind.toUpperCase(), 86, H - 49, 8, '#fdd031');
+    bombCount(86, H - 31);
     F.crew.forEach((q, i) => { if (i === F.cur) return; const { x, y, r } = q.slot;
       const RO = r + 5; lamp(q.down ? { max: q.max, hp: 0 } : q, x, y, r, 3.5); drawPfp(q.p.token, x, y, r - .5, TYPES[q.p.type].kind[0]); rim(x, y, r);
       if (q.locked) { cx.fillStyle = 'rgba(20,20,20,.6)'; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.strokeStyle = HUDC.cream; cx.lineWidth = 2; cx.beginPath(); cx.arc(x, y - 3, r * .3, Math.PI, 0); cx.stroke(); cx.fillStyle = HUDC.cream; cx.fillRect(x - r * .42, y - 3, r * .84, r * .6) }
@@ -1346,13 +1347,13 @@ function drawHud() {
     const e = inK < 1 ? 1 - Math.pow(1 - inK, 3) * (1 - 1.7 * inK * (1 - inK)) : 1 - outK * outK;
     if (e > .01) {
       // the box slides out of the radio along the bottom strip, below where a plane can fly, so it never hides you; long lines turn the page by themselves
-      const bx = c.slot.x + c.slot.r + 13, bw = W - bx - 5, tx = bx + 74, hh = 92, top = H - 5 - hh; cx.font = '700 12.5px system-ui,sans-serif';
-      const all = wrap(m.text, bx + bw - tx - 25), np = Math.max(1, Math.ceil(all.length / 3)), pg = Math.min(np - 1, Math.floor(m.age / (m.age + Math.max(m.t, .001)) * np)), lines = all.slice(pg * 3, pg * 3 + 3), tipX = bx - 6, tipY = c.slot.y;
+      const bx = c.slot.x + c.slot.r + 13, bw = W - bx - 5, tx = bx + 74, hh = 98, top = H - 5 - hh; cx.font = '700 12.5px system-ui,sans-serif';
+      const all = wrap(m.text, bx + bw - tx - 25), np = Math.max(1, Math.ceil(all.length / 3)), per = Math.ceil(all.length / np), pg = Math.min(np - 1, Math.floor(m.age / (m.age + Math.max(m.t, .001)) * np)), lines = all.slice(pg * per, pg * per + per), tipX = bx - 6, tipY = c.slot.y;
       cx.save(); cx.globalAlpha = Math.min(1, e * 1.4); cx.translate(tipX, tipY); cx.scale(e, e); cx.translate(-tipX, -tipY);
       nine(BOXI.panelBig, 122, 122, 28, 28, bx, top, bw, hh);
       if (sprOk(orpImg)) { const ph = 64 * orpImg.naturalHeight / orpImg.naturalWidth; cx.save(); cx.beginPath(); cx.rect(bx + 7, top - 40, 80, hh + 40 - 7); cx.clip(); cx.drawImage(orpImg, bx + 8, top + hh - 7 - ph, 64, ph); cx.restore() }
       nine(BOXI.nameplate, 70, 40, 13, 7, tx - 4, top + 11, 168, 18); stencil('COMMANDER ORPINGTON', tx + 80, top + 20.5, 9, '#fff8e1', 'center');
-      cx.fillStyle = '#220d01'; cx.font = '700 12.5px system-ui,sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; lines.forEach((l, i) => cx.fillText(l, tx, top + 40 + i * 16));
+      cx.fillStyle = '#220d01'; cx.font = '700 12.5px system-ui,sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; lines.forEach((l, i) => cx.fillText(l, tx, top + 40 + (3 - per) * 7 + i * 15.5));
       cx.restore();
     }
   }
@@ -1781,7 +1782,7 @@ function briefPanel() {
     dlgSet(`${p.name}, ${TYPES[p.type].kind.toLowerCase()} pilot.|Make him your Squad Leader? This can't be undone.`, null, `<button class="btn sm" data-act="pickLeader" data-id="${p.id}">I'm sure</button><button class="btn sm alt" data-act="bNot">Not yet</button>`) }
   B.hs = B.step === 'type' ? 262 : B.step === 'confirm' ? 330 : 360;
   showUI(`<div class="stage" id="stage" style="height:calc(${B.hs}px * var(--s,1))"></div>${strip}${dlgHTML()}
-  ${inMachine ? '' : '<p class="note" style="margin:8px"><button class="btn sm alt" data-act="visitor">Preview what visitors without a pilot see</button></p>'}`);
+  ${TESTING ? '<p class="note" style="margin:8px"><button class="btn sm alt" data-act="visitor">Preview what visitors without a pilot see</button></p>' : ''}`);
   view = 'brief'; ui.classList.add('clear'); bindBrief();
 }
 function bindBrief() {
@@ -1887,7 +1888,7 @@ function drawBriefPilot(p, px, py, picked) {
 function hangar(keep) {
   state = 'ui'; F = null; sel = clamp(sel, -1, roster().length - 1); if (officeDir >= 0) officeT = 0; buildBg(Math.min(S.stage, 7)); save();
   const dep = S.deployed, types = new Set(dep.map(id => pilot(id).type)), next = S.stage, gate = next === 7 && types.size < 3;
-  const chips = STAGES.map((s, i) => `<div class="chip ${S.cleared[i] ? 'done' : i === next ? 'next' : i > next ? 'lock' : ''}">${i + 1}. ${esc(s.n.replace(' Gnomes', '').replace('The ', ''))}${S.medals[i] ? ' ★' : ''}</div>`).join('');
+  const chips = STAGES.map((s, i) => `<div class="chip ${S.cleared[i] ? 'done' : i === next ? 'next' : i > next ? 'lock' : ''}">${i + 1}. ${esc(s.n)}${S.medals[i] ? ' ★' : ''}</div>`).join('');
   const hats = STAGES.slice(0, 6).map((s, i) => `<span class="tag" style="background:${s.c[0]};color:#fff">${esc(s.n.replace(' Gnomes', ''))} ${S.hats[i] || 0}</span>`).join(' ');
   showUI(`<div class="stage" id="stage"><button class="btn nav nm l" data-act="prev" aria-label="Previous pilot">‹</button><button class="btn nav nm r" data-act="nextp" aria-label="Next pilot">›</button></div>
     <div class="pan" style="margin-top:0">
@@ -1901,9 +1902,9 @@ function hangar(keep) {
     <p class="note">Up to 3 pilots fly a mission, one at a time. Swap between them mid-flight. The Lead Pilot starts the mission.</p>
     <h3>Hat rack</h3><div>${hats}</div>
     ${S.pilots.some(p => p.away) ? wallHtml() : ''}
-    ${gate ? `<p class="note" style="color:#c00;font-weight:800">The Mage needs one of each: a fighter, a bomber and a chopper deployed.</p>` : ''}
+    ${gate ? `<p class="note" style="color:#c00;font-weight:800">The Mage needs one of each: a fighter, a bomber and a helicopter deployed.</p>` : ''}
     <div class="row" style="margin-top:10px"><button class="btn red" data-act="brief" ${!dep.length || gate ? 'disabled' : ''}>Mission ${next + 1}: ${esc(STAGES[next].n)}</button></div>
-    <p class="note">Prototype · placeholder art · <button class="btn sm alt" data-act="testPts">Test: +5 upgrade points each</button> <button class="btn sm alt" data-act="wipe">Reset save</button>${inMachine ? '' : ' <button class="btn sm alt" data-act="visitor">Visitor view</button>'}</p></div>`, keep);
+    ${TESTING ? '<p class="note"><button class="btn sm alt" data-act="testPts">Test: +5 upgrade points each</button> <button class="btn sm alt" data-act="wipe">Reset save</button> <button class="btn sm alt" data-act="visitor">Visitor view</button></p>' : ''}</div>`, keep);
   view = 'hangar'; ui.classList.add('clear'); bindSwipe();
 }
 function enterOffice() { if (view !== 'hangar' || sel !== -1) return; sfx.swap(); officeT = 0; officeDir = 1; ow = owv = 0; owV = 0; zoomK = ''; zoomT = 0; zoomDir = 0; officeUI() }
@@ -2017,13 +2018,13 @@ function visitorHome(keep) {
     <div class="pan" style="margin-top:0">${cmd("No pilot helmet, no squadron. But you can take a fighter up in Flight School.", 1)}
     <div class="tabs" style="margin-top:8px">${DEMO.map((q, i) => `<button class="btn sm ${i === sel ? '' : 'alt'}" data-act="sel" data-i="${i}">${TYPES[q.type].kind}</button>`).join('')}</div>
     <div class="card"><div class="row"><span class="tag">${t.kind}</span><span class="tag">${t.label}s with a pilot helmet</span></div>
-      <p style="margin:6px 0">${t.how}</p><div class="note">Evolves: ${t.craft.join(' → ')}, with new pilot gear at each step. Upgrades: pilot, weapons, aircraft, swag.</div>
+      <p style="margin:6px 0">${t.how}</p><div class="note">Upgrades: armor, engine and guns, three tiers each.</div>
       <p class="note" style="font-weight:800">Locked: needs a ${t.label} with a pilot helmet.</p></div>
     <h3>Missions</h3><div class="grid3">${chips}</div><p class="note">Visitors fly the Mission 1 training flight. Pilots fly all 8.</p>
     ${S && S.pilots.some(q => q.away) ? wallHtml() : ''}
     <div class="row" style="margin-top:10px"><button class="btn red" data-act="school">Fly Flight School</button><a class="btn" href="${OPENSEA}" target="_blank" rel="noopener">Get a pilot helmet</a></div>
     <div class="row" style="margin-top:8px"><button class="btn alt" disabled>Ground Crew · coming soon</button></div>
-    ${inMachine ? '' : '<p class="note"><button class="btn sm alt" data-act="hangar">Back to the test squadron</button></p>'}</div>`, keep);
+    ${TESTING ? '<p class="note"><button class="btn sm alt" data-act="hangar">Back to the test squadron</button></p>' : ''}</div>`, keep);
   view = 'visitor'; ui.classList.add('clear'); bindSwipe();
 }
 function wallHtml(bare) {
@@ -2047,7 +2048,7 @@ function brief() {
   const w = st.weak ? `Best matchup: <b>${TYPES[st.weak].kind}s</b> do extra damage.` : S.stage === 7 ? 'Every phase needs a different aircraft.' : 'No weak spot this time.';
   showUI(`<div class="pan brief"><h2>MISSION ${S.stage + 1}: ${esc(st.n).toUpperCase()}</h2>${cmd(esc(st.brief), 1)}<p>${w}</p>
     <h3>Lead Pilot</h3><div class="row">${S.deployed.map(id => { const p = pilot(id); return `<button class="btn sm ${S.lead === id ? '' : 'alt'}" data-act="leadb" data-id="${id}">${esc(p.name)} (${TYPES[p.type].kind})</button>` }).join('')}</div>
-    <p class="note">Drag to fly · tap a pilot in the squad tray (or Q) to swap · double-tap (or Space) to bomb</p>
+    <p class="note">${matchMedia('(pointer:coarse)').matches ? "Drag to fly · tap your pilot's face to swap · double-tap to bomb" : 'Drag or arrow keys to fly · Q to swap · Space to bomb'}</p>
     <div class="row"><button class="btn red" data-act="launch">LAUNCH</button><button class="btn alt" data-act="hangar">Hangar</button></div></div>`);
 }
 function endMission(how) {
@@ -2064,7 +2065,7 @@ function endMission(how) {
     }
     showUI(`<div class="pan"><h2>${clear ? 'TRAINING COMPLETE' : how === 'fail' ? 'CADET DOWN' : 'TRAINING OVER'}</h2>${cmd(clear ? "You've got the stuff, cadet. Come back with a pilot helmet and I'll give you a real squadron." : "Not bad for a first flight, cadet. Come back with a pilot helmet and I'll give you a real squadron.", clear ? 3 : 0)}
       <div class="row" style="margin:8px 0"><span class="tag">${pts.toLocaleString()} points</span><span class="tag">${downed} Gnomes downed</span></div>
-      <p class="note">Training flights aren't saved. Pilots level up, evolve their aircraft, fly 8 missions and face the Mage.</p>
+      <p class="note">Training flights aren't saved. Pilots level up, upgrade their aircraft and fly all 8 missions.</p>
       <div class="row"><a class="btn red" href="${OPENSEA}" target="_blank" rel="noopener">Get a pilot helmet</a><button class="btn" data-act="school">Fly again</button><button class="btn alt" data-act="visitor">See the Hangar</button></div></div>`);
     return;
   }
