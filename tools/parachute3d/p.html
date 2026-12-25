@@ -1,0 +1,44 @@
+<body style="margin:0"><canvas id=c width=1400 height=1400></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const r=new T.WebGLRenderer({canvas:c,antialias:false,preserveDrawingBuffer:true,alpha:true}); r.setClearColor(0,0); r.outputColorSpace=T.LinearSRGBColorSpace;
+const A=.95,H=1.12,B=.78,P=2.5; // body: half width, half height, half depth
+const O={t:.62,w:.8,top:.9,bot:-.74}; Object.assign(O,Object.fromEntries(new URLSearchParams(location.search)));
+const proj=(x,phi,k=1)=>{ // point on body at x, angle phi: 0=back,90=top,180=front
+  const a=A*k,h=H*k,b=B*k; const cy=Math.sin(phi),cz=-Math.cos(phi); const m=1-Math.pow(Math.abs(x/a),P); const s=Math.pow(m/(Math.pow(Math.abs(cy/h),P)+Math.pow(Math.abs(cz/b),P)),1/P); const q=new T.Vector3(x,s*cy,s*cz);
+  const g=(v,l)=>Math.sign(v)*Math.pow(Math.abs(v/l),P-1)/l; const n=new T.Vector3(g(q.x,a),g(q.y,h),g(q.z,b)).normalize(); return [q,n]};
+const mats=[]; const mat=(id,sh=0)=>{const m=new T.MeshBasicMaterial({color:new T.Color(id/255,sh/255,0),side:T.DoubleSide}); return m};
+const G=new T.Group();
+function ribbon(pts,w,id,th=.05,sid){ // pts: [pos,normal]
+  const v=[],ix=[],ex=[],n=pts.length;
+  for(let i=0;i<n;i++){const [p,nn]=pts[i]; const t=pts[Math.min(n-1,i+1)][0].clone().sub(pts[Math.max(0,i-1)][0]).normalize(); const s=new T.Vector3().crossVectors(t,nn).normalize(); for(const [a,b] of [[-1,0],[1,0],[1,1],[-1,1]]){const q=p.clone().addScaledVector(s,a*w/2).addScaledVector(nn,b*th);v.push(q.x,q.y,q.z)}}
+  const F=[],I=[]; for(let i=0;i<n-1;i++){const a=i*4,b=a+4; const quad=(k,l,L)=>L.push(a+k,a+l,b+k,a+l,b+l,b+k); quad(2,3,F);quad(0,1,I);quad(1,2,F);quad(3,0,F)}
+  const mk=(L,m)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(L);G.add(new T.Mesh(g,m))}; mk(F,mat(id));mk(I,mat(sid||id+1)) }
+const S=[-1,1];
+// pack: rounded box, bowed to his back
+const hw=+O.w*A,ph=(+O.top- +O.bot)/2,pc=(+O.top+ +O.bot)/2,th=+O.t;
+{ const g=new T.BoxGeometry(2,2,1,40,40,12),p=g.attributes.position,rd=.44; const q=new T.Vector3();
+  for(let i=0;i<p.count;i++){ q.fromBufferAttribute(p,i); let x=q.x*hw,y=q.y*ph,z=q.z; // z -.5 outer, .5 inner
+    const cx=Math.min(Math.max(x,-hw+rd),hw-rd),cy=Math.min(Math.max(y,-ph+rd),ph-rd); let dx=x-cx,dy=y-cy; const L=Math.max(Math.abs(dx),Math.abs(dy)),l=Math.hypot(dx,dy); if(l>1e-6){dx*=L/l;dy*=L/l} x=cx+dx;y=cy+dy;
+    const e=Math.min(1,Math.min(hw-Math.abs(cx+dx),ph-Math.abs(cy+dy))/.45), puff=1-Math.pow(1-Math.max(0,e),2); const zz=z<0? z*2*(th*.5+th*.5*puff): z*2*.02;
+    const bow=.16*(1-Math.pow(x/hw,2))+.07*(1-Math.pow(y/ph,2)); p.setXYZ(i,x,y+pc,zz-B*.92-.0+ .16 - bow) }
+  g.computeVertexNormals(); // groups: +x,-x,+y,-y,+z(inner),-z(outer)
+  const mm=[mat(10),mat(10),mat(10),mat(10),mat(20),mat(30)]; window.PK=new T.Mesh(g,mm); G.add(PK) }
+const D=Math.PI/180, sx=.47;
+for(const s of S){ // shoulder strap: out of the pack's top edge, over the shoulder, down the chest to the hip
+  const a=[]; for(let d=52;d<=214;d+=3){const k=(d-52)/180; const x=s*(sx+.10*Math.sin(Math.PI*k)+(k>.55?(k-.55)*.42:0)); a.push(proj(x,d*D,1.015))} // carry on down to the leg loop
+  const [e0,en]=a[a.length-1]; const e1=new T.Vector3(s*.80,-1.02,.26), n1=new T.Vector3(s*.8,0,.6).normalize(); for(let i=1;i<=10;i++){const k=i/10,q=e0.clone().lerp(e1,k); q.addScaledVector(en,.05*Math.sin(Math.PI*k)); a.push([q,en.clone().lerp(n1,k).normalize()])} ribbon(a,.23,40);
+  // waist strap: from the pack's lower side round to the front strap
+  const f=[]; for(let i=0;i<=20;i++){const th=(18+i/20*112)*D; const q=new T.Vector3(s*.93*Math.sin(th),-.50,-.80*Math.cos(th)); f.push([q,new T.Vector3(s*Math.sin(th),0,-Math.cos(th))])} ribbon(f,.2,44);
+  // leg loop
+  const lx=s*.44,ly=-1.0,b=[]; for(let i=0;i<=72;i++){const t=i/72*2*Math.PI; const n=new T.Vector3(Math.sin(t),0,Math.cos(t)); b.push([new T.Vector3(lx+.41*n.x,ly-.12*n.z,.02+.52*n.z),n])} ribbon(b,.21,50);
+}
+{const a=[];for(let i=0;i<=30;i++){const x=-.6+1.2*i/30;const[q,n]=proj(x,172*D,1.03);a.push([q,n])} ribbon(a,.21,60,.06)}
+{const [q,n]=proj(0,172*D,1.1); for(const [R,h,id] of [[.27,.1,70],[.17,.15,75]]){const m=new T.Mesh(new T.CylinderGeometry(R,R,h,48),mat(id)); m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),n); m.position.copy(q); G.add(m)}}
+const buck=(q,n,up,id)=>{const f=new T.Shape(); const w=.19,h=.13; f.moveTo(-w,-h);f.lineTo(w,-h);f.lineTo(w,h);f.lineTo(-w,h);f.lineTo(-w,-h); const o=new T.Path(); const a=.11,b=.055; o.moveTo(-a,-b);o.lineTo(-a,b);o.lineTo(a,b);o.lineTo(a,-b);o.lineTo(-a,-b); f.holes.push(o); const m=new T.Mesh(new T.ExtrudeGeometry(f,{depth:.04,bevelEnabled:false}),mat(id)); const X=new T.Vector3().crossVectors(up,n).normalize(); const Y=new T.Vector3().crossVectors(n,X); m.matrixAutoUpdate=false; m.matrix.makeBasis(X,Y,n).setPosition(q.clone().addScaledVector(n,.06)); G.add(m)};
+for(const s of S){const k=(140-52)/180; const [q,n]=proj(s*(sx+.10*Math.sin(Math.PI*k)),140*D,1.02); buck(q,n,new T.Vector3(0,1,0),80); buck(new T.Vector3(s*.44,-1.12,.54),new T.Vector3(0,0,1),new T.Vector3(0,1,0),80)}
+const body=new T.Mesh((()=>{const g=new T.SphereGeometry(1,64,48),p=g.attributes.position;for(let i=0;i<p.count;i++){const f=(v)=>Math.sign(v)*Math.pow(Math.abs(v),2/P);const q=new T.Vector3().fromBufferAttribute(p,i);const s=Math.pow(Math.pow(Math.abs(q.x/A),P)+Math.pow(Math.abs(q.y/H),P)+Math.pow(Math.abs(q.z/B),P),-1/P);q.multiplyScalar(s);p.setXYZ(i,q.x,q.y,q.z)}return g})(),mat(90));
+const sc=new T.Scene(); G.add(body); sc.add(G); const cam=new T.PerspectiveCamera(16,1,1,50);
+window.shot=(yaw,pitch,worn)=>{G.children.forEach(o=>o.visible=(worn==='pack'?o===PK:true)); body.visible=worn===true; G.rotation.y=yaw*D; cam.position.set(0,-.2+13*Math.sin(pitch*D),13*Math.cos(pitch*D)); cam.lookAt(0,-.25,0); r.render(sc,cam); return c.toDataURL()}; window.ready=1;
+</script>
