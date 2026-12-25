@@ -3,6 +3,78 @@
  "updated": "Dec 25",
  "prompts": [
   {
+   "id": "kit-cock",
+   "title": "Fighter pilot's flight kit (Cock #1358)",
+   "for": "The pilot's file: him, full body, and the pieces for his Head, Body and Belt boxes",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Cock #1358",
+     "/home/claude/refs/q13/Ref - Cock 1358.png"
+    ],
+    [
+     "Ref 2",
+     "Cock turnaround (build only)",
+     "/home/claude/cockpit-commander/art/refs/turnarounds/Cock.png"
+    ],
+    [
+     "Ref 3",
+     "A finished pilot from our game",
+     "/home/claude/refs/kits/Ref - Our finished pilot.png"
+    ]
+   ],
+   "prompt": "Draw a character sheet for a World War II flying game: Cock #1358, Commander Orpington, a Nibbles squadron pilot in his full flight kit, and the three pieces of that kit drawn separately beside him. Landscape sheet, flat cyan #00FFFF background, nothing else in the picture. No text, no letters, no numbers, no arrows, no frames, no ground, no shadow on the ground.\n\nTHE REFERENCES\nRef 1 (Cock #1358) is HIM: his face, eyes, colours, clothes and flying helmet come from here, exactly. He has white feathers, a yellow beak set in a frown, heavy angry eyelids, red wattles, and a green T-shirt with yellow sleeve bands. He also wears rolled khaki trousers, as in Ref 3.\nRef 2 is the official turnaround sheet for his kind: use it ONLY for his build, height, hands and feet. Ignore its colours, and ignore its teal blazer and grey trousers.\nRef 3 is a finished pilot from our game: match its drawing hand, line weight, flat colouring and level of detail, so they look like one squadron. Do not copy that character.\n\nLEFT HALF: THE PILOT, once, whole body from the top of his goggles to his toes, filling nine tenths of the sheet's height. Front three-quarter view at eye level, facing the viewer's right. He is three and a half heads tall, barrel-chested. He stands tall and sure of himself, feet planted apart, chest out, chin up, arms hanging a little away from his body so all of his kit can be seen. His hands are white with four fingers. His feet are bare yellow bird feet, flat on the ground, seen from above the toes.\n\nHIS FLIGHT KIT, real 1940s gear, a little worn, worn over his own clothes. Each piece appears once:\nHEAD: the brown leather flying helmet from Ref 1, with the goggles pushed up on top, exactly as Ref 1 shows them: cream goggle strap, silver rims, purple lenses, stitched brown visor, long ear flaps, pink-tan chin strap with holes hanging loose on one side and the silver buckle on the other.\nBODY: a seat-type parachute harness over the T-shirt: two wide cream canvas straps over the shoulders, one across the chest with a big round steel release buckle in the middle, one around the top of each leg. The green shirt shows clearly between the straps.\nBELT: a dark brown leather belt with a plain steel buckle, and a service pistol in a closed brown leather holster on the hip nearest us.\n\nRIGHT HALF: THE SAME THREE PIECES, each drawn alone with nobody wearing it, stacked in a column from top to bottom, all the same size, with clear cyan space around each one:\n1. the flying helmet with its goggles, empty, three-quarter view.\n2. the parachute harness, laid out from the front, buckle in the middle.\n3. the leather belt, curled round, with the holstered pistol on it.\nEach piece has the same colours and details as the one he is wearing.\n\nTHE STYLE: flat 2D cartoon, one bold even black outline around every shape, thinner lines inside, flat colour with at most one darker step for shade. Rubber-hose arms and legs with no muscles and no elbows or knees drawn. No gradients, no glow, no rim light, no blush, no fur texture, no glossy 3D render. Leather, canvas and metal in muted, faded 1940s colours. The whole picture crisp and in focus.\n\nIMPORTANT: one pilot and three separate pieces, four things in all. He is serious and proud, never silly."
+  },
+  {
+   "id": "kit-bear",
+   "title": "Bomber pilot's flight kit (Bear #1189)",
+   "for": "The pilot's file, same as above",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Bear #1189",
+     "/home/claude/refs/q11/Ref - Bear 1189.png"
+    ],
+    [
+     "Ref 2",
+     "Bear turnaround (build only)",
+     "/home/claude/cockpit-commander/art/refs/turnarounds/Bear.png"
+    ],
+    [
+     "Ref 3",
+     "A finished pilot from our game",
+     "/home/claude/refs/kits/Ref - Our finished pilot.png"
+    ]
+   ],
+   "prompt": "Draw a character sheet for a World War II flying game: Bear #1189, a Nibbles squadron pilot in his full flight kit, and the three pieces of that kit drawn separately beside him. Landscape sheet, flat cyan #00FFFF background, nothing else in the picture. No text, no letters, no numbers, no arrows, no frames, no ground, no shadow on the ground.\n\nTHE REFERENCES\nRef 1 (Bear #1189) is HIM: his face, eyes, colours, clothes and flying helmet come from here, exactly. He has very dark brown fur, a tan muzzle and tan round belly, pink inside his ears, white eyes that are black X shapes, and two small upper fangs.\nRef 2 is the official turnaround sheet for his kind: use it ONLY for his build, height, hands and feet. Ignore its colours, and ignore its green jacket and its lighter brown fur.\nRef 3 is a finished pilot from our game: match its drawing hand, line weight, flat colouring and level of detail, so they look like one squadron. Do not copy that character.\n\nLEFT HALF: THE PILOT, once, whole body from the top of his goggles to his toes, filling nine tenths of the sheet's height. Front three-quarter view at eye level, facing the viewer's right. He is three and a third heads tall, big and round, the heaviest pilot in the squadron. He stands tall and sure of himself, feet planted apart, chest out, chin up, arms hanging a little away from his body so all of his kit can be seen. His hands are dark brown paws, simple and rounded, with NO claws. His feet are bare, dark brown and flat on the ground, seen from above: no pink pads showing.\n\nHIS FLIGHT KIT, real 1940s gear, a little worn, worn over his own clothes. Each piece appears once:\nHEAD: the brown leather flying helmet from Ref 1, with the goggles pushed up on top, exactly as Ref 1 shows them: cream goggle strap, silver rims, purple lenses, stitched brown visor, long ear flaps, pink-tan chin strap with holes hanging loose on one side and the silver buckle on the other.\nBODY: a heavy bomber crew jacket in faded russet leather, worn OPEN so his bare tan belly shows, with a thick cream sheepskin collar turned up at the back and cream sheepskin at the cuffs and hem.\nBELT: a wide olive canvas belt with a steel buckle sitting low under his belly, and a boxy olive canvas bomb-aimer's case hanging from it on the hip nearest us.\n\nRIGHT HALF: THE SAME THREE PIECES, each drawn alone with nobody wearing it, stacked in a column from top to bottom, all the same size, with clear cyan space around each one:\n1. the flying helmet with its goggles, empty, three-quarter view.\n2. the sheepskin jacket, open, seen from the front.\n3. the canvas belt, curled round, with the bomb-aimer's case on it.\nEach piece has the same colours and details as the one he is wearing.\n\nTHE STYLE: flat 2D cartoon, one bold even black outline around every shape, thinner lines inside, flat colour with at most one darker step for shade. Rubber-hose arms and legs with no muscles and no elbows or knees drawn. No gradients, no glow, no rim light, no blush, no fur texture, no glossy 3D render. Leather, canvas and metal in muted, faded 1940s colours. The whole picture crisp and in focus.\n\nIMPORTANT: one pilot and three separate pieces, four things in all. He is serious and proud, never silly."
+  },
+  {
+   "id": "kit-rac",
+   "title": "Helicopter pilot's flight kit (Raccoon #1654)",
+   "for": "The pilot's file, same as above",
+   "tool": "ChatGPT",
+   "refs": [
+    [
+     "Ref 1",
+     "Raccoon #1654",
+     "/home/claude/refs/q13/Ref - Raccoon 1654.png"
+    ],
+    [
+     "Ref 2",
+     "Raccoon turnaround (build only)",
+     "/home/claude/cockpit-commander/art/refs/turnarounds/Raccoon.png"
+    ],
+    [
+     "Ref 3",
+     "A finished pilot from our game",
+     "/home/claude/refs/kits/Ref - Our finished pilot.png"
+    ]
+   ],
+   "prompt": "Draw a character sheet for a World War II flying game: Raccoon #1654, a Nibbles squadron pilot in his full flight kit, and the three pieces of that kit drawn separately beside him. Landscape sheet, flat cyan #00FFFF background, nothing else in the picture. No text, no letters, no numbers, no arrows, no frames, no ground, no shadow on the ground.\n\nTHE REFERENCES\nRef 1 (Raccoon #1654) is HIM: his face, eyes, colours, clothes and flying helmet come from here, exactly. He has grey-brown fur, a black mask, white eyes that are black X shapes, a small smile with two small upper fangs, one ringed tail low behind him, and a black short-sleeved shirt with a faint darker-grey flower pattern and orange buttons. He also wears plain grey trousers and red high-top shoes with white toes.\nRef 2 is the official turnaround sheet for his kind: use it ONLY for his build, height, hands and feet. Ignore its colours, and ignore its yellow T-shirt and blue shorts.\nRef 3 is a finished pilot from our game: match its drawing hand, line weight, flat colouring and level of detail, so they look like one squadron. Do not copy that character.\n\nLEFT HALF: THE PILOT, once, whole body from the top of his goggles to his toes, filling nine tenths of the sheet's height. Front three-quarter view at eye level, facing the viewer's right. He is two and three quarter heads tall, small and quick, the shortest pilot in the squadron. He stands tall and sure of himself, feet planted apart, chest out, chin up, arms hanging a little away from his body so all of his kit can be seen. His hands are dark grey-brown paws with simple rounded fingers and no claws. His shoes stand flat on the ground, seen from above.\n\nHIS FLIGHT KIT, real 1940s gear, a little worn, worn over his own clothes. Each piece appears once:\nHEAD: the brown leather flying helmet from Ref 1, with the goggles pushed up on top, exactly as Ref 1 shows them: cream goggle strap, silver rims, purple lenses, stitched brown visor, long ear flaps, pink-tan chin strap with holes hanging loose on one side and the silver buckle on the other.\nBODY: a mustard-yellow World War II inflatable life vest over the black shirt: two fat rounded cushions down the front joined behind the neck, with cream canvas ties at the waist. The shirt's collar and sleeves still show.\nBELT: a wide brown leather tool belt with a steel buckle, with one big steel wrench and one screwdriver with a brick-red handle in its loops on the hip nearest us.\n\nRIGHT HALF: THE SAME THREE PIECES, each drawn alone with nobody wearing it, stacked in a column from top to bottom, all the same size, with clear cyan space around each one:\n1. the flying helmet with its goggles, empty, three-quarter view.\n2. the yellow life vest, seen from the front.\n3. the leather tool belt, curled round, with the wrench and the screwdriver in it.\nEach piece has the same colours and details as the one he is wearing.\n\nTHE STYLE: flat 2D cartoon, one bold even black outline around every shape, thinner lines inside, flat colour with at most one darker step for shade. Rubber-hose arms and legs with no muscles and no elbows or knees drawn. No gradients, no glow, no rim light, no blush, no fur texture, no glossy 3D render. Leather, canvas and metal in muted, faded 1940s colours. The whole picture crisp and in focus.\n\nIMPORTANT: one pilot and three separate pieces, four things in all. He is serious and proud, never silly."
+  },
+  {
    "id": "pu-items",
    "title": "Power-ups as real items",
    "for": "In flight: replaces the lettered circles. Bell = the squadron formation. Pistol and bomb = the double-tap special, whichever you pick",
@@ -47,7 +119,7 @@
    "id": "ui-look",
    "name": "Rebuild every screen in the new look",
    "who": "Claude",
-   "note": "Hangar and flight screen are built and waiting for your OK. Then the Briefing Room, mission orders, debrief, Workshop, office and pause.",
+   "note": "Second version of the Hangar, pilot's file, mission control and flight screen is built and waiting for your OK. Then the Briefing Room, mission orders, debrief, upgrades and pause.",
    "done": false
   },
   {
