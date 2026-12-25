@@ -4,6 +4,7 @@ export { T };
 const D = Math.PI / 180;
 let root = null, nextId = 1;
 export const begin = () => { root = new T.Group(); nextId = 1; root.userData.spin = []; return root };
+export const root0 = () => root;
 export const into = (g, fn) => { const p = root; g.userData.spin ??= p.userData.spin; root = g; fn(g); root = p; p.add(g); return g };
 export const group = fn => into(new T.Group(), fn);
 const VS = `out vec3 vN; out vec3 vW; out vec2 vU; void main(){ vN=normalize(normalMatrix*normal); vW=normalize(mat3(modelMatrix)*normal); vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;

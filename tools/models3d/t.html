@@ -1,5 +1,11 @@
 <body style="margin:0"><canvas id=c></canvas><script type="module">
 import {T,Ink,frame} from './site/kit.js'; import {MODELS,build} from './site/models.js';
 const k=new Ink(c); window.ids=MODELS.map(m=>m.id); const cache={};
-window.shot=(id,yaw,pitch,w,h,pad=1.12)=>{ if(k.w!==w||k.h!==h){k.size(w,h,1);k.w=w;k.h=h} const m=MODELS.find(x=>x.id===id); const t0=performance.now(); const g=cache[id]??=build(m); const ms=performance.now()-t0; if(ms>150)console.warn('build '+id+' '+Math.round(ms)+'ms'); k.scene.clear(); k.scene.add(g); const v=m.v||[36,18]; frame(k,m,g,yaw??v[0],pitch??v[1]); k.draw(m.room?.6:m.big?.55:1); return c.toDataURL() }; window.ready=1;
+window.shot=(id,yaw,pitch,w,h,pad=1.12)=>{ if(k.w!==w||k.h!==h){k.size(w,h,1);k.w=w;k.h=h} const m=MODELS.find(x=>x.id===id); const t0=performance.now(); const g=cache[id]??=build(m); const ms=performance.now()-t0; if(ms>150)console.warn('build '+id+' '+Math.round(ms)+'ms'); k.scene.clear(); k.scene.add(g); const v=m.v||[36,18]; frame(k,m,g,yaw??v[0],pitch??v[1]); k.draw(m.room?.6:m.big?.55:1); return c.toDataURL() }; 
+window.heightmap=(id,n)=>{ const m=MODELS.find(x=>x.id===id), g=build(m); g.userData.spin.forEach(p=>p.visible=false); g.updateMatrixWorld(true); const b=new T.Box3(), v=new T.Vector3(), M=[]; g.traverseVisible(o=>{ if(o.isMesh) M.push(o) });
+ const low=id==='helicopter'?-.6:-.35; // the wheels and what hangs below don't show from above
+ for(const o of M){ const p=o.geometry.attributes.position, ix=o.geometry.index; const q=ix?new Set(ix.array):null; for(let i=0;i<p.count;i++){ if(q&&!q.has(i)) continue; v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld); if(v.y>low||id==='mushroom') b.expandByPoint(v) } }
+ const R=new T.Raycaster(), out=[]; for(let j=0;j<n;j++) for(let i=0;i<n;i++){ const x=b.max.x-(i+.5)/n*(b.max.x-b.min.x), z=b.max.z-(j+.5)/n*(b.max.z-b.min.z); R.set(new T.Vector3(x,20,z),new T.Vector3(0,-1,0)); const h=R.intersectObjects(M,false)[0]; out.push(h&&h.point.y>low-.3?h.point.y:null) } return { w:b.max.x-b.min.x, len:b.max.z-b.min.z, h:out } };
+window.shotYaw=(id,dy,dp,w,h)=>{ const m=MODELS.find(x=>x.id===id), v=m.v||[36,18]; return shot(id,v[0]+dy,v[1]+dp,w,h) };
+window.ready=1;
 </script>
