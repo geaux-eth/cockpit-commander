@@ -1,0 +1,5 @@
+<body style="margin:0"><canvas id=c></canvas><script type="module">
+import {T,Ink,frame} from './site/kit.js'; import {MODELS,build} from './site/models.js';
+const k=new Ink(c); window.ids=MODELS.map(m=>m.id); const cache={};
+window.shot=(id,yaw,pitch,w,h,pad=1.12)=>{ if(k.w!==w||k.h!==h){k.size(w,h,1);k.w=w;k.h=h} const m=MODELS.find(x=>x.id===id); const t0=performance.now(); const g=cache[id]??=build(m); const ms=performance.now()-t0; if(ms>150)console.warn('build '+id+' '+Math.round(ms)+'ms'); k.scene.clear(); k.scene.add(g); const v=m.v||[36,18]; frame(k,m,g,yaw??v[0],pitch??v[1]); k.draw(m.room?.6:m.big?.55:1); return c.toDataURL() }; window.ready=1;
+</script>
