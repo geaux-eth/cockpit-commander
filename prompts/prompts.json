@@ -1,49 +1,11 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 24",
+ "updated": "Dec 25",
  "prompts": [
   {
-   "id": "ui-cockpit",
-   "title": "Cockpit buttons, switches and gauges",
-   "for": "Everything you press or watch: buttons, the health ring, the boss bar, the radio",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "Our bomber: the paint and metal",
-     "/home/claude/refs/ui3/Ref - Bomber paint and metal.png"
-    ],
-    [
-     "Ref 2",
-     "Dials in the game now",
-     "/home/claude/refs/ui3/Ref - Gauges in the game now.png"
-    ]
-   ],
-   "prompt": "Draw a game art sheet: COCKPIT PARTS for the buttons and gauges of a World War II flying game. Every piece is a real part from a 1940s fighter or bomber instrument panel, seen perfectly straight on from the front. Landscape sheet, flat magenta #FF00FF background, every piece separate with clear magenta space around it, nothing touching or overlapping. No text, no letters, no numbers, no logos, no hands, no aircraft.\n\nTHE REFERENCES: Ref 1 (our bomber) is the look of the metal: its line weight, rivets, seams, small paint chips and faded colours. Ref 2 is the set of dials already in the game: copy their cream faces, dark markings and line thickness, but NOT their yellow rims. Every rim and frame on this sheet is the faded blue-grey metal instead.\n\nTHE STYLE: flat 2D cartoon, exactly the drawing hand of Ref 1: chunky, slightly rounded shapes, one bold even dark-brown outline around every piece, thinner lines inside, flat colour with ONE darker step for shade. No gradients, no glow, no light rays, no glossy 3D render, no photo texture. World War II, sun-faded and well used, never shiny and new.\n\nTHE COLOURS: painted metal in faded blue-grey; dial faces and light keys in aged cream; hard rubber and knobs in very dark brown; accents in muted brick red and mustard yellow. No dark olive green, no bright teal, no shiny gold frames.\n\nEXACTLY EIGHTEEN PIECES, in four rows:\n\nROW 1, SIX PUSH-BUTTONS, all sitting in a plain blue-grey metal bezel with one small screw at the left end and one at the right end. The key face in the middle is large, smooth and completely blank, so words can be added later.\n1. Wide button, three times as wide as tall, brick-red key, standing out.\n2. The same button pressed in: the key sits lower in the bezel, one shade darker, with a dark gap along its top edge.\n3. Wide button, same size, aged-cream key, standing out.\n4. The same cream button pressed in.\n5. Small square button, aged-cream key, standing out.\n6. The same small square button pressed in.\n\nROW 2, SWITCHES AND LAMPS:\n7. A toggle switch on a small upright blue-grey plate with four corner screws: a chunky steel bat-shaped lever pointing DOWN.\n8. The same switch and plate, the lever pointing UP.\n9. A small round indicator lamp, domed glass in a thin metal collar, lit green.\n10. The same lamp lit brick red.\n11. The same lamp switched off, dark grey-brown glass.\n\nROW 3, ROUND GAUGES. The middle of both rings is an empty hole showing the magenta background.\n12. A large instrument ring: a thick blue-grey metal rim with four evenly spaced screws, and inside it a wide, empty, very dark brown track running all the way round. The hole takes up two thirds of the ring's width.\n13. A smaller, simpler ring of the same make: rim only, two screws, no track.\n\nROW 4, LONG PIECES AND RADIOS:\n14. A long horizontal level gauge, eight times as wide as tall: a blue-grey metal case with one screw at each end and a long empty glass tube, very dark brown inside.\n15. The filling for that tube by itself: a plain long brick-red bar with one lighter stripe along its top, flat ends.\n16. A plain blue-grey instrument-panel plate, four times as wide as tall, one screw in each corner, small paint chips only at the corners, the rest completely clean and blank.\n17. A handheld World War II field radio standing upright: a tall blue-grey metal box with rounded edges, a cream earpiece grille at the top, a round mouthpiece near the bottom, a short thick antenna, and one small lamp that is off.\n18. The same radio, identical, with the small lamp lit mustard yellow.\n\nIMPORTANT: matching pairs are the same size and shape. All long edges are perfectly straight and plain, with details only at the ends and corners, so the pieces can be stretched. Everything is drawn thick and simple enough to read at the size of a thumbnail."
-  },
-  {
-   "id": "ui-docs",
-   "title": "Military paperwork",
-   "for": "Everything you read: mission orders, pilot files, Orpington's messages, the debrief",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "Our office: paper and colours",
-     "/home/claude/refs/ui3/Ref - Office paper and colours.png"
-    ],
-    [
-     "Ref 2",
-     "Our stamps (for matching only)",
-     "/home/claude/refs/ui3/Ref - Our stamps.png"
-    ]
-   ],
-   "prompt": "Draw a game art sheet: MILITARY PAPERWORK for the menus of a World War II flying game. Every piece is a real kind of 1940s air force document, seen perfectly flat and straight on from above. Landscape sheet, flat magenta #FF00FF background, every piece separate with clear magenta space around it, nothing touching or overlapping. All the paper is BLANK: no text, no letters, no numbers, no fake scribbles, no logos, no stamps.\n\nTHE REFERENCES: Ref 1 is the look: the pinned notes, line weight and warm faded colours of our squadron office. Ref 2 is our set of ink stamps, which will be pressed onto these papers later. Use it only to see what the paper has to match; do not draw any stamps.\n\nTHE STYLE: flat 2D cartoon, exactly the drawing hand of Ref 1: chunky, slightly rounded shapes, one bold even dark-brown outline around every piece, thinner lines inside, flat colour with ONE darker step for shade. No gradients, no glow, no light rays, no glossy 3D render, no photo texture. World War II, sun-faded and well used, never shiny and new.\n\nTHE COLOURS: aged cream paper, warm manila folders, faded blue-grey printed lines, muted brick-red pencil, plain grey steel clips. No teal frames, no gold corners, no bright white.\n\nEXACTLY FOURTEEN PIECES:\n\nTHE BIG PAPERS\n1. MISSION ORDERS: a tall sheet of aged cream paper, three wide by four tall. A thin faded blue-grey double line runs just inside its edge as a printed border. The rest is empty.\n2. PILOT'S SERVICE FILE: a closed manila folder, a little wider than tall, with one index tab at the top left. A cream form is fixed to its front. On the form: an empty square photo space at the left held by four dark photo corners, and beside it four faded blue-grey ruled lines.\n3. RADIO MESSAGE FORM: a wide, low sheet of cream paper, three and a half times as wide as tall, with a plain faded blue-grey band printed along its top edge and nothing else.\n4. FLIGHT LOG LINE: a long cream card, six times as wide as tall, with one thin ruled line near its bottom edge.\n\nLABELS AND TABS\n5. A small cream name label with a thin brick-red printed border, five times as wide as tall.\n6. A folder index tab in warm manila, the front one, light.\n7. The same tab, one shade darker, for the ones behind.\n\nFASTENERS\n8. A wide grey steel bulldog clip, seen from the front, to sit on the top edge of a sheet.\n9. A grey steel paper clip.\n10. A brick-red round push pin seen from straight above.\n\nGREASE-PENCIL MARKS, drawn by hand in thick muted brick-red wax pencil, slightly rough, with NO dark outline:\n11. A loose circle, wider than tall, for ringing a place on a list.\n12. A tick.\n13. A cross.\n14. A short straight underline.\n\nIMPORTANT: all paper edges are straight, clean and complete: no torn edges, no spiral holes, no ripped notebook paper, no curled corners, no burn marks. Wear shows only as a few faint creases and one or two small stains near the corners. The middles are clean and plain so words are easy to read on top, and so the pieces can be stretched."
-  },
-  {
-   "id": "pu-badges",
-   "title": "Power-ups, drawn as nose-art badges",
-   "for": "In flight: replaces the lettered circles",
+   "id": "pu-items",
+   "title": "Power-ups as real items",
+   "for": "In flight: replaces the lettered circles. Bell = the squadron formation. Pistol and bomb = the double-tap special, whichever you pick",
    "tool": "ChatGPT",
    "refs": [
     [
@@ -57,31 +19,7 @@
      "/home/claude/refs/pu/Ref - Our three aircraft from above.png"
     ]
    ],
-   "prompt": "Draw a game art sheet: SIX POWER-UPS that float down the screen in a top-down World War II flying game. Two rows of three, every one the same size, each centred in its own equal space on a flat magenta #FF00FF background, none touching. No text, no letters, no numbers, no aircraft from our squadron.\n\nTHE LOOK: each one is a round painted badge, like the squadron emblems painted by hand on the noses of World War II bombers. One flat colour fills the disc, a thick aged-cream ring goes around it, and one bold dark outline goes around the outside. A single big, simple object sits on the disc and pokes a little way out over the cream ring at the top and the bottom. These are the brightest things in the sky, a step richer than the world around them, but still paint from the 1940s, never neon.\n\nTHE REFERENCES: Ref 1 is our effect style: its bold outline and chunky, simple shapes. Ref 2 shows our three aircraft from above. Each badge will be about as wide as one of the fighter's wings, so it must be easy to recognise when it is tiny.\n\nTHE STYLE: flat 2D cartoon, one bold even dark outline, flat colour with ONE darker step for shade and one small cream wedge highlight on each object. No gradients, no glow, no sparkles, no light rays, no glossy 3D render.\n\nROW 1\n1. WEAPONS: three fat brass machine-gun rounds standing side by side in a short belt, points up. Disc in deep mustard gold.\n2. SHIELD: a thick steel shield with a rounded bottom point, one rivet in each corner. Disc in faded sea teal.\n3. REPAIR: one big open-ended steel wrench, leaning diagonally from bottom left to top right. Disc in olive green.\n\nROW 2\n4. FORMATION: three identical tiny plain cream planes seen from above, noses up, flying in an arrowhead, one ahead and two behind. Disc in sunset peach.\n5. AIR STRIKE: a short, fat flare pistol pointing up, with one round brick-red flare just above its barrel. Disc in dusty blue.\n6. BIG BOMB: one very fat, round-bellied bomb, nose pointing down, with four stubby tail fins and a wide mustard-yellow band. Disc in brick red.\n\nIMPORTANT: all six badges are exactly the same size, with the same cream ring and the same outline. Each object fills about three quarters of its disc. No thin parts, no tiny details, nothing that turns to mush when the picture is shrunk."
-  },
-  {
-   "id": "pu-shield",
-   "title": "Shield on our aircraft (replaces the spinning ring)",
-   "for": "In flight: the Shield power-up around the flying plane (idle shimmer + break)",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "Our three aircraft from above",
-     "/home/claude/refs/pu/Ref - Our three aircraft from above.png"
-    ],
-    [
-     "Ref 2",
-     "Current shield: what NOT to do",
-     "/home/claude/refs/pu/Ref - Current shield (what NOT to do).png"
-    ],
-    [
-     "Ref 3",
-     "Our effect style",
-     "/home/claude/refs/pu/Ref - Our effect style.png"
-    ]
-   ],
-   "prompt": "Draw a game effect sheet: the SHIELD that surrounds our aircraft in a top-down WWII shooter. Two rows on a flat magenta #FF00FF background, every frame the same size, the shield centred in each frame. No aircraft in the frames, no text.\n\nWHAT IT REPLACES: Ref 2, a bright cyan ring with a spinning sparkle. It looks cheap and sci-fi. Nothing like it: no thin ring, no sparkle stars, no bright cyan.\n\nTHE LOOK: a soft protective bubble seen from straight above, an upright oval a little taller than wide, big enough to hold any of the planes in Ref 1 with a little room around them. Drawn in our effect style (Ref 3): chunky shapes, one bold dark outline on the outer edge only, flat colour. A pale, faded sea-teal tint across the whole bubble at low strength so the plane shows clearly through it, a slightly stronger teal band just inside the edge, and one soft cream crescent highlight on the upper left. Muted 1940s colours, never neon, no glow, no light rays.\n\nROW 1, IDLE (6 frames, a seamless loop): the bubble gently breathes (a tiny bit bigger, then smaller) while the cream highlight slides slowly along the upper-left edge and back. Frame 6 flows into frame 1. The highlight never spins all the way round.\nROW 2, BREAK (5 frames), when it takes a hit: 1. the bubble dents in on the lower side; 2. cracks spread across it like thin glass; 3. it bursts into chunky outlined teal shards flying outward; 4. the shards smaller and fading; 5. only a few tiny shards left."
+   "prompt": "Draw a game art sheet: SIX POWER-UP ITEMS that float down the screen in a top-down World War II flying game. Every one is a real, solid object from a 1940s airfield, drawn by itself. Two rows of three, each object centred in its own equal space on a flat magenta #FF00FF background, none touching.\n\nONLY THE OBJECTS. Nothing behind or around them: no circles, no discs, no rings, no badges, no coins, no emblems, no crates, no parachutes, no glow, no sparkles. No text, no letters, no numbers, no logos, no hands, no characters.\n\nTHE REFERENCES: Ref 1 is our effect style: its bold outline and chunky, simple shapes. Ref 2 shows our three aircraft from above: use it for the line weight, the paint and the worn metal. In the game each item is about as wide as one of the fighter's wings, so it must be recognised at once when it is tiny.\n\nTHE STYLE: flat 2D cartoon in the same hand as Ref 2. One bold, even, very dark brown outline around each object, thinner lines inside, flat colour with ONE darker step for shade and one small cream highlight. Fat, simplified shapes. World War II, a little worn, with a few small paint chips. No gradients, no glossy 3D render, no photo texture.\n\nHOW THEY SIT: each object is seen from the front and slightly above, tilted a little to the right as if it is bobbing in the air. All six are the same visual size: the longest side of each one fills about four fifths of its space.\n\nROW 1\n1. AMMO: a squat steel ammunition can in mustard yellow with its lid open, and a belt of FIVE fat brass machine-gun rounds with copper tips draped over its front edge.\n2. ARMOR: one thick slab of pale blue-grey steel armor plate, cut in the shape of a simple shield with a rounded point at the bottom, its thickness showing along the right side, with FIVE big round rivets: two at the top, two in the middle, one at the bottom.\n3. REPAIR: a chunky brick-red steel toolbox with a dark carrying handle, one big open-ended steel wrench sticking up out of it.\n\nROW 2\n4. SCRAMBLE BELL: a fat brass airfield bell hanging from a short dark wooden bracket, its clapper showing below, a short piece of cream rope tied to the clapper.\n5. SIGNAL PISTOL: a short, fat flare pistol, with a wide dark steel barrel pointing up and to the right and a warm brown wooden grip, and one round brick-red flare sitting in the mouth of the barrel.\n6. BIG BOMB: one very fat, round-bellied dark-green bomb, nose pointing down, with four stubby tail fins and one wide mustard-yellow band around its middle.\n\nIMPORTANT: exactly six objects on the whole sheet. Every object is one solid, connected shape with a clear outline of its own, so different from the other five that you could name it from its black silhouette. No thin parts and no tiny details that turn to mush when the picture is shrunk."
   },
   {
    "id": "pu-burst",
@@ -109,7 +47,7 @@
    "id": "ui-look",
    "name": "Rebuild every screen in the new look",
    "who": "Claude",
-   "note": "Paperwork for what you read, cockpit parts for what you press. Starts when the first two pictures are in.",
+   "note": "Hangar and flight screen are built and waiting for your OK. Then the Briefing Room, mission orders, debrief, Workshop, office and pause.",
    "done": false
   },
   {
@@ -135,16 +73,16 @@
   },
   {
    "id": "shield-art",
-   "name": "Put in the new shield and grab flash",
+   "name": "New shield: colour moving over the plane",
    "who": "Claude",
-   "note": "Waiting on those two pictures (in Prompts).",
-   "done": false
+   "note": "Done Dec 25. In the game. The grab flash is still waiting on its picture.",
+   "done": true
   },
   {
    "id": "pickups",
-   "name": "Prompt for drawn power-ups",
+   "name": "Prompt for power-ups as real items",
    "who": "Claude",
-   "note": "Done Dec 24. It's in Prompts.",
+   "note": "Done Dec 25. It replaces the badge version, in Prompts.",
    "done": true
   },
   {
