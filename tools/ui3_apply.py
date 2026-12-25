@@ -69,7 +69,7 @@ r("roster().forEach(q => q.pts += 5)","squad().forEach(q => q.pts += 5)")
 r("function hangar(keep) {","function hangar(keep) {\n  if (S.leader) { S.deployed = roster().map(p => p.id); if (!S.deployed.includes(S.lead)) S.lead = S.deployed.includes(S.leader) ? S.leader : S.deployed[0] }")
 # the pilot's file: who he is, what he carries, how good he and his aircraft are
 # gear adds to bonuses (GEAUX, Dec 25): Head = firepower, Body = hits, Belt = each kind's own; stronger from level 5
-r("const maxHp = p => TYPES[p.type].hp + upOf(p).armor;",'''const GEAR_LVL = 5, GEAR = { cock: ['Flying helmet', 'Parachute harness', 'Compass belt'], bear: ['Flying helmet', 'Sheepskin jacket', "Bomb-aimer's case"], rac: ['Flying helmet', 'Life vest', 'Tool belt'] };
+r("const maxHp = p => TYPES[p.type].hp + upOf(p).armor;",'''const GEAR_LVL = 5, GEAR = { cock: ['Flying helmet', 'Parachute', 'Compass belt'], bear: ['Flying helmet', 'Sheepskin jacket', "Bomb-aimer's case"], rac: ['Flying helmet', 'Life vest', 'Tool belt'] };
 const gearOf = p => { const v = (p.lvl || 1) >= GEAR_LVL ? 1 : 0; return { fire: [.05, .15][v], hits: 1 + v, spd: p.type === 'cock' ? [.05, .15][v] : 0, bombs: p.type === 'bear' ? 1 + v : 0, fix: p.type === 'rac' ? 1 + v : 0 } };
 const maxHp = p => TYPES[p.type].hp + upOf(p).armor + gearOf(p).hits;''')
 r("const spdOf = p => TYPES[p.type].spd * (1 + .12 * upOf(p).engine);","const spdOf = p => TYPES[p.type].spd * (1 + .12 * upOf(p).engine) * (1 + gearOf(p).spd);")
