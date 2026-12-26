@@ -1,4 +1,4 @@
-import { HEADS, shapesOf } from './heads.js?v=10';
+import { HEADS, shapesOf } from './heads.js?v=11';
 // Turns one flat Nibble picture into a shape with depth. No AI: it finds the background, then puffs up every shape that a black outline closes in.
 const G = 256;
 export async function load(src) { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = src; await im.decode(); return im }

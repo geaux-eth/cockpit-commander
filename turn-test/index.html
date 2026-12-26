@@ -8,7 +8,7 @@
 <div class="r"><button class="nt-btn nt-quiet" id="pic">Save picture</button><button class="nt-btn nt-quiet" id="vid">Save video</button><button class="nt-btn nt-quiet" id="sheet">Save for a game</button><button class="nt-btn nt-quiet" id="up">Try an item</button><input type="file" id="file" accept="image/*" tabindex="-1" aria-hidden="true"></div>
 <div id="pick"></div></main>
 <script type="module">
-import { Turner } from './demo.js?v=10'; import { Full, KINDS } from './full.js?v=10'; import { worn, oneSided, bareBack } from './worn.js?v=10'; import { TURN, BALLS, BUBBLED, SOLO, FIX } from './heads.js?v=10'; import { donorOf, needsDonor } from './donors.js?v=10';
+import { Turner } from './demo.js?v=11'; import { Full, KINDS } from './full.js?v=11'; import { worn, oneSided, bareBack } from './worn.js?v=11'; import { TURN, BALLS, BUBBLED, SOLO, FIX } from './heads.js?v=11'; import { donorOf, needsDonor } from './donors.js?v=11';
 const $ = i => document.getElementById(i), IMG = n => `https://d24r2edyfve7yo.cloudfront.net/nibbles/images/${n}.png`, hd = 'hidden'; let full, flat, now = null, yaw = 45, pitch = 0, sway = true, t0 = performance.now(), drag = null, name = 'nibble', busy = false, last = null, lim = null, rec = null;
 try { full = new Full($('c')) } catch (e) { $('msg').textContent = 'This browser can’t draw in 3D. Try Safari or Chrome on your phone.'; throw e }
 const say = s => { $('msg').textContent = s; $('msg').hidden = !s }, cv = () => now === flat && flat ? $('o') : $('c');
