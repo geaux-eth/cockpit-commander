@@ -9,7 +9,7 @@
 <div id="pick"></div></main>
 <script type="module">
 import { Turner } from './demo.js';
-const $ = i => document.getElementById(i), IMG = n => `https://d24r2edyfve7yo.cloudfront.net/nibbles/images/${n}.png`, cv = $('c'), t = new Turner(cv); let yaw = 0, pitch = 0, sway = true, t0 = performance.now(), drag = null, name = 'nibble', busy = false, last = null;
+const $ = i => document.getElementById(i), IMG = n => `https://d24r2edyfve7yo.cloudfront.net/nibbles/images/${n}.png`, cv = $('c'); let t; try { t = new Turner(cv) } catch (e) { $('msg').textContent = 'This browser can’t draw in 3D. Try Safari or Chrome on your phone.'; throw e } let yaw = 0, pitch = 0, sway = true, t0 = performance.now(), drag = null, name = 'nibble', busy = false, last = null;
 const fit = () => t.size($('box').clientWidth, Math.min(2, devicePixelRatio || 1)); fit(); new ResizeObserver(fit).observe($('box'));
 const say = s => { $('msg').textContent = s; $('msg').hidden = !s };
 async function show(src, nm) { if (busy) return; busy = true; say('Loading…'); try { await t.set(src); name = nm; sway = true; t0 = performance.now(); say('') } catch (e) { console.error(e); say(''); t.cur || say('That picture didn’t load') } busy = false }
