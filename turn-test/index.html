@@ -8,12 +8,12 @@
 <div class="r"><button class="nt-btn nt-quiet" id="pic">Save picture</button><button class="nt-btn nt-quiet" id="vid">Save video</button><button class="nt-btn nt-quiet" id="up">Try an item</button><input type="file" id="file" accept="image/*" tabindex="-1" aria-hidden="true"></div>
 <div id="pick"></div></main>
 <script type="module">
-import { Turner } from './demo.js?v=7';
+import { Turner } from './demo.js?v=8';
 const $ = i => document.getElementById(i), IMG = n => `https://d24r2edyfve7yo.cloudfront.net/nibbles/images/${n}.png`, cv = $('c'); let t; try { t = new Turner(cv) } catch (e) { $('msg').textContent = 'This browser can’t draw in 3D. Try Safari or Chrome on your phone.'; throw e } let yaw = 0, pitch = 0, sway = true, t0 = performance.now(), drag = null, name = 'nibble', busy = false, last = null;
 const fit = () => t.size($('box').clientWidth, Math.min(2, devicePixelRatio || 1)); fit(); new ResizeObserver(fit).observe($('box'));
 const say = s => { $('msg').textContent = s; $('msg').hidden = !s };
 const kinds = {}; const kindOf = async n => kinds[n] ??= await fetch('https://frankymetadataserver-production.up.railway.app/nibble/metadata/' + n, { signal: AbortSignal.timeout(6000) }).then(r => r.json()).then(j => (j.attributes || []).find(a => a.trait_type === 'Character')?.value || null).catch(() => null);
-async function show(src, nm, n) { if (busy) return; busy = true; say('Loading…'); try { await t.set(src, n ? await kindOf(n) : null); name = nm; sway = true; t0 = performance.now(); say('') } catch (e) { console.error(e); say(''); t.cur || say('That picture didn’t load') } busy = false }
+async function show(src, nm, n) { if (busy) return; busy = true; say('Loading…'); try { await t.set(src, n ? await kindOf(n) : null, n); name = nm; sway = true; t0 = performance.now(); say('') } catch (e) { console.error(e); say(''); t.cur || say('That picture didn’t load') } busy = false }
 const nib = n => { n = Math.max(1, Math.min(8888, n | 0)); $('n').value = n; show(IMG(n), 'nibble-' + n, n) };
 const tick = now => { requestAnimationFrame(tick); if (!t.cur) return; if (sway && !drag) { const s = (now - t0) / 1000; yaw = 3 + 17 * Math.sin(s * 1.57); pitch = 5 * Math.sin(s * .785) } const k = yaw.toFixed(2) + pitch.toFixed(2) + cv.width + name; if (k !== last || rec) { t.draw(yaw, pitch); last = k } };
 let rec = null; requestAnimationFrame(tick);
