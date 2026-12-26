@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Squad Leader model shop</title>
-<meta name="claude:search" content="A 3D model shop for the game Squad Leader: 23 simple models of aircraft, power-ups, pilot gear, cockpit parts and the Hangar, drawn with flat colours and black outlines. Drag to turn each one, tap for side, front, top or back views, and watch the aircraft bank as they would in flight.">
+<meta name="description" content="Every aircraft, power-up and piece of gear in Squad Leader as a 3D model. Drag to turn them."><meta property="og:title" content="Squad Leader model shop"><meta property="og:description" content="Every aircraft, power-up and piece of gear in Squad Leader as a 3D model. Drag to turn them."><meta property="og:image" content="https://geaux-eth.github.io/cockpit-commander/model-shop/share.jpg"><meta property="og:url" content="https://geaux-eth.github.io/cockpit-commander/model-shop/"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--sky:#bfd6d2;--sea:#8db5b4;--paper:#f3e6c8;--ink:#2a211a;--navy:#4a547c;--gold:#f0b72b;--red:#b8412f}
@@ -25,14 +25,14 @@ h1{position:absolute;left:16px;top:12px;margin:0;font:400 clamp(20px,5.4vw,34px)
 @media(min-width:900px){#app{height:100vh;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 400px}#stage{height:auto}#bar{border-bottom:0}#shelf{grid-area:1/2/3/3;overflow-y:auto;border-left:4px solid var(--ink)}#views button{flex:0 1 auto}}
 </style></head><body>
 <div id="app">
-<div id="stage"><h1>Squad Leader model shop</h1><canvas id="c" aria-label="3D model. Drag to turn it."></canvas><div id="wait">Loading the models…</div><figure id="mine" hidden><img alt=""><figcaption>Your picture</figcaption></figure></div>
+<div id="stage"><h1>Squad Leader model shop</h1><canvas id="c" aria-label="3D model. Drag to turn it."></canvas><div id="wait">Loading the models…</div><figure id="mine" hidden><img alt=""><figcaption>GEAUX’s art</figcaption></figure></div>
 <div id="bar"><h2 id="nm">Fighter</h2><p id="tx">Drag it to turn it.</p><div id="views"></div></div>
 <div id="shelf"></div>
 </div>
 <script type="module">
 import { Ink, frame } from './kit.js'; import { MODELS, build } from './models.js';
 { const $ = i => document.getElementById(i), stage = $('stage'), cv = $('c'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const SAY = { 'Your squadron': 'One model gives every view, so the Hangar, Workshop and flight pictures all match.', 'Gnome clans': 'Built from your turnaround sheets. The cockpits are empty because the Gnomes come from your art.', 'Power-ups': 'All six can be posed at one angle and one size.', 'Pilot gear': 'Can be turned to match whichever pilot wears it.', 'Cockpit': 'Each dial, switch and button is its own piece, so any of them can move.', hangar: 'Drag to walk the camera around. The room and the planes stay in the same perspective.', lineup: 'All nine side by side, so the sizes can be settled once. The Gnome sizes here are my guess.' };
+  const SAY = { 'Your squadron': 'One model gives every view, so the Hangar, Workshop and flight pictures all match.', 'Gnome clans': 'Built from GEAUX’s turnaround sheets. The cockpits are empty because the Gnomes come from his own art.', 'Power-ups': 'Each one can be posed at one angle and one size.', 'Pilot gear': 'Can be turned to match whichever pilot wears it.', 'Cockpit': 'Each dial, switch and button is its own piece, so any of them can move.', hangar: 'Drag to walk the camera around. The room and the planes stay in the same perspective.', lineup: 'All nine side by side, so the sizes can be settled once. The Gnome aircraft sizes aren’t final.' };
   const mine = new Set(['fighter', 'bomber', 'helicopter', 'mushroom', 'forest', 'viking', 'steam', 'light', 'dark']);
   const VIEWS = [['Three-quarter', null], ['Side', [90, 4]], ['Front', [0, 4]], ['Back', [205, 20]], ['Top', [180, 89]]];
   const cache = {}; let ink, cur, g, yaw = 36, pitch = 18, goal = null, spin = !still, fly = false, t0 = 0, dirty = true, ratio = Math.min(devicePixelRatio || 1, 2), slow = 0, drag = null, last = 0;

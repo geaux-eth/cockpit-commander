@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squad Leader model shop</title>
+<meta name="description" content="Every aircraft, power-up and piece of gear in Squad Leader as a 3D model. Drag to turn them."><meta property="og:title" content="Squad Leader model shop"><meta property="og:description" content="Every aircraft, power-up and piece of gear in Squad Leader as a 3D model. Drag to turn them."><meta property="og:image" content="https://geaux-eth.github.io/cockpit-commander/model-shop/share.jpg"><meta property="og:url" content="https://geaux-eth.github.io/cockpit-commander/model-shop/"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--sky:#bfd6d2;--sea:#8db5b4;--paper:#f3e6c8;--ink:#2a211a;--navy:#4a547c;--gold:#f0b72b;--red:#b8412f}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.45 Saira,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{display:grid;grid-template-rows:auto auto 1fr}
+#stage{position:relative;height:min(56svh,120vw);background:linear-gradient(var(--sky) 70%,var(--sea) 70%);overflow:hidden;border-bottom:4px solid var(--ink)}
+#stage.fly{background:var(--sea)}#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#stage canvas:active{cursor:grabbing}
+h1{position:absolute;left:16px;top:12px;margin:0;font:400 clamp(20px,5.4vw,34px)/1.05 'Saira Stencil One',Saira,sans-serif;pointer-events:none;z-index:2}
+#stage.room h1{color:#fff7e2;text-shadow:0 0 6px #000a,0 2px 0 #000a}
+#wait{position:absolute;inset:auto 0 45%;text-align:center;font-weight:700;pointer-events:none}
+#mine{position:absolute;right:10px;top:10px;width:clamp(92px,25vw,190px);margin:0;background:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:4px 6px 3px;z-index:2}#mine img{display:block;width:100%}#mine figcaption{font-size:13px;line-height:1.3;text-align:center}
+#bar{background:var(--navy);color:#fff7e2;padding:10px 16px 12px;border-bottom:4px solid var(--ink)}
+#bar h2{margin:0;font:400 24px/1.1 'Saira Stencil One',Saira,sans-serif}#bar p{margin:3px 0 9px;max-width:62ch}
+#views{display:flex;flex-wrap:wrap;gap:7px}#views button{flex:1 1 auto;min-height:44px;padding:0 13px;border:3px solid var(--ink);border-radius:9px;background:var(--paper);color:var(--ink);font-weight:700;box-shadow:0 3px 0 var(--ink)}#views button[aria-pressed=true]{background:var(--gold);transform:translateY(3px);box-shadow:none}
+#shelf{padding:14px 16px 36px}#shelf h3{margin:16px 0 8px;font:400 19px/1.1 'Saira Stencil One',Saira,sans-serif}#shelf h3:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px}
+.row button{border:3px solid var(--ink);border-radius:10px;background:var(--sky);padding:5px 4px 6px;font-size:14px;line-height:1.2;font-weight:700}.row button[aria-pressed=true]{background:var(--gold)}.row img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+@media(min-width:900px){#app{height:100vh;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 400px}#stage{height:auto}#bar{border-bottom:0}#shelf{grid-area:1/2/3/3;overflow-y:auto;border-left:4px solid var(--ink)}#views button{flex:0 1 auto}}
+</style></head><body>
+<div id="app">
+<div id="stage"><h1>Squad Leader model shop</h1><canvas id="c" aria-label="3D model. Drag to turn it."></canvas><div id="wait">Loading the models…</div><figure id="mine" hidden><img alt=""><figcaption>GEAUX’s art</figcaption></figure></div>
+<div id="bar"><h2 id="nm">Fighter</h2><p id="tx">Drag it to turn it.</p><div id="views"></div></div>
+<div id="shelf"></div>
+</div>
+<script type="module">
+import { Ink, frame } from './kit.js'; import { MODELS, build } from './models.js';
+{ const $ = i => document.getElementById(i), stage = $('stage'), cv = $('c'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const SAY = { 'Your squadron': 'One model gives every view, so the Hangar, Workshop and flight pictures all match.', 'Gnome clans': 'Built from GEAUX’s turnaround sheets. The cockpits are empty because the Gnomes come from his own art.', 'Power-ups': 'Each one can be posed at one angle and one size.', 'Pilot gear': 'Can be turned to match whichever pilot wears it.', 'Cockpit': 'Each dial, switch and button is its own piece, so any of them can move.', hangar: 'Drag to walk the camera around. The room and the planes stay in the same perspective.', lineup: 'All nine side by side, so the sizes can be settled once. The Gnome aircraft sizes aren’t final.' };
+  const mine = new Set(['fighter', 'bomber', 'helicopter', 'mushroom', 'forest', 'viking', 'steam', 'light', 'dark']);
+  const VIEWS = [['Three-quarter', null], ['Side', [90, 4]], ['Front', [0, 4]], ['Back', [205, 20]], ['Top', [180, 89]]];
+  const cache = {}; let ink, cur, g, yaw = 36, pitch = 18, goal = null, spin = !still, fly = false, t0 = 0, dirty = true, ratio = Math.min(devicePixelRatio || 1, 2), slow = 0, drag = null, last = 0;
+  $('shelf').innerHTML = [...new Set(MODELS.map(m => m.set))].map(s => `<h3>${s}</h3><div class="row">${MODELS.filter(m => m.set === s).map(m => `<button data-id="${m.id}" aria-pressed="false"><img src="t/${m.id}.webp" alt="" loading="lazy">${m.name}</button>`).join('')}</div>`).join('');
+  const marks = v => document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  const bar = m => { $('views').innerHTML = (m.room ? ['Spin'] : [...VIEWS.map(v => v[0]).filter(v => !(m.big && v === 'Side')), 'Spin', ...(m.fly ? ['In flight'] : [])]).map(v => `<button data-v="${v}" aria-pressed="false">${m.room ? 'Look around' : v}</button>`).join('') };
+  const fit = () => { const r = stage.getBoundingClientRect(); ink.size(Math.round(r.width), Math.round(r.height), ratio); dirty = true };
+  const show = id => { const m = MODELS.find(x => x.id === id); cur = m; document.querySelectorAll('#shelf button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); $('nm').textContent = m.name; $('tx').textContent = SAY[id] || SAY[m.set]; bar(m); stage.classList.toggle('room', !!m.room); stage.classList.remove('fly'); fly = false; const f = $('mine'); f.hidden = !mine.has(id); if (!f.hidden) f.querySelector('img').src = `y/${id}.webp`; [yaw, pitch] = m.v || [36, 18]; goal = null; spin = !still; marks(spin ? 'Spin' : 'Three-quarter');
+    const go = () => { g = cache[id] ??= build(m); ink.scene.clear(); ink.scene.add(g); $('wait').hidden = true; dirty = true }; if (cache[id]) go(); else { $('wait').textContent = 'Building it…'; $('wait').hidden = false; setTimeout(go, 40) } };
+  const view = v => { fly = v === 'In flight'; stage.classList.toggle('fly', fly); spin = v === 'Spin'; const p = VIEWS.find(x => x[0] === v); if (p) goal = p[1] || cur.v || [36, 18]; if (fly) { goal = [180, 80]; t0 = performance.now() } if (spin) goal = null; if (spin && !cur.room && pitch > 60) pitch = 18; marks(v); dirty = true };
+  const tick = now => { requestAnimationFrame(tick); if (!g) return; const dt = Math.min(60, now - last || 16); last = now;
+    if (goal) { const d = ((goal[0] - yaw + 540) % 360) - 180, e = goal[1] - pitch, k = still ? 1 : 1 - Math.exp(-dt / 110); yaw += d * k; pitch += e * k; if (Math.abs(d) + Math.abs(e) < .15) { yaw = goal[0]; pitch = goal[1]; goal = null } dirty = true }
+    if (spin && !drag) { yaw = cur.room ? 16 * Math.sin(now / 3000) : yaw + dt * .028; dirty = true }
+    let roll = 0; if (fly) { const s = (now - t0) / 1000; roll = 34 * Math.sin(s * 1.7); g.userData.spin.forEach((p, i) => { p.rotateZ(dt * .03) }); dirty = true }
+    if (!dirty) return; dirty = false; frame(ink, cur, g, yaw, pitch, 1, roll); const a = performance.now(); ink.draw(cur.room ? .6 : cur.big ? .55 : 1);
+    if (spin || fly) { slow = slow * .9 + (dt > 34 ? .1 : 0); if (slow > .6 && ratio > 1) { ratio = Math.max(1, ratio - .35); slow = 0; fit() } } };
+  try { ink = new Ink(cv); if (!ink.r.capabilities.isWebGL2) throw 0; fit(); new ResizeObserver(fit).observe(stage); show('fighter'); requestAnimationFrame(tick);
+    cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId) });
+    cv.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) < 4) return; if (spin || fly) { spin = fly = false; stage.classList.remove('fly') } goal = null; marks(''); const s = cur.room ? -1 : 1; yaw = drag[2] + dx * .5 * s * (cur.room ? .4 : 1); pitch = Math.max(cur.room ? 2 : -20, Math.min(cur.room ? 20 : 84, drag[3] + dy * .35)); if (cur.room) yaw = Math.max(-26, Math.min(26, yaw)); dirty = true });
+    for (const e of ['pointerup', 'pointercancel']) cv.addEventListener(e, () => drag = null);
+    $('views').addEventListener('click', e => { const b = e.target.closest('button'); if (b) view(b.dataset.v) }); $('shelf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(b.dataset.id); if (innerWidth < 900) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }) } });
+    window.__shop = { show, view, set: (y, p) => { spin = fly = false; goal = null; yaw = y; pitch = p; dirty = true } };
+  } catch (err) { console.error(err); $('wait').hidden = false; $('wait').textContent = 'This browser can’t draw the 3D models. The pictures below still show each one.' } }
+</script></body></html>
