@@ -8,7 +8,7 @@ FLY="""(si)=>{const G=window.__game,out=[],P=CanvasRenderingContext2D.prototype,
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); c=await b.new_context(viewport={'width':390,'height':694},device_scale_factor=2,has_touch=True); g=await c.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)))
-        await g.goto(f'http://127.0.0.1:{sv.server_port}/index.html'); await g.wait_for_function('window.__game&&window.__game.artReady',timeout=60000); await g.wait_for_timeout(800); await g.click('[data-act=titleGo]',force=True); await g.wait_for_timeout(400)
+        await g.goto(f'http://127.0.0.1:{sv.server_port}/index.html'); await g.wait_for_function('window.__game&&window.__game.artReady',timeout=60000); await g.wait_for_timeout(800); await g.click('[data-act=titleGo]',force=True); await g.wait_for_timeout(300); await g.click('[data-act=filmSkip]',force=True); await g.wait_for_timeout(400)
         await g.evaluate("window.__game.briefSel('n1358')"); await g.click('[data-act=pickLeader][data-id=n1358]'); await g.fill('#sqn','Eastway Aces'); await g.click('[data-act=confirmNames]'); await g.wait_for_timeout(1500)
         await g.evaluate("window.__raf=window.requestAnimationFrame;window.requestAnimationFrame=()=>0;0")
         print('FIRST GO AT MISSION 1:',*(await g.evaluate(FLY,0)),sep='\n  ')

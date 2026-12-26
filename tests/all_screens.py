@@ -16,10 +16,11 @@ async def main():
         async def click(g,s):
             try: await g.click(s,timeout=2500,force=True); return True
             except Exception as e: T['MISSING '+s]=str(e)[:80]; return False
-        g=await fresh(); await snap(g,'01_title'); await click(g,'[data-act=titleGo]'); await g.wait_for_timeout(4500); await snap(g,'02_brief_room')
+        g=await fresh(); await snap(g,'01_title'); await click(g,'[data-act=titleGo]'); await g.wait_for_timeout(1500); await snap(g,'01b_film'); await click(g,'[data-act=filmSkip]'); await g.wait_for_timeout(3000); await snap(g,'02_brief_room')
         await g.evaluate("window.__game.briefSel('n1189')"); await g.wait_for_timeout(3500); await snap(g,'03_confirm'); await click(g,'[data-act=pickLeader][data-id=n1189]'); await snap(g,'04_names'); await g.fill('#sqn','Eastway Aces'); await click(g,'[data-act=confirmNames]'); await g.wait_for_timeout(1500); await snap(g,'05_hangar_a')
         await g.evaluate("window.__game.goSel(1)"); await g.wait_for_timeout(1800); await snap(g,'06_hangar_b')
         await g.evaluate("(()=>{const e=[...document.querySelectorAll('*')].find(e=>e.scrollHeight>e.clientHeight+20&&getComputedStyle(e).overflowY!=='visible'&&e.clientHeight>150);if(e)e.scrollTop=9999})()"); await snap(g,'07_hangar_scrolled')
+        await g.evaluate("window.__game.goSel(2)"); await g.wait_for_timeout(1800); await snap(g,'07b_hangar_c'); await click(g,'#hzB'); await g.wait_for_timeout(900); await snap(g,'07c_hangar_c_far'); await click(g,'[data-act=fileOpen]'); await g.wait_for_timeout(600)
         if await click(g,'[data-act=workshop]'):
             await g.wait_for_timeout(900); await snap(g,'08_workshop')
             if await click(g,'[data-act=wsSlot]'): await g.wait_for_timeout(1300); await snap(g,'09_workshop_slot')
@@ -30,8 +31,9 @@ async def main():
             await click(g,'[data-act=owNext]'); await g.wait_for_timeout(1400); await snap(g,'11_office_map'); await click(g,'[data-act=owNext]'); await g.wait_for_timeout(1400); await snap(g,'12_office_fame')
             await g.evaluate("(()=>{const e=document.querySelector('[data-act=leaveOffice]');if(e)e.click()})()"); await g.wait_for_timeout(1800)
         await g.evaluate("window.__game.S.deployed=['n1358','n1189','n1654'];window.__game.hangar()"); await g.wait_for_timeout(900)
-        if await click(g,'[data-act=brief]'): await g.wait_for_timeout(600); await snap(g,'13_mission_briefing')
-        await g.evaluate("window.__game.launch(0)"); await g.wait_for_timeout(2500); await snap(g,'14_takeoff')
+        await g.evaluate('window.__game.goSel(0)'); await g.wait_for_timeout(1500)
+        if await click(g,'[data-act=mc]'): await g.wait_for_timeout(3500); await snap(g,'13_mission_briefing')
+        await g.evaluate("window.__game.S.basics=true;window.__game.launch(0)"); await g.wait_for_timeout(2500); await snap(g,'14_takeoff')
         await g.evaluate("()=>{const g=window.__game;for(let i=0;i<60*60;i++){g.F.inv=1;g.step(1/60)}}"); await snap(g,'15_flight')
         await g.evaluate("()=>{const g=window.__game;g.F.trayWant=1;g.tray(true)}"); await snap(g,'16_swap_tray'); await g.evaluate("()=>{const g=window.__game;g.tray(false);g.swapTo((g.F.cur+1)%3)}"); await g.wait_for_timeout(200); await snap(g,'17_swap_callout')
         await g.keyboard.press('Escape'); await g.wait_for_timeout(400); await snap(g,'18_pause'); 
@@ -39,8 +41,8 @@ async def main():
         await g.evaluate("(()=>{const e=document.querySelector('[data-act=resume]');if(e)e.click()})()"); await g.wait_for_timeout(300)
         await g.evaluate("()=>{const g=window.__game;for(let i=0;i<60*105&&!(g.boss&&g.boss.t>4);i++){g.F.inv=1;g.step(1/60)}}"); await snap(g,'19_boss')
         await g.evaluate("window.__game.endMission('clear')"); await g.wait_for_timeout(1500); await snap(g,'20_debrief_win')
-        await g.evaluate("window.__game.launch(0)"); await g.wait_for_timeout(800); await g.evaluate("()=>{const g=window.__game;for(let i=0;i<60*20;i++){g.F.inv=1;g.step(1/60)}g.endMission('fail')}"); await g.wait_for_timeout(1200); await snap(g,'21_debrief_fail')
-        await g.evaluate("window.__game.launch(0)"); await g.wait_for_timeout(500); await g.evaluate("window.__game.endMission('quit')"); await g.wait_for_timeout(900); await snap(g,'22_debrief_quit')
+        await g.evaluate("window.__game.S.basics=true;window.__game.launch(0)"); await g.wait_for_timeout(800); await g.evaluate("()=>{const g=window.__game;for(let i=0;i<60*20;i++){g.F.inv=1;g.step(1/60)}g.endMission('fail')}"); await g.wait_for_timeout(1200); await snap(g,'21_debrief_fail')
+        await g.evaluate("window.__game.S.basics=true;window.__game.launch(0)"); await g.wait_for_timeout(500); await g.evaluate("window.__game.endMission('quit')"); await g.wait_for_timeout(900); await snap(g,'22_debrief_quit')
         g=await fresh(); await g.evaluate("window.__game.visitorHome()"); await g.wait_for_timeout(1200); await snap(g,'23_visitor')
         await g.evaluate("window.__game.launchSchool()"); await g.wait_for_timeout(1500); await snap(g,'24_school'); await g.evaluate("window.__game.endMission('clear')"); await g.wait_for_timeout(1000); await snap(g,'25_school_debrief')
         for k,v in T.items(): print(k,'::',v)

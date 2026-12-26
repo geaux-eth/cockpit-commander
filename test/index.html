@@ -84,7 +84,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const TYPES = {
   cock: { label: 'Cock', kind: 'Fighter', craft: ['Prop Fighter', 'Heavy Fighter', 'Ace Fighter'], hp: 4, spd: 320, rate: .08, sc: 1, paints: [['#e63946', '#f4e3c1'], ['#2f6fd6', '#ffd166'], ['#2a9d8f', '#f4e3c1']], how: 'The fastest. Strong guns that fire straight ahead.' },
   bear: { label: 'Bear', kind: 'Bomber', craft: ['Light Bomber', 'Heavy Bomber', 'Sky Fortress'], hp: 7, spd: 215, rate: .16, sc: 1.25, paints: [['#6d7a52', '#e9dcb8'], ['#8a5a3c', '#f2c14e']], how: 'Slow and tough. Wide shots, drops bombs on land and sea targets.' },
-  rac: { label: 'Raccoon', kind: 'Helicopter', craft: ['Scout Helicopter', 'Gunship', 'Heavy Gunship'], hp: 5, spd: 270, rate: .1, sc: 1.1, paints: [['#3e6a7d', '#dfe7ea'], ['#3a3a3a', '#ff9f1c']], how: 'Light guns that aim themselves at the nearest Gnome.' }
+  rac: { label: 'Raccoon', kind: 'Helicopter', craft: ['Scout Helicopter', 'Gunship', 'Heavy Gunship'], hp: 5, spd: 270, rate: .1, sc: 1.1, paints: [['#3e6a7d', '#dfe7ea'], ['#3a3a3a', '#ff9f1c']], how: 'Light guns that aim themselves at the nearest enemy.' }
 };
 const KIND = { cock: 'fighter', bear: 'bomber', rac: 'chopper' };
 // Test squadron: real pilot-helmet Nibbles from the collection. In the real game the squadron is the player's own.
@@ -160,12 +160,13 @@ function drawBossSprite(e, fl, hit) {
   if (sprOk(pf)) fl.boss.engines.forEach((en, i) => { if (i >= 6 - dead) return; const q = bossPt(e, fl, en); drawProp(pf, q.x, q.y, fl.boss.prop) });
   if (st !== 'clean') fl.boss.engines.forEach((en, i) => { if (i < 6 - dead - (st === 'critical' ? 1 : 0)) return; const q = bossPt(e, fl, en), fi = fxImg('fire', 1 + (Math.floor(T * 14 + i) % 6)); if (sprOk(fi)) cx.drawImage(fi, q.x - 12, q.y - 4, 24, 24) });
 }
+const ROLL2 = { cock: 36, bear: 24, rac: 28 }, rollOf = t => (F.bank || 0) * ROLL[t] + (F.bank2 || 0) * ROLL2[t];   // the extra roll of a hard, fast turn
 const ROLL = { cock: 34, bear: 24, rac: 24 };   // how far each aircraft leans at full speed sideways: the fighter most
 function drawFleet(e, hit) {
   const fl = FLEET[F.si], d = fl && fl[e.type]; if (!d) return false;
   const set = SPR[fl.set], im = set[d.n + (hit ? '-hit' : '')]; if (!sprOk(im)) return false;
   const k = d.w / im.naturalWidth, w = d.w, h = im.naturalHeight * k, sh = set[d.n + '-shadow'];
-  if (sprOk(sh)) cx.drawImage(sh, e.x - w / 2 + 8, e.y - h / 2 + 16, w * .9, h * .9);
+  if (sprOk(sh) && !e.noSh) cx.drawImage(sh, e.x - w / 2 + 8, e.y - h / 2 + 16, w * .9, h * .9);
   const lean = e.type === 'fighter' && !hit ? Math.cos(e.t * 1.7 + e.ph) * 30 * Math.min(1, (e.sw ?? 80) / 60) : 0;
   cx.drawImage(lean ? rollIm(im, 'm1', lean) : im, e.x - w / 2, e.y - h / 2, w, h);
   const pf = propF((T + e.x));
@@ -280,7 +281,8 @@ function freshSave(real) {
     deployed: [], lead: null
   };
 }
-try { if (!localStorage.getItem('cc-test-v1') && localStorage.getItem('cc-save-v1')) localStorage.setItem('cc-test-v1', localStorage.getItem('cc-save-v1')) } catch (e) {}
+try { if (/[?&]new\b/.test(location.search)) { localStorage.setItem('cc-test-v1', ''); localStorage.removeItem('sl-film'); history.replaceState(null, '', location.pathname) } } catch (e) {}
+try { if (localStorage.getItem('cc-test-v1') === null && localStorage.getItem('cc-save-v1')) localStorage.setItem('cc-test-v1', localStorage.getItem('cc-save-v1')) } catch (e) {}
 try { S = migrateSave(JSON.parse(localStorage.getItem('cc-test-v1'))) } catch (e) {}
 const pilot = id => S.pilots.find(p => p.id === id);
 function save() {
@@ -339,7 +341,7 @@ function musTick() {
   if (!ac) return;
   if (!musOut) { musOut = ac.createGain(); musOut.connect(ac.destination); fxOut = ac.createGain(); fxOut.connect(ac.destination) }
   musOut.gain.value = muted ? 0 : musVol; fxOut.gain.value = muted ? 0 : sfxVol;
-  engTick();
+  engTick(); if (view === 'film') { musOut.gain.value = 0; introDone = true; for (const k in MUS) musLoad(k); sfxLoadAll(); return }
   for (const k in MUS) musLoad(k); sfxLoadAll();
   const want = state === 'play' || state === 'paused' || state === 'dead' ? 'm1' : view === 'title' ? 'title' : 'hangar';
   if (want !== musNow && musBufs[want] && (want !== 'hangar' || musBufs.radio)) {
@@ -354,7 +356,19 @@ function musTick() {
   if (musPlay.hangar) { musFade(musPlay.hangar, MUS.hangar.g * (1 - room), .15); musFade(musPlay.radio, MUS.radio.g * room, .15) }
   else if (musPlay[musNow]) musFade(musPlay[musNow], MUS[musNow].g, .4);
 }
-function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)() } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume() }
+// iPhones: say we're playing sound on purpose (otherwise the ringer switch silences the game), and start again after ANY interruption (a call, a screen recording: the
+// state is then 'interrupted', not 'suspended'). Older iPhones don't know audioSession, so a silent clip played on the first tap does the same job.
+let hush = null;
+function audio() {
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback' } catch (e) {}
+  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)() } catch (e) {}
+    if (!navigator.audioSession && /iP(hone|ad|od)/.test(navigator.userAgent)) try { const n = 4410, u = new Uint8Array(44 + n), v = new DataView(u.buffer), w = (o, t) => { for (let i = 0; i < t.length; i++) u[o + i] = t.charCodeAt(i) }; w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 44100, true); v.setUint32(28, 44100, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); u.fill(128, 44); hush = new Audio(URL.createObjectURL(new Blob([u], { type: 'audio/wav' }))); hush.loop = true } catch (e) {} }
+  if (ac && ac.state !== 'running') ac.resume().catch(() => {}); if (hush && hush.paused) hush.play().catch(() => {}) }
+for (const k of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(k, () => { if (ac && ac.state !== 'running') audio() }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (hush) hush.pause() } else if (ac) audio() });
+if (window.parent === window) try { muted = localStorage.getItem('sl-mute') === '1' } catch (e) {}
+function muteTog() { muted = !muted; try { localStorage.setItem('sl-mute', muted ? '1' : '0') } catch (e) {} const v = document.querySelector('#film video'); if (v) v.muted = muted; document.querySelectorAll('[data-act=mute]').forEach(b => b.textContent = muted ? 'Sound is off' : 'Sound is on') }
+const muteKey = c => inMachine ? '' : `<button class="b3 ${c || ''}" data-act="mute">${muted ? 'Sound is off' : 'Sound is on'}</button>`;
 function tone(f1, f2, dur, type, vol) {
   if (!ac || muted || sfxVol <= 0) return;
   const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
@@ -416,7 +430,7 @@ const sfx = {
   shot: (p) => { if (p && (upOf(p).guns === 2 ? sp(p.type === 'bear' ? 'canL' : 'canS', p.type === 'bear' ? .5 : .42) : sp(GUNS[p.type], p.type === 'bear' ? .4 : .32))) return; tone(900, 500, .04, 'square', .02) },
   pop: () => { if (sp(['popA', 'popB'], .55, .05)) return; noise(.18, .25); tone(220, 60, .18, 'triangle', .2) },
   boom: () => { if (sp('boom', .75, .08)) return; noise(.6, .5); tone(120, 30, .6, 'sawtooth', .25) },
-  hit: (big) => { if (sp(big ? 'hitBig' : ['hitP1', 'hitP2', 'hitP3'], big ? .85 : .7)) return; noise(.25, .4); tone(300, 80, .25, 'square', .2) },
+  hit: (big) => { if (sp(big ? 'hitBig' : ['hitP1', 'hitP2', 'hitP3'], big ? .42 : .36)) return; noise(.25, .4); tone(300, 80, .25, 'square', .2) },
   hitE: (shell) => sp(['hitE1', 'hitE2', 'hitE3'], shell ? .38 : .26, .07, shell ? .8 : 1),
   deflect: (g) => sp('deflect', g || .6, .1),
   eFire: (e) => { const d = Math.hypot(e.x - F.x, e.y - F.y); sp(['eFire1', 'eFire2', 'eFire3', 'eFire4'], .26 * Math.max(.35, 1 - d / 800), .45) }, lowHp: () => sp('lowHp', .55), chute: () => sp('chute', .45, .25), bossDie: () => sp('bossDie', 1),
@@ -477,7 +491,7 @@ async function syncSquadron(list) {
   for (const f of found) if (!S.pilots.find(p => p.token === f.token)) S.pilots.push(newPilot(f));
   for (const p of S.pilots) p.away = !found.some(f => f.token === p.token);
   S.deployed = S.deployed.filter(id => !pilot(id).away); if (S.lead && pilot(S.lead).away) S.lead = S.deployed[0] || null;
-  save(); if (state === 'ui' && view !== 'title') showHangarOrStart();
+  save(); if (state === 'ui' && view !== 'title' && view !== 'film') showHangarOrStart();
 }
 toNT({ type: 'nibbles-pad-ready' });
 toNT({ type: 'cockpitcommander:ready' });
@@ -506,6 +520,8 @@ function lp(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - 
 cv.addEventListener('pointerdown', e => {
   audio(); if (state !== 'play') return;
   const p = lp(e);
+  if (!caps.includes('pause') && Math.hypot(p.x - PAUSE.x, p.y - PAUSE.y) < 27) { pause(false); return }
+  if (F.warm && p.x > WSKIP.x - 4 && p.y > WSKIP.y - 4) { warmEnd(); return }
   { const l = portPos(F.cur); if (Math.hypot(p.x - l.x, p.y - l.y) < l.r + 8) { F.trayWant = !F.trayWant; F.trayIdle = 0; sfx.tick && sfx.tick(); return } }
   if (F.tray > .9) { for (let i = 0; i < F.crew.length; i++) { if (i === F.cur) continue; const q = portPos(i); if (Math.hypot(p.x - q.x, p.y - q.y) < q.r + 6) { swapTo(i); F.trayIdle = 2.6; return } }
     if (p.y > H - 80 && p.x < 250) return }
@@ -586,12 +602,43 @@ function launch(si, school) {
   const list = school ? [CADET()] : S.deployed.map(pilot);
   const crew = list.map(p => ({ p, hp: maxHp(p), max: maxHp(p), down: false, locked: !!p.locked, fireT: 0, xp: 0, lv0: p.lvl, pr0: p.locked ? 0 : upProg(p) }));
   F = { si, st, t: 0, score: 0, downed: 0, spawned: 0, hats: 0, crew, cur: school ? 0 : Math.max(0, S.deployed.indexOf(S.lead)), pow: 1, bombs: 3 + Math.max(0, ...crew.map(c => c.locked ? 0 : gearOf(c.p).bombs)), shield: 0, inv: 2, form: 0, fireT: 0, bombT: 0, swapT: 0, x: W / 2, y: H - 130, formDone: false, ended: false, loop: school ? 0 : S.loop, leaderXp: 0, school: !!school };
-  bullets = []; ebullets = []; enemies = []; items = []; parts = []; texts = []; later = []; radio = []; radK = 0; fx = []; boss = null; flash = 0; shake = 0;
+  bullets = []; ebullets = []; enemies = []; items = []; parts = []; wrecks = []; texts = []; later = []; radio = []; radK = 0; fx = []; boss = null; flash = 0; shake = 0;
   buildBg(st.bg); spawnQ = makeScript(si, school);
-  banner = school ? { t: 2.6, a: 'FLIGHT SCHOOL', b: 'Training flight' } : { t: 2.6, a: si === 7 ? 'FINAL MISSION' : 'MISSION ' + (si + 1), b: st.n };
-  say(school ? "Welcome aboard, cadet. You're flying one of our fighters. Show me what you've got against those Mushroom Gnomes!" : st.brief, 6);
+  banner = null; view = ''; if (sel < 0) { sel = 0; hv = 0 }
+  if (school || (si === 0 && !S.basics)) warmStart(); else missionStart();
   hideUI(); state = 'play'; last = performance.now();
 }
+
+function missionStart() { const { si, st, school } = F;
+  banner = school ? { t: 2.6, a: 'FLIGHT SCHOOL', b: 'Training flight' } : { t: 2.6, a: si === 7 ? 'FINAL MISSION' : 'MISSION ' + (si + 1), b: st.n };
+  say(school ? "Welcome aboard, cadet. You're flying one of our fighters. Show me what you've got against those Mushroom Gnomes!" : st.brief, 6) }
+/* ================= the first flight: learn the controls before the mission starts ================= */
+// One thing at a time, on a paper card at the top; a gold ring marks the part of the screen it's about. Nothing here costs health, bombs or score.
+const FINGER = matchMedia('(pointer:coarse)').matches;
+function warmStart() { F.warm = { i: 0, t: 0, ok: 0, k: 0, mv: 0, lx: F.x, ly: F.y, b0: F.bombs, steps: ['fly', 'guns', 'hurt', 'bomb', 'item', ...(aliveCount() > 1 ? ['swap'] : []), 'pause', 'go'] } }
+const WTXT = { fly: [FINGER ? 'Drag anywhere to fly.' : 'Use the arrow keys to fly.'], guns: ['Your guns fire by themselves.', 'Shoot these three down.'], hurt: ['Red fire is theirs. Dodge it.', 'This ring is your health.'],
+  bomb: [FINGER ? 'Double-tap to drop a bomb.' : 'Press Space to drop a bomb.', 'It clears the sky.'], item: ['Fly into power-ups', 'to pick them up.'], swap: FINGER ? ['Tap your pilot, then tap', 'another to switch aircraft.'] : ['Press Q to switch aircraft.'], pause: ['Pause any time, up here.'], go: ['Practice is over.', 'Here they come!'] };
+function warmFoes(n, o) { for (let i = 0; i < n; i++) addE('fly', W / 2 + (i - (n - 1) / 2) * 86, -30 - i * 16, Object.assign({ vy: 0, sway: 24, ph: i * 2, ty: 205 + (i % 2) * 34, fire: 99 }, o)) }
+function warmTick(dt) { const w = F.warm, k = w.steps[w.i], first = w.t === 0; w.t += dt; w.mv += Math.hypot(F.x - w.lx, F.y - w.ly); w.lx = F.x; w.ly = F.y;
+  for (const e of enemies) if (e.ty) { e.vy = e.y < e.ty ? 150 : 0; if (k !== 'hurt') e.fire = 99 }
+  if (w.heal > 0) { w.heal -= dt; if (w.heal <= 0) for (const c of F.crew) c.hp = c.max }
+  if (first) { w.cur0 = F.cur; w.k = 0; w.mv = 0; w.bombed = 0; F.bombs = Math.max(F.bombs, w.b0);
+    if (k === 'guns') warmFoes(3); if (k === 'hurt') warmFoes(2, { fire: 1.2 }); if (k === 'bomb') warmFoes(4); if (k === 'item') { for (const e of enemies) if (!e.dead) { e.dead = true; explode(e.x, e.y, false); wreck(e) } addItem('P', W / 2 + 70, 176); w.it = items[items.length - 1]; w.it.vx = 0 } if (k === 'go') { ebullets = []; F.crew.forEach(c => c.hp = c.max) } }
+  if (k === 'hurt') { if (enemies.filter(e => !e.dead).length < 1 && w.t < 7) warmFoes(2, { fire: .8 }) }
+  if (k === 'item' && !w.it.gone && w.it.y > H + 8) { addItem('P', clamp(F.x, 60, W - 60), 176); w.it = items[items.length - 1]; w.it.vx = 0 }
+  const done = k === 'fly' ? w.mv > 170 : k === 'guns' ? w.k >= 3 : k === 'hurt' ? w.t > 8.5 : k === 'bomb' ? w.bombed : k === 'item' ? w.it.gone : k === 'swap' ? F.cur !== w.cur0 : k === 'pause' ? w.t > 3.6 : w.t > 2.2;
+  if (done || w.ok) w.ok += dt; if (w.ok > (k === 'go' || k === 'pause' || k === 'hurt' ? .01 : .75)) { if (k === 'hurt') for (const e of enemies) if (!e.dead) { e.dead = true; explode(e.x, e.y, false); wreck(e) } w.ok = 0; w.t = 0; w.i++; sfx.tick && sfx.tick(); if (w.i >= w.steps.length) warmEnd() } }
+function warmEnd() { const w = F.warm; F.warm = null; F.t = 0; F.score = F.downed = F.spawned = F.hats = 0; F.pow = 1; F.bombs = w.b0; F.shield = 0; F.crew.forEach(c => c.hp = c.max); enemies = []; ebullets = []; items = []; if (!F.school) { S.basics = true; save() } missionStart() }
+const WSKIP = { x: W - 118, y: H - 50, w: 108, h: 36 };
+function drawWarm() { const w = F.warm, k = w.steps[w.i], L = WTXT[k], h = L.length > 1 ? 66 : 48, x = 46, y = 96, ww = W - 92, a = Math.min(1, w.t / .22);
+  const hl = k === 'hurt' || k === 'swap' ? { x: 41, y: H - 41, r: 40 } : k === 'bomb' ? { x: 34, y: 77, r: 28 } : k === 'pause' ? { x: PAUSE.x, y: PAUSE.y, r: 25 } : k === 'item' && w.it && !w.it.gone ? { x: w.it.x, y: w.it.y, r: 26 } : null;
+  if (hl) { const q = (Math.sin(T * 6) + 1) / 2; cx.lineWidth = 7; cx.strokeStyle = '#220d01'; cx.beginPath(); cx.arc(hl.x, hl.y, hl.r + q * 5, 0, 7); cx.stroke(); cx.lineWidth = 3.5; cx.strokeStyle = '#fdd031'; cx.stroke() }
+  if (k === 'swap' && F.tray > .9) F.crew.forEach((c, i) => { if (i === F.cur) return; const q = portPos(i); cx.lineWidth = 3; cx.strokeStyle = '#fdd031'; cx.beginPath(); cx.arc(q.x, q.y, q.r + 8 + Math.sin(T * 6) * 2, 0, 7); cx.stroke() });
+  cx.save(); cx.globalAlpha = a; cx.translate(0, (1 - a) * -10); nine(UI.n_orders, 60, 60, 17, 17, x, y, ww, h);
+  cx.fillStyle = '#2b1a10'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.font = '15px Typed,monospace'; L.forEach((t, i) => cx.fillText(t, W / 2, y + h / 2 + 1 + (i - (L.length - 1) / 2) * 20));
+  if (w.ok && k !== 'go' && k !== 'pause') { cx.strokeStyle = '#220d01'; cx.lineCap = 'round'; cx.lineJoin = 'round'; for (const [c, l] of [['#220d01', 9], ['#6fa53c', 5]]) { cx.strokeStyle = c; cx.lineWidth = l; cx.beginPath(); cx.moveTo(x + ww - 24, y + 4); cx.lineTo(x + ww - 14, y + 14); cx.lineTo(x + ww + 6, y - 10); cx.stroke() } }
+  cx.restore();
+  const b = WSKIP; nine(UI.n_btnC, 66, 44, 21, 14, b.x, b.y, b.w, b.h); stencil('SKIP', b.x + b.w / 2 + .5, b.y + b.h / 2, 13, '#2b1a10', 'center') }
 
 /* ================= wave script ================= */
 // Mission 1, Agarica (GEAUX, Dec 20): about 2½ minutes of waves, then the boss. Authored so it teaches as it goes:
@@ -703,7 +750,7 @@ function fireStyle(p, x, y, pow) {
 function dropBomb(p, x, y) { bullets.push({ bomb: 1, x, y: y - 8, vx: 0, vy: -95, t: 0, dmg: 9 * dmgMul(p), src: 'bear' }) }
 function bomb() {
   if (!F || F.bombs <= 0 || state !== 'play') return;
-  F.bombs--; F.inv = Math.max(F.inv, 1.6); flash = 1; shake = .6; sfx.bomb(); haptic([60, 40, 120]);
+  F.bombs--; F.inv = Math.max(F.inv, 1.6); flash = .6; shake = .3; if (F.warm) F.warm.bombed = 1; sfx.bomb(); haptic([60, 40, 120]);
   for (const b of ebullets) { if (b.kind) popShot(b); else burst(b.x, b.y, 2, '#ffe08a', 60) } ebullets = [];
   for (const e of enemies) if (e.y > -20) hurt(e, e.type === 'boss' || e.type === 'robot' || e.type === 'mage' ? 60 : 40, null);
 }
@@ -713,17 +760,35 @@ function swapTo(i) {
   if (!F || i === F.cur || !F.crew[i] || F.crew[i].down || F.swapT > 0) return;
   F.swapFx = { t: 0, out: cur().p, x: F.x, y: F.y, dir: F.x < W / 2 ? 1 : -1 };
   F.cur = i; F.to = null; F.swapT = 1; F.inv = Math.max(F.inv, .7); sfx.swap(); haptic([20, 20, 20]);
-  burst(F.x, F.y, 10, '#ffffff', 120); if (coach()) F.callout = { t: 0, name: cur().p.name, kind: TYPES[cur().p.type].kind };
+  burst(F.x, F.y, 10, '#ffffff', 120); if (coach() && !F.warm) F.callout = { t: 0, name: cur().p.name, kind: TYPES[cur().p.type].kind };
 }
 function swapNext() { if (!F) return; for (let k = 1; k <= F.crew.length; k++) { const i = (F.cur + k) % F.crew.length; if (!F.crew[i].down && !F.crew[i].locked) return swapTo(i) } if (F.school) swapTo(1) }
 
 /* ================= effects ================= */
 function burst(x, y, n, col, sp) { for (let i = 0; i < n; i++) { const a = rnd(0, 7), v = rnd(.3, 1) * sp; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.3, .7), t: 0, r: rnd(2, 5), c: col }) } }
 // drawn explosions and debris (frame sequences from the effects sheets)
+const LAND = Uint8Array.from(atob('AAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAB/AAAAAAAAAf+AAAAAAAAH/8AAAAAAAAf/gAAAAAAAAH4AAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAA/4AAAAAAAAH/wAAAAAABD/+AAAAAAAIf/gAAAAAAABP4YAAAAAAAAPgAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAGAAAAAAAAAAQAAAAAAAAAAAAAAAAAPAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAA/AAAAAAAAAH8AAAAAAAAAf4AAAAAAAAB/AAAAAAAAAfwAAAAAAAAD/gAAAAAAAAf/AAAAAAAAP/8AAAAAAAB/+AAAAAAAAF/hgAAAAAAAA+AAA='), c => c.charCodeAt(0));
+function overLand(x, y) { const b = BG[bgi]; if (!b.paint) return !b.sea; const S = 560, u = Math.floor((x - (W - S) / 2) / S * 64), v = Math.floor((((y - paintY) / S % 1) + 1) % 1 * 64); return u >= 0 && u < 64 && (LAND[v * 8 + (u >> 3)] >> (7 - (u & 7)) & 1) === 1 }
+// a shot-down craft tumbles away from us: it spins, trails smoke and gets smaller fast, then splashes on water or throws up dust on land, at the size it has shrunk to
+let wrecks = [];
+function wreck(e) { if (wrecks.length > 9) wrecks.shift(); const big = e.r > 20; wrecks.push({ e: Object.assign({}, e, { x: 0, y: 0, hitT: 0, noSh: 1, vis: 1 }), x: e.x, y: e.y, vx: clamp((e.vx || 0) * .4, -60, 60), vy: clamp(e.vy || 60, 30, 130), t: 0, life: big ? 1.25 : .85, spin: rnd(1.2, 2.6) * (Math.random() < .5 ? -1 : 1) * (big ? .4 : 1), sm: 0, big }) }
+const fallK = u => .2 + .8 * Math.pow(1 - u, 1.5);
+function land(x, y, sz, big) { const L = overLand(x, y); sp(L ? (big ? 'crashB' : 'crashS') : big ? 'splashB' : 'splashS', big ? .4 : .22, .12); fx.push({ ripple: 1, frames: L ? ['dust1', 'dust2', 'dust3'] : ['splash1', 'splash2', 'splash3'], x, y, t: 0, life: .6, size: sz, vy: SCR, under: 1 }) }
+function stepWrecks(dt) {
+  for (const w of wrecks) { w.t += dt; const u = Math.min(1, w.t / w.life), k = fallK(u); w.vy += (SCR - w.vy) * Math.min(1, dt * 3); w.x += w.vx * dt; w.y += w.vy * dt; w.sm -= dt;
+    if (w.sm <= 0) { w.sm = .07; fx.push({ k: 'smokeD', n: 6, x: w.x, y: w.y, vx: rnd(-6, 6), vy: SCR * .7, t: 0, life: .4, size: (w.big ? 30 : 17) * k, under: 1 }) }
+    if (u >= 1) { w.gone = true; land(w.x, w.y, w.big ? 34 : 18, w.big) } }
+  wrecks = wrecks.filter(w => !w.gone && w.y < H + 60);
+}
+function drawChutes() { for (const q of parts) { if (q.c !== 'chute') continue; const u = q.t / q.life, z = (.13 + .87 * Math.pow(1 - u, 2.1)) * Math.min(1, .5 + q.t / .16); cx.save(); cx.translate(q.x, q.y); cx.scale(z, z); if (u > .93) cx.globalAlpha = (1 - u) / .07;
+  if (!q.ours && sprOk(SPR.fx.chuteA1)) { const im = SPR.fx[(q.bald ? 'chuteB' : 'chuteA') + (q.t < .22 ? 1 : 2 + (Math.floor(q.t / .5 + q.ph * 2) % 2))], hh = 32, ww = hh * im.naturalWidth / im.naturalHeight; cx.drawImage(im, -ww / 2, -hh * .6, ww, hh) }
+  else { cx.fillStyle = '#fff'; cx.strokeStyle = '#2b2118'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(0, -12, 10, Math.PI, 0); cx.closePath(); cx.fill(); cx.stroke(); cx.beginPath(); cx.moveTo(-9, -12); cx.lineTo(0, 0); cx.lineTo(9, -12); cx.stroke(); if (!q.ours) gnomeHat(0, 2, q.col, .7) }
+  cx.restore() } }
+function drawWrecks() { for (const w of wrecks) { const k = fallK(w.t / w.life); cx.save(); cx.translate(w.x, w.y); cx.rotate(w.spin * w.t); cx.scale(k, k); drawEnemy(w.e); cx.restore() } }
 function explode(x, y, big, size) {
-  fx.push({ k: big ? 'boomB' : 'boomS', n: 7, x, y, t: 0, life: big ? .8 : .55, size: size || (big ? 96 : 50), vy: SCR * .6 });
+  fx.push({ k: big ? 'boomB' : 'boomS', n: 7, x, y, t: 0, life: big ? .6 : .34, size: size || (big ? 60 : 30), vy: SCR * .6 });
   // nothing square and nothing that hangs in the air (GEAUX, Dec 23): round sparks, and on big ones a propeller and a wheel that spin off, shrink and are gone
-  burst(x, y, big ? 9 : 5, '#ffb13b', big ? 190 : 120);
+  burst(x, y, big ? 5 : 2, '#ffb13b', big ? 150 : 90);
   if (big) for (const [im, sz] of [['part1', 30], ['debris5', 17]]) { const a = rnd(-2.6, -.5), v = rnd(90, 150); fx.push({ k: 'debris', im, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 260, rot: rnd(0, 7), vr: rnd(7, 12) * (Math.random() < .5 ? -1 : 1), t: 0, life: rnd(.75, .95), size: sz }) }
   big ? sfx.boom() : sfx.pop();
 }
@@ -753,7 +818,7 @@ function drawFx(under) {
 function drawFire(p, x, y) {
   for (const e of enginePts(p, x, y)) { const im = fxImg('fire', 1 + (Math.floor(T * 14) % 6)); if (sprOk(im)) cx.drawImage(im, e.x - 9, e.y - 2, 18, 18) }
 }
-function chute(x, y, col, bald, ours) { sfx.chute(); parts.push({ x, y, vx: rnd(-20, 20), vy: 30, life: 2.2, t: 0, r: 0, c: 'chute', col, bald, ours, ph: Math.random() }) }
+function chute(x, y, col, bald, ours) { if (!ours && parts.filter(q => q.c === 'chute').length >= 3) return; sfx.chute(); parts.push({ x, y, vx: rnd(-16, 16), vy: SCR, life: ours ? 3 : 2.1, t: 0, r: 0, c: 'chute', col, bald, ours, ph: Math.random() }) }
 function pop(x, y, s) { texts.push({ x, y, s, t: 0 }) }
 
 /* ================= XP ================= */
@@ -787,12 +852,13 @@ function hurt(e, dmg, src) {
   if (e.hp <= 0) kill(e);
 }
 function kill(e) {
+  if (F.warm) { e.dead = true; F.warm.k++; explode(e.x, e.y, false); wreck(e); return }
   e.dead = true; F.score += e.pts; award(e.xp);
   const big = e.r > 20; explode(e.x, e.y, big); if (big) pop(e.x, e.y, '+' + e.pts);
   const isBoss = e.type === 'boss' || e.type === 'robot' || e.type === 'mage';
   if (isBoss) sfx.bossDie();
-  if (!isBoss && F.st.ter !== 'robot' && F.st.ter !== 'vortex') { const sea = BG[F.st.bg].sea, cxx = e.x, cyy = e.y; later.push({ t: e.g ? 0 : .35, f: () => (sp(sea ? (e.r > 20 ? 'splashB' : 'splashS') : (e.r > 20 ? 'crashB' : 'crashS'), sea ? .45 : .35, .12), fx.push({ ripple: 1, frames: sea ? ['splash1', 'splash2', 'splash3'] : ['dust1', 'dust2', 'dust3'], x: cxx, y: cyy + (e.g ? 0 : 40), t: 0, life: .7, size: e.r > 20 ? 70 : 40, vy: SCR, under: 1 })) }) }
-  if (!isBoss) { F.downed++; if (!F.school) cur().p.downed = (cur().p.downed || 0) + 1; const capOff = Math.random() < (e.type === 'fly' || e.type === 'dive' || e.type === 'fighter' ? .3 : .8); chute(e.x, e.y, F.st.c[0], capOff); if (capOff) addItem('hat', e.x, e.y) }
+  if (!isBoss && F.st.ter !== 'robot' && F.st.ter !== 'vortex') { if (e.g) land(e.x, e.y, 30, true); else wreck(e) }
+  if (!isBoss) { F.downed++; if (!F.school) cur().p.downed = (cur().p.downed || 0) + 1; const capOff = Math.random() < (e.type === 'fly' || e.type === 'dive' || e.type === 'fighter' ? .3 : .8); if (big || Math.random() < .3) chute(e.x, e.y, F.st.c[0], capOff); if (capOff) addItem('hat', e.x, e.y) }
   if (e.type === 'gun') addItem(Math.random() < .55 ? 'P' : pickItem(), e.x, e.y);
   if (e.type === 'tank' && Math.random() < .08) addItem(pickItem(), e.x, e.y);
   if ((e.type === 'fly' || e.type === 'dive' || e.type === 'fighter') && Math.random() < .04) addItem(pickItem(), e.x, e.y);
@@ -822,11 +888,11 @@ function getItem(it) {
 function playerHit(big) {
   if (F.inv > 0) return;
   if (F.shield > 0) { F.shield = 0; F.inv = 1; shieldBreak(); if (!sfx.deflect(.7)) sfx.hit(); return }
-  const c = cur(); c.hp--; F.inv = 1.4; shake = .5; flash = .35; sfx.hit(big); haptic([80, 40, 80]);
+  const c = cur(); const kn = { cock: .6, rac: .75, bear: 1 }[c.p.type]; c.hp = F.warm ? Math.max(1, c.hp - 1) : c.hp - 1; if (F.warm) F.warm.heal = 1.6; F.inv = 1.4; shake = .16 * kn; F.hurtT = .3; sfx.hit(big); haptic([24]);
   if (upOf(c.p).armor) { burst(F.x, F.y - 6, 8 + 6 * upOf(c.p).armor, '#ffe9a8', 230); if (!sfx.deflect(.25 + .15 * upOf(c.p).armor)) tone(1900, 700, .07, 'square', .07) }   // armor plates: hits clank, spark and ricochet
   if (c.hp === 1) sfx.lowHp();   // cockpit warning: one hit left
   if (F.pow > 1) { F.pow--; addItem('P', F.x, F.y - 30) }
-  burst(F.x, F.y, 20, '#ff8a5c', 170);
+  burst(F.x, F.y, 6, '#ff8a5c', 90 * kn);
   if (c.hp === 1 && aliveCount() > 1 && coach()) say(`${c.p.name}, you're smoking! Swap out!`, 3);
   if (c.hp <= 0) grounded();
 }
@@ -859,9 +925,9 @@ function update(dt) {
   if (F.callout) { F.callout.t += dt; if (F.callout.t > 1.6) F.callout = null }
   F.tray = F.tray || 0; if (F.trayWant) { F.trayIdle = (F.trayIdle || 0) + dt; if (F.trayIdle > 4) F.trayWant = false } F.tray += ((F.trayWant ? 1 : 0) - F.tray) * (1 - Math.pow(.00002, dt));
   F.crew.forEach((q, i) => { if (!q.slot) return; const tg = slotOf(i), k = 1 - Math.pow(.0004, dt); q.slot.x += (tg.x - q.slot.x) * k; q.slot.y += (tg.y - q.slot.y) * k; q.slot.r += (tg.r - q.slot.r) * k });
-  { const vx = (F.x - (F.px ?? F.x)) / Math.max(dt, .001); F.px = F.x; F.bank = (F.bank || 0) + (clamp(vx / 220, -1, 1) - (F.bank || 0)) * Math.min(1, dt * 10) }
+  { const vx = (F.x - (F.px ?? F.x)) / Math.max(dt, .001); F.px = F.x; const mv = spdOf(p) * TOUCH_K, hard = clamp((Math.abs(vx) - 240) / (mv * .8 - 240), 0, 1) * Math.sign(vx); F.bank = (F.bank || 0) + (clamp(vx / 220, -1, 1) - (F.bank || 0)) * Math.min(1, dt * 10); F.bank2 = (F.bank2 || 0) + (hard - (F.bank2 || 0)) * Math.min(1, dt * (Math.abs(hard) > Math.abs(F.bank2 || 0) ? 13 : 6)) }
   if (F.form > 0) { const [lo, hi] = formBounds(); F.x = clamp(F.x, lo, hi); if (F.to) F.to.x = clamp(F.to.x, lo, hi) }
-  F.inv = Math.max(0, F.inv - dt); F.shield = Math.max(0, F.shield - dt); F.shPop = Math.max(0, (F.shPop || 0) - dt); F.form = Math.max(0, F.form - dt); F.swapT = Math.max(0, F.swapT - dt);
+  F.hurtT = Math.max(0, (F.hurtT || 0) - dt); F.inv = Math.max(0, F.inv - dt); F.shield = Math.max(0, F.shield - dt); F.shPop = Math.max(0, (F.shPop || 0) - dt); F.form = Math.max(0, F.form - dt); F.swapT = Math.max(0, F.swapT - dt);
   engCough(dt);
   F.fireT -= dt; if (F.fireT <= 0) { F.fireT = rateOf(p); fireStyle(p, F.x, F.y, F.pow); sfx.shot(p); F.flashT = .05; F.casT = (F.casT || 0) - 1; if (F.casT <= 0) { F.casT = 4; sp(['cas1', 'cas2', 'cas3'], upOf(p).guns === 2 ? .22 : .14, .5); if (upOf(p).guns === 2) shake = Math.max(shake, .1); fx.push({ frames: upOf(p).guns === 2 ? ['bigCas1', 'bigCas2', 'bigCas3', 'bigCas4'] : ['casings'], x: F.x + rnd(-8, 8), y: F.y + 6, vx: rnd(-40, 40), vy: SCR * 1.4, rot: rnd(0, 7), vr: rnd(-9, 9), t: 0, life: .5, size: 12, under: 1 }) } }
   F.flashT = Math.max(0, (F.flashT || 0) - dt);
@@ -874,13 +940,13 @@ function update(dt) {
 
   emitDamage(c, F.x, F.y, dt);
   if (F.form > 0) F.crew.forEach((q, i) => { if (i !== F.cur && !q.down) { const w = wingPos(i); emitDamage(q, w.x, w.y, dt) } });
-  while (spawnQ.length && spawnQ[0].t <= F.t && !(boss && !boss.dead)) spawnWave(spawnQ.shift());
+  if (F.warm) warmTick(dt); else while (spawnQ.length && spawnQ[0].t <= F.t && !(boss && !boss.dead)) spawnWave(spawnQ.shift());
 
   for (const b of bullets) {
     if (b.bomb) {
       b.t += dt; b.y += b.vy * dt;
       if (b.t > .55) {
-        b.gone = true; fx.push({ frames: ['impact3', 'impact3', 'impact4', 'impact4'], x: b.x, y: b.y, t: 0, life: .7, size: 54, vy: SCR, under: 1 }); sfx.thud();
+        b.gone = true; overLand(b.x, b.y) || enemies.some(e => !e.dead && e.g && Math.hypot(e.x - b.x, e.y - b.y) < 36 + e.r) ? fx.push({ frames: ['impact3', 'impact3', 'impact4', 'impact4'], x: b.x, y: b.y, t: 0, life: .5, size: 36, vy: SCR, under: 1 }) : fx.push({ ripple: 1, frames: ['splash1', 'splash2', 'splash3'], x: b.x, y: b.y, t: 0, life: .55, size: 26, vy: SCR, under: 1 }); sfx.thud();
         for (const e of enemies) if (!e.dead && (e.g || e.type === 'robot' && e.form === 1) && Math.hypot(e.x - b.x, e.y - b.y) < 36 + e.r * .6) hurt(e, b.dmg, 'bear');
       }
       continue;
@@ -931,7 +997,7 @@ function update(dt) {
   stepParts(dt);
 }
 function stepParts(dt) {
-  stepFx(dt);
+  stepFx(dt); stepWrecks(dt);
   for (const q of parts) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt + (q.c === 'chute' ? 0 : 40 * dt); if (q.c !== 'chute') { q.vx *= .96; q.vy *= .96 } }
   parts = parts.filter(q => q.t < q.life);
   for (const t of texts) { t.t += dt; t.y -= 30 * dt } texts = texts.filter(t => t.t < 1.2);
@@ -1055,6 +1121,11 @@ function drawEnemy(e) {
   else if (e.type === 'robot') drawRobot(e, hit);
   else if (e.type === 'mage') drawMage(e, hit);
 }
+const redShot = new WeakMap();
+function red(im) { let c = redShot.get(im); if (c) return c; const w = im.naturalWidth, h = im.naturalHeight; c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  try { g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, w, h), a = d.data; for (let i = 0; i < a.length; i += 4) { if (!a[i + 3]) continue; const l = (a[i] * .3 + a[i + 1] * .5 + a[i + 2] * .2) / 255, k = l < .22 ? 0 : (l - .22) / .78; a[i] = l < .22 ? 60 * l / .22 : 190 + 65 * Math.min(1, k * 2); a[i + 1] = l < .22 ? 8 * l / .22 : k > .62 ? 60 + (k - .62) / .38 * 175 : 20 + 40 * k / .62; a[i + 2] = l < .22 ? 6 * l / .22 : k > .62 ? 40 + (k - .62) / .38 * 165 : 18 + 22 * k / .62 } g.putImageData(d, 0, 0) } catch (e) {} c.naturalWidth = w; c.naturalHeight = h; c.complete = true; redShot.set(im, c); return c }
+let redHalo = null;
+function halo(x, y, r0) { if (!redHalo) { redHalo = document.createElement('canvas'); redHalo.width = redHalo.height = 64; const g = redHalo.getContext('2d'), q = g.createRadialGradient(32, 32, 4, 32, 32, 31); q.addColorStop(0, 'rgba(255,60,30,.75)'); q.addColorStop(.55, 'rgba(235,30,20,.38)'); q.addColorStop(1, 'rgba(235,30,20,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64) } cx.drawImage(redHalo, x - r0, y - r0, r0 * 2, r0 * 2) }
 function drawBoss(e, a, b, hit) {
   { const fl = bossSprite(e); if (fl) { drawBossSprite(e, fl, hit); return } }
   cx.save(); cx.translate(e.x, e.y); cx.lineWidth = 3; cx.strokeStyle = '#2b2118';
@@ -1156,18 +1227,18 @@ function draw() {
   if (F && state !== 'ui') {
     for (const e of enemies) if (e.g) drawEnemy(e);
     for (const b of bullets) if (b.bomb) { const im = fxImg('bomb', Math.min(4, 1 + Math.floor(b.t / .55 * 4))); if (sprOk(im)) { const ww = 16, hh = ww * im.naturalHeight / im.naturalWidth; cx.drawImage(im, b.x - ww / 2, b.y - hh / 2, ww, hh) } }
-    drawFx(true);
+    drawFx(true); drawWrecks(); drawChutes();
     for (const it of items) drawItem(it); drawGrabs();
     for (const e of enemies) if (!e.g) drawEnemy(e);
     for (const b of bullets) if (!b.bomb && b.shell) { const im = SPR.fx['shell' + (1 + (Math.floor(T * 20) % 2))]; if (!sprOk(im)) continue; const w = b.src === 'bear' ? 11 : 9, h = w * im.naturalHeight / im.naturalWidth; cx.save(); cx.translate(b.x, b.y); cx.rotate(Math.atan2(b.vx, -b.vy)); cx.drawImage(im, -w / 2, -h * .22, w, h); cx.restore() }
     for (const b of bullets) if (!b.bomb && !b.shell) { const im = SPR.fx[b.src === 'rac' ? 'tracerH' : b.src === 'bear' ? 'tracerB' : 'tracerF'], sz = b.src === 'bear' ? 34 : b.src === 'rac' ? 28 : 30; if (!sprOk(im)) continue; cx.save(); cx.translate(b.x, b.y); cx.rotate(Math.atan2(b.vx, -b.vy)); cx.drawImage(im, -sz / 2, -sz * .2, sz, sz); cx.restore() }
     if (state !== 'dead') {
-      if (F.form > 0) F.crew.forEach((q, i) => { if (i !== F.cur && !q.down) { const w = wingPos(i); drawCraft(q.p, w.x, w.y, T, { spin: true, roll: (F.bank || 0) * ROLL[q.p.type], hp: q.hp, max: q.max }) } });
+      if (F.form > 0) F.crew.forEach((q, i) => { if (i !== F.cur && !q.down) { const w = wingPos(i); drawCraft(q.p, w.x, w.y, T, { spin: true, roll: rollOf(q.p.type), hp: q.hp, max: q.max }) } });
       if (F.swapFx) { const q = F.swapFx, k = q.t / .7, e2 = k * k; cx.globalAlpha = 1 - k; drawCraft(q.out, q.x + q.dir * -e2 * 220, q.y + e2 * 160, T, { spin: true, hp: 1, max: 1 }); cx.globalAlpha = 1;
         for (let j = 0; j < 6; j++) { cx.fillStyle = `rgba(255,255,255,${(1 - k) * .5})`; cx.beginPath(); cx.arc(q.x + q.dir * -e2 * 220 * (j / 6), q.y + e2 * 160 * (j / 6), 4, 0, 7); cx.fill() } }
       const sin = F.swapFx ? Math.min(1, F.swapFx.t / .3) : 1, oy = (1 - sin) * 90, ss = 1 + (1 - sin) * .5;
       if (sin < 1) { cx.strokeStyle = `rgba(255,230,109,${1 - sin})`; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(F.x, F.y + oy + 60); cx.lineTo(F.x, F.y + oy + 10); cx.stroke() }
-      if (F.shPop > 0 || !(F.inv > 0 && !F.swapFx && (T * 14 | 0) % 2)) { cx.save(); cx.translate(F.x, F.y + oy); cx.scale(ss, ss); drawCraft(cur().p, 0, 0, T, { spin: true, roll: (F.bank || 0) * ROLL[cur().p.type], hp: cur().hp, max: cur().max, coat: F.shield > 0 ? { age: F.t - (F.shT || 0), left: F.shield } : F.shPop > 0 ? { age: 9, left: 9, pop: true } : null }); cx.restore() }
+      if (F.shPop > 0 || !(F.inv > 0 && !F.swapFx && (T * 14 | 0) % 2)) { cx.save(); cx.translate(F.x, F.y + oy); cx.scale(ss, ss); cx.rotate((F.bank2 || 0) * .16); drawCraft(cur().p, 0, 0, T, { spin: true, roll: rollOf(cur().p.type), hp: cur().hp, max: cur().max, coat: F.shield > 0 ? { age: F.t - (F.shT || 0), left: F.shield } : F.shPop > 0 ? { age: 9, left: 9, pop: true } : null }); cx.restore() }
       if (F.flashT > 0 && !F.swapFx) { const B = BODY[cur().p.type], big = upOf(cur().p).guns === 2, im = big ? SPR.fx['bigMuz' + (1 + (Math.floor(T * 60) % 4))] : SPR.fx['muzzle' + (1 + (Math.floor(T * 60) % 3))];
         if (B && sprOk(im)) { const body = SPR[B.set].clean, k = B.len ? B.len / B.fh : B.span / B.fw, hh = body.naturalHeight * k, sz = (cur().p.type === 'bear' ? 22 : 18) * (big ? 1.6 : 1); cx.drawImage(im, F.x - sz / 2, F.y - hh / 2 - sz * .85, sz, sz) } }
       if (cur().hp / cur().max <= .25 || dmgStage(cur().hp, cur().max) === 'critical') drawFire(cur().p, F.x, F.y);
@@ -1175,20 +1246,20 @@ function draw() {
     }
     for (const b of ebullets) {
       if (b.kind) { const am = AMMO[F.si], d = am[b.kind], fr = d.frames ? d.frames[Math.floor(T * 14 + b.ph) % d.frames.length] : 1 + (Math.floor(T * 12 + b.ph) % 4), im = SPR[am.set][b.kind + fr]; if (!sprOk(im)) continue;
-        cx.save(); cx.translate(b.x, b.y); if (d.dir) cx.rotate(Math.atan2(b.vy, b.vx) - Math.PI / 2); cx.drawImage(im, -d.sz / 2, -d.sz * d.cy, d.sz, d.sz); if (b.kind === 'torp') { const pf = propF(T); if (sprOk(pf)) drawProp(pf, 0, -d.sz * d.cy + d.sz * .24, 12) } cx.restore(); continue }
+        halo(b.x, b.y, d.sz * .62); cx.save(); cx.translate(b.x, b.y); if (d.dir) cx.rotate(Math.atan2(b.vy, b.vx) - Math.PI / 2); cx.drawImage(red(im), -d.sz / 2, -d.sz * d.cy, d.sz, d.sz); if (b.kind === 'torp') { const pf = propF(T); if (sprOk(pf)) drawProp(pf, 0, -d.sz * d.cy + d.sz * .24, 12) } cx.restore(); continue }
       const magic = b.c === '#c77dff' || b.c === '#e0aaff', spore = !magic && F.si === 1, im = SPR.fx[magic ? 'eMagic' : spore ? 'eSpore' : 'eShell'], sz = b.r * 6;
-      if (!sprOk(im)) continue; cx.save(); cx.translate(b.x, b.y); cx.rotate(magic ? T * 6 : Math.atan2(b.vx, -b.vy)); cx.drawImage(im, -sz / 2, -sz * (magic ? .5 : .32), sz, sz); cx.restore() }
+      if (!sprOk(im)) continue; cx.save(); cx.translate(b.x, b.y); cx.rotate(magic ? T * 6 : Math.atan2(b.vx, -b.vy)); cx.drawImage(red(im), -sz / 2, -sz * (magic ? .5 : .32), sz, sz); cx.restore() }
     drawFx(false);
     for (const q of parts) {
       const k = 1 - q.t / q.life;
       if (q.c === 'ring') { cx.strokeStyle = `rgba(255,240,200,${k})`; cx.lineWidth = 4 * k + 1; cx.beginPath(); cx.arc(q.x, q.y, q.r * (1 - k * .7), 0, 7); cx.stroke() }
-      else if (q.c === 'chute' && !q.ours && sprOk(SPR.fx.chuteA1)) { cx.globalAlpha = Math.min(1, k * 2); const im = SPR.fx[(q.bald ? 'chuteB' : 'chuteA') + (q.t < .22 ? 1 : 2 + (Math.floor(q.t / .5 + q.ph * 2) % 2))], hh = 30, ww = hh * im.naturalWidth / im.naturalHeight; cx.drawImage(im, q.x - ww / 2, q.y - hh * .6, ww, hh); cx.globalAlpha = 1 }
-      else if (q.c === 'chute') { cx.globalAlpha = Math.min(1, k * 2); cx.fillStyle = '#fff'; cx.strokeStyle = '#2b2118'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(q.x, q.y - 12, 10, Math.PI, 0); cx.closePath(); cx.fill(); cx.stroke(); cx.beginPath(); cx.moveTo(q.x - 9, q.y - 12); cx.lineTo(q.x, q.y); cx.lineTo(q.x + 9, q.y - 12); cx.stroke(); if (!q.ours) gnomeHat(q.x, q.y + 2, q.col, .7); cx.globalAlpha = 1 }
+      else if (q.c === 'chute') continue;
       else { cx.globalAlpha = k; cx.fillStyle = q.c; cx.beginPath(); cx.arc(q.x, q.y, q.r * (.5 + k * .5), 0, 7); cx.fill(); cx.globalAlpha = 1 }
     }
   }
   if (!BG[bgi].vortex) for (const c of clouds) { if (BG[bgi].paint && paintCloud(c, false)) continue; cx.fillStyle = BG[bgi].sky ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.82)'; blob(c.x, c.y, c.s) }
   cx.restore();
+  if (F && F.hurtT > 0 && state !== 'ui') { const a = F.hurtT / .3 * .38, g = cx.createRadialGradient(W / 2, H / 2, W * .62, W / 2, H / 2, H * .62); g.addColorStop(0, 'rgba(200,30,20,0)'); g.addColorStop(1, `rgba(200,30,20,${a})`); cx.fillStyle = g; cx.fillRect(0, 0, W, H) }
   if (flash > 0) { cx.fillStyle = `rgba(255,250,230,${flash * .8})`; cx.fillRect(0, 0, W, H) }
   if (state === 'ui' && (view === 'hangar' || view === 'visitor' || view === 'office')) { drawShowroom(); return }
   if (state === 'ui' || !F) { txt('SQUAD', W / 2, 46, 34, '#ffd166'); txt('LEADER', W / 2, 80, 30, '#fff'); return }
@@ -1408,6 +1479,37 @@ button.pv{display:block;box-sizing:content-box;width:calc(100% - 20px);padding:0
 .b3.big{font-size:calc(14*var(--u))}.b3.sml{font-size:calc(9.5*var(--u));border-width:calc(5*var(--u)) calc(9*var(--u));border-image-width:calc(8.5*var(--u)) calc(12.5*var(--u))}.b3.two{white-space:normal;line-height:1.05}
 .tst{margin:6px 8px;color:#fff}
 .pan{isolation:isolate}
+#ui{--u:calc(1px*var(--s,1))}
+#film{position:absolute;inset:0;background:#000}#film video{width:100%;height:100%;object-fit:contain;display:block}#film .b3{position:absolute;right:calc(10*var(--u));top:calc(10*var(--u));width:calc(76*var(--u));height:calc(36*var(--u))}
+.titleTap{flex-direction:column;align-items:center;gap:calc(8*var(--u));bottom:calc(16*var(--u))!important}.tt2{display:flex;gap:calc(8*var(--u));pointer-events:auto}.tt2 .b3{width:calc(150*var(--u));height:calc(36*var(--u));font-size:calc(9.5*var(--u))}.tt2 .b3+.b3{width:calc(112*var(--u))}
+.ord{position:relative;margin:calc(20*var(--u)) calc(14*var(--u)) 0;border-style:solid;border-width:calc(20*var(--u));border-image:url(${UIK.n_orders}) 60 fill / calc(22*var(--u)) stretch;font:calc(13.5*var(--u))/1.45 Typed,monospace;color:#2b1a10;text-align:center;padding:calc(16*var(--u)) calc(4*var(--u)) calc(4*var(--u));isolation:isolate}
+.ord .cl{position:absolute;left:50%;top:calc(-44*var(--u));margin-left:calc(-48*var(--u));width:calc(96*var(--u));height:calc(53*var(--u));background:url(${UIK.n_clip}) center/contain no-repeat}
+.ord p{margin:calc(10*var(--u)) 0 calc(14*var(--u));text-align:left}.ord p.sm{font-size:calc(11.5*var(--u));text-align:center;margin:calc(12*var(--u)) 0 0}
+.ord .or1{color:#a32a1e;font-size:calc(14*var(--u))}.ord .or2{font-size:calc(25*var(--u));line-height:1.15}.ord .or3{font-size:calc(15*var(--u));margin:0 0 calc(7*var(--u))}
+.ord .b3{display:block;width:100%;height:calc(44*var(--u));margin:calc(9*var(--u)) 0 0;font-size:calc(11.5*var(--u))}.ord .b3.big{height:calc(56*var(--u));font-size:calc(18*var(--u));margin-top:calc(14*var(--u))}
+.orp{display:flex;justify-content:center;gap:calc(8*var(--u))}.oc{position:relative;width:calc(88*var(--u));padding:calc(6*var(--u)) calc(4*var(--u)) calc(5*var(--u));background:#fbf0d2;border:calc(2*var(--u)) solid #2b1a10;border-radius:0;font:calc(10.5*var(--u))/1.25 Typed,monospace;color:#2b1a10;cursor:pointer;opacity:.62}
+.oc img{display:block;width:calc(68*var(--u));height:calc(68*var(--u));margin:0 auto calc(4*var(--u));filter:sepia(.28) saturate(.85)}.oc b,.oc span{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:clip}.oc span{color:#6b5236}
+.oc.on{opacity:1;box-shadow:0 0 0 calc(3*var(--u)) #c2382a}.oc.on::after{content:'LEADS';position:absolute;right:calc(-5*var(--u));top:calc(52*var(--u));transform:rotate(-9deg);background:#fbf0d2;color:#c2382a;border:calc(1.8*var(--u)) solid #c2382a;padding:calc(2*var(--u)) calc(5*var(--u)) calc(1*var(--u));font-size:calc(10.5*var(--u));line-height:1}
+.slip{right:calc(5*var(--u));top:calc(2*var(--u));width:calc(122*var(--u));height:calc(107*var(--u));border-style:solid;border-width:calc(10*var(--u));border-image:url(${UIK.n_orders}) 60 fill / calc(15*var(--u)) stretch;background:none;padding:0;font-family:Typed,monospace;color:#2b1a10;text-align:center;cursor:pointer}
+.slip>*{position:absolute;left:0;right:0;white-space:nowrap}.slip .s1{top:calc(3*var(--u));font-size:calc(12*var(--u));color:#a32a1e}.slip .s2{top:calc(18*var(--u));font-size:calc(10.5*var(--u))}.slip .s3{top:calc(38*var(--u));height:calc(46*var(--u));left:calc(-2*var(--u));right:calc(-2*var(--u));background:#c2382a;border:calc(2.4*var(--u)) solid #2b1a10;border-radius:calc(5*var(--u));box-shadow:inset 0 calc(-3.5*var(--u)) 0 #8f2419;color:#fff3d6;font:calc(13*var(--u))/calc(39*var(--u)) Panel,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.slip:active .s3{box-shadow:none;background:#a92f22}
+.hg3 .upt{right:calc(24*var(--u));bottom:calc(13*var(--u));background:#c2382a;color:#fff3d6;font-size:calc(9*var(--u));line-height:1;padding:calc(3.5*var(--u)) calc(5*var(--u)) calc(2.5*var(--u));transform:rotate(-3deg)}
+.hzB{position:absolute;right:calc(8*var(--u));top:calc(10*var(--u));width:calc(104*var(--u));height:calc(34*var(--u));z-index:4}
+.pan,.dlg{border-style:solid;border-width:calc(18*var(--u));border-image:url(${UIK.n_orders}) 60 fill / calc(21*var(--u)) stretch;color:#2b1a10;font-family:Typed,monospace}
+.pan h2,.pan h3{font-family:Typed,monospace;color:#2b1a10;font-weight:400;letter-spacing:0;text-shadow:none}
+.dlg{min-height:0;padding:calc(1*var(--u)) calc(3*var(--u)) 0;margin:0}.dlg .nm,.say b{display:block;border:0;border-image:none;padding:0;margin:0 0 calc(5*var(--u));font:calc(12*var(--u))/1.2 Typed,monospace;color:#a32a1e;text-shadow:none;letter-spacing:0}
+.dlg .dt{font-weight:400;font-size:calc(15*var(--u));line-height:1.42;min-height:4.3em}
+.dlgw .menu{position:static;display:none;border:0;border-image:none;margin:calc(4*var(--u)) 0 0;padding:0;gap:calc(5*var(--u))}.dlgw .menu.on{display:flex}.mrow{display:flex;gap:calc(5*var(--u));align-items:center}.mrow>.btn{flex:1}.mrow.who>.btn{flex:0 0 calc(54*var(--u));font-size:calc(20*var(--u))}.mrow.who b{flex:1;text-align:center;font:calc(16*var(--u))/1.2 Typed,monospace}
+.dft{display:flex;justify-content:space-between;align-items:center;height:calc(22*var(--u));margin-top:calc(2*var(--u))}.dlg .rep{display:block;visibility:hidden;position:static;width:auto;height:calc(22*var(--u));border:0;border-radius:0;background:none;color:#5f7a87;font:calc(12.5*var(--u))/1 Typed,monospace;padding:0 calc(10*var(--u)) 0 0;text-decoration:underline}.dlg.end .rep{visibility:visible}.dlg .arw{position:static;font-size:calc(17*var(--u));color:#a32a1e;padding-left:calc(30*var(--u))}
+.btn,.btn.red{border-width:calc(9*var(--u)) calc(14*var(--u));border-image:url(${UIK.n_btnR}) 44 66 44 66 fill / calc(14*var(--u)) calc(21*var(--u)) stretch;color:#fff3d6;text-shadow:0 1px 0 #5c150d;font:calc(12*var(--u))/1.1 Panel,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:calc(6*var(--u)) calc(6*var(--u))}.btn:active,.btn.red:active{border-image-source:url(${UIK.n_btnRp})}
+.btn.alt{border-image:url(${UIK.n_btnC}) 44 66 44 66 fill / calc(14*var(--u)) calc(21*var(--u)) stretch;color:#2b1a10;text-shadow:none}.btn.alt:active{border-image-source:url(${UIK.n_btnCp})}
+.btn.sm{border-width:calc(8*var(--u)) calc(12*var(--u));border-image-width:calc(12*var(--u)) calc(18*var(--u));font-size:calc(11*var(--u));padding:calc(5*var(--u)) calc(2*var(--u));min-height:calc(40*var(--u));box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.btn.big{font-size:calc(17*var(--u))}
+.dlg.who .dt{min-height:0}.dlg.who .dft{display:none}.mrow .btn.sm{font-size:calc(10*var(--u));letter-spacing:.01em;border-width:calc(8*var(--u)) calc(8*var(--u));padding-left:0;padding-right:0}.mrow.who .btn.sm{font-size:calc(20*var(--u))}
+.say{font-weight:400}
+.card,.card.dep{border:calc(2*var(--u)) solid #2b1a10;border-image:none;background:#fbf0d2;padding:calc(9*var(--u)) calc(11*var(--u));margin:calc(9*var(--u)) 0;color:#2b1a10}.tag,.chip{background:#f1dfb4;color:#2b1a10;border:calc(1.5*var(--u)) solid #2b1a10;border-radius:0;font-weight:400;font-family:Typed,monospace}
+.bar{border-radius:0;background:#3a2417;border:calc(1.5*var(--u)) solid #2b1a10}.bar i{background:#d79a24;border-radius:0}
+.card:not(.dep)::after{display:none}
+.pv,.flyb{border-image:none;border:calc(3*var(--u)) solid #2b1a10;background:#cdb98f;outline:calc(4*var(--u)) solid #f5e3bd;outline-offset:calc(-1*var(--u))}button.pv{width:calc(100% - 6px)}.pv{height:calc(100*var(--u));margin-bottom:calc(8*var(--u));overflow:hidden}.pvs{margin:calc(9*var(--u)) calc(14*var(--u)) calc(5*var(--u));gap:calc(16*var(--u))}.pvs>div{font:calc(12*var(--u))/1 Panel,sans-serif;letter-spacing:.05em}#pv1 video{object-position:50% 50%}
 .pan::after{content:'';position:absolute;right:4px;bottom:4px;width:116px;height:116px;background:url(${STAMP.seal}) center/contain no-repeat;opacity:.11;z-index:-1;pointer-events:none;transform:rotate(-8deg)}
 .pan.brief::before,.pan.clear::before,.pan.grounded::before{content:'';position:absolute;top:0;right:2px;width:112px;aspect-ratio:4.5;background:center/contain no-repeat;z-index:3;pointer-events:none;transform:rotate(-9deg);opacity:.9}
 .pan.brief::before{background-image:url(${STAMP.topsecret})}
@@ -1455,13 +1557,16 @@ const BOXI = {}; for (const k of ['panelBig', 'nameplate']) { BOXI[k] = new Imag
 function nine(im, sx, sy, dx, dy, x, y, w, h) { if (!sprOk(im)) return; const iw = im.naturalWidth, ih = im.naturalHeight, X = [0, sx, iw - sx, iw], Y = [0, sy, ih - sy, ih], U = [x, x + dx, x + w - dx, x + w], V = [y, y + dy, y + h - dy, y + h];
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cx.drawImage(im, X[i], Y[j], X[i + 1] - X[i], Y[j + 1] - Y[j], U[i], V[j], U[i + 1] - U[i] + .4, V[j + 1] - V[j] + .4) }
 function edged(t, x, y, size) { cx.font = size + 'px Panel,sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.lineJoin = 'round'; if (cx.letterSpacing !== undefined) cx.letterSpacing = '1px'; cx.strokeStyle = 'rgba(34,13,1,.8)'; cx.lineWidth = 4; cx.strokeText(t, x, y); if (cx.letterSpacing !== undefined) cx.letterSpacing = '0px'; stencil(t, x, y, size, '#fff8e1') }
+const PAUSE = { x: W - 25, y: 25, r: 17 };
+function drawPause() { const { x, y, r } = PAUSE, im = UI.n_sq, d = r * 2; if (sprOk(im)) cx.drawImage(im, x - r, y - r, d, d * im.naturalHeight / im.naturalWidth); cx.fillStyle = '#2b1a10'; for (const dx of [-6, 2]) { cx.beginPath(); cx.roundRect(x + dx, y - 6.5, 4, 12, 1); cx.fill() } }
 function drawHud() {
+  if (!caps.includes('pause')) drawPause(); if (F.warm) drawWarm();
   const c = cur();
   // score, top left — nothing else up top
   edged(Math.round(F.score).toLocaleString(), 12, 22, 21);
   // Gnome hats collected this mission (GEAUX, Dec 21), under the score
   if (!F.school) { const hy = 47; cx.save(); cx.translate(22, hy + 1); capIcon(0, 0, 17, F.st.c[0], 1.25); cx.restore(); edged('×' + F.hats, 37, hy + 1, 17) }   // under the score (GEAUX, Dec 22)
-  if (boss && !boss.dead && boss.t > 1) { const bx0 = 116, bw = W - bx0 - 10, bs = 18 / 85; const gh = 27, k2 = gh / 107; hslice(UI.n_tube, 473, bx0, 8, bw, gh, [[0, 50, 0], [50, 423, 1], [423, 473, 0]]); const fx0 = bx0 + 47 * k2, fw = (bw - 94 * k2) * Math.max(0, boss.hp / boss.maxhp); if (fw > 1) { cx.save(); cx.beginPath(); cx.rect(fx0, 0, fw, 60); cx.clip(); hslice(UI.n_fill, 327, fx0 - 1, 8 + 28 * k2, bw - 94 * k2 + 2, 52 * k2, [[0, 20, 0], [20, 307, 1], [307, 327, 0]]); cx.restore() } }
+  if (boss && !boss.dead && boss.t > 1) { const bx0 = 116, bw = W - bx0 - 48, bs = 18 / 85; const gh = 27, k2 = gh / 107; hslice(UI.n_tube, 473, bx0, 8, bw, gh, [[0, 50, 0], [50, 423, 1], [423, 473, 0]]); const fx0 = bx0 + 47 * k2, fw = (bw - 94 * k2) * Math.max(0, boss.hp / boss.maxhp); if (fw > 1) { cx.save(); cx.beginPath(); cx.rect(fx0, 0, fw, 60); cx.clip(); hslice(UI.n_fill, 327, fx0 - 1, 8 + 28 * k2, bw - 94 * k2 + 2, 52 * k2, [[0, 20, 0], [20, 307, 1], [307, 327, 0]]); cx.restore() } }
   // squad tray — collapsed to just the lead pilot; tap him and the dashboard slides out
   const e = F.tray || 0, ee = e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, nW = F.crew.length - 1, PW = nW ? TRAY_DIV + 26 + (nW - 1) * 47 + 30 : TRAY_DIV - 8 + 14;
   F.crew.forEach((q, i) => { if (!q.slot) q.slot = { ...slotOf(i) } });
@@ -1570,6 +1675,11 @@ function drawGauges(p, x, y, s, big) {
     if (!big) { const g2 = s * 1.17; spr(UI.n_ringS, gx - g2 / 2, y - g2 / 2, g2, g2) }
     if (sprOk(nd)) { const nl = s * .32, nw = nl * nd.naturalWidth / nd.naturalHeight; cx.save(); cx.translate(gx, y + s * .03); cx.rotate((u[k.toLowerCase()] - 1) * 1.22); cx.drawImage(nd, -nw / 2, -(nl - nw / 2), nw, nl); cx.restore() } });
 }
+// hz: 1 = up close with the pilot, his aircraft big behind him; 0 = the whole aircraft in its bay
+let hz = 1, hzWant = 1, autoOrders = false, mcSel = 0;
+const hzE = () => { const u = clamp(hz, 0, 1); return u * u * (3 - 2 * u) }, HZ = { x: 208, y: 379, k: .75 };
+function hzFar(e) { const k = 1 + HZ.k * e; cx.translate(HZ.x, HZ.y); cx.scale(k, k); cx.translate(-HZ.x, -HZ.y) }
+function hzTog() { hzWant = 1 - hzWant; sfx.swap(); const b = document.getElementById('hzB'); if (b) b.textContent = hzWant ? 'See aircraft' : 'See pilot' }
 function drawShowroom() {
   if (sprOk(UI.bayA) && sprOk(UI.bayB)) {
     // one long hangar: a bay per pilot, alternating two bay drawings that join at the steel columns
@@ -1582,6 +1692,7 @@ function drawShowroom() {
     const e = officeT < .5 ? 2 * officeT * officeT : 1 - Math.pow(-2 * officeT + 2, 2) / 2, doorX = (-1 - hv) * W + 109.5, doorY = 274;
     if (straight && officeT >= 1) { drawOfficeInside(); return }
     cx.save(); if (straight && officeT > 0) { const z = 1 + e * 2.6; cx.translate(doorX, doorY); cx.scale(z, z); cx.translate(-doorX, -doorY) }
+    if (view === 'hangar') hzFar(hzE());
     for (const [off, i] of vis) { const im = i === -1 ? UI.office : i % 2 ? UI.bayB : UI.bayA, iw = im.naturalWidth, ih = im.naturalHeight, c = view === 'hangar' ? .87 : 1, bx = off * W - 14 * k; if (!sprOk(im)) continue; cx.drawImage(im, 0, 0, iw, ih * c, bx, 0, 783 * k, 1152 * k * c); if (c < 1) cx.drawImage(im, 0, ih * c, iw, ih * (1 - c), bx, 1152 * k * c - .3, 783 * k, H - 1152 * k * c + .5) }
     cx.restore();
     if (straight && officeT > 0) { cx.save(); cx.globalAlpha = clamp((officeT - .35) / .55, 0, 1); drawOfficeInside(); cx.restore(); return }
@@ -1610,7 +1721,7 @@ function drawShowroom() {
 const PARK_K = { cock: 'parkF', bear: 'parkB', rac: 'parkR' };
 // On-screen width of each parked aircraft, the same in every view. Order of size: bomber, fighter, helicopter.
 // Later, bigger models of an aircraft line get their own entry here; bombers stay the biggest.
-const PARK_W = { cock: 178, bear: 222, rac: 153 }, PARK_X = { cock: 52, bear: 42, rac: 52 };   // scaled down 22% together (Dec 19) so the hangar reads big
+const PARK_W = { cock: 178, bear: 222, rac: 166 }, PARK_X = { cock: 52, bear: 42, rac: 50 };   // scaled down 22% together (Dec 19) so the hangar reads big
 // ENGINE REV: the installed engine barks to life in the bay (on arrival, and after an engine is installed).
 // Where each parked aircraft's exhaust leaves the body (px in its parked picture) and which way the exhaust blows (toward the tail).
 const PARK_PY = { cock: 918, bear: 983, rac: 958 };
@@ -1728,6 +1839,7 @@ function drawPupPilot(p, pu, px, py, here) {
 }
 function drawBay(p, x, off) {
   const t = TYPES[p.type], tilt = clamp(hvV * .04, -.3, .3), here = Math.abs(off) < .02, bob = Math.sin(T * 2.2) * 2;
+  const hE = view === 'hangar' ? hzE() : 0; cx.save(); if (hE) hzFar(hE);
   // spotlight
   cx.fillStyle = here ? 'rgba(255,240,180,.22)' : 'rgba(255,240,180,.1)'; cx.beginPath(); cx.ellipse(x + 83, 380, 88, 26, 0, 0, 7); cx.fill();
   // aircraft at true relative size, taxiing with the swipe
@@ -1737,12 +1849,14 @@ function drawBay(p, x, off) {
     cx.save(); cx.translate(gx, gy); cx.rotate(tilt * .5);
     const sh = cx.createRadialGradient(w * .12, -4, 4, w * .12, -4, w * .5); sh.addColorStop(0, 'rgba(30,24,18,.42)'); sh.addColorStop(1, 'rgba(30,24,18,0)');
     cx.save(); cx.scale(1, .16); cx.fillStyle = sh; cx.beginPath(); cx.arc(w * .12, -25, w * .5, 0, 7); cx.fill(); cx.restore();
-    const re = rev.id === p.id && rev.t < 1.5 ? revEnv(rev.t) : 0; if (re > 0) cx.translate(rnd(-1, 1) * 1.6 * re, rnd(-1, 1) * 1.1 * re);
+    // the engine starts: propellers, smoke and sound; the aircraft itself stays still (GEAUX, Dec 26)
     drawPark(p, im, -w * wx, -h, w, h); drawRev(p, -w * wx, -h, w, h); cx.restore();
   } else {
   cx.save(); cx.translate(x + 83, 372); cx.rotate(tilt); const k = (BODY[p.type] && !(p.type === 'cock' && p.paint === 2) ? { cock: 1.7, bear: 1.55, rac: 1.4 }[p.type] : REAL[p.type] / t.sc) * (1 + pulse * .08); cx.scale(k, k); drawCraft(p, 0, 0, T * (here ? 1 : .2)); cx.restore();
   }
   // pilot: his own drawn animation where it exists (one scale for every pilot, every bay), else his picture on a crew board
+  cx.restore(); if (hE > .02) { cx.fillStyle = `rgba(214,196,160,${.2 * hE})`; cx.fillRect(0, 0, W, H) }   // a little haze keeps the aircraft behind him
+  cx.save(); if (hE) { const k = 1 + 2.35 * hE; cx.translate(x - 92 + 12 * hE, 404 + 88 * hE); cx.scale(k, k); cx.translate(-(x - 92), -404) }
   const px = x - 92, py = 404, hop = pulse * Math.sin(pulse * 9) * 10;
   const pa = p.token != null && PILOT_ART[p.token], pup = !pa && p.token != null && PUPS[p.token];
   if (pup) drawPupPilot(p, pup, px, py, here);
@@ -1755,6 +1869,7 @@ function drawBay(p, x, off) {
       cx.fillStyle = 'rgba(30,24,18,.3)'; cx.beginPath(); cx.ellipse(px + 4, py + 1, w * .42, 6, 0, 0, 7); cx.fill();
       cx.drawImage(im, px - w * pa.ax, py - h * pa.foot, w, h); if (!dep && pa.zz !== false) drawZzz(px - w * pa.ax + w * pa.head[0], py - h * pa.foot + h * pa.head[1]) } }
   else {
+  if (p.token != null && sprOk(BRI.easel)) { cx.save(); cx.translate(px, py - Math.max(0, hop)); const k = 88 / 470; cx.scale(k, k); drawEasel(p, 0, 0, 0); cx.restore() } else {
   cx.save(); cx.translate(px, py - hop + bob * .5); cx.rotate(-tilt * .6);
   cx.fillStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.ellipse(0, 2, 30, 6, 0, 0, 7); cx.fill();
   cx.strokeStyle = '#2b2118'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-20, 0); cx.lineTo(-12, -40); cx.moveTo(20, 0); cx.lineTo(12, -40); cx.stroke();
@@ -1762,8 +1877,9 @@ function drawBay(p, x, off) {
   cx.save(); cx.beginPath(); cx.roundRect(-34, -122, 68, 68, 7); cx.clip(); cx.fillStyle = '#9ee8ff'; cx.fill(); if (p.token != null) { const im = pfp(p.token); if (im.complete && im.naturalWidth) cx.drawImage(im, -34, -122, 68, 68) } else { cx.fillStyle = '#2a9d8f'; cx.fillRect(-34, -122, 68, 68); txt('?', 0, -88, 34, '#fff8e7') } cx.restore();
   cx.strokeStyle = '#2b2118'; cx.lineWidth = 2; cx.beginPath(); cx.roundRect(-34, -122, 68, 68, 7); cx.stroke();
   cx.fillStyle = '#2b2118'; cx.font = '900 10px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(p.token != null ? '#' + p.token : 'YOUR PILOT', 0, -45);
-  cx.restore();
+  cx.restore(); }
   }
+  cx.restore();
   // name plate
   if (view !== 'visitor') return;
   txt(p.name, x, 442, 17, '#fff');
@@ -1794,7 +1910,9 @@ function titleInit() {
 function titlePatterns() {
   if (TPAT || !sprOk(TI.sea)) return TPAT;
   TPAT = []; let src = TI.sea, sz = 1024;
-  for (let L = 0; L < 5; L++) { const c = document.createElement('canvas'); c.width = c.height = sz; c.getContext('2d').drawImage(src, 0, 0, sz, sz); TPAT.push({ p: cx.createPattern(c, 'repeat'), sz }); src = c; sz = Math.max(32, sz / 2) }
+  for (let L = 0; L <= 10; L++) { const c = document.createElement('canvas'); c.width = c.height = sz; c.getContext('2d').drawImage(src, 0, 0, sz, sz); src = c;
+    const w = document.createElement('canvas'), n = Math.ceil((sz + 760) / sz); w.width = n * sz; w.height = sz + 4; const g = w.getContext('2d'); for (let k = 0; k < n; k++) { g.drawImage(c, k * sz, 0); g.drawImage(c, k * sz, sz) } if (sz < 4) for (let y = sz; y < sz + 4; y += sz) for (let k = 0; k < n; k++) g.drawImage(c, k * sz, y);
+    TPAT.push({ c: w, sz }); sz = Math.max(1, sz / 2) }
   return TPAT;
 }
 function drawTitle(noLogo) {
@@ -1807,13 +1925,11 @@ function drawTitle(noLogo) {
   // sea, laid flat in perspective one thin row at a time
   const P = titlePatterns(), step = Math.max(.5, 1 / dpr);
   if (P) {
-    for (let yy = YH + 1; yy < H; yy += (yy < YH + 70 ? step : 1)) {
-      const z = HSEA * U / (yy - YH), tpp = z * TT.KTEX / U;              // texels per screen px
-      const L = Math.max(0, Math.min(4, Math.floor(Math.log2(Math.max(1, tpp))))), pt = P[L], sc = 1024 / pt.sz;
-      const a = sc / tpp, v = (z * FF * TT.KTEX + (((T - TT.t0) / TT.LOOP * TT.SEA) % 1) * 1024) / sc, u0 = 1024 * .37 / sc;
-      pt.p.setTransform(new DOMMatrix([a, 0, 0, a, W / 2 - u0 * a, yy - v * a]));
-      cx.fillStyle = pt.p; cx.fillRect(0, yy, W, (yy < YH + 70 ? step : 1) + .05);
-    }
+    const st2 = .5, sea = (L, tpp, z, yy, al) => { const { c, sz } = P[L], q = tpp * sz / 1024, m = v => ((v % sz) + sz) % sz; cx.globalAlpha = al;
+      cx.drawImage(c, m((1024 * .37 - W / 2 * tpp) * sz / 1024), m((z * FF * TT.KTEX + (((T - TT.t0) / TT.LOOP * TT.SEA) % 1) * 1024) * sz / 1024), W * q, Math.min(3, Math.max(1, st2 * q)), 0, yy, W, st2 + (al < 1 ? 0 : .5)) };
+    for (let yy = YH + 1; yy < H; yy += st2) { const z = HSEA * U / (yy - YH), tpp = z * TT.KTEX / U, lf = Math.log2(Math.max(1, tpp)), L = Math.min(10, Math.floor(lf)), f = clamp((lf - L - .45) / .55, 0, 1);
+      sea(L, tpp, z, yy, 1); if (f > .02 && L < 10) sea(L + 1, tpp, z, yy, f) }
+    cx.globalAlpha = 1;
   } else { cx.fillStyle = '#1aa3ad'; cx.fillRect(0, YH, W, H - YH) }
   // haze where the sea meets the sky
   const g = cx.createLinearGradient(0, YH, 0, YH + 150); g.addColorStop(0, 'rgba(255,241,201,.96)'); g.addColorStop(.35, 'rgba(255,241,201,.45)'); g.addColorStop(1, 'rgba(255,241,201,0)');
@@ -1840,12 +1956,16 @@ function drawTitle(noLogo) {
   }
 }
 function showTitle() {
-  state = 'ui'; ui.innerHTML = `<div class="titleTap"><button class="btn big" data-act="titleGo">TAP TO START</button></div>`; ui.classList.add('on', 'clear'); view = 'title'; TT.t0 = T;
+  state = 'ui'; ui.innerHTML = `<div class="titleTap"><button class="btn big" data-act="titleGo">TAP TO START</button><div class="tt2"><button class="b3" data-act="film">Watch the opening</button>${muteKey()}</div></div>`; ui.classList.add('on', 'clear'); view = 'title'; TT.t0 = T;
 }
 /* ================= screens (DOM) ================= */
 function hideUI() { ui.classList.remove('on'); ui.innerHTML = '' }
 function showUI(html, keep) { state = state === 'paused' ? 'paused' : 'ui'; const y = ui.scrollTop; view = ''; ui.classList.remove('clear'); ui.innerHTML = html; ui.classList.add('on'); ui.scrollTop = keep ? y : 0 }
 const cmd = (text, pose = 0) => { const o = ORPP[pose], k = .228; return `<div class="cmd"><div class="face" style="width:${(o.w * k).toFixed(1)}px;left:${(62 - o.gx * k).toFixed(1)}px"><img src="${o.u}" alt="Commander Orpington"></div><div class="say"><b>COMMANDER ORPINGTON</b>${text}</div></div>` };
+const FILM = 'opening.mp4';
+function filmShow(then) { hideUI(); view = 'film'; state = 'ui'; const go = () => { if (!go.d) { go.d = 1; const v = document.querySelector('#film video'); if (v) v.pause(); then() } };
+  ui.innerHTML = `<div id="film"><video src="${FILM}" playsinline ${muted ? 'muted' : ''}></video><button class="b3" data-act="filmSkip">Skip</button></div>`; ui.classList.add('on'); filmShow.go = go;
+  const v = ui.querySelector('video'); v.muted = muted; v.onended = go; v.onerror = go; const q = v.play(); if (q) q.catch(() => { v.muted = true; v.play().catch(go) }) }
 function showHangarOrStart() { if (held && held.length === 0) visitorHome(); else if (!S || !S.leader) startFlow(); else hangar() }
 function startFlow() {
   if (inMachine && held === null && !startFlow.waited) { startFlow.waited = true; showUI(`<div class="pan">${cmd('Checking your hangar for pilots…', 0)}</div>`); setTimeout(() => { if (held === null && state === 'ui') startFlow() }, 3500); return }
@@ -1856,8 +1976,8 @@ function startFlow() {
 function nameFlow(id) {
   const p = pilot(id);
   showUI(`<div class="pan">${cmd(`${esc(TYPES[p.type].label)} #${p.token} it is. Now name your squadron and your Squad Leader.`)}
-  <h3>Squadron name</h3><input id="sqn" maxlength="24" placeholder="e.g. Vault Aces">
-  <h3>Squad Leader's name</h3><input id="sln" maxlength="18" value="${esc(p.name)}">
+  <h3>Name your squadron</h3><input id="sqn" maxlength="24" placeholder="e.g. Vault Aces">
+  <h3>Name your Squad Leader</h3><input id="sln" maxlength="18" value="${esc(p.name)}">
   <div class="row"><button class="btn" data-act="confirmNames" data-id="${id}">To the Hangar</button><button class="btn alt" data-act="restart">Back</button></div></div>`);
 }
 /* ================= the Briefing Room (Dec 21): where the adventure starts ================= */
@@ -1867,13 +1987,16 @@ const BR_K = W / 1254, ORP_AX = { 1: .451, 2: .531, 3: .59 }, KINDS = ['cock', '
 const SEATS = { cock: { x: 295, y: 1062, dx: 425 }, bear: { x: 640, y: 1062, dx: 640 }, rac: { x: 970, y: 1062, dx: 845 } };
 // Orpington's lines: GEAUX's script (Dec 23). "|" forces a new page.
 const KIND_TXT = {
-  cock: "Cocks pilot fighters. Nothing brings down a Gnome flier faster.|But they can't take many hits, and they struggle against targets on the ground.",
+  cock: "Cocks pilot fighters. Nothing brings down enemy aircraft faster.|But they can't take many hits, and they struggle against targets on the ground.",
   bear: "Bears pilot bombers.|A bomber won't outrun anything, but it will still be flying when the others have gone down.|Its guns sweep wide, and its bombs are made for tanks and ships.",
-  rac: "Raccoons pilot helicopters.|The guns are light, but they turn on their own to find the nearest Gnome.|Even when a raccoon is busy dodging, he's still hitting his target."
+  rac: "Raccoons pilot helicopters.|The guns are light, but they turn on their own to find the nearest enemy.|Even when a raccoon is busy dodging, he's still hitting his target."
 };
 // a short video of each aircraft in real play (tools/fly_clips.py): plays in the "In the air" frame, tap it to watch it big
 const FLY = {cock: "a/bb006af5e95a.mp4", bear: "a/2bc5d7289d88.mp4", rac: "a/e8eaa512883d.mp4"};
-const flyUrl = {}; function flySrc(t) { const d = FLY[t]; if (!d.startsWith('data:')) return d; if (!flyUrl[t]) { const b = atob(d.split(',')[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); flyUrl[t] = URL.createObjectURL(new Blob([u], { type: 'video/mp4' })) } return flyUrl[t] }
+// each aircraft turning a full circle (tools/models3d/turntable.py): the left frame
+const TURN = {cock: "a/efc8a9487ae6.mp4", bear: "a/d79c064472d2.mp4", rac: "a/c0f0c35e82eb.mp4"};
+const turnTag = t => `<video src="${flySrc('T' + t)}" muted autoplay loop playsinline onplaying="this.classList.add('on')"></video>`;
+const flyUrl = {}; function flySrc(t) { const d = FLY[t] || TURN[t.slice(1)]; if (!d.startsWith('data:')) return d; if (!flyUrl[t]) { const b = atob(d.split(',')[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); flyUrl[t] = URL.createObjectURL(new Blob([u], { type: 'video/mp4' })) } return flyUrl[t] }
 const flyTag = t => `<video src="${flySrc(t)}" muted autoplay loop playsinline onplaying="this.classList.add('on')"></video>`;
 function flyBig(on) { const st = document.getElementById('stage'); if (!st) return; const o = document.getElementById('flyb'); if (o) o.remove(); if (!on) return;
   const d = document.createElement('div'); d.id = 'flyb'; d.className = 'flyb'; d.dataset.act = 'flyClose'; d.innerHTML = flyTag(KINDS[B.ti]) + '<b aria-hidden="true">Tap to close</b>'; document.querySelector('.pvs').appendChild(d); const v = d.querySelector('video'); v.muted = true; v.play().catch(() => {}) }
@@ -1889,8 +2012,9 @@ function brGo(step, ti) { B.step = step; if (ti != null) B.ti = ti; B.st = T; if
 // Pokémon-style dialogue (GEAUX, Dec 21): a box at the bottom, text types out letter by letter, 2-3 lines a page,
 // a blinking ▼ when a page is done (tap for the next), choices pop up in a small menu box once he's finished, and ↻ reads it all again.
 const DLG = { pages: [], pi: 0, n: 0, done: false, next: null, menu: '' };
-function pagesOf(t) { if (t.includes('|')) return t.split('|').flatMap(pagesOf); const ss = t.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g) || [t], out = []; let cur = '';
-  for (const x of ss) { const y = x.trim(); if (!y) continue; if ((cur + ' ' + y).trim().length > 96 && cur) { out.push(cur); cur = y } else cur = (cur + ' ' + y).trim() } if (cur) out.push(cur); return out }
+function pagesOf(t) { if (t.includes('|')) return t.split('|').flatMap(pagesOf); const N = 34, ss = (t.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g) || [t]).map(x => x.trim()).filter(Boolean), un = [];
+  for (const x of ss) { const l = un[un.length - 1]; if (l && x.length < 13 && l.split(' ').length < 4 && (l + ' ' + x).length <= N) un[un.length - 1] = l + ' ' + x; else un.push(x) }   // "Fighters. Bombers. Helicopters." stays on one line
+  const out = []; let cur = '', n = 0; for (const u of un) { const k = Math.ceil(u.length / N); if (cur && n + k > 3) { out.push(cur); cur = ''; n = 0 } cur += (cur ? '\n' : '') + u; n += k } if (cur) out.push(cur); return out }
 function dlgSet(text, next, menu) { DLG.pages = pagesOf(text); DLG.pi = 0; DLG.n = 0; DLG.done = false; DLG.next = next || null; DLG.menu = menu || ''; DLG.tk = 0 }
 function dlgTick(dt) {
   const el = document.getElementById('dt'); if (!el || !DLG.pages.length) return;
@@ -1906,22 +2030,23 @@ function dlgTap() {
   if (DLG.pi < DLG.pages.length - 1) { DLG.pi++; DLG.n = 0; if (el) el.textContent = ''; sfx.tick && sfx.tick(); return }
   if (DLG.next) DLG.next();
 }
+function dlgEnd() { DLG.pi = DLG.pages.length - 1; DLG.n = 1e9; const el = document.getElementById('dt'); if (el) el.textContent = DLG.pages[DLG.pi] }
 function dlgReplay() { DLG.pi = 0; DLG.n = 0; const el = document.getElementById('dt'); if (el) el.textContent = '' }
-function dlgHTML() { return `<div class="dlgw${B && B.step === 'type' && view === 'brief' ? ' lift' : ''}"><div class="menu" id="dmenu">${DLG.menu}</div><div class="dlg" id="dlg" data-act="dlgTap"><b class="nm">COMMANDER ORPINGTON</b><div class="dt" id="dt"></div><i class="arw" aria-hidden="true">▼</i><button class="rep" data-act="dlgRe" aria-label="Read it again">↻</button></div></div>` }
+function dlgHTML() { return `<div class="dlgw"><div class="dlg${B && B.step === 'who' ? ' who' : ''}" id="dlg" data-act="dlgTap"><b class="nm">Commander Orpington</b><div class="dt" id="dt"></div><div class="menu" id="dmenu">${DLG.menu}</div><div class="dft"><button class="rep" data-act="dlgRe">↻ Read again</button><i class="arw" aria-hidden="true">▼</i></div></div></div>` }
 function briefPanel() {
   const t = KINDS[B.ti], ps = t && seatList(t), k = t && TYPES[t];
   let strip = '';
   if (B.step === 'intro') dlgSet("Eastway Airfield is Franky's last line of defense. I'm Commander Orpington.|Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pilot them.", () => brGo('type', 0));
   else if (B.step === 'type') {
-    strip = `<div class="pvs"><div><div class="pv" id="pv1"></div><span>In the Hangar</span></div><div><button class="pv" id="pv2" data-act="flyBig" aria-label="Watch the ${k.kind.toLowerCase()} fly, bigger">${flyTag(t)}</button><span>Tap to watch</span></div></div>`;
-    const mine = ps.length ? (ps.length > 1 ? `|You have ${ps.length} ${k.kind.toLowerCase()} pilots. Tap a face to see each one.` : '') : `|No ${k.kind.toLowerCase()} pilot has answered the call. Want a ${k.label} to be your Squad Leader? Recruit one now. Once you choose, it's for good.`;
-    const menu = ps.length > 1 ? `<div class="faces">${ps.map(p => `<button class="face1 ${seatPilot(t).id === p.id ? 'on' : ''}" data-act="bFace" data-id="${p.id}" aria-label="${esc(p.name)}"><img src="${PFP_URL(p.token)}" alt=""></button>`).join('')}</div>`
-      : !ps.length ? `<a class="btn sm" href="${shopFor(t)}" target="_blank" rel="noopener">Get a ${k.label} pilot</a>` : '';
-    dlgSet(KIND_TXT[t] + mine, () => B.ti < 2 ? brGo('type', B.ti + 1) : brGo('choose'), menu) }
-  else if (B.step === 'choose') dlgSet("Which will you choose?|Before we begin, you must choose your Squad Leader.|He will captain your squadron from the first mission to the last.|This decision is permanent and can't be undone, so choose wisely.", null, `${roster().length ? '<b class="hint">Tap a pilot to choose</b>' : '<button class="btn sm" data-act="school">Fly the demo</button>'}<button class="btn sm alt" data-act="bBack">Briefing again</button>`);
+    strip = `<div class="pvs"><div><div class="pv" id="pv1">${turnTag(t)}</div><span>${k.kind}</span></div><div><button class="pv" id="pv2" data-act="flyBig" aria-label="Watch the ${k.kind.toLowerCase()} fly, bigger">${flyTag(t)}</button><span>Tap to watch</span></div></div>`;
+    dlgSet(KIND_TXT[t], () => B.ti < 2 ? brGo('type', B.ti + 1) : brGo('kind')) }
+  else if (B.step === 'kind') dlgSet("Which will you choose?|Before we begin, you must choose your Squad Leader.|He will captain your squadron from the first mission to the last.|This decision is permanent and can't be undone, so choose wisely.", null, (roster().length ? `<div class="mrow">${KINDS.map(q => `<button class="btn sm" data-act="bKind" data-t="${q}">${TYPES[q].kind}</button>`).join('')}</div>` : '<button class="btn sm" data-act="school">Fly the demo</button>') + '<button class="btn sm alt" data-act="bBack">Review the briefing</button>');
+  else if (B.step === 'who') { const p = seatPilot(t);
+    if (!p) dlgSet(`No ${k.kind.toLowerCase()} pilot has answered the call. Want a ${k.label} to be your Squad Leader? Recruit one now.`, null, `<a class="btn sm" href="${shopFor(t)}" target="_blank" rel="noopener">Get a ${k.label} pilot</a><button class="btn sm alt" data-act="bOther">Choose another aircraft</button>`);
+    else dlgSet('Who will it be?', null, `<div class="mrow who"><button class="btn sm alt" data-act="bPrev" aria-label="Previous pilot">‹</button><b id="whoN">${esc(p.name)}</b><button class="btn sm alt" data-act="bNxt" aria-label="Next pilot">›</button></div><button class="btn sm" data-act="bPick">Choose this pilot</button><button class="btn sm alt" data-act="bOther">Choose another aircraft</button>`) }
   else if (B.step === 'confirm') { const p = pilot(B.sel);
-    dlgSet(`${p.name}, ${TYPES[p.type].kind.toLowerCase()} pilot.|Make him your Squad Leader? This can't be undone.`, null, `<button class="btn sm" data-act="pickLeader" data-id="${p.id}">I'm sure</button><button class="btn sm alt" data-act="bNot">Not yet</button>`) }
-  B.hs = B.step === 'type' ? 262 : B.step === 'confirm' ? 330 : 360;
+    dlgSet(`${p.name}, ${TYPES[p.type].kind.toLowerCase()} pilot.|Make him your Squad Leader? This can't be undone.`, null, `<div class="mrow"><button class="btn sm" data-act="pickLeader" data-id="${p.id}">I'm sure</button><button class="btn sm alt" data-act="bNot">Not yet</button></div>`) }
+  B.hs = B.step === 'type' ? 285 : B.step === 'intro' ? 420 : B.step === 'who' ? 345 : 372;
   showUI(`<div class="stage" id="stage" style="height:calc(${B.hs}px * var(--s,1))"></div>${strip}${dlgHTML()}
   ${TESTING ? '<p class="note" style="margin:8px"><button class="btn sm alt" data-act="visitor">Preview what visitors without a pilot see</button></p>' : ''}`);
   view = 'brief'; ui.classList.add('clear'); bindBrief();
@@ -1932,22 +2057,24 @@ function bindBrief() {
   st.addEventListener('pointerup', e => { if (x0 === null) return; const r = st.getBoundingClientRect(), k = r.width / W, d = e.clientX - x0;
     const [rx] = brToRoom((x0 - r.left) / k, (y0 - r.top) / k); x0 = null;
     if (B.step === 'intro') { dlgTap(); return }
-    if (B.step === 'type') { const t = KINDS[B.ti]; if (Math.abs(d) > 30 && seatList(t).length > 1) brCycle(t, d < 0 ? 1 : -1); else if (Math.abs(d) <= 30) dlgTap(); return }
-    if (B.step !== 'choose') return;
-    const t = rx < 467 ? 'cock' : rx < 805 ? 'bear' : 'rac', ps = seatList(t);
-    if (Math.abs(d) > 30) { if (ps.length > 1) brCycle(t, d < 0 ? 1 : -1); return }
-    if (!ps.length) { brGo('type', KINDS.indexOf(t)); return }
-    const p = seatPilot(t); B.sel = p.id; B.ct = T; B.pt = T + .45; sfx.swap(); setTimeout(() => { if (B.sel === p.id && B.step === 'confirm') voice(p.type, 'pick') }, 600); brGo('confirm') });
+    if (B.step === 'type') { dlgTap(); return }
+    if (B.step === 'who') { if (Math.abs(d) > 30) brCycle(KINDS[B.ti], d < 0 ? 1 : -1); else if (seatPilot(KINDS[B.ti])) brPick(); return }
+    if (B.step !== 'kind') return;
+    const last = DLG.pi === DLG.pages.length - 1 && DLG.n >= DLG.pages[DLG.pi].length; if (!last) { dlgTap(); return }
+    brKind(rx < 467 ? 'cock' : rx < 805 ? 'bear' : 'rac') });
 }
-function brCycle(t, d) { B.idx[t] += d; sfx.swap(); const p = seatPilot(t); voice(p.type, 'pick'); B.pt = T; brFaces() }
+function brKind(t) { B.ti = KINDS.indexOf(t); sfx.swap(); if (seatList(t).length === 1) brPick(); else brGo('who') }
+function brPick() { const p = seatPilot(KINDS[B.ti]); B.sel = p.id; B.ct = T; B.pt = T + (briefArt(p) ? .45 : 0); sfx.swap(); setTimeout(() => { if (B && B.sel === p.id && B.step === 'confirm') voice(p.type, 'pick') }, 600); brGo('confirm') }
+const briefArt = p => p.token != null && (FRONT_ART[p.token] || PILOT_ART[p.token]);
+function brCycle(t, d) { if (seatList(t).length < 2) return; B.idx[t] += d; sfx.swap(); const p = seatPilot(t), n = document.getElementById('whoN'); if (n) n.textContent = p.name; voice(p.type, 'pick'); B.pt = T }
 function brFaces() { document.querySelectorAll('.face1').forEach(b => b.classList.toggle('on', b.dataset.id === (seatPilot(pilot(b.dataset.id).type) || {}).id)) }
-function briefSel(id) { const p = pilot(id); if (!p) return; if (!B) briefing(); const ps = seatList(p.type); B.idx[p.type] = Math.max(0, ps.findIndex(q => q.id === id)); B.sel = id; B.ct = T; B.pt = T + .45; brGo('confirm'); DLG.pi = DLG.pages.length - 1; DLG.n = 1e9 }
+function briefSel(id) { const p = pilot(id); if (!p) return; if (!B) briefing(); const ps = seatList(p.type); B.idx[p.type] = Math.max(0, ps.findIndex(q => q.id === id)); B.sel = id; B.ti = KINDS.indexOf(p.type); B.ct = T; B.pt = T + .45; brGo('confirm'); dlgEnd() }
 // camera: room pixels -> stage pixels
 function brCam() { const c = B.cam, z = c.z, s = BR_K * z; return { s, ox: 180 - c.x * s, oy: (B.hs || 360) / 2 - c.y * s } }
 function brToRoom(x, y) { const c = brCam(); return [(x - c.ox) / c.s, (y - c.oy) / c.s] }
 function brTarget() {
   if (B.step === 'type') { const S2 = SEATS[KINDS[B.ti]]; return { x: (S2.dx + S2.x) / 2, y: 790, z: 1.55 } }
-  if (B.step === 'confirm' && B.sel) { const S2 = SEATS[pilot(B.sel).type]; return { x: S2.x, y: 895, z: 1.85 } }
+  if (B.step === 'who' || (B.step === 'confirm' && B.sel)) { const S2 = SEATS[KINDS[B.ti]]; return { x: S2.x, y: 895, z: 1.85 } }
   return { x: 627, y: 640, z: 1 }
 }
 function drawBrief() {
@@ -1962,6 +2089,8 @@ function drawBrief() {
   if (sprOk(im)) { const h = 330, w = h * im.width / im.height; cx.drawImage(im, 1105 - w * ORP_AX[pose], 935 - h, w, h) }
   for (const t of KINDS) { const p = seatList(t).length ? seatPilot(t) : null; if (!p) { drawEasel(null, SEATS[t].x, SEATS[t].y, 0); continue }
     const chosen = B.step === 'confirm' && B.sel === p.id, ct = T - B.ct;
+    // no full-body art yet: his picture stays on the easel and gives a small hop (GEAUX, Dec 26: it used to fall over and turn into an old stand-in easel)
+    if (chosen && !briefArt(p)) { const u = Math.min(1, ct / .5); drawEasel(p, SEATS[t].x, SEATS[t].y - Math.sin(u * Math.PI) * 34, 0); continue }
     if (!chosen) { drawEasel(p, SEATS[t].x, SEATS[t].y, 0); continue }
     // chosen: the easel tips back and away, then your pilot is there in his chair and stands up to report
     if (ct < .45) drawEasel(p, SEATS[t].x, SEATS[t].y, ct / .45);
@@ -1979,7 +2108,7 @@ function drawPreviews(t) {
   const d = DEMO[KINDS.indexOf(t)], r1 = brRect('pv1'), r2 = brRect('pv2'); if (!r1 || !r2) return;
   // 1) the aircraft parked in the Hangar
   cx.save(); cx.beginPath(); cx.rect(r1.x, r1.y, r1.w, r1.h); cx.clip(); cx.fillStyle = '#cdb98f'; cx.fillRect(r1.x, r1.y, r1.w, r1.h);
-  const pk = parkArt(d); if (pk && sprOk(pk)) { const k = Math.min(r1.w * .94 / pk.width, r1.h * .9 / pk.height), w = pk.width * k, h = pk.height * k; cx.drawImage(pk, r1.x + (r1.w - w) / 2, r1.y + (r1.h - h) / 2, w, h) }
+  const pk = T - B.st > 3 && !document.querySelector('#pv1 video.on') && parkArt(d); if (pk && sprOk(pk)) { const k = Math.min(r1.w * .94 / pk.width, r1.h * .9 / pk.height), w = pk.width * k, h = pk.height * k; cx.drawImage(pk, r1.x + (r1.w - w) / 2, r1.y + (r1.h - h) / 2, w, h) }
   cx.restore();
   // 2) a short flying teaser: the aircraft over the sea, drifting gently side to side, no enemies
   cx.save(); cx.beginPath(); cx.rect(r2.x, r2.y, r2.w, r2.h); cx.clip(); cx.fillStyle = '#2f8f9a'; cx.fillRect(r2.x, r2.y, r2.w, r2.h);
@@ -2017,6 +2146,7 @@ function drawBriefPilot(p, px, py, picked) {
     if (sprOk(im)) { const h = 108 * pa.h * z, w = h * im.width / im.height;
       cx.fillStyle = 'rgba(30,24,18,.3)'; cx.beginPath(); cx.ellipse(px + 14, py + 3, w * .42, 20, 0, 0, 7); cx.fill();
       cx.drawImage(im, px - w * pa.ax, py - h * pa.foot, w, h); if (!picked && pa.zz !== false) { cx.save(); cx.translate(px - w * pa.ax + w * pa.head[0], py - h * pa.foot + h * pa.head[1]); cx.scale(z * .8, z * .8); drawZzz(0, 0); cx.restore() } } return }
+  drawEasel(p, px, py, 0); return;
   const dt = T - B.pt, hop = picked && dt < 1 ? Math.abs(Math.sin(dt * 9)) * 8 * (1 - dt) : 0;
   cx.save(); cx.translate(px, py - hop * z); cx.scale(.78 * z, .78 * z);
   cx.fillStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.ellipse(0, 2, 30, 6, 0, 0, 7); cx.fill();
@@ -2033,10 +2163,10 @@ function hangar(keep) {
   const chips = STAGES.map((s, i) => `<div class="chip ${S.cleared[i] ? 'done' : i === next ? 'next' : i > next ? 'lock' : ''}">${i + 1}. ${esc(s.n)}${S.medals[i] ? ' ★' : ''}</div>`).join('');
   const hats = STAGES.slice(0, 6).map((s, i) => `<span class="tag" style="background:${s.c[0]};color:#fff">${esc(s.n.replace(' Gnomes', ''))} ${S.hats[i] || 0}</span>`).join(' ');
   showUI(`<div class="stage" id="stage"><button class="btn nav nm l" data-act="prev" aria-label="Previous pilot">‹</button><button class="btn nav nm r" data-act="nextp" aria-label="Next pilot">›</button></div>
-    ${sel === -1 ? `<div class="hg3"><button class="b3 red big" style="left:calc(70*var(--u));top:calc(56*var(--u));width:calc(220*var(--u));height:calc(50*var(--u))" data-act="office">Go inside</button></div>` : (() => { const p = roster()[sel];
-      return `<div class="hg3"><button class="file" data-act="fileOpen" aria-label="Open ${esc(p.name)}'s file"><span class="no">No. ${p.token}</span><img class="ph" src="${PFP_URL(p.token)}" alt="">
-        <span class="ln nm3" style="top:calc(36*var(--u))">${esc(p.name)}</span><span class="ln" style="top:calc(50.5*var(--u))">${TYPES[p.type].kind} pilot</span><span class="ln" style="top:calc(62.5*var(--u))">Level ${p.lvl}</span><span class="ln" style="top:calc(74.5*var(--u));color:#a32a1e">${S.leader === p.id ? 'Squad Leader' : ''}</span></button>
-      <button class="b3 r3" style="top:calc(4*var(--u));height:calc(44*var(--u))" data-act="fileOpen">${upProg(p) === 1 ? 'Upgrade' : 'Open file'}</button><button class="b3 red r3 two" style="top:calc(52*var(--u));height:calc(55*var(--u))" data-act="mc">Mission<br>control</button></div>` })()}
+    ${sel === -1 ? `<div class="hg3"><button class="b3 red big" style="left:calc(60*var(--u));top:calc(56*var(--u));width:calc(240*var(--u));height:calc(50*var(--u))" data-act="office">Enter the Ops Room</button></div>` : (() => { const p = roster()[sel];
+      return `<button class="b3 sml hzB" id="hzB" data-act="hzT">${hzWant ? 'See aircraft' : 'See pilot'}</button><div class="hg3"><button class="file" data-act="fileOpen" aria-label="Open ${esc(p.name)}'s file"><span class="no">No. ${p.token}</span><img class="ph" src="${PFP_URL(p.token)}" alt="">
+        <span class="ln nm3" style="top:calc(36*var(--u))">${esc(p.name)}</span><span class="ln" style="top:calc(50.5*var(--u))">${TYPES[p.type].kind} pilot</span><span class="ln" style="top:calc(62.5*var(--u))">Level ${p.lvl}</span><span class="ln" style="top:calc(74.5*var(--u));color:#a32a1e">${S.leader === p.id ? 'Squad Leader' : ''}</span>${upProg(p) === 1 ? '<span class="upt">Upgrade ready</span>' : ''}</button>
+      <button class="slip" data-act="mc"><span class="s1">Mission ${next + 1}</span><span class="s2">${esc(STAGES[next].n)}</span><span class="s3">Take flight</span></button></div>` })()}
     ${TESTING ? '<div class="tst"><button class="btn sm alt" data-act="testPts">Test: +5 upgrade points each</button> <button class="btn sm alt" data-act="wipe">Reset save</button> <button class="btn sm alt" data-act="visitor">Visitor view</button></div>' : ''}`, keep);
   view = 'hangar'; ui.classList.add('clear'); bindSwipe();
 }
@@ -2054,7 +2184,7 @@ function fileUI(keep) {
     <div class="bx bod"><img ${STAND[p.token] ? '' : 'class="pic"'} src="${STAND[p.token] || PFP_URL(p.token)}" alt="${esc(p.name)}"></div>
     ${row(152, GEAR_IM.armor, 'Armor', `Survives ${hp - 1} hits`, (hp - ge.hits) / 11 * 100, ge.hits / 11 * 100)}${row(236, UIK.n_iEngine, 'Speed', `${sp} of 100`, sp0, sp - sp0)}${row(320, UIK.n_iGuns, 'Firepower', `${fr} of 100`, fr0, fr - fr0)}
     <div class="t4 lt" style="top:${u1(408)}">Flight kit <span class="gk"></span> gear bonus</div>${v5 ? '' : `<div class="t4 rt" style="top:${u1(408)}">Better at level ${GEAR_LVL}</div>`}${GEAR[p.type].map((g, i) => `<div class="bx gs" style="left:${u1(27 + i * 105)}"><img class="gp" src="${GEAR_IM[GEAR_PIC[p.type][i]]}" alt=""><span class="g1">${g}</span><span class="g2">${gb[i]}</span></div>`).join('')}
-    <div class="t4 lt" style="top:${u1(495)}">Missions: ${p.missions || 0}</div><div class="t4 rt" style="top:${u1(495)}">Gnomes downed: ${p.downed || 0}</div>
+    <div class="t4 lt" style="top:${u1(495)}">Missions: ${p.missions || 0}</div><div class="t4 rt" style="top:${u1(495)}">Enemies downed: ${p.downed || 0}</div>
     <button class="b3 red big" style="left:${u1(25)};right:${u1(25)};top:${u1(511)};height:${u1(48)}" data-act="workshop" data-id="${p.id}">Upgrade ${t.kind.toLowerCase()}${p.pts ? ` (${p.pts} point${p.pts === 1 ? '' : 's'})` : ''}</button>
     ${all.length > 1 ? `<button class="b3" style="left:${u1(25)};width:${u1(153)};top:${u1(564)};height:${u1(44)}" data-act="pickOpen">Change pilot</button>` : ''}<button class="b3" style="right:${u1(25)};width:${u1(all.length > 1 ? 153 : 310)};top:${u1(564)};height:${u1(44)}" data-act="fileClose">Close file</button></div>`), keep);
   view = 'hangar'; ui.classList.add('clear');
@@ -2066,7 +2196,7 @@ function officeUI(keep) {
   const hats = STAGES.slice(0, 6).map((s, i) => `<span class="tag" style="background:${s.c[0]};color:#fff">${esc(s.n.replace(' Gnomes', ''))} ${S.hats[i] || 0}</span>`).join(' ');
   const body = ow === 0 ? `<p class="note">Tap the cork board or the hat rack for a closer look. Gnome hats you knock off in battle hang on the rack.</p><div>${hats}</div>`
     : ow === 1 ? `<p class="note">The squadron's chart of the region. Tap it for a closer look.</p>`
-    : zoomK === 'frame' ? (ret[zFrame] ? (p => `<h3>${esc(p.name)}</h3><p class="note">${TYPES[p.type].craft[tier(p)]} · Lv ${p.lvl} · ${p.missions || 0} missions · ${p.downed || 0} Gnomes downed${S.leader === p.id ? ' · Squad Leader' : ''}</p><p class="note">Retired from the squadron. If he comes back to your wallet, he flies again at his old level.</p>`)(ret[zFrame]) : '<p class="note">An empty frame, waiting.</p>')
+    : zoomK === 'frame' ? (ret[zFrame] ? (p => `<h3>${esc(p.name)}</h3><p class="note">${TYPES[p.type].craft[tier(p)]} · Lv ${p.lvl} · ${p.missions || 0} missions · ${p.downed || 0} enemies downed${S.leader === p.id ? ' · Squad Leader' : ''}</p><p class="note">Retired from the squadron. If he comes back to your wallet, he flies again at his old level.</p>`)(ret[zFrame]) : '<p class="note">An empty frame, waiting.</p>')
     : (ret.length ? `<p class="note">Retired pilots. Tap the wall, then a frame, for a closer look.</p>` + wallHtml(true) : '<p class="note">Pilots who leave your squadron are remembered here. If one comes back to your wallet, he flies again at his old level.</p>');
   if (ow === 0) { const nx = S.stage, dep = roster(), gate = nx === 7 && dep.length < 3;
     showUI(`<div class="stage" id="stage"><button class="btn nav ch l" data-act="owPrev" aria-label="Turn left" disabled>‹</button><button class="btn nav ch r" data-act="owNext" aria-label="Turn right">›</button></div><div class="of4"><div class="sh"></div>
@@ -2165,7 +2295,7 @@ function bindSwipe() {
   st.addEventListener('pointerdown', e => { if (!e.target.closest('button')) x0 = e.clientX });
   st.addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null;
     if (view === 'office') { if (Math.abs(d) > 30) turnWall(d < 0 ? 1 : -1); else { const r = st.getBoundingClientRect(), k = r.width / W; officeTap((e.clientX - r.left) / k, (e.clientY - r.top) / k) } return }
-    if (Math.abs(d) > 30) goSel(sel + (d < 0 ? 1 : -1)); else if (view === 'hangar' && sel === -1) enterOffice() });
+    if (Math.abs(d) > 30) goSel(sel + (d < 0 ? 1 : -1)); else if (view === 'hangar' && sel === -1) enterOffice(); else if (view === 'hangar') hzTog() });
 }
 function goSel(i) { const n = roster().length; if (view === 'visitor') { sel = (i + n) % n; sfx.swap(); visitorHome(true); return } if (view === 'office') return; const s0 = sel; sel = clamp(i, -1, n - 1); if (sel !== s0) { sfx.swap(); if (sel >= 0) voice(roster()[sel].type, 'pick') } hangar(true) }
 function visitorHome(keep) {
@@ -2202,12 +2332,11 @@ function pilotCard(p) {
     <div class="row" style="margin-top:6px">${d ? `<button class="btn sm alt" data-act="undeploy" data-id="${p.id}">Stand down</button>${lead ? '' : `<button class="btn sm" data-act="lead" data-id="${p.id}">Make Lead</button>`}` : `<button class="btn sm" data-act="deploy" data-id="${p.id}" ${S.deployed.length >= 3 ? 'disabled' : ''}>Deploy</button>`}</div></div>`;
 }
 function brief() {
-  const st = STAGES[S.stage];
-  const w = st.weak ? `Best matchup: <b>${TYPES[st.weak].kind}s</b> do extra damage.` : S.stage === 7 ? 'Every phase needs a different aircraft.' : 'No weak spot this time.';
-  showUI(`<div class="pan brief"><h2>MISSION ${S.stage + 1}: ${esc(st.n).toUpperCase()}</h2>${cmd(esc(st.brief), 1)}<p>${w}</p>
-    <h3>Lead Pilot</h3><div class="row">${S.deployed.map(id => { const p = pilot(id); return `<button class="btn sm ${S.lead === id ? '' : 'alt'}" data-act="leadb" data-id="${id}">${esc(p.name)} (${TYPES[p.type].kind})</button>` }).join('')}</div>
-    <p class="note">${matchMedia('(pointer:coarse)').matches ? "Drag to fly · tap your pilot's face to swap · double-tap to bomb" : 'Drag or arrow keys to fly · Q to swap · Space to bomb'}</p>
-    <div class="row"><button class="btn red" data-act="launch">LAUNCH</button><button class="btn alt" data-act="hangar">Hangar</button></div></div>`);
+  const st = STAGES[S.stage]; if (!S.deployed.includes(S.lead)) S.lead = S.deployed[0];
+  showUI(`<div class="ord" style="margin-top:calc(78*var(--u))"><div class="cl"></div><div class="or1">Mission ${S.stage + 1}</div><div class="or2">${esc(st.n)}</div><p>${esc(st.brief)}</p>
+    ${S.deployed.length > 1 ? '<div class="or3">Who leads?</div>' : ''}<div class="orp">${S.deployed.map(id => { const p = pilot(id); return `<button class="oc ${S.lead === id ? 'on' : ''}" data-act="leadb" data-id="${id}" aria-pressed="${S.lead === id}"><img src="${PFP_URL(p.token)}" alt=""><b>${esc(p.name)}</b><span>${TYPES[p.type].kind}</span></button>` }).join('')}</div>
+    <button class="b3 red big" data-act="launch">Take off</button><button class="b3" data-act="backHangar">Back to the Hangar</button></div>`);
+  view = 'office'; ui.classList.add('clear');
 }
 function endMission(how) {
   if (!F || F.done) return; F.done = true; F.ended = true;
@@ -2217,12 +2346,12 @@ function endMission(how) {
     const clear = how === 'clear', pts = Math.round(F.score), downed = F.downed; F = null; state = 'ui';
     if (B && S && S.pilots && S.pilots.length && !S.leader) {   // a pilot holder who flew the demo before choosing: back to the Briefing Room
       showUI(`<div class="pan"><h2>${clear ? 'TRAINING COMPLETE' : 'TRAINING OVER'}</h2>${cmd(clear ? "You've got the stuff. Now, back to the Briefing Room: your squadron needs its leader." : "Not bad for a first flight. Back to the Briefing Room when you're ready to choose.", clear ? 3 : 0)}
-      <div class="row" style="margin:8px 0"><span class="tag">${pts.toLocaleString()} points</span><span class="tag">${downed} Gnomes downed</span></div>
+      <div class="row" style="margin:8px 0"><span class="tag">${pts.toLocaleString()} points</span><span class="tag">${downed} enemies downed</span></div>
       <div class="row"><button class="btn" data-act="toBrief">Back to the Briefing Room</button><button class="btn alt" data-act="school">Fly again</button></div></div>`);
       return;
     }
     showUI(`<div class="pan"><h2>${clear ? 'TRAINING COMPLETE' : how === 'fail' ? 'CADET DOWN' : 'TRAINING OVER'}</h2>${cmd(clear ? "You've got the stuff, cadet. Come back with a pilot helmet and I'll give you a real squadron." : "Not bad for a first flight, cadet. Come back with a pilot helmet and I'll give you a real squadron.", clear ? 3 : 0)}
-      <div class="row" style="margin:8px 0"><span class="tag">${pts.toLocaleString()} points</span><span class="tag">${downed} Gnomes downed</span></div>
+      <div class="row" style="margin:8px 0"><span class="tag">${pts.toLocaleString()} points</span><span class="tag">${downed} enemies downed</span></div>
       <p class="note">Training flights aren't saved. Pilots level up, upgrade their aircraft and fly all 8 missions.</p>
       <div class="row"><a class="btn red" href="${OPENSEA}" target="_blank" rel="noopener">Get a pilot helmet</a><button class="btn" data-act="school">Fly again</button><button class="btn alt" data-act="visitor">See the Hangar</button></div></div>`);
     return;
@@ -2249,13 +2378,13 @@ function endMission(how) {
     <div class="row" style="margin-top:8px">${nextOk ? `<button class="btn red" data-act="next">Next mission: ${esc(STAGES[S.stage].n)}</button>` : ''}<button class="btn ${nextOk ? 'alt' : ''}" data-act="hangar">${upReady ? 'Upgrade in the Hangar' : 'Back to the Hangar'}</button></div>
     <div class="row" style="margin:8px 0"><span class="tag">Points this mission ${pts.toLocaleString()}</span><span class="tag">Squadron total ${Math.round(S.points).toLocaleString()}</span></div>
     <h3>Debrief</h3>${xpRows}
-    ${clear ? `<p>${medal ? `<img class="wax" src="${STAMP.wax}" alt="">Medal earned: 70% of Gnomes downed.` : 'No medal: down 70% of the Gnomes for one.'}</p>` : ''}
+    ${clear ? `<p>${medal ? `<img class="wax" src="${STAMP.wax}" alt="">Medal earned: 70% of enemies downed.` : 'No medal: down 70% of the enemies for one.'}</p>` : ''}
     ${nextOk ? `<h3>Lead Pilot for ${esc(STAGES[S.stage].n)}</h3><p class="note">Same squad. Pick who flies first. To change the squad, go back to the Hangar.</p><div class="row">${S.deployed.map(id => { const p = pilot(id); return `<button class="btn sm ${S.lead === id ? '' : 'alt'}" data-act="leadd" data-id="${id}">${esc(p.name)}</button>` }).join('')}</div>` : ''}</div>`);
 }
 function pause(fromMachine) {
   if (state !== 'play') return; state = 'paused';
   if (fromMachine) return;
-  ui.innerHTML = `<div class="pan" style="margin-top:40%"><h2>PAUSED</h2><div class="row"><button class="btn" data-act="resume">Resume</button><button class="btn alt" data-act="quit">Return to the Hangar</button></div><p class="note">Leaving now ends the mission. XP earned so far is kept.</p></div>`;
+  ui.innerHTML = `<div class="ord" style="margin-top:calc(130*var(--u))"><div class="cl"></div><div class="or2">Paused</div><button class="b3 red big" data-act="resume">Keep flying</button><button class="b3" data-act="quit">Leave the mission</button>${muteKey()}<p class="sm">Leaving ends the mission.<br>You keep the XP you've earned.</p></div>`;
   ui.classList.add('on');
 }
 function resume() { hideUI(); state = 'play'; last = performance.now() }
@@ -2263,12 +2392,16 @@ function resume() { hideUI(); state = 'play'; last = performance.now() }
 ui.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; audio();
   const a = b.dataset.act, id = b.dataset.id, p = id && pilot(id);
-  if (a === 'titleGo') { ui.classList.remove('clear'); showHangarOrStart() }
+  if (a === 'titleGo') { ui.classList.remove('clear'); let seen = false; try { seen = localStorage.getItem('sl-film') === '1' } catch (er) {}
+    if (seen || (S && S.leader)) showHangarOrStart(); else { try { localStorage.setItem('sl-film', '1') } catch (er) {} filmShow(showHangarOrStart) } }
+  else if (a === 'film') filmShow(() => { ui.classList.remove('on'); showTitle() });
+  else if (a === 'filmSkip') filmShow.go();
+  else if (a === 'mute') muteTog();
   else if (a === 'dlgTap') { if (!e.target.closest('.rep')) dlgTap() }
   else if (a === 'dlgRe') { dlgReplay() }
-  else if (a === 'bNext') { if (B.step === 'intro') brGo('type', 0); else if (B.step === 'type' && B.ti < 2) brGo('type', B.ti + 1); else brGo('choose') }
+  else if (a === 'bKind') brKind(b.dataset.t); else if (a === 'bOther') { B.sel = null; brGo('kind'); dlgEnd() } else if (a === 'bPrev') brCycle(KINDS[B.ti], -1); else if (a === 'bNxt') brCycle(KINDS[B.ti], 1); else if (a === 'bPick') brPick();
   else if (a === 'bBack') { B.sel = null; brGo('intro') }
-  else if (a === 'bNot') { B.sel = null; brGo('choose') }
+  else if (a === 'bNot') { B.sel = null; if (seatList(KINDS[B.ti]).length > 1) brGo('who'); else { brGo('kind'); dlgEnd() } }
   else if (a === 'bFace') { const p = pilot(id), ps = seatList(p.type); B.idx[p.type] = ps.findIndex(q => q.id === id); voice(p.type, 'pick'); sfx.swap(); B.pt = T; brFaces() }
   else if (a === 'pickLeader') { voice(pilot(id).type, 'ok'); nameFlow(id) }
   else if (a === 'restart') startFlow();
@@ -2277,7 +2410,7 @@ ui.addEventListener('click', e => {
     if (!sq) { document.getElementById('sqn').focus(); return }
     S.squadron = sq; S.leader = id; if (sl) p.name = sl;
     const others = ['cock', 'bear', 'rac'].filter(t => t !== p.type).map(t => S.pilots.find(q => q.type === t)).filter(Boolean);
-    S.deployed = [id, ...others.map(q => q.id)].slice(0, 3); S.lead = id; save(); hangar();
+    S.deployed = [id, ...others.map(q => q.id)].slice(0, 3); S.lead = id; save(); sel = Math.max(0, roster().findIndex(q => q.id === id)); hv = sel; hangar();
   }
   else if (a === 'deploy') { if (S.deployed.length < 3) { S.deployed.push(id); voice(p.type, 'ok') } if (!S.lead) S.lead = id; hangar(true); if (a !== 'up') pulse = 1 }
   else if (a === 'undeploy') { S.deployed = S.deployed.filter(x => x !== id); if (S.lead === id) S.lead = S.deployed[0] || null; hangar(true); if (a !== 'up') pulse = 1 }
@@ -2287,7 +2420,7 @@ ui.addEventListener('click', e => {
   else if (a === 'brief') brief();
   else if (a === 'flyBig') flyBig(true); else if (a === 'flyClose') flyBig(false);
   else if (a === 'school') { hideUI(); launch(0, true) }
-  else if (a === 'toBrief') { B.sel = null; B.step = 'choose'; B.st = T; briefing() }
+  else if (a === 'toBrief') { B.sel = null; B.step = 'kind'; B.st = T; briefing() }
   else if (a === 'visitor') { sel = 0; visitorHome() }
   else if (a === 'fileOpen') { picking = false; sfx.paper(); fileUI() }
   else if (a === 'fileClose') { sfx.paper(); hangar() }
@@ -2295,9 +2428,11 @@ ui.addEventListener('click', e => {
   else if (a === 'pickOpen') { picking = true; sfx.paper(); fileUI() }
   else if (a === 'pickBack') { picking = false; sfx.paper(); fileUI() }
   else if (a === 'setBay') { (S.bay = S.bay || {})[p.type] = id; picking = false; voice(p.type, 'pick'); S.deployed = roster().map(q => q.id); save(); fileUI() }
-  else if (a === 'mc') { goSel(-1); setTimeout(() => { if (view === 'hangar' && sel === -1) enterOffice() }, 620) }
+  else if (a === 'hzT') hzTog();
+  else if (a === 'backHangar') { sel = mcSel; hv = sel; officeT = 0; officeDir = 0; hangar() }
+  else if (a === 'mc') { mcSel = Math.max(0, sel); autoOrders = true; goSel(-1); setTimeout(() => { if (view === 'hangar' && sel === -1) enterOffice() }, 620) }
   else if (a === 'office') enterOffice();
-  else if (a === 'leaveOffice') { if (zoomK) { zoomK = ''; zoomT = 0; zoomDir = 0; zFrom = zTo = ID_R; zFrame = -1 } ow = owv = 0; owV = 0; officeDir = -1; sfx.swap() }
+  else if (a === 'leaveOffice') { autoOrders = false; if (zoomK) { zoomK = ''; zoomT = 0; zoomDir = 0; zFrom = zTo = ID_R; zFrame = -1 } ow = owv = 0; owV = 0; officeDir = -1; sfx.swap() }
   else if (a === 'owPrev') turnWall(-1);
   else if (a === 'owNext') turnWall(1);
   else if (a === 'prev') goSel(sel - 1);
@@ -2329,6 +2464,8 @@ function frame(now) {
     rev.t += dt;
     if (view === 'workshop') { wsZ = clamp(wsZ + dt * wsDir / .7, 0, 1); if (wsZ <= 0 && wsPend) { wsZK = wsPend; wsPend = null; wsDir = 1 } if (wsZ <= 0 && wsRevAfter) { wsRevAfter = false; startRev(pilot(wsP)) } }
     if (view === 'hangar' && sel >= 0 && Math.abs(sel - hv) < .03 && Math.abs(hvV) < .5 && revSel !== sel) { revSel = sel; if (officeT <= 0) startRev(roster()[sel]) } else if (view !== 'hangar') revSel = null;
+    hz = clamp(hz + dt / .55 * (view === 'hangar' && sel >= 0 && hzWant && !autoOrders ? 1 : -1), 0, 1);
+    if (autoOrders && view === 'office' && officeT >= 1) { autoOrders = false; brief() }
     if (view === 'hangar' || view === 'office') { const d = sel - hv; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; officeT = clamp(officeT + dt * officeDir / .75, 0, 1); owV += ((ow - owv) * 26 - owV * 10.2) * dt; owv += owV * dt; zoomT = clamp(zoomT + dt * zoomDir / .55, 0, 1); if (zoomDir < 0 && zoomT === 0) { zoomDir = 0; if (zoomK === 'frame') { zoomK = 'fame'; zFrom = ID_R; zTo = ZR.fame.slice(1); zoomT = 1; zFrame = -1 } else zoomK = ''; officeUI(true) } if (zoomDir > 0 && zoomT === 1) { zoomDir = 0; if (zoomK === 'frame') officeUI(true) } if (officeDir < 0 && officeT === 0) { officeDir = 0; hangar(true) } pulse = Math.max(0, pulse - dt * 1.6) }
     else if (roster().length) { const n = roster().length; let d = sel - hv; if (d > n / 2) d -= n; if (d < -n / 2) d += n; hvV += (d * 26 - hvV * 10.2) * dt; hv += hvV * dt; hv = ((hv % n) + n) % n; pulse = Math.max(0, pulse - dt * 1.6) } for (const c of clouds) { c.y += c.v * dt * .5; if (c.y > H + 80) { c.y = -100; c.x = rnd(-40, W + 40) } } }
   musTick(); draw(); requestAnimationFrame(frame);
