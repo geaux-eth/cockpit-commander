@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the Nibbles 3D works</title>
+<meta name="description" content="What happens under the hood of the model builder and the Nibble turn tool, step by step."><meta property="og:title" content="How the Nibbles 3D works"><meta property="og:description" content="What happens under the hood of the model builder and the Nibble turn tool, step by step."><meta property="og:image" content="https://geaux-eth.github.io/cockpit-commander/how-it-works/share.jpg"><meta property="og:url" content="https://geaux-eth.github.io/cockpit-commander/how-it-works/"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--sky:#bfd6d2;--paper:#f3e6c8;--ink:#2a211a;--navy:#4a547c;--gold:#f0b72b;--red:#a83a2a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.55 Saira,system-ui,sans-serif}
+main{max-width:1020px;margin:0 auto;padding:22px 18px 56px}h1,h2,h3{font-family:'Saira Stencil One',Saira,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(30px,8vw,50px);margin:6px 0 12px}h2{font-size:clamp(24px,6vw,34px);margin:52px 0 10px;padding-top:18px;border-top:4px solid var(--ink)}h3{font-size:20px;margin:30px 0 6px}
+p,li{max-width:66ch}p{margin:0 0 14px}ul{padding-left:20px;margin:0 0 14px}li{margin:0 0 7px}a{color:var(--red);font-weight:700}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.go a{flex:1 1 200px;text-align:center;text-decoration:none;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:9px;padding:10px 12px;box-shadow:0 3px 0 var(--ink)}.go a:active{transform:translateY(3px);box-shadow:none}
+.steps{list-style:none;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));margin:18px 0}.steps li{margin:0;max-width:none}
+.steps img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:10px;background:var(--sky)}.steps b{display:block;font-size:18px;margin:9px 0 2px}
+pre{overflow-x:auto;background:var(--ink);color:#f7edd6;border-radius:10px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 14px}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:0;max-width:66ch}
+</style></head><body><main>
+<h1>How the Nibbles 3D works</h1>
+<p>There are two tools. The <b>model builder</b> makes an object from nothing: a plane, a bomb, a radio. The <b>turn tool</b> takes a flat picture of a Nibble and lets you turn him.</p>
+<p>Neither one asks an AI to draw anything while it runs. Claude wrote the code, and from then on it's geometry and rules, worked out by the phone's own graphics chip. That's why it costs no credits and why the same Nibble comes out the same way every time.</p>
+<div class="go"><a href="../model-shop/">Open the model shop</a><a href="../turn-test/">Turn a Nibble</a></div>
+
+<h2>1. The model builder</h2>
+<p>Every object is a short list of instructions: this shape, this size, this spot, this colour. The fighter below is about 13 lines of code.</p>
+<ol class="steps">
+<li><img src="i/m_wire.webp" width="640" height="512" alt="The fighter as a bare wire frame"><b>Shapes</b>The body is a row of ovals with a skin stretched over them. Wings are flat ovals with a rounded front. Wheels, rods and glass are simple rings, tubes and balls.</li>
+<li><img src="i/m_colour.webp" width="640" height="512" alt="The fighter in flat colours with no lines"><b>Flat colour, one shade</b>Every surface gets one colour. Where it faces away from the sky it goes 20% darker, in one hard step. No soft shading, no shine, so it reads as a drawing.</li>
+<li><img src="i/m_parts.webp" width="640" height="512" alt="The fighter with every part in its own bright colour"><b>Every part gets a number</b>A second, hidden picture is made at the same time. It records which part each dot belongs to, which way it faces and how far away it is. You never see this one.</li>
+<li><img src="i/m_ink.webp" width="640" height="512" alt="The finished fighter with black outlines"><b>Ink</b>For every dot, the code looks at the dots around it in the hidden picture. If the part changes, the surface bends sharply or something sits in front, it draws black. That's the Nibbles outline, redrawn fresh at every angle.</li>
+</ol>
+<h3>What the instructions look like</h3>
+<pre>// body: each group is [position, half width, half height, centre]
+loft([[-2.15,.05,.1,.16], [-1.2,.24,.33,.08], [.4,.47,.54,0], [1.62,.43,.46,0]], olive)
+wing({ x0: .3, x1: 2.45, y: -.26, rise: .22, edge: oval(.42, 1.22, 3) })
+wheel([0, -.42, -1.84], .13, .07)
+prop([0, 0, 1.72], 1.12, 3, grey, yellow)</pre>
+<h3>How it gets into Squad Leader</h3>
+<ul>
+<li><b>Power-ups:</b> each model is photographed 12 times as it rocks from side to side. The game plays those 12 small pictures, so there is no 3D running during a fight.</li>
+<li><b>Banking planes:</b> the plane you fly is still the original drawing. The model only tells the game how high each part of the plane sits. When you bank, the game slides each dot of the drawing sideways by its height, so the drawing itself appears to roll.</li>
+<li><b>Briefing Room:</b> the turning planes are a full circle of the model, saved as a 5 second video.</li>
+</ul>
+
+<h2>2. The turn tool</h2>
+<p>A flat picture has no depth, so the tool has to work some out. This is Cock #1358, start to finish.</p>
+<ol class="steps">
+<li><img src="i/n_flat.webp" width="560" height="560" alt="The original picture of Cock number 1358"><b>The picture</b>The ordinary Nibble picture, straight from the collection.</li>
+<li><img src="i/n_mask.webp" width="560" height="560" alt="His silhouette in solid black"><b>Cut him out</b>Start at the edges and spread inward through the background colour until something stops you. What's left is the Nibble.</li>
+<li><img src="i/n_height.webp" width="560" height="560" alt="A height map, brightest at the beak"><b>Work out the depth</b>Bright is close, dark is far. The outline is pinned at zero and the middle swells up like a pillow. Then his kind's own head and beak are added on top.</li>
+<li><img src="i/n_mesh.webp" width="560" height="560" alt="The same Nibble as a plain clay surface, turned to the side"><b>Make it a surface</b>A sheet of 256 by 256 points is pushed out to those depths. The bill of his helmet is a separate sheet, floated in front.</li>
+<li><img src="i/n_bare.webp" width="560" height="560" alt="The picture laid back on the surface with its outer line missing"><b>Lay the picture back on</b>His own art is laid over the surface with the outer black line taken off first. That line belongs to the front view and would be wrong from any other angle.</li>
+<li><img src="i/n_ink.webp" width="560" height="560" alt="The finished Nibble turned to the side with a fresh outline"><b>Draw the line again</b>The tool measures how thick his line was and draws a new one around the new shape. The background goes in behind.</li>
+</ol>
+<h3>What it knows about Nibbles</h3>
+<p>The pillow trick alone gives a flat, smashed face. What fixed it is a small set of facts about how the collection is drawn. It works because Fordenad drew each kind on the same head.</p>
+<dl>
+<dt>Eight heads</dt><dd>One head and one snout for each of the eight kinds: where it sits, how far it sticks out and which way it points. Those eight cover the whole collection.</dd>
+<dt>Bills, glasses and beams</dt><dd>Hat bills, pointed glasses and laser eyes get their own cut-out and their own sheet, tilted toward their tip, so they swing out in front of the face.</dd>
+<dt>What was hidden</dt><dd>When a bill swings away, you see what was behind it. The tool looks up another Nibble with the same skin and eyes and nothing on his head, and uses his art there.</dd>
+<dt>Bubbles</dt><dd>The 114 Nibbles blowing bubbles were taken apart ahead of time. Each bubble is a ball that always faces you, and what's behind it was rebuilt from other Nibbles' uncovered art.</dd>
+<dt>One-of-a-kinds</dt><dd>Eight Nibbles stand in a scene of their own, such as a moon or a spiral of magic. Each was cut out ahead of time, with his scene filled in behind him.</dd>
+</dl>
+<h3>What it can't do</h3>
+<ul>
+<li>It turns about 15 degrees one way and 22 the other. Ghosts, Gnomes and Geckos turn a little less.</li>
+<li>It can't show the back of a Nibble. That was never drawn, and the tool doesn't make art up.</li>
+<li>It can't build a new object. That's the model builder's job.</li>
+</ul>
+
+<h2>Building something like it</h2>
+<p>For whoever is writing the code. Both tools are plain JavaScript with <a href="https://threejs.org">three.js</a> and nothing on a server.</p>
+<dl>
+<dt>Ink on 3D models</dt><dd>Render once into three targets: colour, part number plus normal, and depth. Then run one full-screen pass that samples 36 neighbours in three rings. Outside the shape, ink if a neighbour is inside. Inside, ink where the part number changes (only on the nearer side), where the normals differ by more than about .33, or where depth jumps by more than 2%. Give each paint panel its own part number and you get panel lines for free. Turn off colour conversion, or the flat colours drift.</dd>
+<dt>Depth from a drawing</dt><dd>Flood-fill the background, comparing each row with its own background colour so gradients don't leak. Solve <code>height = average of neighbours + constant</code> inside the shape with the edge held at zero (about 260 passes on a 256 grid is plenty). Add a smaller version of the same thing for each area closed in by black lines. Then add a dome for the head and a ramp for the snout.</dd>
+<dt>The outer line</dt><dd>Peel dark pixels inward from the edge, up to 11 deep at 1024 pixels, and keep the average as the line's width. After rendering the turned sheet, draw black wherever the shape is within that distance.</dd>
+<dt>Loose pieces</dt><dd>One black-and-white cut-out per trait and kind, made by comparing many Nibbles who wear it with many who don't. Whatever changes is the trait. Tidy the edges by hand.</dd>
+<dt>Using it in a game</dt><dd>"Save for a game" in the turn tool gives one see-through PNG: 12 angles, 4 across and 3 down, 512 pixels each, left turn to right turn. Show the frame that matches the way he's facing.</dd>
+</dl>
+<h3>The source</h3>
+<ul>
+<li>Model builder: <a href="../model-shop/kit.js">kit.js</a> (shapes and ink) and <a href="../model-shop/models.js">models.js</a> (the objects)</li>
+<li>Turn tool: <a href="../turn-test/relief.js">relief.js</a> (cut-out and depth), <a href="../turn-test/heads.js">heads.js</a> (the eight heads and the traits) and <a href="../turn-test/demo.js">demo.js</a> (turning and the line)</li>
+</ul>
+</main></body></html>
