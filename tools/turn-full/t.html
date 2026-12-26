@@ -1,0 +1,4 @@
+<body style="margin:0"><canvas id=c></canvas><script type="module">
+import { Full } from './full.js'; const f = new Full(c); f.ss = 3; window.f = f;
+window.shot = async (kind, art, bare, yaws, w, extra, tr) => { f.size(w); if (window.k !== kind + art + bare + extra) { const X = extra ? (await import('./worn.js')).worn(kind, JSON.parse(extra)) : []; const W = await import('./worn.js'); await f.set(kind, art, bare, X, tr ? W.oneSided(tr) : {}, { eyes: tr && tr.Eyes, bareBack: tr && W.bareBack(tr), ...(tr?.more || {}) }); window.k = kind + art + bare + extra } const o = []; for (const y of yaws) { f.draw(y); o.push(c.toDataURL()) } return o }; window.ready = 1;
+</script>

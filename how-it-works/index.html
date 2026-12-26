@@ -42,43 +42,43 @@ prop([0, 0, 1.72], 1.12, 3, grey, yellow)</pre>
 </ul>
 
 <h2>2. The turn tool</h2>
-<p>A flat picture has no depth, so the tool has to work some out. This is Cock #1358, start to finish.</p>
+<p>A Nibble picture shows one side of him. The rest was drawn too: every kind has an official turnaround sheet, the same character from the front, the side and the back. The tool puts the two together. The sheet gives the shape. His own picture gives the paint. This is Cock #1358, start to finish.</p>
 <ol class="steps">
-<li><img src="i/n_flat.webp" width="560" height="560" alt="The original picture of Cock number 1358"><b>The picture</b>The ordinary Nibble picture, straight from the collection.</li>
-<li><img src="i/n_mask.webp" width="560" height="560" alt="His silhouette in solid black"><b>Cut him out</b>Start at the edges and spread inward through the background colour until something stops you. What's left is the Nibble.</li>
-<li><img src="i/n_height.webp" width="560" height="560" alt="A height map, brightest at the beak"><b>Work out the depth</b>Bright is close, dark is far. The outline is pinned at zero and the middle swells up like a pillow. Then his kind's own head and beak are added on top.</li>
-<li><img src="i/n_mesh.webp" width="560" height="560" alt="The same Nibble as a plain clay surface, turned to the side"><b>Make it a surface</b>A sheet of 256 by 256 points is pushed out to those depths. The bill of his helmet is a separate sheet, floated in front.</li>
-<li><img src="i/n_bare.webp" width="560" height="560" alt="The picture laid back on the surface with its outer line missing"><b>Lay the picture back on</b>His own art is laid over the surface with the outer black line taken off first. That line belongs to the front view and would be wrong from any other angle.</li>
-<li><img src="i/n_ink.webp" width="560" height="560" alt="The finished Nibble turned to the side with a fresh outline"><b>Draw the line again</b>The tool measures how thick his line was and draws a new one around the new shape. The background goes in behind.</li>
+<li><img src="i/n_flat.webp" width="560" height="560" alt="The original picture of Cock number 1358"><b>The picture</b>The ordinary Nibble picture, straight from the collection. Every picture is drawn turned 45 degrees, and the head matches the one on the sheet line for line.</li>
+<li><img src="i/f_parts.webp" width="560" height="560" alt="The Nibble as separate shapes, each in its own bright colour"><b>Shapes off the sheet</b>Head, beak, body, tail and hat are measured off the turnaround sheet and built as simple solid shapes. One set does for a whole kind.</li>
+<li><img src="i/f_clay.webp" width="560" height="560" alt="The same shapes in plain clay"><b>Pull them into line</b>Seen from the picture's own angle, each shape is stretched until its edge lands exactly on the drawn edge. As he turns away, it eases back to the sheet's shape.</li>
+<li><img src="i/f_paint.webp" width="560" height="560" alt="The shapes painted from his picture, with no black outline"><b>Paint from the picture</b>Each spot on the shape asks: can the picture see me? If yes, it takes that colour. If not, it tries the matching spot on his other side. If neither works, it carries on in the colour that part mostly is, the way the sheet's back view does.</li>
+<li><img src="i/f_side.webp" width="560" height="560" alt="The finished Nibble from the side, with black outlines"><b>Ink</b>The drawn outline comes off first, because it's only right from one angle. A new one is drawn at every angle, the same way as the models above.</li>
+<li><img src="i/f_back.webp" width="560" height="560" alt="The finished Nibble from behind"><b>All the way round</b>Back at the picture's own angle, the tool fades to the real picture, so he always comes to rest as the original.</li>
 </ol>
 <h3>What it knows about Nibbles</h3>
-<p>The pillow trick alone gives a flat, smashed face. What fixed it is a small set of facts about how the collection is drawn. It works because Fordenad drew each kind on the same head.</p>
+<p>It works because Fordenad drew each kind on the same body, so one set of measurements covers more than a thousand Nibbles.</p>
 <dl>
-<dt>Eight heads</dt><dd>One head and one snout for each of the eight kinds: where it sits, how far it sticks out and which way it points. Those eight cover the whole collection.</dd>
-<dt>Bills, glasses and beams</dt><dd>Hat bills, pointed glasses and laser eyes get their own cut-out and their own sheet, tilted toward their tip, so they swing out in front of the face.</dd>
-<dt>What was hidden</dt><dd>When a bill swings away, you see what was behind it. The tool looks up another Nibble with the same skin and eyes and nothing on his head, and uses his art there.</dd>
-<dt>Bubbles</dt><dd>The 114 Nibbles blowing bubbles were taken apart ahead of time. Each bubble is a ball that always faces you, and what's behind it was rebuilt from other Nibbles' uncovered art.</dd>
-<dt>One-of-a-kinds</dt><dd>Eight Nibbles stand in a scene of their own, such as a moon or a spiral of magic. Each was cut out ahead of time, with his scene filled in behind him.</dd>
+<dt>Eight bodies</dt><dd>One set of shapes for each kind, measured from its turnaround sheet.</dd>
+<dt>Hats</dt><dd>Nobody traced them. The code compares the Nibbles who wear a hat and keeps whatever never changes: that's the hat. It has done this for 137 hats. Each family of hats (beanies, crowns, cowboy hats and so on) has its own shape.</dd>
+<dt>What a hat hides</dt><dd>When a brim swings away, you see what was behind it. The tool looks up another Nibble with the same skin and eyes and nothing on his head, and uses his art there.</dd>
+<dt>Bubbles, stars and lasers</dt><dd>Loose things circle with him. Laser beams are solid and point where he's looking.</dd>
+<dt>One-sided things</dt><dd>A monocle, an eye patch or a match stays on its own side. Everything else is mirrored.</dd>
 </dl>
 <h3>What it can't do</h3>
 <ul>
-<li>It turns about 15 degrees one way and 22 the other. Ghosts, Gnomes and Geckos turn a little less.</li>
-<li>It can't show the back of a Nibble. That was never drawn, and the tool doesn't make art up.</li>
+<li>The back of a jacket is a plain colour. The sheets show the back of each kind, not of every outfit.</li>
+<li>Robots, anatomy Nibbles and the one-of-a-kinds have bodies of their own with no sheet, so they only turn part of the way, with an older method.</li>
 <li>It can't build a new object. That's the model builder's job.</li>
 </ul>
-
 <h2>Building something like it</h2>
 <p>For whoever is writing the code. Both tools are plain JavaScript with <a href="https://threejs.org">three.js</a> and nothing on a server.</p>
 <dl>
 <dt>Ink on 3D models</dt><dd>Render once into three targets: colour, part number plus normal, and depth. Then run one full-screen pass that samples 36 neighbours in three rings. Outside the shape, ink if a neighbour is inside. Inside, ink where the part number changes (only on the nearer side), where the normals differ by more than about .33, or where depth jumps by more than 2%. Give each paint panel its own part number and you get panel lines for free. Turn off colour conversion, or the flat colours drift.</dd>
-<dt>Depth from a drawing</dt><dd>Flood-fill the background, comparing each row with its own background colour so gradients don't leak. Solve <code>height = average of neighbours + constant</code> inside the shape with the edge held at zero (about 260 passes on a 256 grid is plenty). Add a smaller version of the same thing for each area closed in by black lines. Then add a dome for the head and a ramp for the snout.</dd>
-<dt>The outer line</dt><dd>Peel dark pixels inward from the edge, up to 11 deep at 1024 pixels, and keep the average as the line's width. After rendering the turned sheet, draw black wherever the shape is within that distance.</dd>
-<dt>Loose pieces</dt><dd>One black-and-white cut-out per trait and kind, made by comparing many Nibbles who wear it with many who don't. Whatever changes is the trait. Tidy the edges by hand.</dd>
-<dt>Using it in a game</dt><dd>"Save for a game" in the turn tool gives one see-through PNG: 12 angles, 4 across and 3 down, 512 pixels each, left turn to right turn. Show the frame that matches the way he's facing.</dd>
+<dt>Paint from one picture</dt><dd>Render part numbers and depth from the picture's angle (orthographic, 45 degrees). At run time, project each surface point back to that view and keep the picture's colour only if the part number matches and the depth agrees. Otherwise try the point with x flipped, then a flat colour.</dd>
+<dt>Landing on the drawn edge</dt><dd>For each part, store the drawn outline as 96 distances from its middle (or 96 top and bottom pairs for wide flat pieces). Measure the model the same way and scale by the ratio. Use that same function in the vertex shader, faded out over 45 degrees, and in the colour lookup, always on. That second half is what keeps his lines from sliding.</dd>
+<dt>Eyes</dt><dd>The drawn face sits a little further round than the drawn head, so facial features slide 10 to 36 degrees around the head between the 45 degree view and the front view. The amount is one number per kind.</dd>
+<dt>Hat cut-outs</dt><dd>Take nine wearers who differ in everything else. Keep each dot that is the same in at least 80% of them, differs from most non-wearers, and doesn't match bare Nibbles with the same skin.</dd>
+<dt>Using it in a game</dt><dd>"Save for a game" in the turn tool gives one see-through PNG: 16 angles all the way round, 4 across and 4 down, 512 pixels each, starting from the front. Show the frame that matches the way he's facing.</dd>
 </dl>
 <h3>The source</h3>
 <ul>
 <li>Model builder: <a href="../model-shop/kit.js">kit.js</a> (shapes and ink) and <a href="../model-shop/models.js">models.js</a> (the objects)</li>
-<li>Turn tool: <a href="../turn-test/relief.js">relief.js</a> (cut-out and depth), <a href="../turn-test/heads.js">heads.js</a> (the eight heads and the traits) and <a href="../turn-test/demo.js">demo.js</a> (turning and the line)</li>
+<li>Turn tool: <a href="../turn-test/full.js">full.js</a> (the engine), <a href="../turn-test/kinds.js">kinds.js</a> (the eight bodies) and <a href="../turn-test/worn.js">worn.js</a> (the hats). For items and one-of-a-kinds, the older <a href="../turn-test/relief.js">relief.js</a></li>
 </ul>
 </main></body></html>
