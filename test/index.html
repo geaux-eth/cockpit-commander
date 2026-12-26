@@ -1504,7 +1504,7 @@ button.pv{display:block;box-sizing:content-box;width:calc(100% - 20px);padding:0
 .btn,.btn.red{border-width:calc(9*var(--u)) calc(14*var(--u));border-image:url(${UIK.n_btnR}) 44 66 44 66 fill / calc(14*var(--u)) calc(21*var(--u)) stretch;color:#fff3d6;text-shadow:0 1px 0 #5c150d;font:calc(12*var(--u))/1.1 Panel,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:calc(6*var(--u)) calc(6*var(--u))}.btn:active,.btn.red:active{border-image-source:url(${UIK.n_btnRp})}
 .btn.alt{border-image:url(${UIK.n_btnC}) 44 66 44 66 fill / calc(14*var(--u)) calc(21*var(--u)) stretch;color:#2b1a10;text-shadow:none}.btn.alt:active{border-image-source:url(${UIK.n_btnCp})}
 .btn.sm{border-width:calc(8*var(--u)) calc(12*var(--u));border-image-width:calc(12*var(--u)) calc(18*var(--u));font-size:calc(11*var(--u));padding:calc(5*var(--u)) calc(2*var(--u));min-height:calc(40*var(--u));box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.btn.big{font-size:calc(17*var(--u))}
-.dlg.who .dt{min-height:0}.dlg.who .dft{display:none}.mrow .btn.sm{font-size:calc(10*var(--u));letter-spacing:.01em;border-width:calc(8*var(--u)) calc(8*var(--u));padding-left:0;padding-right:0}.mrow.who .btn.sm{font-size:calc(20*var(--u))}
+.dlg.who .dt{display:none}.dlg.who .dft{display:none}.mrow .btn.sm{font-size:calc(10*var(--u));letter-spacing:.01em;border-width:calc(8*var(--u)) calc(8*var(--u));padding-left:0;padding-right:0}.mrow.who .btn.sm{font-size:calc(20*var(--u))}
 .say{font-weight:400}
 .card,.card.dep{border:calc(2*var(--u)) solid #2b1a10;border-image:none;background:#fbf0d2;padding:calc(9*var(--u)) calc(11*var(--u));margin:calc(9*var(--u)) 0;color:#2b1a10}.tag,.chip{background:#f1dfb4;color:#2b1a10;border:calc(1.5*var(--u)) solid #2b1a10;border-radius:0;font-weight:400;font-family:Typed,monospace}
 .bar{border-radius:0;background:#3a2417;border:calc(1.5*var(--u)) solid #2b1a10}.bar i{background:#d79a24;border-radius:0}
@@ -1976,8 +1976,8 @@ function startFlow() {
 function nameFlow(id) {
   const p = pilot(id);
   showUI(`<div class="pan">${cmd(`${esc(TYPES[p.type].label)} #${p.token} it is. Now name your squadron and your Squad Leader.`)}
-  <h3>Name your squadron</h3><input id="sqn" maxlength="24" placeholder="e.g. Vault Aces">
-  <h3>Name your Squad Leader</h3><input id="sln" maxlength="18" value="${esc(p.name)}">
+  <h3>Squadron name</h3><input id="sqn" maxlength="24" placeholder="e.g. Vault Aces">
+  <h3>Squad Leader's name</h3><input id="sln" maxlength="18" value="${esc(p.name)}">
   <div class="row"><button class="btn" data-act="confirmNames" data-id="${id}">To the Hangar</button><button class="btn alt" data-act="restart">Back</button></div></div>`);
 }
 /* ================= the Briefing Room (Dec 21): where the adventure starts ================= */
@@ -1987,9 +1987,9 @@ const BR_K = W / 1254, ORP_AX = { 1: .451, 2: .531, 3: .59 }, KINDS = ['cock', '
 const SEATS = { cock: { x: 295, y: 1062, dx: 425 }, bear: { x: 640, y: 1062, dx: 640 }, rac: { x: 970, y: 1062, dx: 845 } };
 // Orpington's lines: GEAUX's script (Dec 23). "|" forces a new page.
 const KIND_TXT = {
-  cock: "Cocks pilot fighters. Nothing brings down enemy aircraft faster.|But they can't take many hits, and they struggle against targets on the ground.",
+  cock: "Cocks pilot fighters. Nothing brings down a Gnome flier faster.|But they can't take many hits, and they struggle against targets on the ground.",
   bear: "Bears pilot bombers.|A bomber won't outrun anything, but it will still be flying when the others have gone down.|Its guns sweep wide, and its bombs are made for tanks and ships.",
-  rac: "Raccoons pilot helicopters.|The guns are light, but they turn on their own to find the nearest enemy.|Even when a raccoon is busy dodging, he's still hitting his target."
+  rac: "Raccoons pilot helicopters.|The guns are light, but they turn on their own to find the nearest Gnome.|Even when a raccoon is busy dodging, he's still hitting his target."
 };
 // a short video of each aircraft in real play (tools/fly_clips.py): plays in the "In the air" frame, tap it to watch it big
 const FLY = {cock: "a/bb006af5e95a.mp4", bear: "a/2bc5d7289d88.mp4", rac: "a/e8eaa512883d.mp4"};
@@ -2032,7 +2032,7 @@ function dlgTap() {
 }
 function dlgEnd() { DLG.pi = DLG.pages.length - 1; DLG.n = 1e9; const el = document.getElementById('dt'); if (el) el.textContent = DLG.pages[DLG.pi] }
 function dlgReplay() { DLG.pi = 0; DLG.n = 0; const el = document.getElementById('dt'); if (el) el.textContent = '' }
-function dlgHTML() { return `<div class="dlgw"><div class="dlg${B && B.step === 'who' ? ' who' : ''}" id="dlg" data-act="dlgTap"><b class="nm">Commander Orpington</b><div class="dt" id="dt"></div><div class="menu" id="dmenu">${DLG.menu}</div><div class="dft"><button class="rep" data-act="dlgRe">↻ Read again</button><i class="arw" aria-hidden="true">▼</i></div></div></div>` }
+function dlgHTML() { return `<div class="dlgw"><div class="dlg${B && B.step === 'who' ? ' who' : ''}" id="dlg" data-act="dlgTap">${B && B.step === 'who' ? `<b class="nm">Your ${TYPES[KINDS[B.ti]].kind.toLowerCase()} pilots</b>` : '<b class="nm">Commander Orpington</b>'}<div class="dt" id="dt"></div><div class="menu" id="dmenu">${DLG.menu}</div><div class="dft"><button class="rep" data-act="dlgRe">↻ Read again</button><i class="arw" aria-hidden="true">▼</i></div></div></div>` }
 function briefPanel() {
   const t = KINDS[B.ti], ps = t && seatList(t), k = t && TYPES[t];
   let strip = '';
@@ -2042,8 +2042,8 @@ function briefPanel() {
     dlgSet(KIND_TXT[t], () => B.ti < 2 ? brGo('type', B.ti + 1) : brGo('kind')) }
   else if (B.step === 'kind') dlgSet("Which will you choose?|Before we begin, you must choose your Squad Leader.|He will captain your squadron from the first mission to the last.|This decision is permanent and can't be undone, so choose wisely.", null, (roster().length ? `<div class="mrow">${KINDS.map(q => `<button class="btn sm" data-act="bKind" data-t="${q}">${TYPES[q].kind}</button>`).join('')}</div>` : '<button class="btn sm" data-act="school">Fly the demo</button>') + '<button class="btn sm alt" data-act="bBack">Review the briefing</button>');
   else if (B.step === 'who') { const p = seatPilot(t);
-    if (!p) dlgSet(`No ${k.kind.toLowerCase()} pilot has answered the call. Want a ${k.label} to be your Squad Leader? Recruit one now.`, null, `<a class="btn sm" href="${shopFor(t)}" target="_blank" rel="noopener">Get a ${k.label} pilot</a><button class="btn sm alt" data-act="bOther">Choose another aircraft</button>`);
-    else dlgSet('Who will it be?', null, `<div class="mrow who"><button class="btn sm alt" data-act="bPrev" aria-label="Previous pilot">‹</button><b id="whoN">${esc(p.name)}</b><button class="btn sm alt" data-act="bNxt" aria-label="Next pilot">›</button></div><button class="btn sm" data-act="bPick">Choose this pilot</button><button class="btn sm alt" data-act="bOther">Choose another aircraft</button>`) }
+    if (!p) dlgSet(`No ${k.kind.toLowerCase()} pilot has answered the call. Want a ${k.label} to be your Squad Leader? Recruit one now. Once you choose, it's for good.`, null, `<a class="btn sm" href="${shopFor(t)}" target="_blank" rel="noopener">Get a ${k.label} pilot</a><button class="btn sm alt" data-act="bOther">Choose another aircraft</button>`);
+    else dlgSet('-', null, `<div class="mrow who"><button class="btn sm alt" data-act="bPrev" aria-label="Previous pilot">‹</button><b id="whoN">${esc(p.name)}</b><button class="btn sm alt" data-act="bNxt" aria-label="Next pilot">›</button></div><button class="btn sm" data-act="bPick">Choose this pilot</button><button class="btn sm alt" data-act="bOther">Choose another aircraft</button>`) }
   else if (B.step === 'confirm') { const p = pilot(B.sel);
     dlgSet(`${p.name}, ${TYPES[p.type].kind.toLowerCase()} pilot.|Make him your Squad Leader? This can't be undone.`, null, `<div class="mrow"><button class="btn sm" data-act="pickLeader" data-id="${p.id}">I'm sure</button><button class="btn sm alt" data-act="bNot">Not yet</button></div>`) }
   B.hs = B.step === 'type' ? 285 : B.step === 'intro' ? 420 : B.step === 'who' ? 345 : 372;
@@ -2384,7 +2384,7 @@ function endMission(how) {
 function pause(fromMachine) {
   if (state !== 'play') return; state = 'paused';
   if (fromMachine) return;
-  ui.innerHTML = `<div class="ord" style="margin-top:calc(130*var(--u))"><div class="cl"></div><div class="or2">Paused</div><button class="b3 red big" data-act="resume">Keep flying</button><button class="b3" data-act="quit">Leave the mission</button>${muteKey()}<p class="sm">Leaving ends the mission.<br>You keep the XP you've earned.</p></div>`;
+  ui.innerHTML = `<div class="ord" style="margin-top:calc(130*var(--u))"><div class="cl"></div><div class="or2">Paused</div><button class="b3 red big" data-act="resume">Resume</button><button class="b3" data-act="quit">Return to the Hangar</button>${muteKey()}<p class="sm">Leaving now ends the mission.<br>XP earned so far is kept.</p></div>`;
   ui.classList.add('on');
 }
 function resume() { hideUI(); state = 'play'; last = performance.now() }
