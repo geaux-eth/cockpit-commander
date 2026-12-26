@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nibble turn test</title>
+<link rel="stylesheet" href="https://www.nibblethis.wtf/developers/kit.css">
+<style>body{margin:0}main{max-width:560px;margin:0 auto;padding:14px 16px 40px}#box{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1;background:#bfe6f5}canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#msg{position:absolute;inset:auto 0 45%;text-align:center;font-weight:800;pointer-events:none}.r{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}.r>*{flex:1 1 auto}.r input.nt-field{flex:1 1 110px;min-width:0;font-size:16px}#file{position:absolute;width:1px;height:1px;opacity:0}#pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:14px}#pick button{padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:1;background:#ddd;cursor:pointer}#pick img{width:100%;height:100%;display:block}p{margin:10px 0 0}</style></head>
+<body class="nt"><main>
+<div id="box"><canvas id="c" aria-label="Your Nibble in 3D. Drag to turn it."></canvas><div id="msg">Loading…</div></div>
+<p>Drag to turn. Made right here on your phone, no credits.</p>
+<form class="r" id="f"><input class="nt-field" id="n" inputmode="numeric" placeholder="Nibble number" aria-label="Nibble number, 1 to 8888"><button class="nt-btn">Show it</button><button class="nt-btn nt-blue" type="button" id="rnd">Random</button></form>
+<div class="r"><button class="nt-btn nt-quiet" id="pic">Save picture</button><button class="nt-btn nt-quiet" id="vid">Save video</button><button class="nt-btn nt-quiet" id="up">Try an item</button><input type="file" id="file" accept="image/*" tabindex="-1" aria-hidden="true"></div>
+<div id="pick"></div></main>
+<script type="module">
+import { Turner } from './demo.js';
+const $ = i => document.getElementById(i), IMG = n => `https://d24r2edyfve7yo.cloudfront.net/nibbles/images/${n}.png`, cv = $('c'), t = new Turner(cv); let yaw = 0, pitch = 0, sway = true, t0 = performance.now(), drag = null, name = 'nibble', busy = false, last = null;
+const fit = () => t.size($('box').clientWidth, Math.min(2, devicePixelRatio || 1)); fit(); new ResizeObserver(fit).observe($('box'));
+const say = s => { $('msg').textContent = s; $('msg').hidden = !s };
+async function show(src, nm) { if (busy) return; busy = true; say('Loading…'); try { await t.set(src); name = nm; sway = true; t0 = performance.now(); say('') } catch (e) { console.error(e); say(''); t.cur || say('That picture didn’t load') } busy = false }
+const nib = n => { n = Math.max(1, Math.min(8888, n | 0)); $('n').value = n; show(IMG(n), 'nibble-' + n) };
+const tick = now => { requestAnimationFrame(tick); if (!t.cur) return; if (sway && !drag) { const s = (now - t0) / 1000; yaw = 24 * Math.sin(s * 1.57); pitch = 5 * Math.sin(s * .785) } const k = yaw.toFixed(2) + pitch.toFixed(2) + cv.width + name; if (k !== last || rec) { t.draw(yaw, pitch); last = k } };
+let rec = null; requestAnimationFrame(tick);
+$('f').onsubmit = e => { e.preventDefault(); const n = parseInt($('n').value); if (n) nib(n); $('n').blur() }; $('rnd').onclick = () => nib(1 + Math.random() * 8888);
+cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; sway = false; cv.setPointerCapture(e.pointerId) }); cv.addEventListener('pointermove', e => { if (!drag) return; const w = cv.clientWidth; yaw = Math.max(-34, Math.min(34, drag[2] + (e.clientX - drag[0]) / w * 90)); pitch = Math.max(-11, Math.min(11, drag[3] + (e.clientY - drag[1]) / w * 50)) }); for (const e of ['pointerup', 'pointercancel']) cv.addEventListener(e, () => drag = null);
+const save = (blob, f) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3) };
+$('pic').onclick = () => { t.draw(yaw, pitch); cv.toBlob(b => save(b, name + '.png')) };
+$('vid').onclick = () => { const m = ['video/mp4', 'video/webm'].find(x => window.MediaRecorder && MediaRecorder.isTypeSupported(x)); if (!m || !cv.captureStream || rec) return say(rec ? '' : 'This browser can’t record video'); const ch = []; rec = new MediaRecorder(cv.captureStream(30), { mimeType: m, videoBitsPerSecond: 9e6 }); rec.ondataavailable = e => ch.push(e.data); rec.onstop = () => { rec = null; $('vid').textContent = 'Save video'; save(new Blob(ch, { type: m }), name + (m.includes('mp4') ? '.mp4' : '.webm')) }; sway = true; t0 = performance.now(); rec.start(); $('vid').textContent = 'Recording…'; setTimeout(() => rec.stop(), 4000) };
+$('up').onclick = () => $('file').click(); $('file').onchange = e => { const f = e.target.files[0]; if (f) show(URL.createObjectURL(f), 'item'); e.target.value = '' };
+$('pick').innerHTML = [1358, 1189, 1654, 7996, 7302, 7301, 7307, 7526, 7318, 7311, 7310, 7520].map(n => `<button data-n="${n}" aria-label="Nibble ${n}"><img loading="lazy" src="${IMG(n)}" alt=""></button>`).join(''); $('pick').onclick = e => { const b = e.target.closest('button'); if (b) { nib(+b.dataset.n); scrollTo({ top: 0, behavior: 'smooth' }) } };
+window.__t = { t, set: (y, p) => { sway = false; yaw = y; pitch = p } }; nib(1358);
+</script></body></html>

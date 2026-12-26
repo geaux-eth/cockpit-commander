@@ -57,7 +57,7 @@ i=s.index("""    <div class="pan" style="margin-top:0">\n    <div class="tabs"><
 s=s[:i]+r'''    ${sel === -1 ? `<div class="hg3"><button class="b3 red big" style="left:calc(70*var(--u));top:calc(56*var(--u));width:calc(220*var(--u));height:calc(50*var(--u))" data-act="office">Go inside</button></div>` : (() => { const p = roster()[sel];
       return `<div class="hg3"><button class="file" data-act="fileOpen" aria-label="Open ${esc(p.name)}'s file"><span class="no">No. ${p.token}</span><img class="ph" src="${PFP_URL(p.token)}" alt="">
         <span class="ln nm3" style="top:calc(36*var(--u))">${esc(p.name)}</span><span class="ln" style="top:calc(50.5*var(--u))">${TYPES[p.type].kind} pilot</span><span class="ln" style="top:calc(62.5*var(--u))">Level ${p.lvl}</span><span class="ln" style="top:calc(74.5*var(--u));color:#a32a1e">${S.leader === p.id ? 'Squad Leader' : ''}</span></button>
-      <button class="b3 r3" style="top:calc(4*var(--u));height:calc(44*var(--u))" data-act="fileOpen">Open file</button><button class="b3 red r3 two" style="top:calc(52*var(--u));height:calc(55*var(--u))" data-act="mc">Mission<br>control</button></div>` })()}
+      <button class="b3 r3" style="top:calc(4*var(--u));height:calc(44*var(--u))" data-act="fileOpen">${upProg(p) === 1 ? 'Upgrade' : 'Open file'}</button><button class="b3 red r3 two" style="top:calc(52*var(--u));height:calc(55*var(--u))" data-act="mc">Mission<br>control</button></div>` })()}
     ${TESTING ? '<div class="tst"><button class="btn sm alt" data-act="testPts">Test: +5 upgrade points each</button> <button class="btn sm alt" data-act="wipe">Reset save</button> <button class="btn sm alt" data-act="visitor">Visitor view</button></div>' : ''}'''.rstrip()+s[j+len("</div>"):]
 # one bay per kind of aircraft; the pilot sitting in it is the one who flies
 r("const roster = () => view === 'visitor' ? DEMO : S ? S.pilots.filter(p => !p.away) : [];",'''const squad = () => S ? S.pilots.filter(p => !p.away) : [];
@@ -75,7 +75,7 @@ const maxHp = p => TYPES[p.type].hp + upOf(p).armor + gearOf(p).hits;''')
 r("const spdOf = p => TYPES[p.type].spd * (1 + .12 * upOf(p).engine);","const spdOf = p => TYPES[p.type].spd * (1 + .12 * upOf(p).engine) * (1 + gearOf(p).spd);")
 r("pow: 1, bombs: 3,","pow: 1, bombs: 3 + Math.max(0, ...crew.map(c => c.locked ? 0 : gearOf(c.p).bombs)),")
 r("F.bombs = Math.min(5, F.bombs + 1)","F.bombs = Math.max(F.bombs, Math.min(5, F.bombs + 1))")
-r("c.hp = Math.min(c.max, c.hp + 2); pop(","c.hp = Math.min(c.max, c.hp + 2 + gearOf(c.p).fix); pop(")
+r("c.hp = Math.min(c.max, c.hp + 2); coach() && pop(","c.hp = Math.min(c.max, c.hp + 2 + gearOf(c.p).fix); coach() && pop(")
 r("vy: -Math.cos(a) * s, dmg: d, src: type, r, shell","vy: -Math.cos(a) * s, dmg: d * (1 + gearOf(p).fire), src: type, r, shell")
 r("function enterOffice() {",r'''const FIRE = { cock: [45, 70, 100], bear: [34, 54, 81], rac: [29, 43, 54] };   // measured: Mission 1 boss kill times at power 1 (balance pass 2)
 const STAND = { 1358: UIK.n_std1358 };

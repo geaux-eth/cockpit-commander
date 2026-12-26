@@ -32,6 +32,7 @@ canvas{display:block;position:absolute;touch-action:none}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .btn.sm{padding:4px 9px;min-height:34px;font-size:13px;border-width:2px;border-radius:9px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xpr .xl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.xpr .xl b{flex:1 1 auto}.xpr .xb{height:16px;border:3px solid #220d01;border-radius:9px;background:#3b2c22;overflow:hidden;margin:5px 0 3px}.xpr .xb i{display:block;height:100%;width:var(--b);background:#f0b72b;animation:xfill 1.3s .5s cubic-bezier(.2,.7,.2,1) backwards}.xpr .xb i.full{background:#7fae3c}.xpr .xs{font-size:13px;line-height:1.25}.xpr .xs.ok{font-weight:800}@keyframes xfill{from{width:var(--a)}}@media(prefers-reduced-motion:reduce){.xpr .xb i{animation:none}}
 .card{border:2px solid var(--ink);border-radius:12px;padding:8px;margin:8px 0;background:#fff}
 .card.dep{background:#fff4cc}
 .tag{display:inline-block;font-size:11px;font-weight:900;border:2px solid var(--ink);border-radius:8px;padding:1px 6px;margin-right:4px;background:#fff}
@@ -538,7 +539,7 @@ function launch(si, school) {
   setTimeout(() => sp('chatter', .3), 700);   // squadron chatter on the radio as you take off
   const st = STAGES[si];
   const list = school ? [CADET()] : S.deployed.map(pilot);
-  const crew = list.map(p => ({ p, hp: maxHp(p), max: maxHp(p), down: false, locked: !!p.locked, fireT: 0, xp: 0, lv0: p.lvl }));
+  const crew = list.map(p => ({ p, hp: maxHp(p), max: maxHp(p), down: false, locked: !!p.locked, fireT: 0, xp: 0, lv0: p.lvl, pr0: p.locked ? 0 : upProg(p) }));
   F = { si, st, t: 0, score: 0, downed: 0, spawned: 0, hats: 0, crew, cur: school ? 0 : Math.max(0, S.deployed.indexOf(S.lead)), pow: 1, bombs: 3, shield: 0, inv: 2, form: 0, fireT: 0, bombT: 0, swapT: 0, x: W / 2, y: H - 130, formDone: false, ended: false, loop: school ? 0 : S.loop, leaderXp: 0, school: !!school };
   bullets = []; ebullets = []; enemies = []; items = []; parts = []; texts = []; later = []; radio = []; radK = 0; fx = []; boss = null; flash = 0; shake = 0;
   buildBg(st.bg); spawnQ = makeScript(si, school);
@@ -599,7 +600,7 @@ function spawnWave(w) {
   else if (w.k === 'column') { const x0 = rnd(40, W - 40); for (let i = 0; i < 3; i++) addE('tank', x0, -30 - i * 50, { vx: 0 }) }
   else if (w.k === 'gun') addE('gun', rnd(60, W - 60), -40, {});
   else if (w.k === 'bomber') addE('bomber', rnd(100, W - 100), -70, {});
-  else if (w.k === 'formation') { if (aliveCount() >= 2 || F.school) { addItem('F', W / 2, -20); items[items.length - 1].vy = 40; say("Formation's up! Grab it and bring the whole squad in!", 4) } }
+  else if (w.k === 'formation') { if (aliveCount() >= 2 || F.school) { addItem('F', W / 2, -20); items[items.length - 1].vy = 40; if (coach()) say("Formation's up! Grab it and bring the whole squad in!", 4) } }
   else if (w.k === 'boss') {
     const bt = st.boss;
     if (bt === 'robot') boss = addE('robot', W / 2, -120, { form: 0, formT: 0 });
@@ -667,7 +668,7 @@ function swapTo(i) {
   if (!F || i === F.cur || !F.crew[i] || F.crew[i].down || F.swapT > 0) return;
   F.swapFx = { t: 0, out: cur().p, x: F.x, y: F.y, dir: F.x < W / 2 ? 1 : -1 };
   F.cur = i; F.to = null; F.swapT = 1; F.inv = Math.max(F.inv, .7); sfx.swap(); haptic([20, 20, 20]);
-  burst(F.x, F.y, 10, '#ffffff', 120); F.callout = { t: 0, name: cur().p.name, kind: TYPES[cur().p.type].kind };
+  burst(F.x, F.y, 10, '#ffffff', 120); if (coach()) F.callout = { t: 0, name: cur().p.name, kind: TYPES[cur().p.type].kind };
 }
 function swapNext() { if (!F) return; for (let k = 1; k <= F.crew.length; k++) { const i = (F.cur + k) % F.crew.length; if (!F.crew[i].down && !F.crew[i].locked) return swapTo(i) } if (F.school) swapTo(1) }
 
@@ -716,14 +717,15 @@ function award(xp) {
   F.crew.forEach((c, i) => give(c.p, i === F.cur ? xp : Math.round(xp * .25), c));
   if (S.leader && !S.deployed.includes(S.leader)) { const p = pilot(S.leader); const g = Math.round(xp * .15); F.leaderXp += g; give(p, g, null) }
 }
+// Words during a fight (GEAUX, Dec 25): almost none. Upgrades and levels are only ever talked about after the mission and in the Hangar.
+// Flight School and the first go at Mission 1 may teach; after that, only a new kind of enemy, a pilot going down, or the boss.
+const coach = () => !!F && (!!F.school || (F.si === 0 && !(S && S.cleared && S.cleared[0])));
+// how full the bar to his next upgrade is: 1 = he can afford one now, null = everything is already fitted
+function upProg(p) { const u = upOf(p), c = UPK.filter(k => u[k] < 2).map(k => UPCOST[u[k] + 1]); return c.length ? Math.min(1, (p.pts + p.xp / need(p.lvl)) / Math.min(...c)) : null }
 function give(p, xp, c) {
   if (!xp) return; p.xp += xp; if (c) c.xp += xp;
   while (p.xp >= need(p.lvl)) {
     p.xp -= need(p.lvl); p.lvl++; p.pts++;
-    if (state === 'play') {
-      sfx.lvl(); pop(W / 2, H * .5, p.name + ' LV ' + p.lvl);
-      if (p.pts === UPCOST[1]) say(`${p.name} has enough points for an upgrade. See the Workshop in the Hangar.`, 4);
-    }
   }
 }
 
@@ -765,11 +767,11 @@ function addItem(k, x, y) { items.push({ k, x, y, vx: rnd(-40, 40), vy: rnd(-90,
 function getItem(it) {
   if (it.k === 'hat') { F.hats++; if (!F.school) S.hats[F.si] = (S.hats[F.si] || 0) + 1; F.score += 50; sfx.hat(); return }
   if (!sp({ P: 'equip', S: 'shieldUp', B: 'collect', F: 'collect', H: 'ratchet' }[it.k] || 'none', .55)) sfx.get(); haptic([30]);
-  if (it.k === 'P') { if (F.pow < 4) { F.pow++; pop(it.x, it.y, 'POWER UP') } else { F.score += 1000; pop(it.x, it.y, '+1000') } }
-  if (it.k === 'S') { if (!(F.shield > 0)) F.shT = F.t; F.shield = 8; pop(it.x, it.y, 'SHIELD') }
-  if (it.k === 'B') { F.bombs = Math.min(5, F.bombs + 1); pop(it.x, it.y, 'BOMB +1') }
-  if (it.k === 'H') { const c = cur(); c.hp = Math.min(c.max, c.hp + 2); pop(it.x, it.y, 'REPAIR') }
-  if (it.k === 'F') { if (aliveCount() >= 2 || F.school) { F.form = 10; pop(it.x, it.y, 'FORMATION!'); banner = { t: 1.6, a: 'FORMATION!', b: 'The whole squad flies' }; if (F.school) say("That's a full squadron, cadet: a fighter, a bomber and a helicopter. Pilots with a helmet fly all three.", 4) } else { F.score += 2000; pop(it.x, it.y, '+2000') } }
+  if (it.k === 'P') { if (F.pow < 4) { F.pow++; coach() && pop(it.x, it.y, 'POWER UP') } else { F.score += 1000; pop(it.x, it.y, '+1000') } }
+  if (it.k === 'S') { if (!(F.shield > 0)) F.shT = F.t; F.shield = 8; coach() && pop(it.x, it.y, 'SHIELD') }
+  if (it.k === 'B') { F.bombs = Math.min(5, F.bombs + 1); coach() && pop(it.x, it.y, 'BOMB +1') }
+  if (it.k === 'H') { const c = cur(); c.hp = Math.min(c.max, c.hp + 2); coach() && pop(it.x, it.y, 'REPAIR') }
+  if (it.k === 'F') { if (aliveCount() >= 2 || F.school) { F.form = 10; coach() && pop(it.x, it.y, 'FORMATION!'); if (coach()) banner = { t: 1.6, a: 'FORMATION!', b: 'The whole squad flies' }; if (F.school) say("That's a full squadron, cadet: a fighter, a bomber and a helicopter. Pilots with a helmet fly all three.", 4) } else { F.score += 2000; pop(it.x, it.y, '+2000') } }
 }
 function playerHit(big) {
   if (F.inv > 0) return;
@@ -779,7 +781,7 @@ function playerHit(big) {
   if (c.hp === 1) sfx.lowHp();   // cockpit warning: one hit left
   if (F.pow > 1) { F.pow--; addItem('P', F.x, F.y - 30) }
   burst(F.x, F.y, 20, '#ff8a5c', 170);
-  if (c.hp === 1 && aliveCount() > 1) say(`${c.p.name}, you're smoking! Swap out!`, 3);
+  if (c.hp === 1 && aliveCount() > 1 && coach()) say(`${c.p.name}, you're smoking! Swap out!`, 3);
   if (c.hp <= 0) grounded();
 }
 function grounded() {
@@ -787,7 +789,7 @@ function grounded() {
   const c = cur(); c.down = true; explode(F.x, F.y, true); chute(F.x, F.y, '#ffffff', false, true);
   const next = F.crew.findIndex(q => !q.down && !q.locked);
   if (next < 0) { F.ended = true; state = 'dead'; later.push({ t: 1.6, f: () => endMission('fail') }); return }
-  say(`${c.p.name} is down and grounded for this mission! ${F.crew[next].p.name}, you've got the lead!`, 3.5);
+  if (coach()) say(`${c.p.name} is down and grounded for this mission! ${F.crew[next].p.name}, you've got the lead!`, 3.5);
   F.cur = next; F.to = null; F.inv = 2.2; F.swapT = 0; F.form = 0; F.callout = { t: 0, name: cur().p.name, kind: TYPES[cur().p.type].kind }; F.inFx = 0;
 }
 
@@ -2092,12 +2094,13 @@ function endMission(how) {
   save();
   const title = clear ? (victory ? 'THE MAGE IS BEATEN!' : 'MISSION CLEAR') : how === 'fail' ? 'SQUAD GROUNDED' : 'MISSION ABORTED';
   const say1 = clear ? (victory ? "Franky's apples are safe, pilots. But the Gnomes never quit. Your next tour starts harder." : `Fine flying. ${F.downed} Gnomes sent home by parachute.`) : how === 'fail' ? "Everybody bailed out safe. Patch up in the Hangar and try again." : "Pulling you back to the Hangar.";
-  const xpRows = F.crew.map(c => `<div class="card"><b>${esc(c.p.name)}</b> +${c.xp} XP${c.p.lvl > c.lv0 ? ` · <b>Lv ${c.lv0} → ${c.p.lvl}</b>` : ''}</div>`).join('') + (F.leaderXp ? `<div class="card"><b>${esc(pilot(S.leader).name)}</b> (Squad Leader, at base) +${F.leaderXp} XP</div>` : '');
+  const xpRow = (p, xp, from, note) => { const to = upProg(p), full = to === 1; return `<div class="card xpr"><div class="xl"><b>${esc(p.name)}</b><span>${note || ''}Level ${p.lvl}</span><span class="xg">+${xp} XP</span></div>${to === null ? '<div class="xs">Fully upgraded</div>' : `<div class="xb" role="img" aria-label="${Math.round(to * 100)}% to his next upgrade"><i style="--a:${Math.round(Math.min(from ?? 0, to) * 100)}%;--b:${Math.round(to * 100)}%"${full ? ' class="full"' : ''}></i></div><div class="xs${full ? ' ok' : ''}">${full ? 'Upgrade ready in the Hangar' : 'To his next upgrade'}</div>`}</div>` };
+  const xpRows = F.crew.map(c => xpRow(c.p, c.xp, c.pr0)).join('') + (F.leaderXp ? xpRow(pilot(S.leader), F.leaderXp, 0, 'At base · ') : ''), upReady = F.crew.some(c => upProg(c.p) === 1);
   const nextOk = clear && !victory && !(S.stage === 7 && new Set(S.deployed.map(id => pilot(id).type)).size < 3);
   const pts = Math.round(F.score); F = null; state = 'ui';
   const stampT = clear && !victory ? 'clear' : how === 'fail' ? 'grounded' : '';
   showUI(`<div class="pan ${victory ? 'clear' : ''}">${stampT ? `<h2 class="stampT"><img src="${STAMP[stampT]}" alt="${title}"></h2>` : `<h2>${title}</h2>`}${cmd(esc(say1), clear ? 3 : 0)}
-    <div class="row" style="margin-top:8px">${nextOk ? `<button class="btn red" data-act="next">Next mission: ${esc(STAGES[S.stage].n)}</button>` : ''}<button class="btn ${nextOk ? 'alt' : ''}" data-act="hangar">Back to the Hangar</button></div>
+    <div class="row" style="margin-top:8px">${nextOk ? `<button class="btn red" data-act="next">Next mission: ${esc(STAGES[S.stage].n)}</button>` : ''}<button class="btn ${nextOk ? 'alt' : ''}" data-act="hangar">${upReady ? 'Upgrade in the Hangar' : 'Back to the Hangar'}</button></div>
     <div class="row" style="margin:8px 0"><span class="tag">Points this mission ${pts.toLocaleString()}</span><span class="tag">Squadron total ${Math.round(S.points).toLocaleString()}</span></div>
     <h3>Debrief</h3>${xpRows}
     ${clear ? `<p>${medal ? `<img class="wax" src="${STAMP.wax}" alt="">Medal earned: 70% of Gnomes downed.` : 'No medal: down 70% of the Gnomes for one.'}</p>` : ''}
