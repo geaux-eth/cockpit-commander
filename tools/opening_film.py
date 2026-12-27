@@ -46,67 +46,69 @@ HB,HB2,HC=hangar('pose1',1),hangar('pose2',1),hangar('pose2',0); RM=rd('brief/ro
 T1,T2,T3,T4,T5,T6=[cap(x) for x in (['2026 was a good year','for Franky.'],['Gnomes came from every','corner of the land.'],['\u201cBring back','every last apple.\u201d'],['Eastway has the planes.'],['But what it needs','is pilots.'],['And someone','to lead them.'])]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); D=np.hypot(xx-205,yy-560)
 T1b,TM,TE=cap(['He had never collected','so many apples.']),cap(['Word of his amazing exploits','spread far and wide.'],46),cap(['By morning,','the orders were out.'])
-L=[cap(x,50) for x in (['It was a good year','for Franky.'],['Never before had he collected','so many apples.'],
- ['Word of it traveled','far beyond The Pond.'],['Past Maple Meadow','and The Piney Woods,'],['past the mushroom kingdom','of Agarica'],['and the scorched walls','of Crying Sun Canyon,'],['beyond Gloomwater','and The Frozen Daggers,'],['until the legend of',"Franky's apples was known",'throughout the land.'],
- ['To a frog,','apples are currency.'],['To a gnome,','they are power.'],['No apples, no magic.'],
- ['Then, driven by','an unseen force,'],['gnomes from all across','the land began to gather.'],['United, they descended','on The Pond to take','the one thing they needed:'],["Franky's apples."],['Apples make','gnome magic possible.'])]
+# WORDS ON SCREEN, in order
+WORDS=[['It was a good year','for Franky.'],['Never before had he collected','so many apples.'],
+ ['Word of it traveled','far beyond The Pond.'],['Past Maple Meadow'],['and The Piney Woods,'],['past the mushroom kingdom','of Agarica'],['and the scorched walls','of Crying Sun Canyon,'],['beyond Gloomwater'],['and The Frozen Daggers,'],['until the legend of',"Franky's apples was known",'throughout the land.'],
+ ['To a frog,','apples are currency.'],['To a gnome,','they are power.'],['Apples make','gnome magic possible.'],['No apples,'],['no magic.'],
+ ['Then, driven by','an unseen force,'],['gnomes from all across','the land began to gather.'],['United, they descended','on The Pond to take','the one thing they needed:'],["Franky's apples."]]
+L=[cap(x,50) for x in WORDS]
 def lines(f,t,*ls):
     for i,a,b in ls: f=text(f,L[i],min(ez((t-a)/.55),1-ez((t-b)/.4)))
     return f
 def s1(t,n):
     z=ez(t/6.2); return grain(lines(view(P1,556,560-20*z,1070-190*z),t,(0,.5,2.6),(1,3.0,5.7)),n)
-# word travels: one camera crosses the real campaign map in the order of the script, carrying the light with it (never the Vortex)
-MP=g3(cv2.convertScaleAbs(rd('map/map6_labels.png',0),alpha=1.12,beta=8)); BOOT=(1190,690)
-KEY=[(0,1190,668,400),(1.5,1186,664,420),(3.2,1140,628,500),(4.0,1138,622,505),(5.7,745,468,540),(6.3,742,470,530),(7.4,800,572,440),(8.6,802,576,425),(10.0,556,742,540),(11.2,552,746,520),(12.6,230,792,460),(13.3,226,796,450)]
-KEY2=[(0,1258,332,470),(1.6,1254,326,482),(3.2,880,512,1000),(5.4,850,512,1000)]
-def cam(K,t):
-    for (a,*p),(b,*q) in zip(K,K[1:]):
-        if t<=b: e=ez((t-a)/(b-a)); return [u+(v-u)*e for u,v in zip(p,q)]
-    return K[-1][1:]
-def mapv(c,rad):
-    cx,cy,h=c; f=view(MP,cx,cy,h); s_=H/h; bx,by_=W/2+(BOOT[0]-cx)*s_,H/2+(BOOT[1]-cy)*s_
-    r=rad*s_; d=np.hypot(xx-bx,yy-by_)-r+14*np.sin(np.arctan2(yy-by_,xx-bx)*7); lit=np.clip(-d/(70*s_),0,1); edge=np.exp(-(d/(26*s_))**2)*.34
-    return np.clip(f*(.26+.74*lit+edge)[...,None],0,255).astype(np.uint8)
-def sm(t,n):
-    f=mapv(cam(KEY,t),70+130*ez((t-.2)/2.2)+520*ez((t-3.6)/2.6)+180*ez((t-8.4)/1.8)+400*ez((t-11)/1.8)); k=ez((t-12.95)/.7)
-    if k>0: f=cv2.addWeighted(f,1-k,mapv(cam(KEY2,t-12.95),1600),k,0)
-    return grain(lines(f,t,(2,.4,2.6),(3,3.2,5.9),(4,6.5,8.6),(5,9.2,11.3),(6,11.9,14.4),(7,15.0,18.2)),n)
-def ap(t,n): return grain(lines(view(P1,700,392-6*t,500-22*t),t,(8,.35,2.4)),n)
-TV=cap(['Far enough to reach','the wrong ears.'])
-# the far corner of the map: the light arrives, and something swallows it. No name, no plate, no Mage: only a nod
-ML=cv2.convertScaleAbs(rd('map/map6_labels.png',0),alpha=1.1,beta=0).astype(np.float32)
-def vx(t,n):
-    cx,cy,h=207-4*t,182,296-9*t; s_=h/H; X=(xx-W/2)*s_+cx; Y=(yy-H/2)*s_+cy; dx,dy=X-203,(Y-176)/.52; r=np.hypot(dx,dy); a=np.arctan2(dy,dx)-(.25+.5*t)*np.exp(-(r/112)**2)
-    f=cv2.remap(ML,(203+r*np.cos(a)).astype(np.float32),(176+r*np.sin(a)*.52).astype(np.float32),cv2.INTER_CUBIC)
-    P=(203-cx)/s_+W/2,(176-cy)/s_+H/2; d=np.hypot(xx-P[0],(yy-P[1])*1.25); q=ez((t-.0)/.8); arrive=np.clip((xx-(W+200)+q*(W+500))/260,0,1); R_=1500-1390*ez((t-1.1)/2.1); keep=np.clip((R_-d)/(60+R_*.35),0,1)
-    return grain(lines(g3(np.clip(f*(.17+.75*arrive*keep),0,255).astype(np.uint8)),t,(11,.5,3.0)),n)
+# word travels: nine places built in 3D (tools/worlds), each its own world; the camera never stops moving forward
+WF='/home/claude/worlds/f/'; WD=dict(pond=3.3,meadow=3.0,pines=3.2,agarica=3.4,canyon=3.7,gloom=3.2,daggers=3.3,land=4.6,force=3.8); LV={}
+def wframe(n,t):
+    im=cv2.imread(f'{WF}{n}/{min(int(t*FPS+.5),round(WD[n]*FPS)-1):04d}.jpg').astype(np.float32); g=im@np.float32([.13,.52,.35])
+    if n not in LV:   # one print for the whole film: same blacks, same whites (night stays night)
+        q=[cv2.imread(f'{WF}{n}/{int(k*WD[n]*FPS):04d}.jpg').astype(np.float32)@np.float32([.13,.52,.35]) for k in(.15,.5,.85)]; lo,hi=np.percentile(np.stack(q)[:,::4,::4],[1.0,98.5]); top={'gloom':214,'force':206}.get(n,240); LV[n]=(lo,min(1.75,(top-16)/(hi-lo)))
+    lo,k=LV[n]; x=np.clip((g-lo)*k+16,0,255); return np.clip(255*(x/255)**1.08,0,255).astype(np.uint8)
+def world(n,i,a=.3,b=None):
+    def fn(t,k): return grain(lines(g3(wframe(n,t)),t,(i,a,(b or WD[n]-.45))),k)
+    return fn
+def ap(t,n): return grain(lines(view(P1,700,392-6*t,500-22*t),t,(10,.35,2.4)),n)
 OF=rd('intro/photo2_officers_final.png').astype(np.float32); k_=np.minimum(OF[...,2],OF[...,0])-OF[...,1]; oa=np.clip((200-k_)/130,0,1)[...,None]; _y,_x=np.mgrid[0:oa.shape[0],0:oa.shape[1]]; oa[(_x>=868)&(_y<479+(_x-868)*.86)]=0; _n,_l=cv2.connectedComponents((oa[...,0]>.4).astype(np.uint8)); oa[cv2.dilate((_l==_l[350,740]).astype(np.uint8),np.ones((3,3)))==0]=0; OF=OF*oa+0*(1-oa); ol=OF@np.float32([.114,.587,.299]); gb=np.linspace(96,150,OF.shape[0])[:,None]
 OFF=g3(np.clip((32+ol*.76)*oa[...,0]+gb*(1-oa[...,0]),0,255).astype(np.uint8))
-def se(t,n):   # power comes on across his face, and goes out with the apples
-    f=view(OFF,734,352-6*t,672-30*t); q=ez((t-.0)/.8); m=np.clip((xx-(W+260)+q*(W+620))/240,0,1); o=1-ez((t-5.35)/.55); fl=1 if t<5.15 else (.55 if n%4<2 and t<5.35 else 1)
-    return grain(lines((f*(.05+.11*o+.84*m*o*fl)[...,None]).astype(np.uint8),t,(9,.4,2.4),(15,2.95,5.0),(10,5.6,7.5)),n)
-def army(t,n): p=ez(t/4.6); return grain(lines(view(P2,1395-410*p,474,934),t,(12,.4,3.4)),n)
+# power comes on across his face and grows with the magic; then it is cut. "No apples," over nothing but his eyes. The eyes go. Black. "no magic."
+CUT,EYES,NOM,END=5.75,7.55,8.15,10.6
+def big(words,size=66):   # one line, under his eyes; the second half is already in its place
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f=ImageFont.truetype('/home/claude/work/film/z.ttf',size); w=d.textlength('No apples, no magic.',font=f); assert w<=690,w; x=(W-w)/2+(d.textlength('No apples, ',font=f) if words=='no magic.' else 0); d.text((x,905),words,font=f,fill=(251,241,220,255)); n=np.array(im).astype(np.float32); return n[...,[2,1,0]],n[...,3:]/255
+NA,NM=big('No apples,'),big('no magic.')
+def put(f,sp,k): return (f*(1-sp[1]*k)+sp[0]*sp[1]*k).astype(np.uint8) if k>0 else f
+rs=np.random.default_rng(8); SP=[(rs.uniform(40,680),rs.uniform(0,1),rs.uniform(.5,1),rs.uniform(2.,5.),rs.uniform(0,6.3)) for _ in range(46)]
+EY=np.exp(-(((xx-372)/250)**4+((yy-742)/118)**4))
+def se(t,n):
+    z=min(t,CUT); f=view(OFF,734,352-6*z,672-30*z).astype(np.float32)
+    if t<CUT:
+        q=ez(t/.8); m=np.clip((xx-(W+260)+q*(W+620))/240,0,1); g=ez((t-2.7)/2.6); br=1+.07*g*np.sin(t*9)+.05*g*np.sin(t*23); up=np.clip((yy-250)/900,0,1); f*=((.16+.84*m)*(1+.34*g*up)*br)[...,None]
+        if g>0:   # what the apples do: light coming up off them
+            s_=np.zeros((H//2,W//2),np.float32)
+            for x,p,v,r,a in SP:
+                u=(p+t*.16*v)%1; X=x+26*np.sin(t*1.7+a); Y=1300-u*1330; cv2.circle(s_,(int(X/2*16),int(Y/2*16)),int(r*(1-.55*u)*16*.62),float(g*np.sin(np.pi*min(1,u*1.05))*(.6+.4*np.sin(t*11+a))),-1,cv2.LINE_AA,4)
+            s_=np.maximum(s_,0); gl=cv2.GaussianBlur(s_,(0,0),7)*3.2+cv2.GaussianBlur(s_,(0,0),22)*5+s_; f+=cv2.resize(gl,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]*215
+        f=np.clip(f,0,255).astype(np.uint8); return grain(lines(f,t,(11,.4,2.35),(12,2.8,CUT-.62)),n)
+    u=t-CUT; k=.62 if u<.07 else (.1 if u<.13 else 1.); lid=1-ez((t-EYES)/.16)   # it does not fade: it is cut
+    y=np.clip(1-np.abs(yy-742)/(118*max(lid,.001)),0,1)**.35 if lid<1 else 1.; f=f*(EY*y*lid*(.72 if u>=.13 else k))[...,None]; f=np.clip(f,0,255).astype(np.uint8)
+    out=1-ez((t-(END-.45))/.35); f=put(f,NA,(1. if u>=.10 else 0.)*out); f=put(f,NM,(1. if t>=NOM else 0.)*out); return grain(f,n,.8)
+def army(t,n): p=ez(t/4.6); return grain(lines(view(P2,1395-410*p,474,934),t,(16,.4,3.4)),n)
 def s2(t,n):
     f=SKY.copy()
     for sp,x,y,v,b in FL: over(f,sp,x+v*(t+.35),y+b*np.sin(t*2.1+x))
-    return grain(lines(f,t,(13,.4,4.5)),n)
+    return grain(lines(f,t,(17,.4,4.5)),n)
 def fa(t,n):
-    q=ez((t-.1)/1.9); f=view(P2,430+75*q,500+235*q,880-(450+14*t)*q); f=grain(lines(f,t,(14,.9,3.3)),n); k=ez((t-3.35)/.35); return cv2.convertScaleAbs(f,alpha=1-k,beta=0) if k>0 else f
+    q=ez((t-.1)/1.9); f=view(P2,430+75*q,500+235*q,880-(450+14*t)*q); f=grain(lines(f,t,(18,.9,3.3)),n); k=ez((t-3.35)/.35); return cv2.convertScaleAbs(f,alpha=1-k,beta=0) if k>0 else f
 ROOM=cv2.imread('/home/claude/work/film/room_shot.png')
 def rm(t,n):   # colour arrives with the Briefing Room, exactly as the game shows it
     if ROOM is None: return np.zeros((H,W,3),np.uint8)
     k=ez((t-.15)/.8); g=g3(cv2.cvtColor(ROOM,cv2.COLOR_BGR2GRAY)); c=ez((t-.7)/.9); f=cv2.addWeighted(g,1-c,ROOM,c,0); return cv2.convertScaleAbs(f,alpha=k,beta=0)
-S=[(s1,6.0),(sm,18.4),(ap,2.7),(se,7.7),(vx,3.3),(army,3.7),(s2,4.9),(fa,3.8),(rm,3.6)]
-if len(sys.argv)>1 and sys.argv[1]=='new':
-    q=[(0,1.6),(0,5.),(1,1.6),(1,3.8),(1,5.4),(1,7.8),(1,10.6),(1,12.5),(1,14.2),(1,17.4),(2,1.6),(3,1.6),(3,4.0),(4,1.4),(4,2.8),(5,1.4),(5,3.2),(6,2.2),(6,4.),(7,1.),(7,2.6),(8,2.8)]
-    R=[cv2.resize(S[i][0](t,2),(243,432),interpolation=cv2.INTER_AREA) for i,t in q]; R+=[R[0]*0]*(-len(R)%8); cv2.imwrite('eye.png',np.vstack([np.hstack(R[k:k+8]) for k in range(0,len(R),8)])); sys.exit()
-if len(sys.argv)>1 and sys.argv[1]=='eye':
-    cv2.imwrite('eye.png',np.hstack([se(1.0,1),se(2.7,1)])); sys.exit()
-if len(sys.argv)>1 and sys.argv[1]=='still':
-    ts=[(0,2.),(0,5.5),(1,.4),(1,1.6),(1,2.6),(1,4.4),(2,.4),(2,.7),(2,2.),(3,2.5),(4,5),(7,2.)]; R=[cv2.resize(S[i][0](t,3),(300,533)) for i,t in ts]; cv2.imwrite('/home/claude/work/film/st.png',np.vstack([np.hstack(R[:6]),np.hstack(R[6:])])); sys.exit()
+S=[(s1,6.0)]+[(world(n,i),WD[n]) for n,i in (('pond',2),('meadow',3),('pines',4),('agarica',5),('canyon',6),('gloom',7),('daggers',8),('land',9))]+[(ap,2.7),(se,END),(world('force',15,.5,3.2),WD['force']),(army,3.7),(s2,4.9),(fa,3.8)]
+STARTS=np.cumsum([0]+[d for _,d in S])
+if len(sys.argv)>1 and sys.argv[1]=='look':   # look scene:t scene:t ...
+    q=[(int(a.split(':')[0]),float(a.split(':')[1])) for a in sys.argv[2:]]; R=[cv2.resize(S[i][0](t,2),(288,512),interpolation=cv2.INTER_AREA) for i,t in q]; R+=[R[0]*0]*(-len(R)%8); cv2.imwrite('/tmp/s.png',np.vstack([np.hstack(R[k:k+8]) for k in range(0,len(R),8)])); sys.exit()
 ONLY=[int(x) for x in sys.argv[1:]]
 for i,(fn,d) in enumerate(S):
     if ONLY and i not in ONLY: continue
-    o=f'/home/claude/work/film/s{i}.mp4'; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','27','-preset','medium','-pix_fmt','yuv420p',o+'.tmp.mp4'],stdin=subprocess.PIPE)
+    o=f'/home/claude/work/film/s{i}.mp4'; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p',o+'.tmp.mp4'],stdin=subprocess.PIPE)
     for n in range(round(d*FPS)): p.stdin.write(fn(n/FPS,n).tobytes())
     p.stdin.close(); assert p.wait()==0; os.rename(o+'.tmp.mp4',o); print(i,'ok',flush=True)

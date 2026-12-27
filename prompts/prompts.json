@@ -1,6 +1,6 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 27, 1:15 pm",
+ "updated": "Dec 27, 3:50 pm",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
@@ -16,6 +16,20 @@
    "name": "Dreadnought comes apart piece by piece",
    "who": "Claude",
    "note": "In the test copy Dec 27. She fights with whatever she has left, and kegs roll out once her deck is open.",
+   "done": true
+  },
+  {
+   "id": "lands-3d",
+   "name": "The lands in 3D for the opening movie",
+   "who": "Claude",
+   "note": "In the test copy Dec 27. Nine places, each its own world, instead of the map.",
+   "done": true
+  },
+  {
+   "id": "script-page",
+   "name": "Script page to send to YBJ",
+   "who": "Claude",
+   "note": "Done Dec 27. geaux-eth.github.io/cockpit-commander/script/ always shows the current script.",
    "done": true
   },
   {

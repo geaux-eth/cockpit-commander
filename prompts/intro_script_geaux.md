@@ -56,7 +56,10 @@ until the legend of Franky's apples was known throughout the land.
 To a frog, apples are currency.
 To a gnome, they are power.
 Apples make gnome magic possible.
-No apples, no magic.
+
+No apples,
+(pause)
+no magic.
 
 Then, driven by an unseen force, gnomes from all across the land began to gather.
 United, they descended on The Pond to take the one thing they needed:
@@ -68,9 +71,9 @@ I'm Commander Orpington.
 Eastway Airfield is Franky's last line of defense.
 Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pilot them.
 
-Cocks pilot fighters. Nothing brings down a Gnome flier faster. But they can't take many hits, and they struggle against targets on the ground.
+Cocks pilot fighters. They're our fastest aircraft, and the best we have against anything in the air. But they can't take many hits, and they struggle against targets on the ground.
 Bears pilot bombers. A bomber won't outrun anything, but it will still be flying when the others have gone down. Its guns sweep wide, and its bombs are made for tanks and ships.
-Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest Gnome. Even when a raccoon is busy dodging, he's still hitting his target.
+Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest enemy. Even when a raccoon is busy dodging, he's still hitting his target.
 
 Which will you choose?
 Before we begin, you must choose your Squad Leader. He will captain your squadron from the first mission to the last. This decision is permanent and can't be undone, so choose wisely.
@@ -79,4 +82,5 @@ Notes: GEAUX doesn't like "That's you." (Dec 23). Timberwatch is IN The Piney Wo
 
 Narrator: Commander Orpington reads all of it, movie and Briefing Room, as one continuous piece (GEAUX, Dec 23).
 
-Changed by GEAUX, Dec 27: "Apples make gnome magic possible." is back (Claude had cut it), and Orpington opens with "Welcome, soldier." then "I'm Commander Orpington." OPEN: he questioned "Nothing brings down a Gnome flier faster." (no "Gnome", and is the line right at all?); suggestion sent, waiting for his words.
+Changed by GEAUX, Dec 27: "Apples make gnome magic possible." is back (Claude had cut it), and Orpington opens with "Welcome, soldier." then "I'm Commander Orpington."
+Changed by GEAUX, Dec 27 (afternoon): the fighter and helicopter lines ("Yeah. Add those."). "No apples, no magic." stands alone as its own line, spoken in two halves: "No apples," first, then "no magic."

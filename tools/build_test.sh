@@ -6,4 +6,5 @@ a,b=s.split(k); b=(k+b).replace('cc-save-v1','cc-test-v2'); a+="try { if (localS
 open('/home/claude/uinew/test_build.html','w').write(a+b)
 P
 rm -rf /home/claude/deploytest; mkdir -p /home/claude/deploytest; python3 tools/deploy_split.py /home/claude/uinew/test_build.html /home/claude/deploytest | tail -3
+python3 tools/script_page.py   # the script page always says what the game says
 [ "$1" = publish ] && { rm -rf test; cp -r /home/claude/deploytest test; du -sh test; } || true
