@@ -1,0 +1,9 @@
+<body style="margin:0"><canvas id=c></canvas><script type="module">
+import {T,Ink} from './site/kit.js'; import {MODELS,build} from './site/models.js';
+const k=new Ink(c); k.size(400,400,1); const g=build(MODELS.find(m=>m.id==='fighter')); g.rotation.set(0,0,0); g.updateMatrixWorld(true);
+// wheels up in the air
+g.traverse(o=>{ if(o.isMesh){ const b=new T.Box3().setFromObject(o); if(b.max.y<-.24&&(b.max.z-b.min.z)<1.1) o.visible=false; if(b.min.y<-.7&&(b.max.x-b.min.x)<.9&&(b.max.z-b.min.z)<.9) o.visible=false } });
+(g.userData.spin||[]).forEach(p=>p.visible=false);
+const w=new T.Group(); w.add(g); g.rotation.y=Math.PI; k.scene.add(w); const cam=k.cam; cam.fov=18; cam.up.set(0,0,-1); const d=19.5; cam.near=d-4; cam.far=d+4; cam.position.set(0,d,0); cam.lookAt(0,0,0); cam.updateProjectionMatrix();
+window.shot=(p,r)=>{ w.rotation.set(p*Math.PI/180,0,0); g.rotation.set(0,Math.PI,r*Math.PI/180); k.draw(1.15); return c.toDataURL() }; window.ready=1;
+</script>
