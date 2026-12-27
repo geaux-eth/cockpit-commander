@@ -1461,6 +1461,13 @@ button.pv{display:block;box-sizing:content-box;width:calc(100% - 20px);padding:0
 .b3{background:none;border-style:solid;border-width:calc(9*var(--u)) calc(14*var(--u));border-image:url(${UIK.n_btnC}) 44 66 44 66 fill / calc(14*var(--u)) calc(21*var(--u)) stretch;border-radius:0;color:#2b1a10;font:calc(11*var(--u))/1 Panel,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:0;cursor:pointer;white-space:nowrap}
 .b3:active{border-image-source:url(${UIK.n_btnCp});padding-top:calc(3*var(--u))}.b3.red{border-image-source:url(${UIK.n_btnR});color:#fff3d6;text-shadow:0 calc(1.2*var(--u)) 0 #5c150d}.b3.red:active{border-image-source:url(${UIK.n_btnRp})}.b3:disabled{border-image-source:url(${UIK.n_btnCp});color:#6d5638;text-shadow:none;cursor:default}
 .b3.big{font-size:calc(14*var(--u))}.b3.sml{font-size:calc(9.5*var(--u));border-width:calc(5*var(--u)) calc(9*var(--u));border-image-width:calc(8.5*var(--u)) calc(12.5*var(--u))}.b3.two{white-space:normal;line-height:1.05}
+.pf.w5{inset:auto 0 auto 0;top:calc(246*var(--u));height:calc(388*var(--u))}.pf.w5 .sh{top:0;height:calc(388*var(--u))}
+.w5 .sr{left:calc(27*var(--u))!important;width:calc(306*var(--u))!important}.w5 .sr .tb4{right:calc(112*var(--u))}.w5 .sr.wd .tb4{right:0}.w5 .sr .b3{right:0;top:calc(14*var(--u));width:calc(100*var(--u));height:calc(46*var(--u))}
+.w5 .wl{width:calc(100*var(--u));text-align:center}.w5 .b3.two{font-size:calc(10*var(--u));padding-bottom:calc(1.5*var(--u))}.w5 .ky{font-size:calc(10*var(--u));color:#5b4632}.w5 .ky .gk{margin:0 calc(2*var(--u)) 0 0}.w5 .ky .gk.bl{background:#5f9fb5;margin-left:calc(12*var(--u))}.w5 .b3.dn{border-image-source:url(${UIK.n_btnCp});padding:calc(3*var(--u)) 0 0;color:#a32a1e}.w5 .b3.two.dn{font-size:calc(9*var(--u));line-height:1}.w5 .sr .fu{right:0;width:calc(100*var(--u));top:0;text-align:center;font-size:calc(10.5*var(--u));line-height:1.1;color:#a32a1e}.w5 .wsStamp{position:absolute;left:0;right:0;margin:auto;height:calc(52*var(--u));width:auto}
+.tb4 i b.nw{background:#5f9fb5;box-shadow:inset 0 calc(2*var(--u)) 0 #93c6d6;border-radius:0}
+.of4.v4{height:calc(196*var(--u));margin-top:calc(-22*var(--u))}.v4 .sh{height:calc(196*var(--u))}.v4 .t4{left:calc(27*var(--u));right:calc(27*var(--u))}.v4 .v1{top:calc(15*var(--u));font-size:calc(19*var(--u))}.v4 .v2{top:calc(40*var(--u));font-size:calc(12*var(--u));color:#a32a1e}.v4 .v3{top:calc(58*var(--u));font-size:calc(11.5*var(--u));white-space:normal;line-height:1.25}.v4 .v5{top:calc(88*var(--u));font-size:calc(11*var(--u))}.v4 .tick{color:#a32a1e}
+.v4 .b3{width:calc(153*var(--u));top:calc(138*var(--u));height:calc(46*var(--u));display:flex;align-items:center;justify-content:center;text-decoration:none}
+.xpr .xb{border:0;border-style:solid;border-width:calc(4*var(--u)) calc(11*var(--u));border-image:url(${UIK.n_tube}) 27 46 fill / calc(4.6*var(--u)) calc(8*var(--u)) stretch;border-radius:0;background:none;height:calc(19*var(--u));box-sizing:border-box;overflow:visible}.xpr .xb i.full{width:calc(100% + 6*var(--u))}.xpr .xb i{margin:0 calc(-3*var(--u));max-width:calc(100% + 6*var(--u));box-shadow:inset 0 calc(2*var(--u)) 0 rgba(255,255,255,.28);border-radius:calc(1.5*var(--u))}
 .tst{margin:6px 8px;color:#fff}
 .pan{isolation:isolate}
 #ui{--u:calc(1px*var(--s,1))}
@@ -1590,19 +1597,21 @@ function drawHud() {
 
 /* ================= the Workshop: upgrade a plane's armor, engine and guns ================= */
 // the parked plane on screen, and where each close-up sits on it (px in the parked art, 1492 x 918; close-ups are 3:2)
-const WS_GY = 285, PARK_PX = { cock: 1492, bear: 1508, rac: 1482 }, WS_PR = [0, 50, 360, 240], WS_BAY = -150;   // the Workshop stage is shorter than the Hangar's, so the panel fits under it
+const WS_GY = 235, PARK_PX = { cock: 1492, bear: 1508, rac: 1482 }, WS_PR = [0, 0, 360, 240], WS_BAY = -200;   // the Workshop stage is shorter than the Hangar's, so the panel fits under it
 const WS_ZR = { cock: { engine: [181, 211, 627, 418], guns: [431, 333, 753, 502] }, bear: { engine: [407, 399, 598, 398], guns: [541, 295, 718, 479] }, rac: { engine: [449, 174, 595, 397], guns: [150, 655, 560, 373] } };
 // close-up pictures per aircraft and part ('' = zoom into the parked picture itself, as for the helicopter's chin turret)
 const WS_CL = { cock: { engine: 'cE', guns: 'cG' }, bear: { engine: 'cBE', guns: 'cBG' }, rac: { engine: 'cRE', guns: '' } };
 function closeUp(p, slot, t) { const k = WS_CL[p.type][slot]; if (!k) return null; const im = UI[k + (t + 1)]; return sprOk(im) ? { im, real: true } : sprOk(UI[k + 1]) ? { im: UI[k + 1], real: false } : null }
 const WS_INFO = {
-  armor: { name: 'Paint job & armor', tiers: ['Factory paint', 'Riveted armor plates', 'Full plating'], fx: (p, t) => `Health ${TYPES[p.type].hp + t}` },
-  engine: { name: 'Engine', tiers: ['Stock engine', 'Tuned engine', 'Supercharged engine'], fx: (p, t) => t ? `Speed +${12 * t}%` : 'Standard speed' },
-  guns: { name: 'Weapons', tiers: ['Twin guns', 'Four guns', 'Cannons'], fx: (p, t) => ['Standard firepower', 'Firepower x1.6', 'Firepower x2, heavy shells that splash'][t] }
+  armor: { name: 'Armor', ic: () => GEAR_IM.armor, tiers: ['Factory paint', 'Riveted plates', 'Full plating'], fit: ['', 'riveted plates', 'full plating'], say: ['', '', ''] },
+  engine: { name: 'Speed', ic: () => UIK.n_iEngine, tiers: ['Stock engine', 'Tuned engine', 'Super-charger'], fit: ['', 'tuned engine', 'supercharger'], say: ['', '', ''] },
+  guns: { name: 'Firepower', ic: () => UIK.n_iGuns, tiers: ['Twin<br>guns', 'Four<br>guns', 'Cannons'], fit: ['', 'four guns', 'cannons'], say: ['', '', 'Heavy shells that splash onto nearby enemies.'] }
 };
+// the same numbers as the pilot's file, for any tier: [words, how full the bar is]
+function wsStat(p, k, t) { const q = { ...p, up: { ...upOf(p), [k]: t } }, g = gearOf(p); if (k === 'armor') { const h = maxHp(q); return [h - 1, h / 11 * 100, g.hits / 11 * 100] } const v = k === 'engine' ? Math.round(spdOf(q) / 457 * 100) : Math.round(FIRE[p.type][t] * (1 + g.fire) / 1.15), v0 = k === 'engine' ? Math.round(spdOf(q) / (1 + g.spd) / 457 * 100) : Math.round(FIRE[p.type][t] / 1.15); return [v, v, v - v0] }
 function drawWorkshop() {
   const p = pilot(wsP); if (!p) return; const u = upOf(p), i = roster().indexOf(p), k = W / 769;
-  cx.fillStyle = '#3a3128'; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = '#7d7462'; cx.fillRect(0, 0, W, H);
   const at = wsK === 'armor' ? wsTier : u.armor, im = parkArt(p, at, wsK === 'guns' ? wsTier : undefined), pw = PARK_W[p.type], ph = sprOk(im) ? pw * im.height / im.width : pw * .62, PL = [W / 2 - pw / 2, WS_GY - ph, pw, ph];
   const ez = wsZ < .5 ? 2 * wsZ * wsZ : 1 - Math.pow(-2 * wsZ + 2, 2) / 2, zr = wsZK && WS_ZR[p.type][wsZK], s0 = pw / PARK_PX[p.type];
   const zt = wsK === wsZK ? wsTier : u[wsZK], cu = zr && closeUp(p, wsZK, zt);
@@ -1615,29 +1624,31 @@ function drawWorkshop() {
   if (sprOk(im)) { const [x, y, w, h] = PL;
     const sh = cx.createRadialGradient(x + w * .55, y + h, 4, x + w * .55, y + h, w * .5); sh.addColorStop(0, 'rgba(30,24,18,.45)'); sh.addColorStop(1, 'rgba(30,24,18,0)');
     cx.save(); cx.translate(0, (y + h) * (1 - .16)); cx.scale(1, .16); cx.fillStyle = sh; cx.beginPath(); cx.arc(x + w * .55, y + h - 6, w * .5, 0, 7); cx.fill(); cx.restore();
-    cx.globalAlpha = 1 - ca; if ((wsK === 'armor' && wsTier > u.armor) || (wsK === 'guns' && !cu && wsTier > u.guns)) cx.filter = 'grayscale(.7) brightness(.9)'; const re = rev.id === p.id && rev.t < 1.5 && ca <= 0 ? revEnv(rev.t) : 0; cx.save(); if (re > 0) cx.translate(rnd(-1, 1) * 1.6 * re, rnd(-1, 1) * 1.1 * re); drawPark(p, im, x, y, w, h, wsK === 'guns' ? wsTier : undefined); cx.filter = 'none'; cx.globalAlpha = 1; if (ca <= 0) drawRev(p, x, y, w, h); cx.restore() }
+    cx.globalAlpha = 1 - ca; if ((wsK === 'armor' && wsTier > u.armor) || (wsK === 'guns' && !cu && wsTier > u.guns)) cx.filter = 'grayscale(.7) brightness(.9)'; cx.save(); drawPark(p, im, x, y, w, h, wsK === 'guns' ? wsTier : undefined); cx.filter = 'none'; cx.globalAlpha = 1; if (ca <= 0) drawRev(p, x, y, w, h); cx.restore() }
   else { cx.save(); cx.translate(W / 2, 300); cx.scale(2.2, 2.2); drawCraft(p, 0, 0, T); cx.restore() }
   cx.restore();
   if (ca > 0) { cx.globalAlpha = ca; if ((wsK === wsZK && wsTier > u[wsZK]) || !cu.real) cx.filter = 'grayscale(.7) brightness(.9)'; cx.drawImage(cu.im, ...WS_PR); cx.filter = 'none'; cx.globalAlpha = 1 }
-  txt('THE WORKSHOP', W / 2, 16, 15, '#ffd166');
-  txt(p.name, W / 2, 38, 15, '#fff');
 }
 function workshopUI(keep) {
-  state = 'ui'; const p = pilot(wsP), u = upOf(p), t = TYPES[p.type];
-  const dial = k => `<button class="wsDial ${wsK === k ? 'on' : ''}" data-act="wsSlot" data-k="${k}"><img class="face" src="${UIK['g' + k[0].toUpperCase() + k.slice(1)]}" alt=""><img class="nd" src="${UIK.gNeedle}" alt="" style="transform:rotate(${(u[k] - 1) * 70}deg)"><b>${WS_INFO[k].name}</b><span class="note">${ROMAN[u[k]]}</span></button>`;
-  let det = '<p class="note">Tap a gauge to look at that part of the plane and its upgrades.</p>';
-  if (wsK) { const I = WS_INFO[wsK], cost = UPCOST[wsTier], own = u[wsK];
-    const status = wsTier <= own ? (wsTier === own ? `<img class="wsStamp ${wsSlam ? 'slam' : ''}" src="${UIK.stInstalled}" alt="Installed">` : '<p class="note">Already past this one.</p>')
-      : wsTier > own + 1 ? `<img class="wsStamp" src="${UIK.stLocked}" alt="Locked"><p class="note">Install tier ${ROMAN[own + 1]} first.</p>`
-      : p.pts >= cost ? `<div class="row"><button class="btn red" data-act="wsInstall">Install for ${cost} upgrade points</button></div>`
-      : `<img class="wsStamp" src="${UIK.stLocked}" alt="Locked"><p class="note">Needs ${cost} upgrade points. ${esc(p.name)} has ${p.pts}. Pilots earn 1 per level.</p>`;
-    det = `<h3>${I.name}</h3><div class="wsTiers">${[0, 1, 2].map(n => `<button class="btn sm ${n === wsTier ? '' : 'alt'}" data-act="wsTier" data-t="${n}">${ROMAN[n]}</button>`).join('')}</div>
-      <p><b>${I.tiers[wsTier]}</b> · ${I.fx(p, wsTier)}</p>${status}${wsK !== 'armor' && WS_CL[p.type][wsK] && !closeUp(p, wsK, wsTier)?.real ? '<p class="note">The close-up for this tier is still being drawn; tier I is shown.</p>' : ''}` }
+  state = 'ui'; const p = pilot(wsP), u = upOf(p), t = TYPES[p.type], kind = t.kind.toLowerCase(), u1 = n => `calc(${n}*var(--u))`, pts = n => `${n} point${n === 1 ? '' : 's'}`;
+  const bar = (v, g, nw) => `<span class="tb4"><i><b style="width:${Math.max(2, Math.min(100, v) - g)}%"></b>${g > 0 ? `<b class="gr" style="width:${g}%"></b>` : ''}${nw > 0 ? `<b class="nw" style="width:${Math.min(nw, 100 - v)}%"></b>` : ''}</i></span>`;
+  const words = (k, a, b) => (k === 'armor' ? `Survives ${b} hits` : `${b} of 100`) + (b !== a ? ` (now ${a})` : '');
+  let body;
+  if (!wsK) body = `<div class="t4 lt" style="top:${u1(16)};font-size:${u1(19)}">Upgrade the ${kind}</div><div class="t4 lt" style="top:${u1(42)}"><span class="tick">${pts(p.pts)}</span> to spend. Each level earns 1.</div>
+    ${UPK.map((k, i) => { const I = WS_INFO[k], [v, f, g] = wsStat(p, k, u[k]), nx = u[k] + 1, can = nx < 3 && p.pts >= UPCOST[nx];
+      return `<div class="sr" style="top:${u1(70 + i * 80)}"><img src="${I.ic()}" alt=""><span class="k">${I.name}</span><span class="v">${words(k, v, v)}</span>${bar(f, g)}${nx > 2 ? '<span class="fu">Fully upgraded</span>' : ''}<button class="b3 ${can ? 'red' : ''}" data-act="wsSlot" data-k="${k}">${can ? 'Upgrade' : 'Look'}</button></div>` }).join('')}<div class="t4 lt ky" style="top:${u1(302)}"><span class="gk"></span> gear bonus</div>
+    <button class="b3" style="left:${u1(25)};right:${u1(25)};top:${u1(320)};height:${u1(46)}" data-act="fileOpen">Back to file</button>`;
+  else { const I = WS_INFO[wsK], own = u[wsK], cost = UPCOST[wsTier], [a, fa, ga] = wsStat(p, wsK, own), [b, fb] = wsStat(p, wsK, Math.max(own, wsTier)), y = 230;
+    const act = wsTier <= own ? `<img class="wsStamp ${wsSlam ? 'slam' : ''}" style="top:${u1(y - 2)}" src="${UIK.stInstalled}" alt="Installed">`
+      : `<button class="b3 red big" style="left:${u1(25)};right:${u1(25)};top:${u1(y)};height:${u1(52)}" data-act="wsInstall" ${wsTier === own + 1 && p.pts >= cost ? '' : 'disabled'}>${wsTier > own + 1 ? `Install ${I.fit[own + 1]} first` : p.pts >= cost ? `Install ${I.fit[wsTier]}` : `Needs ${pts(cost)}`}</button>`;
+    const line = wsTier > own ? `Costs ${pts(cost)}. ${esc(p.name)} has ${p.pts}.` : '';
+    body = `<div class="t4 lt" style="top:${u1(16)};font-size:${u1(19)}">${I.name}</div><div class="t4 rt" style="top:${u1(21)}"><span class="tick">${pts(p.pts)}</span> to spend</div>
+    ${[0, 1, 2].map(n => `<button class="b3 two ${n === wsTier ? 'dn' : ''}" style="left:${u1(25 + n * 105)};width:${u1(100)};top:${u1(48)};height:${u1(44)}" data-act="wsTier" data-t="${n}" aria-pressed="${n === wsTier}">${I.tiers[n]}</button><div class="t4 wl ${n === own ? 'tick' : ''}" style="left:${u1(25 + n * 105)};top:${u1(95)}">${n === own ? 'Installed' : n < own ? 'Replaced' : n === own + 1 ? 'Next' : 'Later'}</div>`).join('')}
+    <div class="sr wd" style="top:${u1(120)}"><img src="${I.ic()}" alt=""><span class="k">${I.name}</span><span class="v">${words(wsK, a, b)}</span>${bar(fa, ga, fb - fa)}</div><div class="t4 lt ky" style="top:${u1(186)}"><span class="gk"></span> gear bonus${fb > fa ? '<span class="gk bl"></span> this upgrade' : ''}</div>
+    <div class="t4 lt" style="top:${u1(208)}">${I.say[wsTier] || line}</div>${act}${I.say[wsTier] && line ? `<div class="t4 lt" style="top:${u1(y + 58)}">${line}</div>` : ''}
+    <button class="b3" style="left:${u1(25)};width:${u1(153)};top:${u1(320)};height:${u1(46)}" data-act="wsSlot" data-k="">All upgrades</button><button class="b3" style="right:${u1(25)};width:${u1(153)};top:${u1(320)};height:${u1(46)}" data-act="fileOpen">Back to file</button>` }
   wsSlam = false;
-  showUI(`<div class="stage" id="stage" style="height:calc(300px * var(--s,1))"></div><div class="pan" style="margin-top:0">
-    <div class="ws">${UPK.map(dial).join('')}</div>${det}
-    <p class="note">${p.pts} upgrade point${p.pts === 1 ? '' : 's'} · tier II costs ${UPCOST[1]}, tier III costs ${UPCOST[2]}</p>
-    <div class="row" style="margin-top:8px">${wsK ? '<button class="btn alt" data-act="wsSlot" data-k="">Whole plane</button>' : ''}<button class="btn alt" data-act="hangar">Back to the hangar</button></div></div>`, keep);
+  showUI(`<div class="stage" id="stage" style="height:calc(246px * var(--s,1))"></div><div class="pf w5"><div class="sh"></div>${body}</div>`, keep);
   view = 'workshop'; ui.classList.add('clear');
 }
 function wsSlot(k) {
@@ -1696,7 +1707,6 @@ function drawShowroom() {
   // lamps and light cones
   for (const lx of [70, 180, 290]) { cx.fillStyle = 'rgba(255,240,180,.08)'; cx.beginPath(); cx.moveTo(lx - 8, 12); cx.lineTo(lx - 70, 300); cx.lineTo(lx + 70, 300); cx.lineTo(lx + 8, 12); cx.fill(); cx.fillStyle = '#ffd166'; cx.beginPath(); cx.arc(lx, 12, 6, 0, 7); cx.fill() }
   }
-  if (view === 'visitor') txt('THE HANGAR', W / 2, 16, 15, '#ffd166');
   const R0 = roster(), n = R0.length;
   if (view === 'office') return;
   for (let i = 0; i < n; i++) { let off = i - hv; if (view === 'visitor') { if (off > n / 2) off -= n; if (off < -n / 2) off += n } if (Math.abs(off) > 1.2) continue; drawBay(R0[i], W / 2 + off * W, off) }
@@ -1853,7 +1863,7 @@ function drawBay(p, x, off) {
       cx.fillStyle = 'rgba(30,24,18,.3)'; cx.beginPath(); cx.ellipse(px + 4, py + 1, w * .42, 6, 0, 0, 7); cx.fill();
       cx.drawImage(im, px - w * pa.ax, py - h * pa.foot, w, h); if (!dep && pa.zz !== false) drawZzz(px - w * pa.ax + w * pa.head[0], py - h * pa.foot + h * pa.head[1]) } }
   else {
-  if (p.token != null && sprOk(BRI.easel)) { cx.save(); cx.translate(px, py - Math.max(0, hop)); const k = 88 / 470; cx.scale(k, k); drawEasel(p, 0, 0, 0); cx.restore() } else {
+  if (sprOk(BRI.easel)) { cx.save(); cx.translate(px, py - Math.max(0, hop)); const k = 88 / 470; cx.scale(k, k); drawEasel(p, 0, 0, 0); cx.restore() } else {
   cx.save(); cx.translate(px, py - hop + bob * .5); cx.rotate(-tilt * .6);
   cx.fillStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.ellipse(0, 2, 30, 6, 0, 0, 7); cx.fill();
   cx.strokeStyle = '#2b2118'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-20, 0); cx.lineTo(-12, -40); cx.moveTo(20, 0); cx.lineTo(12, -40); cx.stroke();
@@ -1864,16 +1874,6 @@ function drawBay(p, x, off) {
   cx.restore(); }
   }
   cx.restore();
-  // name plate
-  if (view !== 'visitor') return;
-  txt(p.name, x, 442, 17, '#fff');
-  const tags = [t.kind.toUpperCase(), 'LV ' + p.lvl].join('  ·  ');
-  cx.font = '900 11px system-ui,sans-serif'; const tw = cx.measureText(tags).width + 20;
-  cx.fillStyle = '#ffd166'; cx.strokeStyle = '#2b2118'; cx.lineWidth = 2.5; cx.beginPath(); cx.roundRect(x - tw / 2, 40, tw, 22, 8); cx.fill(); cx.stroke();
-  cx.fillStyle = '#2b2118'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(tags, x, 51.5);
-  if (view !== 'visitor') drawGauges(p, x, 100, 30);
-  const badges = []; if (view === 'visitor') badges.push(['LOCKED', '#555']); else if (S.leader === p.id) badges.push(['SQUAD LEADER', '#3a86ff']); if (view !== 'visitor' && S.lead === p.id) badges.push(['LEAD PILOT', '#e63946']); else if (view !== 'visitor' && S.deployed.includes(p.id)) badges.push(['DEPLOYED', '#2a9d8f']);
-  badges.forEach(([b, c], i) => { cx.font = '900 10px system-ui,sans-serif'; const bw = cx.measureText(b).width + 14, bx = x - (badges.length - 1) * 50 + i * 100; cx.fillStyle = c; cx.beginPath(); cx.roundRect(bx - bw / 2, 68, bw, 18, 6); cx.fill(); cx.stroke(); cx.fillStyle = '#fff'; cx.fillText(b, bx, 77.5) });
 }
 
 
@@ -2285,18 +2285,13 @@ function goSel(i) { const n = roster().length; if (view === 'visitor') { sel = (
 function visitorHome(keep) {
   state = 'ui'; F = null; buildBg(0); sel = clamp(sel, 0, DEMO.length - 1);
   const p = DEMO[sel], t = TYPES[p.type];
-  const chips = STAGES.map((st, i) => `<div class="chip ${i === 0 ? 'next' : 'lock'}">${i + 1}. ${esc(st.n)}</div>`).join('');
+  const gone = S && S.pilots.some(q => q.away);
   showUI(`<div class="stage" id="stage"><button class="btn nav ch l" data-act="prev" aria-label="Previous aircraft">‹</button><button class="btn nav ch r" data-act="nextp" aria-label="Next aircraft">›</button></div>
-    <div class="pan" style="margin-top:0">${cmd("No pilot helmet, no squadron. But you can take a fighter up in Flight School.", 1)}
-    <div class="tabs" style="margin-top:8px">${DEMO.map((q, i) => `<button class="btn sm ${i === sel ? '' : 'alt'}" data-act="sel" data-i="${i}">${TYPES[q.type].kind}</button>`).join('')}</div>
-    <div class="card"><div class="row"><span class="tag">${t.kind}</span><span class="tag">${t.label}s with a pilot helmet</span></div>
-      <p style="margin:6px 0">${t.how}</p><div class="note">Upgrades: armor, engine and guns, three tiers each.</div>
-      <p class="note" style="font-weight:800">Locked: needs a ${t.label} with a pilot helmet.</p></div>
-    <h3>Missions</h3><div class="grid3">${chips}</div><p class="note">Visitors fly the Mission 1 training flight. Pilots fly all 8.</p>
-    ${S && S.pilots.some(q => q.away) ? wallHtml() : ''}
-    <div class="row" style="margin-top:10px"><button class="btn red" data-act="school">Fly Flight School</button><a class="btn" href="${OPENSEA}" target="_blank" rel="noopener">Get a pilot helmet</a></div>
-    <div class="row" style="margin-top:8px"><button class="btn alt" disabled>Ground Crew · coming soon</button></div>
-    ${TESTING ? '<p class="note"><button class="btn sm alt" data-act="hangar">Back to the test squadron</button></p>' : ''}</div>`, keep);
+    <div class="of4 v4"><div class="sh"></div><div class="t4 v1">The ${t.kind.toLowerCase()}</div><div class="t4 v2">Needs a ${t.label} with a pilot helmet.</div><div class="t4 v3">${t.how}</div>
+      <div class="t4 v3 v5"><span class="tick">Commander Orpington:</span> No pilot helmet, no squadron. But you can take a fighter up in Flight School.</div>
+      <button class="b3 red" style="left:calc(25*var(--u))" data-act="school">Fly Flight School</button><a class="b3" style="right:calc(25*var(--u))" href="${OPENSEA}" target="_blank" rel="noopener">Get a pilot</a></div>
+    ${gone ? `<div class="pan">${wallHtml()}</div>` : ''}
+    ${TESTING ? '<div class="tst"><button class="btn sm alt" data-act="hangar">Back to the test squadron</button></div>' : ''}`, keep);
   view = 'visitor'; ui.classList.add('clear'); bindSwipe();
 }
 function wallHtml(bare) {
