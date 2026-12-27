@@ -60,7 +60,7 @@ input{font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:9px;
 .up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 </style>
 <div id="ui"></div>
-<script>window.ART_V="46d6e47c";
+<script>window.ART_V="e6a3ff6a";
 {
 /* ================= setup ================= */
 const W = 360, H = 640, NT = "https://www.nibblethis.wtf", SCR = 70;
@@ -393,7 +393,7 @@ function noise(dur, vol) {
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
   const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = n; g.gain.value = vol * sfxVol; s.connect(g); g.connect(ac.destination); s.start();
 }
-const SFX_SRC = {"lock": "@322", "batt": "@323", "ripp": "@324", "bossAlarm": "@325", "vo_bear_ok": "@326", "vo_bear_pick": "@327", "vo_cock_ok": "@328", "vo_cock_pick": "@329", "vo_rac_ok": "@330", "vo_rac_pick": "@331", "alarm": "@332", "bomb": "@333", "boom": "@334", "bossDie": "@335", "canL": "@336", "canS": "@337", "cas1": "@338", "cas2": "@339", "cas3": "@340", "chatter": "@341", "chute": "@342", "click": "@343", "collect": "@344", "cough1": "@345", "cough2": "@346", "cough3": "@347", "crashB": "@348", "crashS": "@349", "deflect": "@350", "eFire1": "@351", "eFire2": "@352", "eFire3": "@353", "eFire4": "@354", "engDie": "@355", "equip": "@356", "gunB1": "@357", "gunB2": "@358", "gunB3": "@359", "gunF1": "@360", "gunF2": "@361", "gunF3": "@362", "gunH1": "@363", "gunH2": "@364", "gunH3": "@365", "hat": "@366", "hitBig": "@367", "hitE1": "@368", "hitE2": "@369", "hitE3": "@370", "hitP1": "@371", "hitP2": "@372", "hitP3": "@373", "lowHp": "@374", "paper": "@375", "popA": "@376", "popB": "@377", "radioOff": "@378", "radioOn": "@379", "ratchet": "@380", "shieldUp": "@381", "splashB": "@382", "splashS": "@383", "stamp": "@384", "static": "@385", "thud": "@386", "whiz1": "@387", "whiz2": "@388", "whiz3": "@389", "whiz4": "@390"};
+const SFX_SRC = {"key1": "@322", "key2": "@323", "key3": "@324", "key4": "@325", "lamp": "@326", "sheet": "@327", "lock": "@328", "batt": "@329", "ripp": "@330", "bossAlarm": "@331", "vo_bear_ok": "@332", "vo_bear_pick": "@333", "vo_cock_ok": "@334", "vo_cock_pick": "@335", "vo_rac_ok": "@336", "vo_rac_pick": "@337", "alarm": "@338", "bomb": "@339", "boom": "@340", "bossDie": "@341", "canL": "@342", "canS": "@343", "cas1": "@344", "cas2": "@345", "cas3": "@346", "chatter": "@347", "chute": "@348", "click": "@349", "collect": "@350", "cough1": "@351", "cough2": "@352", "cough3": "@353", "crashB": "@354", "crashS": "@355", "deflect": "@356", "eFire1": "@357", "eFire2": "@358", "eFire3": "@359", "eFire4": "@360", "engDie": "@361", "equip": "@362", "gunB1": "@363", "gunB2": "@364", "gunB3": "@365", "gunF1": "@366", "gunF2": "@367", "gunF3": "@368", "gunH1": "@369", "gunH2": "@370", "gunH3": "@371", "hat": "@372", "hitBig": "@373", "hitE1": "@374", "hitE2": "@375", "hitE3": "@376", "hitP1": "@377", "hitP2": "@378", "hitP3": "@379", "lowHp": "@380", "paper": "@381", "popA": "@382", "popB": "@383", "radioOff": "@384", "radioOn": "@385", "ratchet": "@386", "shieldUp": "@387", "splashB": "@388", "splashS": "@389", "stamp": "@390", "static": "@391", "thud": "@392", "whiz1": "@393", "whiz2": "@394", "whiz3": "@395", "whiz4": "@396"};
 // real sound effects (GEAUX's picks, Dec 21; tools/sfx_make2.py): one round per volley so the guns follow the fire rate.
 // Until a sound has loaded, the old synthesized stand-in plays instead.
 const sfxBufs = {}, sfxLoading = {}, sfxLast = {}, sfxCount = {};
@@ -1655,7 +1655,7 @@ button.pv{display:block;box-sizing:content-box;width:calc(100% - 20px);padding:0
 .pan{isolation:isolate}
 #ui{--u:calc(1px*var(--s,1))}
 #film{position:absolute;inset:0;background:#000}#film video{width:100%;height:100%;object-fit:contain;display:block}#film .b3{position:absolute;right:calc(10*var(--u));top:calc(10*var(--u));width:calc(76*var(--u));height:calc(36*var(--u))}
-.titleTap{flex-direction:column;align-items:center;gap:calc(8*var(--u));bottom:calc(16*var(--u))!important}.tt2{display:flex;gap:calc(8*var(--u));pointer-events:auto}.tt2 .b3{width:calc(150*var(--u));height:calc(36*var(--u));font-size:calc(9.5*var(--u))}.tt2 .b3+.b3{width:calc(112*var(--u))}
+.titleTap{flex-direction:column;align-items:center;gap:calc(8*var(--u));bottom:0!important;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}.tt2{display:flex;gap:calc(8*var(--u));pointer-events:auto}.tt2 .b3{width:calc(150*var(--u));height:calc(36*var(--u));font-size:calc(9.5*var(--u))}.tt2 .b3+.b3{width:calc(112*var(--u))}
 .ord{position:relative;margin:calc(20*var(--u)) calc(14*var(--u)) 0;border-style:solid;border-width:calc(20*var(--u));border-image:url(${UIK.n_orders}) 60 fill / calc(22*var(--u)) stretch;font:calc(13.5*var(--u))/1.45 Typed,monospace;color:#2b1a10;text-align:center;padding:calc(16*var(--u)) calc(4*var(--u)) calc(4*var(--u));isolation:isolate}
 .ord .cl{position:absolute;left:50%;top:calc(-44*var(--u));margin-left:calc(-48*var(--u));width:calc(96*var(--u));height:calc(53*var(--u));background:url(${UIK.n_clip}) center/contain no-repeat}
 .ord p{margin:calc(10*var(--u)) 0 calc(14*var(--u));text-align:left}.ord p.sm{font-size:calc(11.5*var(--u));text-align:center;margin:calc(12*var(--u)) 0 0}
@@ -1866,7 +1866,7 @@ function workshopUI(keep) {
     ${[0, 1, 2].map(n => `<button class="b3 two ${n === wsTier ? 'dn' : ''}" style="left:${u1(25 + n * 105)};width:${u1(100)};top:${u1(48)};height:${u1(44)}" data-act="wsTier" data-t="${n}" aria-pressed="${n === wsTier}">${I.tiers[n]}</button><div class="t4 wl ${n === own ? 'tick' : ''}" style="left:${u1(25 + n * 105)};top:${u1(95)}">${n === own ? 'Installed' : n < own ? 'Replaced' : n === own + 1 ? 'Next' : 'Later'}</div>`).join('')}
     <div class="sr wd" style="top:${u1(120)}"><img src="${I.ic()}" alt=""><span class="k">${I.name}</span><span class="v">${words(wsK, a, b)}</span>${bar(fa, ga, fb - fa)}</div><div class="t4 lt ky" style="top:${u1(186)}"><span class="gk"></span> gear bonus${fb > fa ? '<span class="gk bl"></span> this upgrade' : ''}</div>
     <div class="t4 lt" style="top:${u1(208)}">${I.say[wsTier] || line}</div>${act}${I.say[wsTier] && line ? `<div class="t4 lt" style="top:${u1(y + 58)}">${line}</div>` : ''}
-    <button class="b3" style="left:${u1(25)};width:${u1(153)};top:${u1(320)};height:${u1(46)}" data-act="wsSlot" data-k="">All upgrades</button><button class="b3" style="right:${u1(25)};width:${u1(153)};top:${u1(320)};height:${u1(46)}" data-act="fileOpen">Back to file</button>` }
+    <button class="b3" style="left:${u1(25)};right:${u1(25)};top:${u1(320)};height:${u1(46)}" data-act="wsSlot" data-k="">All upgrades</button>` }
   wsSlam = false;
   showUI(`<div class="stage" id="stage" style="height:calc(246px * var(--s,1))"></div><div class="pf w5"><div class="sh"></div>${body}</div>`, keep);
   view = 'workshop'; ui.classList.add('clear');
@@ -2162,8 +2162,10 @@ function drawTitle(noLogo) {
     if (k > 0) { const w = 300 * k, h = w * lg.naturalHeight / lg.naturalWidth, by = YH - 34 + (1 - Math.min(1, k)) * 30 + (age > .85 ? Math.sin(age * Math.PI * 2 / TT.LOOP) * 2.5 : 0); cx.drawImage(lg, W / 2 - w / 2, by - h / 2, w, h) }
   }
 }
+const filmSeen = () => { try { return localStorage.getItem('sl-film') === '1' } catch (er) { return false } };   // the first Tap to start plays it, so a second button for it would be the same button twice
+const titleGap = () => { const lg = TI.logo, r = sprOk(lg) ? lg.naturalHeight / lg.naturalWidth : .9; return (TT.YH - 34 + 150 * r) / H * 100 };   // the bottom edge of the logo
 function showTitle() {
-  state = 'ui'; ui.innerHTML = `<div class="titleTap"><button class="btn big" data-act="titleGo">TAP TO START</button><div class="tt2"><button class="b3" data-act="film">Watch the opening</button></div>${TESTCOPY && S && S.leader ? '<div class="tt2"><button class="b3" data-act="startOver">Start over</button></div>' : ''}</div>`; ui.classList.add('on', 'clear'); view = 'title'; TT.t0 = T;
+  state = 'ui'; ui.innerHTML = `<div class="titleTap" style="top:${titleGap()}%"><button class="btn big" data-act="titleGo">TAP TO START</button>${filmSeen() || (S && S.leader) ? '<div class="tt2"><button class="b3" data-act="film">Watch the opening</button></div>' : ''}${TESTCOPY && S && S.leader ? '<div class="tt2"><button class="b3" data-act="startOver">Start over</button></div>' : ''}</div>`; ui.classList.add('on', 'clear'); view = 'title'; TT.t0 = T;
 }
 /* ================= screens (DOM) ================= */
 function hideUI() { ui.classList.remove('on'); ui.innerHTML = '' }
@@ -2212,38 +2214,40 @@ let B = null, brTile = null, dtLast = 1 / 60;
 function seatList(t) { return squad().filter(p => p.type === t) }
 function seatPilot(t) { const ps = seatList(t); return ps.length ? ps[(B.idx[t] % ps.length + ps.length) % ps.length] : null }
 function briefing() {
-  if (!B) B = { step: 'intro', ti: 0, idx: { cock: 0, bear: 0, rac: 0 }, sel: null, pt: 0, st: T, cam: { x: 627, y: 640, z: 1 } };
-  view = 'brief'; briefPanel();
+  if (!B) B = { step: 'intro', ti: 0, idx: { cock: 0, bear: 0, rac: 0 }, sel: null, pt: 0, st: T, cam: { ...ORP_CAM } };
+  view = 'brief'; briefPanel(); if (B.step === 'intro') DLG.wait = .7;
 }
-function brGo(step, ti) { B.step = step; if (ti != null) B.ti = ti; B.st = T; if (step === 'type') sfx.get(); briefPanel() }
+function brGo(step, ti) { B.step = step; if (ti != null) B.ti = ti; B.st = T; B.lit = false; briefPanel(); if (step === 'type') DLG.wait = .8 }
 // Pokémon-style dialogue (GEAUX, Dec 21): a box at the bottom, text types out letter by letter, 2-3 lines a page,
 // a blinking ▼ when a page is done (tap for the next), choices pop up in a small menu box once he's finished, and ↻ reads it all again.
 const DLG = { pages: [], pi: 0, n: 0, done: false, next: null, menu: '' };
 function pagesOf(t) { if (t.includes('|')) return t.split('|').flatMap(pagesOf); const N = 34, ss = (t.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g) || [t]).map(x => x.trim()).filter(Boolean), un = [];
   for (const x of ss) { const l = un[un.length - 1]; if (l && x.length < 13 && l.split(' ').length < 4 && (l + ' ' + x).length <= N) un[un.length - 1] = l + ' ' + x; else un.push(x) }   // "Fighters. Bombers. Helicopters." stays on one line
   const out = []; let cur = '', n = 0; for (const u of un) { const k = Math.ceil(u.length / N); if (cur && n + k > 3) { out.push(cur); cur = ''; n = 0 } cur += (cur ? '\n' : '') + u; n += k } if (cur) out.push(cur); return out }
-function dlgSet(text, next, menu) { DLG.pages = pagesOf(text); DLG.pi = 0; DLG.n = 0; DLG.done = false; DLG.next = next || null; DLG.menu = menu || ''; DLG.tk = 0 }
+function dlgSet(text, next, menu) { DLG.pages = pagesOf(text); DLG.pi = 0; DLG.n = 0; DLG.done = false; DLG.next = next || null; DLG.menu = menu || ''; DLG.wait = 0 }
 function dlgTick(dt) {
   const el = document.getElementById('dt'); if (!el || !DLG.pages.length) return;
   const page = DLG.pages[DLG.pi], was = Math.floor(DLG.n);
-  if (DLG.n < page.length) { DLG.n = Math.min(page.length, DLG.n + dt * 46); const now = Math.floor(DLG.n); if (now !== was) { el.textContent = page.slice(0, now); DLG.tk += now - was; if (DLG.tk >= 2 && page[now - 1] !== ' ') { DLG.tk = 0; tone(1400 + rnd(-60, 60), 900, .018, 'square', .025) } } }
+  if (DLG.wait > 0) { DLG.wait -= dt; return }
+  if (DLG.n < page.length) { DLG.n = Math.min(page.length, DLG.n + dt * 32); const now = Math.floor(DLG.n);
+    if (now !== was) { el.textContent = page.slice(0, now); for (let i = was; i < now; i++) if (i % 3 === 0 && page[i] > ' ') { sp(['key1', 'key2', 'key3', 'key4'], .2, .07); break } } }   // a typewriter key on every third letter, silent on spaces
   const pageDone = DLG.n >= page.length, last = DLG.pi === DLG.pages.length - 1, box = document.getElementById('dlg');
   if (box) { box.classList.toggle('more', pageDone && (!last || !!DLG.next)); box.classList.toggle('end', pageDone && last) }
   const mn = document.getElementById('dmenu'); if (mn) mn.classList.toggle('on', pageDone && last && !!DLG.menu);
 }
 function dlgTap() {
   const page = DLG.pages[DLG.pi]; if (!page) return; const el = document.getElementById('dt');
-  if (DLG.n < page.length) { DLG.n = page.length; if (el) el.textContent = page; return }
-  if (DLG.pi < DLG.pages.length - 1) { DLG.pi++; DLG.n = 0; if (el) el.textContent = ''; sfx.tick && sfx.tick(); return }
+  if (DLG.n < page.length) { DLG.n = page.length; DLG.wait = 0; if (el) el.textContent = page; return }
+  if (DLG.pi < DLG.pages.length - 1) { DLG.pi++; DLG.n = 0; if (el) el.textContent = ''; sp('sheet', .3); return }
   if (DLG.next) DLG.next();
 }
 function dlgEnd() { DLG.pi = DLG.pages.length - 1; DLG.n = 1e9; const el = document.getElementById('dt'); if (el) el.textContent = DLG.pages[DLG.pi] }
 function dlgReplay() { DLG.pi = 0; DLG.n = 0; const el = document.getElementById('dt'); if (el) el.textContent = '' }
-function dlgHTML() { return `<div class="dlgw"><div class="dlg${B && B.step === 'who' ? ' who' : ''}" id="dlg" data-act="dlgTap">${B && B.step === 'who' ? `<b class="nm">Your ${TYPES[KINDS[B.ti]].kind.toLowerCase()} pilots</b>` : '<b class="nm">Commander Orpington</b>'}<div class="dt" id="dt"></div><div class="menu" id="dmenu">${DLG.menu}</div><div class="dft"><button class="rep" data-act="dlgRe">↻ Read again</button><i class="arw" aria-hidden="true">▼</i></div></div></div>` }
+function dlgHTML() { return `<div class="dlgw"><div class="dlg${B && B.step === 'who' ? ' who' : ''}" id="dlg" data-act="dlgTap">${B && B.step === 'who' ? `<b class="nm">Your ${TYPES[KINDS[B.ti]].kind.toLowerCase()} pilots</b>` : '<b class="nm">Commander Orpington</b>'}<div class="dt" id="dt"></div><div class="menu" id="dmenu">${DLG.menu}</div><div class="dft">${DLG.menu ? '<span></span>' : '<button class="rep" data-act="dlgRe">↻ Read again</button>'}<i class="arw" aria-hidden="true">▼</i></div></div></div>` }
 function briefPanel() {
   const t = KINDS[B.ti], ps = t && seatList(t), k = t && TYPES[t];
   let strip = '';
-  if (B.step === 'intro') dlgSet("Eastway Airfield is Franky's last line of defense. I'm Commander Orpington.|Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pilot them.", () => brGo('type', 0));
+  if (B.step === 'intro') dlgSet("Welcome, soldier. I'm Commander Orpington.|Eastway Airfield is Franky's last line of defense.|Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pilot them.", () => brGo('type', 0));
   else if (B.step === 'type') {
     strip = `<div class="pvs"><div><div class="pv" id="pv1">${turnTag(t)}</div><span>${k.kind}</span></div><div><button class="pv" id="pv2" data-act="flyBig" aria-label="Watch the ${k.kind.toLowerCase()} fly, bigger">${flyTag(t)}</button><span>Tap to watch</span></div></div>`;
     dlgSet(KIND_TXT[t], () => B.ti < 2 ? brGo('type', B.ti + 1) : brGo('kind')) }
@@ -2279,7 +2283,9 @@ function briefSel(id) { const p = pilot(id); if (!p) return; if (!B) briefing();
 // camera: room pixels -> stage pixels
 function brCam() { const c = B.cam, z = c.z, s = BR_K * z; return { s, ox: 180 - c.x * s, oy: (B.hs || 360) / 2 - c.y * s } }
 function brToRoom(x, y) { const c = brCam(); return [(x - c.ox) / c.s, (y - c.oy) / c.s] }
+const ORP_CAM = { x: 1060, y: 785, z: 2.95 };
 function brTarget() {
+  if (B.step === 'intro' && DLG.pi < 2) return ORP_CAM;
   if (B.step === 'type') { const S2 = SEATS[KINDS[B.ti]]; return { x: (S2.dx + S2.x) / 2, y: 790, z: 1.55 } }
   if (B.step === 'who' || (B.step === 'confirm' && B.sel)) { const S2 = SEATS[KINDS[B.ti]]; return { x: S2.x, y: 895, z: 1.85 } }
   return { x: 627, y: 640, z: 1 }
@@ -2292,9 +2298,13 @@ function drawBrief() {
   const { s, ox, oy } = brCam();
   cx.save(); cx.beginPath(); cx.rect(0, 0, W, B.hs || 360); cx.clip(); cx.translate(ox, oy); cx.scale(s, s);
   if (sprOk(BRI.room)) cx.drawImage(BRI.room, 0, 0, 1254, 1254);
-  const pose = B.step === 'type' ? 3 : B.step === 'confirm' ? 2 : 1, im = BRI['orp' + pose];
+  const pose = B.step === 'type' ? 3 : B.step === 'confirm' || (B.step === 'intro' && DLG.pi === 0) ? 2 : 1, im = BRI['orp' + pose];
   if (sprOk(im)) { const h = 330, w = h * im.width / im.height; cx.drawImage(im, 1105 - w * ORP_AX[pose], 935 - h, w, h) }
-  for (const t of KINDS) { const p = seatList(t).length ? seatPilot(t) : null; if (!p) { drawEasel(null, SEATS[t].x, SEATS[t].y, 0); continue }
+  const up = B.step === 'intro' ? 0 : B.step === 'type' ? B.ti + 1 : 3, on = B.step === 'type' ? T - B.st - .5 : 9;   // the light comes on once the camera is there
+  if (B.step === 'type' && !B.lit && on > 0) { B.lit = true; sp('lamp', .55); sp('thud', .16) }
+  for (const t of KINDS) { const ix = KINDS.indexOf(t); if (ix >= up) continue; const p = seatList(t).length ? seatPilot(t) : null;
+    if (B.step === 'type' && ix === B.ti && on < .12) { if (on > -.2) { const u = (on + .2) / .32; cx.save(); cx.globalAlpha = Math.min(1, u * 2); drawEasel(p, SEATS[t].x, SEATS[t].y - (1 - u * u) * 46, 0); cx.restore() } continue }
+    if (!p) { drawEasel(null, SEATS[t].x, SEATS[t].y, 0); continue }
     const chosen = B.step === 'confirm' && B.sel === p.id, ct = T - B.ct;
     // no full-body art yet: his picture stays on the easel and gives a small hop (GEAUX, Dec 26: it used to fall over and turn into an old stand-in easel)
     if (chosen && !briefArt(p)) { const u = Math.min(1, ct / .5); drawEasel(p, SEATS[t].x, SEATS[t].y - Math.sin(u * Math.PI) * 34, 0); continue }
@@ -2302,11 +2312,11 @@ function drawBrief() {
     // chosen: the easel tips back and away, then your pilot is there in his chair and stands up to report
     if (ct < .45) drawEasel(p, SEATS[t].x, SEATS[t].y, ct / .45);
     else { cx.save(); cx.globalAlpha = Math.min(1, (ct - .45) / .25); drawBriefPilot(p, SEATS[t].x, SEATS[t].y, true); cx.restore() } }
-  if (B.step === 'type') { const S2 = SEATS[KINDS[B.ti]], age = T - B.st;
+  if (B.step === 'type') { const S2 = SEATS[KINDS[B.ti]], age = Math.max(0, on);
     // the rest of the room dims; the aircraft's chalk drawing and its seat stay lit; a ding of light on the drawing
     const fx0 = (S2.dx + S2.x) / 2, g = cx.createRadialGradient(fx0, 790, 140, fx0, 790, 330); g.addColorStop(0, 'rgba(12,8,4,0)'); g.addColorStop(1, 'rgba(12,8,4,.72)');
-    cx.fillStyle = g; cx.fillRect(-200, -200, 1654, 1654);
-    const k = Math.max(0, 1 - age / .9); if (k > 0) { const g2 = cx.createRadialGradient(S2.dx, 545, 10, S2.dx, 545, 170); g2.addColorStop(0, `rgba(255,250,225,${.55 * k})`); g2.addColorStop(1, 'rgba(255,250,225,0)'); cx.fillStyle = g2; cx.fillRect(S2.dx - 200, 345, 400, 400) } }
+    cx.globalAlpha = Math.min(1, age / .12); cx.fillStyle = g; cx.fillRect(-200, -200, 1654, 1654); cx.globalAlpha = 1;
+    const k = on > 0 ? Math.max(0, 1 - age / .9) : 0; if (k > 0) { const g2 = cx.createRadialGradient(S2.dx, 545, 10, S2.dx, 545, 170); g2.addColorStop(0, `rgba(255,250,225,${.55 * k})`); g2.addColorStop(1, 'rgba(255,250,225,0)'); cx.fillStyle = g2; cx.fillRect(S2.dx - 200, 345, 400, 400) } }
   cx.restore();
   if (B.step === 'type') drawPreviews(KINDS[B.ti]);
 }

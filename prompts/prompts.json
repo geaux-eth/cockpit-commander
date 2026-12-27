@@ -1,6 +1,6 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 27, 9:50 am",
+ "updated": "Dec 27, 1:15 pm",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
@@ -1049,25 +1049,61 @@
     {
      "id": "brief-chime",
      "name": "Aircraft chime",
-     "for": "Orpington moving on to each aircraft",
+     "for": "Was in the Briefing Room. Replaced: too playful",
      "src": "No file: code I wrote",
      "done": false,
      "who": "GEAUX",
      "look": "small brass desk bell, single ding",
      "made": true,
      "file": "prompts/snd/brief-chime.mp3",
+     "unused": true
+    },
+    {
+     "id": "lamp",
+     "name": "Lamp switch",
+     "for": "The light coming on over each aircraft",
+     "src": "toggle + stamp, cut",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/lamp.mp3",
      "unused": false
     },
     {
      "id": "typing",
      "name": "Dialogue typing",
-     "for": "Letters typing out in every dialogue box",
+     "for": "Was in the Briefing Room. Replaced: too playful",
      "src": "No file: code I wrote",
      "done": false,
      "who": "GEAUX",
      "look": "typewriter key, one soft click",
      "made": true,
      "file": "prompts/snd/typing.mp3",
+     "unused": true
+    },
+    {
+     "id": "key1",
+     "name": "Typewriter key",
+     "for": "Orpington's words, one key every third letter",
+     "src": "toggle + stamp, cut",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/key1.mp3",
+     "unused": false
+    },
+    {
+     "id": "sheet",
+     "name": "Paper",
+     "for": "Turning to Orpington's next lines",
+     "src": "paper, cut",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/sheet.mp3",
      "unused": false
     }
    ]

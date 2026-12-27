@@ -49,7 +49,7 @@ T1b,TM,TE=cap(['He had never collected','so many apples.']),cap(['Word of his am
 L=[cap(x,50) for x in (['It was a good year','for Franky.'],['Never before had he collected','so many apples.'],
  ['Word of it traveled','far beyond The Pond.'],['Past Maple Meadow','and The Piney Woods,'],['past the mushroom kingdom','of Agarica'],['and the scorched walls','of Crying Sun Canyon,'],['beyond Gloomwater','and The Frozen Daggers,'],['until the legend of',"Franky's apples was known",'throughout the land.'],
  ['To a frog,','apples are currency.'],['To a gnome,','they are power.'],['No apples, no magic.'],
- ['Then, driven by','an unseen force,'],['gnomes from all across','the land began to gather.'],['United, they descended','on The Pond to take','the one thing they needed:'],["Franky's apples."])]
+ ['Then, driven by','an unseen force,'],['gnomes from all across','the land began to gather.'],['United, they descended','on The Pond to take','the one thing they needed:'],["Franky's apples."],['Apples make','gnome magic possible.'])]
 def lines(f,t,*ls):
     for i,a,b in ls: f=text(f,L[i],min(ez((t-a)/.55),1-ez((t-b)/.4)))
     return f
@@ -83,8 +83,8 @@ def vx(t,n):
 OF=rd('intro/photo2_officers_final.png').astype(np.float32); k_=np.minimum(OF[...,2],OF[...,0])-OF[...,1]; oa=np.clip((200-k_)/130,0,1)[...,None]; _y,_x=np.mgrid[0:oa.shape[0],0:oa.shape[1]]; oa[(_x>=868)&(_y<479+(_x-868)*.86)]=0; _n,_l=cv2.connectedComponents((oa[...,0]>.4).astype(np.uint8)); oa[cv2.dilate((_l==_l[350,740]).astype(np.uint8),np.ones((3,3)))==0]=0; OF=OF*oa+0*(1-oa); ol=OF@np.float32([.114,.587,.299]); gb=np.linspace(96,150,OF.shape[0])[:,None]
 OFF=g3(np.clip((32+ol*.76)*oa[...,0]+gb*(1-oa[...,0]),0,255).astype(np.uint8))
 def se(t,n):   # power comes on across his face, and goes out with the apples
-    f=view(OFF,734,352-9*t,672-46*t); q=ez((t-.0)/.8); m=np.clip((xx-(W+260)+q*(W+620))/240,0,1); o=1-ez((t-2.75)/.55); fl=1 if t<2.55 else (.55 if n%4<2 and t<2.75 else 1)
-    return grain(lines((f*(.05+.11*o+.84*m*o*fl)[...,None]).astype(np.uint8),t,(9,.4,2.4),(10,3.0,4.9)),n)
+    f=view(OFF,734,352-6*t,672-30*t); q=ez((t-.0)/.8); m=np.clip((xx-(W+260)+q*(W+620))/240,0,1); o=1-ez((t-5.35)/.55); fl=1 if t<5.15 else (.55 if n%4<2 and t<5.35 else 1)
+    return grain(lines((f*(.05+.11*o+.84*m*o*fl)[...,None]).astype(np.uint8),t,(9,.4,2.4),(15,2.95,5.0),(10,5.6,7.5)),n)
 def army(t,n): p=ez(t/4.6); return grain(lines(view(P2,1395-410*p,474,934),t,(12,.4,3.4)),n)
 def s2(t,n):
     f=SKY.copy()
@@ -96,7 +96,7 @@ ROOM=cv2.imread('/home/claude/work/film/room_shot.png')
 def rm(t,n):   # colour arrives with the Briefing Room, exactly as the game shows it
     if ROOM is None: return np.zeros((H,W,3),np.uint8)
     k=ez((t-.15)/.8); g=g3(cv2.cvtColor(ROOM,cv2.COLOR_BGR2GRAY)); c=ez((t-.7)/.9); f=cv2.addWeighted(g,1-c,ROOM,c,0); return cv2.convertScaleAbs(f,alpha=k,beta=0)
-S=[(s1,6.0),(sm,18.4),(ap,2.7),(se,5.1),(vx,3.3),(army,3.7),(s2,4.9),(fa,3.8),(rm,3.6)]
+S=[(s1,6.0),(sm,18.4),(ap,2.7),(se,7.7),(vx,3.3),(army,3.7),(s2,4.9),(fa,3.8),(rm,3.6)]
 if len(sys.argv)>1 and sys.argv[1]=='new':
     q=[(0,1.6),(0,5.),(1,1.6),(1,3.8),(1,5.4),(1,7.8),(1,10.6),(1,12.5),(1,14.2),(1,17.4),(2,1.6),(3,1.6),(3,4.0),(4,1.4),(4,2.8),(5,1.4),(5,3.2),(6,2.2),(6,4.),(7,1.),(7,2.6),(8,2.8)]
     R=[cv2.resize(S[i][0](t,2),(243,432),interpolation=cv2.INTER_AREA) for i,t in q]; R+=[R[0]*0]*(-len(R)%8); cv2.imwrite('eye.png',np.vstack([np.hstack(R[k:k+8]) for k in range(0,len(R),8)])); sys.exit()

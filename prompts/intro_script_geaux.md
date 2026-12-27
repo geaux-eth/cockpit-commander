@@ -55,6 +55,7 @@ until the legend of Franky's apples was known throughout the land.
 
 To a frog, apples are currency.
 To a gnome, they are power.
+Apples make gnome magic possible.
 No apples, no magic.
 
 Then, driven by an unseen force, gnomes from all across the land began to gather.
@@ -62,7 +63,9 @@ United, they descended on The Pond to take the one thing they needed:
 Franky's apples.
 
 ## Orpington
-Eastway Airfield is Franky's last line of defense. I'm Commander Orpington.
+Welcome, soldier.
+I'm Commander Orpington.
+Eastway Airfield is Franky's last line of defense.
 Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pilot them.
 
 Cocks pilot fighters. Nothing brings down a Gnome flier faster. But they can't take many hits, and they struggle against targets on the ground.
@@ -75,3 +78,5 @@ Before we begin, you must choose your Squad Leader. He will captain your squadro
 Notes: GEAUX doesn't like "That's you." (Dec 23). Timberwatch is IN The Piney Woods (GEAUX, Dec 23).
 
 Narrator: Commander Orpington reads all of it, movie and Briefing Room, as one continuous piece (GEAUX, Dec 23).
+
+Changed by GEAUX, Dec 27: "Apples make gnome magic possible." is back (Claude had cut it), and Orpington opens with "Welcome, soldier." then "I'm Commander Orpington." OPEN: he questioned "Nothing brings down a Gnome flier faster." (no "Gnome", and is the line right at all?); suggestion sent, waiting for his words.
