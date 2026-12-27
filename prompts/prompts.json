@@ -749,7 +749,7 @@
      "id": "ripp",
      "name": "Timber and steel tearing",
      "for": "A piece coming off the Dreadnought",
-     "src": "wood-crash files, cut",
+     "src": "wood_boom (your wooden crash file), cut",
      "done": true,
      "who": "",
      "look": "",
