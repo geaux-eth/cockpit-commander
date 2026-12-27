@@ -12,8 +12,8 @@ def add_ref(path):   # same picture used twice = one file
     h = hashlib.sha1(open(path, 'rb').read()).hexdigest()[:10]
     if h in seen: return seen[h]
     im = Image.open(path).convert('RGBA' if path.lower().endswith('.png') else 'RGB')
-    full = f'refs/{h}.png'; im.save(out + '/' + full)
-    t = im.copy(); t.thumbnail((480, 480)); thumb = f'thumbs/{h}.webp'; t.save(out + '/' + thumb, quality=82)
+    full = f'refs/kit-{h}.png'; im.save(out + '/' + full)
+    t = im.copy(); t.thumbnail((480, 480)); thumb = f'thumbs/kit-{h}.webp'; t.save(out + '/' + thumb, quality=82)
     seen[h] = (full, thumb); return seen[h]
 def pic(path):   # pictures for picks and pages: a big WebP and a phone-size one
     h = hashlib.sha1(open(os.path.join(ROOT, path), 'rb').read()).hexdigest()[:10]; im = Image.open(os.path.join(ROOT, path)).convert('RGB')
