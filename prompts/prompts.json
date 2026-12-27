@@ -1,22 +1,36 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 27, 9 am",
+ "updated": "Dec 27, 9:45 am",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
   {
    "id": "ground-strike",
-   "name": "Ground crew rocket strike",
+   "name": "Ground crew strike",
    "who": "Claude",
-   "note": "Second preview sent Dec 27: instant direct hits. Goes in once you say yes.",
-   "done": false
+   "note": "In the test copy Dec 27. Sights lock, the guns go off, everything locked is hit at once.",
+   "done": true
   },
   {
    "id": "dread-parts",
    "name": "Dreadnought comes apart piece by piece",
    "who": "Claude",
-   "note": "Preview sent Dec 27. Goes in once you say yes.",
-   "done": false
+   "note": "In the test copy Dec 27. She fights with whatever she has left, and kegs roll out once her deck is open.",
+   "done": true
+  },
+  {
+   "id": "corner-dec27",
+   "name": "New pilot corner",
+   "who": "Claude",
+   "note": "In the test copy Dec 27. The whole pilot, uncut, on a metal health bar in his aircraft's color.",
+   "done": true
+  },
+  {
+   "id": "boss-msgs",
+   "name": "Three messages when the Dreadnought arrives",
+   "who": "Claude",
+   "note": "In the test copy Dec 27. WARNING, then INCOMING ENEMY AIRSHIP, then DREADNOUGHT.",
+   "done": true
   },
   {
    "id": "ui-look",
@@ -50,7 +64,7 @@
    "id": "sounds6",
    "name": "Make five sounds from your files",
    "who": "Claude",
-   "note": "Swipe, takeoff, engine revs, fighter dive and flyby. The siren is done: it's in the air raid.",
+   "note": "Swipe, takeoff, engine revs, fighter dive and flyby.",
    "done": false
   },
   {
@@ -106,7 +120,7 @@
    "id": "hud-a",
    "name": "New flight screen (option A)",
    "who": "Claude",
-   "note": "Done Dec 23. Face with a health ring, one bomb with a count, and the face flips to a radio when Orpington calls.",
+   "note": "Done Dec 23. Replaced by the new pilot corner.",
    "done": true
   },
   {
@@ -330,37 +344,61 @@
     {
      "id": "siren",
      "name": "Air-raid siren",
-     "for": "Starts the air raid (double-tap)",
+     "for": "Was the start of the plane air raid",
      "src": "air-raid-siren-sound-effect",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "art/sfx_new/siren.mp3",
-     "unused": false
+     "unused": true
     },
     {
      "id": "raidFly",
      "name": "Bombers flying over",
-     "for": "The five bombers in the air raid",
+     "for": "Was the five bombers in the plane air raid",
      "src": "kalsstockmedia small-propeller-plane-flyby 2, slowed down",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "art/sfx_new/raidFly.mp3",
-     "unused": false
+     "unused": true
     },
     {
      "id": "bomb",
-     "name": "First bombs of the air raid",
-     "for": "The big blast as the air raid starts dropping (double-tap)",
+     "name": "Big blast",
+     "for": "Large explosions",
      "src": "huge-explosion + boom-copyright-free",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "prompts/snd/bomb.mp3",
+     "unused": false
+    },
+    {
+     "id": "lock",
+     "name": "Gunsight locks on",
+     "for": "Ground crew strike, one per target",
+     "src": "toggle (one switch click)",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/lock.mp3",
+     "unused": false
+    },
+    {
+     "id": "batt",
+     "name": "Ground guns firing",
+     "for": "Ground crew strike, all together",
+     "src": "cannon",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/batt.mp3",
      "unused": false
     }
    ]
@@ -638,13 +676,13 @@
     {
      "id": "boss-alarm",
      "name": "Dreadnought alarm",
-     "for": "When she arrives",
-     "src": "",
+     "for": "When she arrives. Mix 3 for now; choose under Your picks",
+     "src": "8footdino alarm + dennish18 biohazard-alarm, mixed",
      "done": false,
-     "who": "GEAUX",
-     "look": "The one you picked on Dec 21. The file never arrived.",
+     "who": "",
+     "look": "",
      "made": false,
-     "file": "",
+     "file": "prompts/snd/alarm-C-build.mp3",
      "unused": false
     },
     {
@@ -705,6 +743,18 @@
      "look": "",
      "made": false,
      "file": "",
+     "unused": false
+    },
+    {
+     "id": "ripp",
+     "name": "Timber and steel tearing",
+     "for": "A piece coming off the Dreadnought",
+     "src": "wood-crash files, cut",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/ripp.mp3",
      "unused": false
     }
    ]
@@ -791,7 +841,7 @@
     },
     {
      "id": "collect",
-     "name": "Bomb +1 and Formation",
+     "name": "Shell +1 and Formation",
      "for": "Both use this one",
      "src": "item-collected-1",
      "done": true,
@@ -1054,61 +1104,38 @@
  ],
  "picks": [
   {
-   "id": "boss-words",
-   "name": "What should it say when the Dreadnought arrives?",
-   "q": "Replaces \"WARNING, Big one incoming\".",
-   "shape": "tall",
-   "options": [
-    {
-     "id": "name",
-     "name": "DREADNOUGHT",
-     "text": "Just her name.",
-     "img": "prompts/picks/warn_name.png"
-    },
-    {
-     "id": "flagship",
-     "name": "ENEMY FLAGSHIP",
-     "text": "With \"Dead ahead\" under it.",
-     "img": "prompts/picks/warn_flagship.png"
-    },
-    {
-     "id": "urgent",
-     "name": "Urgent slip",
-     "text": "A typed message, like a military document.",
-     "img": "prompts/picks/warn_urgent.png"
-    },
-    {
-     "id": "stations",
-     "name": "BATTLE STATIONS",
-     "text": "An order to your squadron.",
-     "img": "prompts/picks/warn_stations.png"
-    }
-   ]
-  },
-  {
-   "id": "pilot-corner",
-   "name": "Which pilot corner?",
-   "q": "Each picture shows full health, half, then the last hit.",
-   "now": "prompts/picks/corner_now.png",
+   "id": "boss-alarm-mix",
+   "name": "Which alarm for the Dreadnought?",
+   "q": "All four are made from your two files: the klaxon and the biohazard alarm. The test copy plays number 3.",
    "shape": "wide",
    "options": [
     {
-     "id": "a",
-     "name": "Behind his windscreen",
-     "text": "The glass cracks as he takes damage.",
-     "img": "prompts/picks/corner_a.png"
+     "id": "A",
+     "name": "1. Together",
+     "text": "Both at once, start to finish.",
+     "img": "",
+     "snd": "prompts/snd/alarm-A-together.mp3"
     },
     {
-     "id": "b",
-     "name": "Pilot and gauge",
-     "text": "Big pilot, with a cockpit gauge for health.",
-     "img": "prompts/picks/corner_b.png"
+     "id": "B",
+     "name": "2. Back and forth",
+     "text": "They take turns.",
+     "img": "",
+     "snd": "prompts/snd/alarm-B-back-and-forth.mp3"
     },
     {
-     "id": "c",
-     "name": "Aircraft panel",
-     "text": "He leans out over a panel off his own plane.",
-     "img": "prompts/picks/corner_c.png"
+     "id": "C",
+     "name": "3. Builds",
+     "text": "Klaxon alone, then the biohazard alarm joins, then both at full strength on her name.",
+     "img": "",
+     "snd": "prompts/snd/alarm-C-build.mp3"
+    },
+    {
+     "id": "D",
+     "name": "4. Builds, deep loudspeaker",
+     "text": "The same build, lower and rougher, like a base loudspeaker.",
+     "img": "",
+     "snd": "prompts/snd/alarm-D-build-deep-loudspeaker.mp3"
     }
    ]
   }

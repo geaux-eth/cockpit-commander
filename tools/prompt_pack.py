@@ -49,10 +49,13 @@ sounds = f"""<section id="sounds"><h2 class="sec">Sounds <span class="cnt" data-
 <div class="flt" role="group" aria-label="Show"><button data-f="all" class="on">All</button><button data-f="open">Not done</button><button data-f="made">Made by Claude</button></div>{cats}</section>"""
 def pimg(f, alt, cls='pk'):   # a tap-to-enlarge picture for the picks and pages
     full, th = pic(f); return f'<button class="pic {cls}" data-full="{full}" aria-label="See it big: {esc(alt)}"><img src="{th}" alt="{esc(alt)}" loading="lazy"></button>'
+def psnd(o):   # a play button inside a pick
+    u = f"snd/pick-{o['id']}-{hashlib.md5(open(o['snd'], 'rb').read()).hexdigest()[:6]}.mp3"; shutil.copy(o['snd'], out + '/' + u)
+    return f'<button class="play" data-u="{u}" aria-label="Play {esc(o["name"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5v14l11-7z"/><path class="sq" d="M7 7h10v10H7z"/></svg></button>'
 def pick(p):
     now = f'<div class="now">{pimg(p["now"], "Now")}<small>What it is now</small></div>' if p.get('now') else ''
     big = pimg(p['big'], p['name'], 'pgbig') if p.get('big') else ''
-    opts = ''.join(f'<div class="opt" data-o="{o["id"]}">{pimg(o["img"], o["name"]) if o["img"] else ""}<b>{esc(o["name"])}</b>{f"<small>{esc(o['text'])}</small>" if o["text"] else ""}<button class="pickb" data-o="{o["id"]}">Pick this</button></div>' for o in p['options'])
+    opts = ''.join(f'<div class="opt" data-o="{o["id"]}">{pimg(o["img"], o["name"]) if o.get("img") else ""}{psnd(o) if o.get("snd") else ""}<b>{esc(o["name"])}</b>{f"<small>{esc(o['text'])}</small>" if o["text"] else ""}<button class="pickb" data-o="{o["id"]}">Pick this</button></div>' for o in p['options'])
     return f'<article class="card pick {p["shape"]}" data-pick="{p["id"]}"><h3 class="pq">{esc(p["name"])}</h3><p class="ptx">{esc(p["q"])}</p>{big}{now}<div class="opts">{opts}</div><label class="nt">Note (or a mix)<textarea rows="2" id="note-{p["id"]}" placeholder="Anything you want different"></textarea></label><p class="pst" role="status"></p></article>'
 def td(x):
     return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="t-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b><small>{esc(x["note"])}</small></span></label></li>'
