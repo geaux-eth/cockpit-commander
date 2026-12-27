@@ -36,7 +36,7 @@ hrt=L(A+'sfx/sfx_thud.mp3',0,'lowpass=f=170')
 for t_,g_ in((CUT+1.0,.075),(CUT+1.24,.05)): add(hrt,t_,.4,g_,.004,.28)                                                                   # his heart, once
 # then nothing at all from EYES to NOM, one low note under "no magic.", and nothing again
 add(L(A+'sfx/sfx_thud.mp3',0,'asetrate=26000,aresample=44100,lowpass=f=120'),NOM,1.3,.15,.003,1.1)
-# the unseen force
+# the mysterious force
 add(L(S+'exp_huge.mp3',0,'lowpass=f=700'),FO,2.4,.20,.002,1.9); add(L(S+'exp_large.mp3',0,'lowpass=f=900'),FO+2.35,1.8,.13,.002,1.4)
 sw=air(4.3,70,420,1.8,.5); add(sw,FO,4.3,.10,.1,.7); q=air(4.1,350,1300,2.6,.7,3); add(q,FO+.1,4.0,.045,.6,.8)
 wh=L(S+'whoosh.mp3',124.2,'atrim=0:1.6')[::-1].copy(); add(wh,AR-1.75,1.7,.055,.5,.05)

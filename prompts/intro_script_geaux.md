@@ -61,7 +61,7 @@ No apples,
 (pause)
 no magic.
 
-Then, driven by an unseen force, gnomes from all across the land began to gather.
+Then, driven by a mysterious force, gnomes from all across the land began to gather.
 United, they descended on The Pond to take the one thing they needed:
 Franky's apples.
 
@@ -84,3 +84,4 @@ Narrator: Commander Orpington reads all of it, movie and Briefing Room, as one c
 
 Changed by GEAUX, Dec 27: "Apples make gnome magic possible." is back (Claude had cut it), and Orpington opens with "Welcome, soldier." then "I'm Commander Orpington."
 Changed by GEAUX, Dec 27 (afternoon): the fighter and helicopter lines ("Yeah. Add those."). "No apples, no magic." stands alone as its own line, spoken in two halves: "No apples," first, then "no magic."
+Changed by GEAUX, Dec 27 (3:54 pm): "driven by a mysterious force" (was "an unseen force").

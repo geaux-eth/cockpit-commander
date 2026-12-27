@@ -50,7 +50,7 @@ T1b,TM,TE=cap(['He had never collected','so many apples.']),cap(['Word of his am
 WORDS=[['It was a good year','for Franky.'],['Never before had he collected','so many apples.'],
  ['Word of it traveled','far beyond The Pond.'],['Past Maple Meadow'],['and The Piney Woods,'],['past the mushroom kingdom','of Agarica'],['and the scorched walls','of Crying Sun Canyon,'],['beyond Gloomwater'],['and The Frozen Daggers,'],['until the legend of',"Franky's apples was known",'throughout the land.'],
  ['To a frog,','apples are currency.'],['To a gnome,','they are power.'],['Apples make','gnome magic possible.'],['No apples,'],['no magic.'],
- ['Then, driven by','an unseen force,'],['gnomes from all across','the land began to gather.'],['United, they descended','on The Pond to take','the one thing they needed:'],["Franky's apples."]]
+ ['Then, driven by','a mysterious force,'],['gnomes from all across','the land began to gather.'],['United, they descended','on The Pond to take','the one thing they needed:'],["Franky's apples."]]
 L=[cap(x,50) for x in WORDS]
 def lines(f,t,*ls):
     for i,a,b in ls: f=text(f,L[i],min(ez((t-a)/.55),1-ez((t-b)/.4)))
