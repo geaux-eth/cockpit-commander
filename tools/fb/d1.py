@@ -33,7 +33,7 @@ r("  if (isBoss) sfx.bossDie();","  if (isBoss && !isShip(e)) sfx.bossDie();")
 r("wrecks = []; downed = [];","wrecks = []; pieces = []; downed = [];")
 # her shadow: small, off to one side, only the hull
 # --- sounds
-i=s.index('"siren": "data:audio'); j=s.index('"raidFly": "'); k=s.index('", ',j)+3; s=s[:i]+''.join(f'"{n}": "{b64(R+p,"audio/mpeg")}", ' for n,p in (('lock','art/sfx_new/lock.mp3'),('batt','art/sfx_new/batt.mp3'),('ripp','art/sfx_new/ripp.mp3'),('bossAlarm','audio/boss_alarm/C-build.mp3')))+s[k:]
+i=s.index('"siren": "data:audio'); j=s.index('"raidFly": "'); k=s.index('", ',j)+3; s=s[:i]+''.join(f'"{n}": "{b64(R+p,"audio/mpeg")}", ' for n,p in (('lock','art/sfx_new/lock.mp3'),('batt','art/sfx_new/batt.mp3'),('ripp','art/sfx_new/ripp.mp3'),('bossAlarm','audio/boss_alarm/B-back-and-forth.mp3')))+s[k:]
 # --- words that name it
 r("'an air raid.'","'the ground crew.'",2); r("'AIR RAID +1'","'SHELL +1'")
 # --- WARNING, INCOMING ENEMY AIRSHIP, DREADNOUGHT (GEAUX, Dec 27): three messages on the beats of his two alarms, then she is there

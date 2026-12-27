@@ -1,6 +1,6 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 27, 9:45 am",
+ "updated": "Dec 27, 9:50 am",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
@@ -676,13 +676,13 @@
     {
      "id": "boss-alarm",
      "name": "Dreadnought alarm",
-     "for": "When she arrives. Mix 3 for now; choose under Your picks",
+     "for": "When she arrives. The two alarms take turns",
      "src": "8footdino alarm + dennish18 biohazard-alarm, mixed",
-     "done": false,
+     "done": true,
      "who": "",
      "look": "",
      "made": false,
-     "file": "prompts/snd/alarm-C-build.mp3",
+     "file": "prompts/snd/alarm-B-back-and-forth.mp3",
      "unused": false
     },
     {
@@ -1102,43 +1102,6 @@
    ]
   }
  ],
- "picks": [
-  {
-   "id": "boss-alarm-mix",
-   "name": "Which alarm for the Dreadnought?",
-   "q": "All four are made from your two files: the klaxon and the biohazard alarm. The test copy plays number 3.",
-   "shape": "wide",
-   "options": [
-    {
-     "id": "A",
-     "name": "1. Together",
-     "text": "Both at once, start to finish.",
-     "img": "",
-     "snd": "prompts/snd/alarm-A-together.mp3"
-    },
-    {
-     "id": "B",
-     "name": "2. Back and forth",
-     "text": "They take turns.",
-     "img": "",
-     "snd": "prompts/snd/alarm-B-back-and-forth.mp3"
-    },
-    {
-     "id": "C",
-     "name": "3. Builds",
-     "text": "Klaxon alone, then the biohazard alarm joins, then both at full strength on her name.",
-     "img": "",
-     "snd": "prompts/snd/alarm-C-build.mp3"
-    },
-    {
-     "id": "D",
-     "name": "4. Builds, deep loudspeaker",
-     "text": "The same build, lower and rougher, like a base loudspeaker.",
-     "img": "",
-     "snd": "prompts/snd/alarm-D-build-deep-loudspeaker.mp3"
-    }
-   ]
-  }
- ],
+ "picks": [],
  "pages": []
 }
