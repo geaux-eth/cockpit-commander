@@ -5,6 +5,20 @@
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
   {
+   "id": "ground-strike",
+   "name": "Ground crew rocket strike",
+   "who": "Claude",
+   "note": "Preview sent Dec 27. Goes in once you say yes.",
+   "done": false
+  },
+  {
+   "id": "dread-parts",
+   "name": "Dreadnought comes apart piece by piece",
+   "who": "Claude",
+   "note": "Preview sent Dec 27. Goes in once you say yes.",
+   "done": false
+  },
+  {
    "id": "ui-look",
    "name": "Rebuild every screen in the new look",
    "who": "Claude",

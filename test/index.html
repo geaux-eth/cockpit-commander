@@ -2028,7 +2028,7 @@ function drawTitle(noLogo) {
   }
 }
 function showTitle() {
-  state = 'ui'; ui.innerHTML = `<div class="titleTap"><button class="btn big" data-act="titleGo">TAP TO START</button><div class="tt2"><button class="b3" data-act="film">Watch the opening</button>${muteKey()}</div>${TESTCOPY && S && S.leader ? '<div class="tt2"><button class="b3" data-act="startOver">Start over</button></div>' : ''}</div>`; ui.classList.add('on', 'clear'); view = 'title'; TT.t0 = T;
+  state = 'ui'; ui.innerHTML = `<div class="titleTap"><button class="btn big" data-act="titleGo">TAP TO START</button><div class="tt2"><button class="b3" data-act="film">Watch the opening</button></div>${TESTCOPY && S && S.leader ? '<div class="tt2"><button class="b3" data-act="startOver">Start over</button></div>' : ''}</div>`; ui.classList.add('on', 'clear'); view = 'title'; TT.t0 = T;
 }
 /* ================= screens (DOM) ================= */
 function hideUI() { ui.classList.remove('on'); ui.innerHTML = '' }
