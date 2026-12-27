@@ -2,7 +2,7 @@
 set -e; cd /home/claude/cockpit-commander
 python3 - <<'P'
 s=open('master.html').read(); k="try { S = migrateSave(JSON.parse(localStorage.getItem('cc-save-v1'))) }"; assert s.count(k)==1
-a,b=s.split(k); b=(k+b).replace('cc-save-v1','cc-test-v1'); a+="try { if (/[?&]new\\b/.test(location.search)) { localStorage.setItem('cc-test-v1', ''); localStorage.removeItem('sl-film'); history.replaceState(null, '', location.pathname) } } catch (e) {}\n"; a+="try { if (localStorage.getItem('cc-test-v1') === null && localStorage.getItem('cc-save-v1')) localStorage.setItem('cc-test-v1', localStorage.getItem('cc-save-v1')) } catch (e) {}\n"; _="try { if (!localStorage.getItem('cc-test-v1') && localStorage.getItem('cc-save-v1')) localStorage.setItem('cc-test-v1', localStorage.getItem('cc-save-v1')) } catch (e) {}\n"
+a,b=s.split(k); b=(k+b).replace('cc-save-v1','cc-test-v2'); a+="try { if (localStorage.getItem('cc-test-v2') === null) localStorage.removeItem('sl-film') } catch (e) {}\n"; a+="try { if (/[?&]new\\b/.test(location.search)) { localStorage.setItem('cc-test-v2', ''); localStorage.removeItem('sl-film'); history.replaceState(null, '', location.pathname) } } catch (e) {}\n"; _="try { if (!localStorage.getItem('cc-test-v2') && localStorage.getItem('cc-save-v1')) localStorage.setItem('cc-test-v2', localStorage.getItem('cc-save-v1')) } catch (e) {}\n"
 open('/home/claude/uinew/test_build.html','w').write(a+b)
 P
 rm -rf /home/claude/deploytest; mkdir -p /home/claude/deploytest; python3 tools/deploy_split.py /home/claude/uinew/test_build.html /home/claude/deploytest | tail -3

@@ -1,7 +1,7 @@
 <body style="margin:0"><canvas id=c></canvas><script type="module">
 import {T,Ink,frame} from './site/kit.js'; import {MODELS,build} from './site/models.js';
 const k=new Ink(c); window.ids=MODELS.map(m=>m.id); const cache={};
-window.shot=(id,yaw,pitch,w,h,pad=1.12)=>{ if(k.w!==w||k.h!==h){k.size(w,h,1);k.w=w;k.h=h} const m=MODELS.find(x=>x.id===id); const t0=performance.now(); const g=cache[id]??=build(m); const ms=performance.now()-t0; if(ms>150)console.warn('build '+id+' '+Math.round(ms)+'ms'); k.scene.clear(); k.scene.add(g); const v=m.v||[36,18]; frame(k,m,g,yaw??v[0],pitch??v[1]); k.draw(m.room?.6:m.big?.55:1); return c.toDataURL() }; 
+window.shot=(id,yaw,pitch,w,h,pad=1.12)=>{ if(k.w!==w||k.h!==h){k.size(w,h,1);k.w=w;k.h=h} const m=MODELS.find(x=>x.id===id); const t0=performance.now(); const g=cache[id]??=build(m); const ms=performance.now()-t0; if(ms>150)console.warn('build '+id+' '+Math.round(ms)+'ms'); k.scene.clear(); k.scene.add(g); const v=m.v||[36,18]; frame(k,m,g,yaw??v[0],pitch??v[1]); k.draw(window.INK||(m.room?.6:m.big?.55:1)); return c.toDataURL() }; 
 window.heightmap=(id,n)=>{ const m=MODELS.find(x=>x.id===id), g=build(m); g.userData.spin.forEach(p=>p.visible=false); g.updateMatrixWorld(true); const b=new T.Box3(), v=new T.Vector3(), M=[]; g.traverseVisible(o=>{ if(o.isMesh) M.push(o) });
  const low=id==='helicopter'?-.6:-.35; // the wheels and what hangs below don't show from above
  for(const o of M){ const p=o.geometry.attributes.position, ix=o.geometry.index; const q=ix?new Set(ix.array):null; for(let i=0;i<p.count;i++){ if(q&&!q.has(i)) continue; v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld); if(v.y>low||id==='mushroom') b.expandByPoint(v) } }

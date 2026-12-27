@@ -1,6 +1,6 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 26",
+ "updated": "Dec 27",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
@@ -8,21 +8,42 @@
    "id": "ui-look",
    "name": "Rebuild every screen in the new look",
    "who": "Claude",
-   "note": "Second version of the Hangar, pilot's file, mission control and flight screen is built and waiting for your OK. Then the Briefing Room, mission orders, debrief, upgrades and pause.",
+   "note": "Every screen is built in the test copy. Your OK puts it in the live game.",
    "done": false
   },
   {
    "id": "opening",
    "name": "Opening movie",
    "who": "Claude",
-   "note": "Sent Dec 23 with your script. Say it's right and I'll put it in the game before the Briefing Room.",
+   "note": "It's in the test copy. Fine tuning waits for YBJ's voiceover.",
+   "done": false
+  },
+  {
+   "id": "hangar-moves",
+   "name": "Pilots move in the Hangar with their gear on",
+   "who": "Claude",
+   "note": "They stand still for now. The old naps and waves were drawn without the gear, so new ones need art.",
+   "done": false
+  },
+  {
+   "id": "clan-caps",
+   "name": "Hats for the other Gnome clans",
+   "who": "Claude",
+   "note": "For the rest of the pegs. Waits until their missions are built.",
    "done": false
   },
   {
    "id": "sounds6",
-   "name": "Make six sounds from your files",
+   "name": "Make five sounds from your files",
    "who": "Claude",
-   "note": "Swipe, takeoff, engine revs, fighter dive, flyby, siren. They're in the Sounds list.",
+   "note": "Swipe, takeoff, engine revs, fighter dive and flyby. The siren is done: it's in the air raid.",
+   "done": false
+  },
+  {
+   "id": "clan-fleets",
+   "name": "Clan aircraft in missions 2 to 6",
+   "who": "Claude",
+   "note": "Forest, Viking, Steam, Light and Dark, from your turnarounds.",
    "done": false
   },
   {
@@ -45,13 +66,6 @@
    "who": "Claude",
    "note": "Done Dec 25. Built in 3D, in the test copy, with the flash when you pick one up. No prompt needed.",
    "done": true
-  },
-  {
-   "id": "clan-fleets",
-   "name": "Clan aircraft in missions 2 to 6",
-   "who": "Claude",
-   "note": "Forest, Viking, Steam, Light and Dark, from your turnarounds.",
-   "done": false
   },
   {
    "id": "orp-lines",
@@ -100,6 +114,13 @@
    "name": "New name and logo: Squad Leader",
    "who": "Claude",
    "note": "Done Dec 23. Title screen, cartridge picture, link preview and page name.",
+   "done": true
+  },
+  {
+   "id": "round-dec27",
+   "name": "Your Dec 27 notes on Level 1",
+   "who": "Claude",
+   "note": "Harder level, slower upgrades, air raid, hat on the rack, shadows, parachutes and pause button. All in the test copy.",
    "done": true
   }
  ],
@@ -293,9 +314,33 @@
      "unused": false
     },
     {
+     "id": "siren",
+     "name": "Air-raid siren",
+     "for": "Starts the air raid (double-tap)",
+     "src": "air-raid-siren-sound-effect",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "art/sfx_new/siren.mp3",
+     "unused": false
+    },
+    {
+     "id": "raidFly",
+     "name": "Bombers flying over",
+     "for": "The five bombers in the air raid",
+     "src": "kalsstockmedia small-propeller-plane-flyby 2, slowed down",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "art/sfx_new/raidFly.mp3",
+     "unused": false
+    },
+    {
      "id": "bomb",
-     "name": "The bomb special",
-     "for": "The full-screen blast (double-tap)",
+     "name": "First bombs of the air raid",
+     "for": "The big blast as the air raid starts dropping (double-tap)",
      "src": "huge-explosion + boom-copyright-free",
      "done": true,
      "who": "",
@@ -610,18 +655,6 @@
      "look": "",
      "made": false,
      "file": "prompts/snd/alarm.mp3",
-     "unused": false
-    },
-    {
-     "id": "siren",
-     "name": "Air-raid siren",
-     "for": "Not in the game yet",
-     "src": "air-raid-siren-sound-effect (cut and ready)",
-     "done": false,
-     "who": "Claude",
-     "look": "",
-     "made": false,
-     "file": "prompts/snd/siren.mp3",
      "unused": false
     },
     {
@@ -993,28 +1026,6 @@
    ]
   }
  ],
- "picks": [
-  {
-   "id": "bomb-special",
-   "name": "What should the double-tap special be?",
-   "q": "Right now the screen flashes white and everything on it gets hit, with nothing to show why. Its little bomb icons also look like the Bear's falling bombs.",
-   "now": "prompts/picks/bomb_now.png",
-   "shape": "tall",
-   "options": [
-    {
-     "id": "strike",
-     "name": "Air Strike",
-     "text": "Orpington calls in a formation of Eastway bombers that sweeps the screen. Icon: a red signal flare.",
-     "img": "prompts/picks/bomb_strike.png"
-    },
-    {
-     "id": "big",
-     "name": "One big bomb",
-     "text": "Your plane drops one huge bomb and you see it blow. Icon: a new one, nothing like the Bear's bombs.",
-     "img": "prompts/picks/bomb_big.png"
-    }
-   ]
-  }
- ],
+ "picks": [],
  "pages": []
 }
