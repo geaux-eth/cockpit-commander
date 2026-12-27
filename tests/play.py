@@ -4,12 +4,12 @@ JS='''([type,seed,skill,maxT])=>{const g=window.__game,S=g.S; let s=seed; const 
  for(const p of S.pilots){p.lvl=1;p.xp=0;p.pts=0;p.up={armor:0,engine:0,guns:0}} S.cleared={};S.stage=0;S.deployed=['n1358','n1189','n1654'];S.lead={cock:'n1358',bear:'n1189',rac:'n1654'}[type]; g.launch(0);const F=g.F;
  const born=new Map(),ttk={},cnt={};let hits=0,lh=null,lc=F.cur,wob=0,tgx=180,think=0,downs=[],boss0=null,maxPow=1,close=0,raids=0,heal=0;
  const lead0=F.crew[F.cur].p;
- for(let i=0;i<60*maxT;i++){ const c=F.crew[F.cur];
+ for(let i=0;i<60*maxT;i++){ const c=F.crew[F.cur],HW={cock:30,bear:46,rac:24}[c.p.type];
    think-=1; if(think<=0){ think=skill>1?10:18; let tg=null,bd=1e9;for(const e of g.en){if(e.dead||e.y<0||e.y>F.y-40)continue;const d=Math.abs(e.x-F.x)+(560-e.y)*.25-(e.r>20?110:e.type==='fighter'?40:0);if(d<bd){bd=d;tg=e}}
-     tgx=tg?tg.x+(R()-.5)*22:180+(R()-.5)*120; let near=null,nd=1e9; for(const b of g.eb){const dy=F.y-b.y; if(dy<-6||dy>130)continue; const t=dy/Math.max(40,b.vy||40),px=b.x+b.vx*t; if(Math.abs(px-F.x)<20&&dy<nd){nd=dy;near=px}} if(near!==null&&R()<(skill>1?.92:.72)) tgx=F.x+(near<F.x?55:-55); for(const it of (g.items||[])) if(it.k!=='hat'&&!it.gone&&it.y>120&&R()<.7) tgx=it.x }
+     tgx=tg?tg.x+(R()-.5)*22:180+(R()-.5)*120; let near=null,nd=1e9; for(const b of g.eb){const dy=F.y-b.y; if(dy<-6||dy>130)continue; const t=dy/Math.max(40,b.vy||40),px=b.x+b.vx*t; if(Math.abs(px-F.x)<HW&&dy<nd){nd=dy;near=px}} if(near!==null&&R()<(skill>1?.92:.72)) tgx=F.x+(near<F.x?HW+34:-HW-34); for(const it of (g.items||[])) if(it.k!=='hat'&&!it.gone&&it.y>120&&R()<.7) tgx=it.x }
    const v=(c.p.type==='cock'?320:c.p.type==='bear'?215:270)/60*1.25; F.x=Math.max(16,Math.min(344,F.x+Math.max(-v,Math.min(v,tgx-F.x)))); 
-   if(F.bombs>0&&!F.raid&&F.t>8&&i%30===0){ let th=0; for(const b of g.eb) if(b.y>120) th++; const live=g.en.filter(e=>!e.dead&&e.y>0), big=live.some(e=>e.type==='bomber'||e.type==='boss'||e.type==='gun'); if((c.hp<=2&&(th>5||big))||(live.length>8&&th>8)||(big&&F.bombs>3)){ g.bomb&&g.bomb(); raids++ } }
-   if(c.hp<=1&&F.crew.some((q,k)=>k!==F.cur&&!q.down&&q.hp>1)&&F.swapT<=0) g.swap&&g.swap();
+   if(F.bombs>0&&!F.raid&&F.t>8&&i%30===0){ let th=0; for(const b of g.eb) if(b.y>120) th++; const live=g.en.filter(e=>!e.dead&&e.y>0), big=live.some(e=>e.type==='bomber'||e.type==='boss'||e.type==='gun'); if((c.hp<=5&&(th>5||big))||(live.length>8&&th>8)||(big&&F.bombs>3)){ g.bomb&&g.bomb(); raids++ } }
+   if(c.hp<=2&&F.crew.some((q,k)=>k!==F.cur&&!q.down&&q.hp>2)&&F.swapT<=0) g.swap&&g.swap();
    for(const e of g.en){ if(e.y>0&&!born.has(e)) born.set(e,{t:F.t,h:0}); const q=born.get(e); if(q&&e.hp<e.maxhp&&!q.h) q.h=F.t }
    const before=new Set(g.en.filter(e=>!e.dead)); 
    if(lc===F.cur&&lh!==null&&c.hp<lh)hits+=lh-c.hp; lc=F.cur; lh=c.hp; g.step(1/60);

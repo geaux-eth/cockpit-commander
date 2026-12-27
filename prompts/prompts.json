@@ -1,9 +1,79 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 27, 3:50 pm",
+ "updated": "Dec 27, 5:40 pm",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
+  {
+   "id": "round-dec27pm",
+   "name": "Your Dec 27 afternoon notes",
+   "who": "Claude",
+   "note": "All in the test copy: choosing by character, plain buttons, one Hangar view, the map, banking, hits, the Dreadnought alone, the page after a mission.",
+   "done": true
+  },
+  {
+   "id": "patrol",
+   "name": "Patrol",
+   "who": "Claude",
+   "note": "In the test copy. Beat a level and its place on the map says Patrol. No boss, it keeps getting harder, and it saves your best score there.",
+   "done": true
+  },
+  {
+   "id": "fighter-line",
+   "name": "New fighter line",
+   "who": "Claude",
+   "note": "Done Dec 27: \"built to chase down other planes.\" In the game and on the script page.",
+   "done": true
+  },
+  {
+   "id": "movie-suspense",
+   "name": "Your suspense track in the opening movie",
+   "who": "Claude",
+   "note": "Done Dec 27, in the test copy.",
+   "done": true
+  },
+  {
+   "id": "leader-lead",
+   "name": "Squad Leader changes the whole squadron",
+   "who": "Claude",
+   "note": "Cock: everyone flies faster. Bear: everyone takes more hits. Raccoon: everyone repairs more.",
+   "done": false
+  },
+  {
+   "id": "leader-rank",
+   "name": "Squad Leader gets promoted",
+   "who": "Claude",
+   "note": "Only he earns rank, and each rank gives the squadron something new. The list of ranks comes to you first.",
+   "done": false
+  },
+  {
+   "id": "leader-end",
+   "name": "The ending belongs to the Squad Leader",
+   "who": "Claude",
+   "note": "Whoever flies with him, he finishes the fight with the Mage.",
+   "done": false
+  },
+  {
+   "id": "take-back",
+   "name": "Places on the map change as you win them",
+   "who": "Claude",
+   "note": "Held by the Gnomes at first, yours once you win.",
+   "done": false
+  },
+  {
+   "id": "ground-crew",
+   "name": "Ground Crew",
+   "who": "Claude",
+   "note": "After Patrol. You defend a place from the ground with the big guns.",
+   "done": false
+  },
+  {
+   "id": "jobs",
+   "name": "Jobs on the cork board",
+   "who": "Claude",
+   "note": "After Ground Crew. Short ones for a single aircraft: a rescue, a bridge, a duel.",
+   "done": false
+  },
   {
    "id": "ground-strike",
    "name": "Ground crew strike",
@@ -76,9 +146,9 @@
   },
   {
    "id": "sounds6",
-   "name": "Make five sounds from your files",
+   "name": "Make four sounds from your files",
    "who": "Claude",
-   "note": "Swipe, takeoff, engine revs, fighter dive and flyby.",
+   "note": "Swipe, takeoff, fighter dive and flyby.",
    "done": false
   },
   {
@@ -168,6 +238,107 @@
  ],
  "sound_cats": [
   {
+   "name": "Music for each level",
+   "items": [
+    {
+     "id": "m1",
+     "name": "1. Agarica",
+     "src": "jean-paul-v-the-glorious-stride-song-1",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "audio/mission1.mp3",
+     "unused": false,
+     "for": "Mushroom Gnomes"
+    },
+    {
+     "id": "m2",
+     "name": "2. Timberwatch",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "WWII marching snare drums, sneaking, woodwinds",
+     "made": false,
+     "file": "",
+     "unused": false,
+     "for": "Forest Gnomes hiding tanks under the trees"
+    },
+    {
+     "id": "m3",
+     "name": "3. The Frozen Daggers",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "viking war drums and horns, orchestral",
+     "made": false,
+     "file": "",
+     "unused": false,
+     "for": "Viking Gnomes and their longships in the ice"
+    },
+    {
+     "id": "m4",
+     "name": "4. Crying Sun Canyon",
+     "src": "nickpanek-special-forces-tribute-majestic-marching-band-anthem",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "audio/mission4.mp3",
+     "unused": false,
+     "for": "Steam Gnomes. Plays there in the test copy"
+    },
+    {
+     "id": "m5",
+     "name": "5. Aetheris",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "soaring heroic orchestral, choir, bright brass",
+     "made": false,
+     "file": "",
+     "unused": false,
+     "for": "Light Magic Gnomes and the castle on its cloud"
+    },
+    {
+     "id": "m6",
+     "name": "6. Gloomwater",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "dark military march, low brass, night",
+     "made": false,
+     "file": "",
+     "unused": false,
+     "for": "Dark Magic Gnomes in the swamp at night"
+    },
+    {
+     "id": "m7",
+     "name": "7. Prodesta",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "industrial war march, metal percussion, heavy brass",
+     "made": false,
+     "file": "",
+     "unused": false,
+     "for": "The Robot Gnome, one on one"
+    },
+    {
+     "id": "m8",
+     "name": "8. The Vortex",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "epic final battle, orchestra and choir",
+     "made": false,
+     "file": "",
+     "unused": false,
+     "for": "The Mage"
+    }
+   ]
+  },
+  {
    "name": "Music",
    "items": [
     {
@@ -207,18 +378,6 @@
      "unused": false
     },
     {
-     "id": "m1",
-     "name": "Mission music",
-     "for": "Every mission for now",
-     "src": "jean-paul-v-the-glorious-stride-song-1",
-     "done": true,
-     "who": "",
-     "look": "",
-     "made": false,
-     "file": "audio/mission1.mp3",
-     "unused": false
-    },
-    {
      "id": "won-sting",
      "name": "Mission won",
      "for": "MISSION CLEAR",
@@ -253,6 +412,18 @@
      "made": false,
      "file": "audio/finale.mp3",
      "unused": false
+    },
+    {
+     "id": "suspense",
+     "name": "Suspense for the opening movie",
+     "src": "kaazoom-undercurrent-suspenseful",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "/home/claude/audio/music_src/suspense.mp3",
+     "unused": false,
+     "for": "From the apple to the cut on \"No apples,\" then again from the mysterious force to the end"
     }
    ]
   },
@@ -649,14 +820,14 @@
     {
      "id": "revs",
      "name": "Hangar engine revs",
-     "for": "Arriving at a bay or fitting an engine (tier I, II, then III)",
+     "for": "Taken out Dec 27. No engine noise in the Hangar",
      "src": "No file: code I wrote",
      "done": false,
-     "who": "Claude",
+     "who": "",
      "look": "",
      "made": true,
      "file": "prompts/snd/revs.mp3",
-     "unused": false
+     "unused": true
     },
     {
      "id": "takeoff",
@@ -957,7 +1128,7 @@
     {
      "id": "teletype",
      "name": "Cork-board teletype",
-     "for": "A new mission coming in",
+     "for": "A job coming in on the cork board",
      "src": "",
      "done": false,
      "who": "GEAUX",
@@ -969,14 +1140,14 @@
     {
      "id": "bear-snore",
      "name": "Bear snore and startle",
-     "for": "Napping in his chair, then his jolt awake",
+     "for": "Not needed now. He sits up in his chair and stands in the Hangar",
      "src": "",
      "done": false,
-     "who": "GEAUX",
-     "look": "cartoon snore loop, startled snort",
+     "who": "",
+     "look": "",
      "made": false,
      "file": "",
-     "unused": false
+     "unused": true
     }
    ]
   },
@@ -986,74 +1157,74 @@
     {
      "id": "vo_bear_pick",
      "name": "Bear, picked",
-     "for": "",
+     "for": "Taken out Dec 27. You didn't want it",
      "src": "male-yawn-effect",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "prompts/snd/vo_bear_pick.mp3",
-     "unused": false
+     "unused": true
     },
     {
      "id": "vo_bear_ok",
      "name": "Bear, confirmed",
-     "for": "",
+     "for": "Taken out Dec 27. You didn't want it",
      "src": "huh-002",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "prompts/snd/vo_bear_ok.mp3",
-     "unused": false
+     "unused": true
     },
     {
      "id": "vo_cock_pick",
      "name": "Cock, picked",
-     "for": "",
+     "for": "Taken out Dec 27. You didn't want it",
      "src": "mrstokes302-hey-sfx",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "prompts/snd/vo_cock_pick.mp3",
-     "unused": false
+     "unused": true
     },
     {
      "id": "vo_cock_ok",
      "name": "Cock, confirmed",
-     "for": "",
+     "for": "Taken out Dec 27. You didn't want it",
      "src": "mrstokes302-thats-ok-sfx (just the \"okay\")",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "prompts/snd/vo_cock_ok.mp3",
-     "unused": false
+     "unused": true
     },
     {
      "id": "vo_rac_pick",
      "name": "Raccoon, picked",
-     "for": "",
+     "for": "Taken out Dec 27. You didn't want it",
      "src": "saboteurcomics-yeahhh",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "prompts/snd/vo_rac_pick.mp3",
-     "unused": false
+     "unused": true
     },
     {
      "id": "vo_rac_ok",
      "name": "Raccoon, confirmed",
-     "for": "",
+     "for": "Taken out Dec 27. You didn't want it",
      "src": "saboteurcomics-yeah-boi",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "prompts/snd/vo_rac_ok.mp3",
-     "unused": false
+     "unused": true
     }
    ]
   },

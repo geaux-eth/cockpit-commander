@@ -41,6 +41,9 @@ src=re.sub(r'"data:audio/mpeg;base64,([A-Za-z0-9+/=]+)"',aud,src)
 def vid(m):
     b=base64.b64decode(m.group(1)); name='a/'+hashlib.sha1(b).hexdigest()[:12]+'.mp4'; files[name]=b; return '"'+name+'"'
 src=re.sub(r'"data:video/mp4;base64,([A-Za-z0-9+/=]+)"',vid,src)
+def ani(m):
+    b=base64.b64decode(m.group(1)); name='a/'+hashlib.sha1(b).hexdigest()[:12]+'.webp'; files[name]=b; return '"'+name+'"'
+src=re.sub(r'"data:image/webp;anim=1;base64,([A-Za-z0-9+/=]+)"',ani,src)
 # everything else still inline: re-encode too
 src=re.sub(r"data:image/webp;base64,[A-Za-z0-9+/=]{2000,}",lambda m:recode(m.group(0)),src)
 v=hashlib.sha1(json.dumps(art,sort_keys=True).encode()).hexdigest()[:8]
@@ -67,7 +70,7 @@ src = src.replace('<title>Squad Leader prototype</title>', OG)
 from PIL import Image as _I
 _I.open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'art', 'cartridge-1600.png')).convert('RGB').save(os.path.join(out, 'link-squad-leader.jpg'), quality=88, optimize=True)
 # every named picture in the master must still have its name in the build (Dec 23: names were lost and the live page had no button art)
-names=lambda t:set(re.findall(r'"?(\w+)"?\s*[:=]\s*["\'](?:data:image/|@\d)',t)); lost=names(open(sys.argv[1]).read())-names(src)
+names=lambda t:set(re.findall(r'"?(\w+)"?\s*[:=]\s*["\'](?:data:image/|@\d|a/)',t)); lost=names(open(sys.argv[1]).read())-names(src)
 assert not lost, ('pictures that lost their name in the build', sorted(lost)[:20])
 assert '"": "' not in src, 'a picture with an empty name'
 open(os.path.join(out,'index.html'),'w').write(src)

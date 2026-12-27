@@ -71,7 +71,7 @@ I'm Commander Orpington.
 Eastway Airfield is Franky's last line of defense.
 Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pilot them.
 
-Cocks pilot fighters. They're our fastest aircraft, and the best we have against anything in the air. But they can't take many hits, and they struggle against targets on the ground.
+Cocks pilot fighters. They're our fastest aircraft, built to chase down other planes. But they can't take many hits, and they struggle against targets on the ground.
 Bears pilot bombers. A bomber won't outrun anything, but it will still be flying when the others have gone down. Its guns sweep wide, and its bombs are made for tanks and ships.
 Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest enemy. Even when a raccoon is busy dodging, he's still hitting his target.
 
@@ -85,3 +85,4 @@ Narrator: Commander Orpington reads all of it, movie and Briefing Room, as one c
 Changed by GEAUX, Dec 27: "Apples make gnome magic possible." is back (Claude had cut it), and Orpington opens with "Welcome, soldier." then "I'm Commander Orpington."
 Changed by GEAUX, Dec 27 (afternoon): the fighter and helicopter lines ("Yeah. Add those."). "No apples, no magic." stands alone as its own line, spoken in two halves: "No apples," first, then "no magic."
 Changed by GEAUX, Dec 27 (3:54 pm): "driven by a mysterious force" (was "an unseen force").
+Changed by GEAUX, Dec 27 (4:55 pm): the fighter line is "They're our fastest aircraft, built to chase down other planes." (his pick of two)

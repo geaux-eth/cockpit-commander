@@ -28,17 +28,21 @@ for t_ in(PO,ME,PI,AG,CA,GL,DA,LA): add(L(S+'whoosh_b.mp3',0,'lowpass=f=900'),ma
 # power: it hums, it climbs, and it is cut
 thud=L(A+'sfx/sfx_thud.mp3'); add(thud,GN+.05,.8,.13,.002,.4)
 hum=L(A+'eng_bomber.mp3',0,'asetrate=15000,aresample=44100,lowpass=f=420'); n=int((CUT-GN-.1)*SR); h=np.tile(hum,(2,1))[:n]; u=np.linspace(0,1,n)
-add(h*(.55+.45*u**2)[:,None],GN+.1,CUT-GN-.1,.085,.7,.003)
-ph=2*np.pi*np.cumsum(np.interp(u,[0,.45,1],[92,98,196]))/SR; tn=sum(np.sin(ph*k_+.3*k_)*a for k_,a in((1,1),(2,.5),(3,.32),(4.01,.2),(6.02,.12)))*np.clip((u-.42)/.58,0,1)**2.2*(1+.25*np.sin(2*np.pi*9*u*(CUT-GN))); add(np.stack([tn,np.roll(tn,220)],1).astype(np.float32),GN+.1,CUT-GN-.1,.060,.5,.003)
+add(h*(.55+.45*u**2)[:,None],GN+.1,CUT-GN-.1,.045,.7,.003)
+ph=2*np.pi*np.cumsum(np.interp(u,[0,.45,1],[92,98,196]))/SR; tn=sum(np.sin(ph*k_+.3*k_)*a for k_,a in((1,1),(2,.5),(3,.32),(4.01,.2),(6.02,.12)))*np.clip((u-.42)/.58,0,1)**2.2*(1+.25*np.sin(2*np.pi*9*u*(CUT-GN))); add(np.stack([tn,np.roll(tn,220)],1).astype(np.float32),GN+.1,CUT-GN-.1,.028,.5,.003)
 r_=air(2.2,900,6000,1,.2)*np.linspace(0,1,int(2.2*SR))[:,None]**2.5; add(r_,CUT-2.2,2.2,.040,.2,.002)
 low=L(S+'exp_huge.mp3',0,'lowpass=f=160'); add(low,CUT,1.5,.24,.002,1.2); add(L(S+'toggle.mp3',0,'asetrate=26000,aresample=44100,lowpass=f=2400'),CUT,.16,.10,.001,.1)   # one blow, like a breaker thrown
 hrt=L(A+'sfx/sfx_thud.mp3',0,'lowpass=f=170')
 for t_,g_ in((CUT+1.0,.075),(CUT+1.24,.05)): add(hrt,t_,.4,g_,.004,.28)                                                                   # his heart, once
 # then nothing at all from EYES to NOM, one low note under "no magic.", and nothing again
 add(L(A+'sfx/sfx_thud.mp3',0,'asetrate=26000,aresample=44100,lowpass=f=120'),NOM,1.3,.15,.003,1.1)
+# the suspense track GEAUX sent (kaazoom, Undercurrent; Dec 27, 4:55 pm), cut into two pieces. One: its swell starts under the apple and is at its loudest when the light is cut, and the cut takes it too.
+SU='/home/claude/audio/music_src/suspense.mp3'; add(L(SU,38.62-(CUT-AP)),AP,CUT-AP,.135,.5,.003)
+# Two: its hard hit lands on the mysterious force, it swells under the army, and its last blow falls on "Franky's apples."
+add(L(SU,97.45-(TR+.8-FO)),FO,TOT-.3-FO,.15,.004,.7)
 # the mysterious force
-add(L(S+'exp_huge.mp3',0,'lowpass=f=700'),FO,2.4,.20,.002,1.9); add(L(S+'exp_large.mp3',0,'lowpass=f=900'),FO+2.35,1.8,.13,.002,1.4)
-sw=air(4.3,70,420,1.8,.5); add(sw,FO,4.3,.10,.1,.7); q=air(4.1,350,1300,2.6,.7,3); add(q,FO+.1,4.0,.045,.6,.8)
+add(L(S+'exp_huge.mp3',0,'lowpass=f=700'),FO,2.4,.12,.002,1.9); add(L(S+'exp_large.mp3',0,'lowpass=f=900'),FO+2.35,1.8,.13,.002,1.4)
+sw=air(4.3,70,420,1.8,.5); add(sw,FO,4.3,.06,.1,.7); q=air(4.1,350,1300,2.6,.7,3); add(q,FO+.1,4.0,.045,.6,.8)
 wh=L(S+'whoosh.mp3',124.2,'atrim=0:1.6')[::-1].copy(); add(wh,AR-1.75,1.7,.055,.5,.05)
 # gathering
 lb=L(A+'sfx/sfx_thud.mp3',0,'lowpass=f=300')

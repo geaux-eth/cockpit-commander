@@ -1,5 +1,5 @@
 SQUAD LEADER: SCRIPT
-Updated December 27, 2026, 3:57 PM
+Updated December 27, 2026, 5:00 PM
 
 The voice is Commander Orpington, all the way through. One calm voice telling a history in plain words, then the same voice talking to you in the Briefing Room.
 
@@ -39,7 +39,7 @@ Helicopters.
 All available to the Nibbles brave enough to pilot them.
 
 Cocks pilot fighters.
-They're our fastest aircraft, and the best we have against anything in the air.
+They're our fastest aircraft, built to chase down other planes.
 But they can't take many hits, and they struggle against targets on the ground.
 
 Bears pilot bombers.

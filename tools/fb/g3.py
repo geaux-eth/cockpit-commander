@@ -1,0 +1,11 @@
+import g_lib as G; from g_lib import rep
+rep("Fighter', 'Ace Fighter'], hp: 5,","Fighter', 'Ace Fighter'], hp: 11,"); rep("'Sky Fortress'], hp: 8,","'Sky Fortress'], hp: 17,"); rep("'Heavy Gunship'], hp: 6,","'Heavy Gunship'], hp: 13,")
+rep("const maxHp = p => TYPES[p.type].hp + upOf(p).armor + gearOf(p).hits;","const HP_TOP = 25, maxHp = p => TYPES[p.type].hp + 2 * upOf(p).armor + gearOf(p).hits;   // more, smaller hits now that the whole aircraft can be hit (Dec 27); a heavy shell, a mine or a ram takes 2")
+rep("hits: k * (1 + v)","hits: k * 2 * (1 + v)")
+rep("c.hp = F.warm ? Math.max(1, c.hp - 1) : c.hp - 1;","const h0 = c.hp; c.hp = Math.max(F.warm ? 1 : 0, c.hp - (big ? 2 : 1));")
+rep("if (c.hp === 1) { sfx.lastHp(); F.lastT = 0 } else if (c.hp === 2) sfx.lowHp();","if (c.hp <= 2 && h0 > 2 && c.hp > 0) { sfx.lastHp(); F.lastT = 0 } else if (c.hp <= c.max * .34 && h0 > c.max * .34) sfx.lowHp();")
+rep("if (c.hp === 1 && aliveCount() > 1 && coach())","if (c.hp <= 2 && h0 > 2 && c.hp > 0 && aliveCount() > 1 && coach())")
+rep("F.inv = 1.4; shake = .16 * kn;","F.inv = .9; shake = .16 * kn;")
+rep("Math.min(c.max, c.hp + 3 + gearOf(c.p).fix)","Math.min(c.max, c.hp + 6 + 2 * gearOf(c.p).fix)")
+G.s=G.s.replace("h / 11 * 100, g.hits / 11 * 100","h / HP_TOP * 100, g.hits / HP_TOP * 100")
+G.save()

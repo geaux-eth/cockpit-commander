@@ -17,6 +17,7 @@ def loop(src,a,b,name,lead=True,**kw):
     save(y,name,**kw); return y
 loop('src/hangar.mp3',1.695,141.897,'hangar.mp3')
 loop('src/level1.mp3',1.161,69.335,'mission1.mp3')
+loop('/home/claude/audio/music_src/canyon.mp3',44.327,152.996,'mission4.mp3')   # Crying Sun Canyon: nickpanek, Special Forces Tribute (GEAUX, Dec 27)
 loop('src/victory.mp3',49.482,100.171,'title.mp3')
 v=load('src/victory.mp3'); s=v[int(128.3*SR):].copy(); fi=int(.08*SR); s[:fi]*=np.linspace(0,1,fi)[:,None]; save(s,'win.mp3')
 # office radio: the same hangar loop, band-limited like a 1940s set, a little overdriven, with a faint wobble and hiss
