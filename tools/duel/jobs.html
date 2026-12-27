@@ -1,0 +1,24 @@
+<body style="margin:0"><canvas id=c></canvas><script type="module">
+import {T,Ink,begin,add,box,cyl,cylz,rod,ring,rbox,ball,wheel,tube,group,into,plate,loft,decal,pic} from './site/kit.js';
+const k=new Ink(c), D=Math.PI/180;
+const spots=(t,L,col='#efe3c8')=>L.forEach(([at,dir,r])=>decal(t,at,dir,r,r*.85,{c:col,round:true,sh:0}));
+const MK={
+ bridge(broken){ const W='#a5865f',W2='#94754f',W3='#b09270',S='#7c8a8f',S2='#69777d',C='#b9b2a0';
+   // stone pier with rounded cutwaters
+   rbox(5.0,1.0,1.15,.5,C,{at:[0,-.9,0]}); rbox(4.4,.25,.8,.35,'#cbc4b1',{at:[0,-.34,0]});
+   for(let i=0;i<12;i++){ const z=-3+.25+i*.5; box(3.5,.12,.47,[W,W2,W3,W][(i*7)%4],{at:[0,0,z]}) }
+   [-1,1].forEach(s=>{ box(.2,.34,6.0,S,{at:[s*1.78,.2,0]}); for(let i=0;i<4;i++){ const z=-2.25+i*1.5; box(.46,.42,.24,S2,{at:[s*1.78,.26,z]}) } for(const z of[-3,0,3]) box(.5,.5,.42,'#8f9ca0',{at:[s*1.8,.3,z]});
+     box(.1,.05,6.0,'#7d6240',{at:[s*.72,.09,0]}) }) },
+ truck(){ const G='#7d7f52',R='#b8483a',Dk='#4a4541'; [[-.62,1.35],[.62,1.35],[-.62,-.95],[.62,-.95],[-.62,-1.6],[.62,-1.6]].forEach(([x,z])=>box(.24,.6,.62,Dk,{at:[x,.3,z]}));
+   box(1.0,.25,4.4,'#5d5f40',{at:[0,.5,0]}); rbox(.95,.6,1.0,.12,G,{at:[0,.9,1.72]}); box(1.3,.12,.95,'#6d6f47',{at:[0,.72,1.5]}); cylz(.1,.1,.1,'#efe0a8',{at:[-.52,.85,2.2]}); cylz(.1,.1,.1,'#efe0a8',{at:[.52,.85,2.2]});
+   rbox(1.35,1.0,.85,.12,G,{at:[0,1.15,.75]}); box(1.12,.4,.06,'#bcd8de',{at:[0,1.45,1.17],rot:[-35,0,0]});
+   const cv=loft([[-2.3,.72,.05,1.1],[-2.28,.78,.6,1.1],[-1,.8,.72,1.12],[.1,.78,.62,1.1],[.14,.7,.05,1.1]],(z)=>[R,'c'+(z>-.75?1:z>-1.55?2:3)],{p:3});
+   spots(cv,[[[-.35,3,-.3],[0,-1,0],.24],[[.35,3,-.75],[0,-1,0],.2],[[-.28,3,-1.35],[0,-1,0],.27],[[.4,3,-1.7],[0,-1,0],.2],[[.2,3,-.1],[0,-1,0],.14]]) },
+ gun(){ rbox(3.5,.4,3.5,.9,'#a9a290',{at:[0,-.5,0]}); rbox(3.0,.3,3.0,.8,'#bdb6a4',{at:[0,-.25,0]}); cyl(1.25,1.3,.5,'#c2ae86',{at:[0,.1,0]}); cyl(.98,.98,.52,'#8a7452',{at:[0,.12,0]}); for(let i=0;i<10;i++){const a=i*36*D; rbox(.62,.36,.4,.14,i%2?'#cdb98f':'#bda87d',{at:[Math.cos(a)*1.17,.42,Math.sin(a)*1.17],rot:[0,-i*36+90,0]})}
+},
+ guntop(){   cyl(.5,.56,.3,'#5f6b60',{at:[0,.5,0]}); box(.9,.4,.6,'#6d7a6c',{at:[0,.75,-.05]}); [-1,1].forEach(s=>{ cylz(.1,.12,1.7,'#4d4a45',{at:[s*.22,.95,.95]}); cylz(.15,.15,.22,'#3a3733',{at:[s*.22,.95,1.8]}) }); },
+ raft(){ const Y='#cfa648'; const o=tube(Array.from({length:28},(_,i)=>{const a=i/28*2*Math.PI;return[1.75*Math.cos(a),.1,1.05*Math.sin(a)]}),.4,Y,{closed:true,n:90}); const f=cyl(1.6,1.6,.1,'#a88433',{at:[0,-.12,0],scale:[1,1,.6]}); for(let i=0;i<8;i++){const a=(i+.5)*45*D; ball(.07,'#6b4a2a',{at:[2.1*Math.cos(a),.18,1.42*Math.sin(a)]})} },
+ raftfront(){ const Y='#cfa648'; tube(Array.from({length:15},(_,i)=>{const a=i/14*Math.PI;return[1.75*Math.cos(a),.1,1.05*Math.sin(a)]}),.4,Y,{n:60}); for(let i=0;i<4;i++){const a=(i+.5)*45*D; ball(.07,'#6b4a2a',{at:[2.1*Math.cos(a),.18,1.42*Math.sin(a)]})} },
+};
+window.shot=(id,w,h,uw,pitch,yaw,lw)=>{ k.size(w,h,1); k.scene.clear(); const g=begin(); MK[id](); g.rotation.y=yaw*D; k.scene.add(g); g.updateMatrixWorld(true); const cam=k.cam,d=90; const uh=uw*h/w; cam.fov=2*Math.atan(uh/2/d)/D; cam.near=d-8; cam.far=d+8; const p=pitch*D; cam.up.set(0,pitch>85?0:1,pitch>85?-1:0); cam.position.set(0,d*Math.sin(p),d*Math.cos(p)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); k.lw=lw; k.draw(1); return c.toDataURL() }; window.ready=1;
+</script>
