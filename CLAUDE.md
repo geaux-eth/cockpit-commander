@@ -111,3 +111,4 @@ Playbook: Nibble Games project, `claude/claude-playbook.md` (what Claude has lea
   - Hats: the finished cap (art/office/trophies/cap_*.png) hangs on the first peg. It was drawn Dec 21 and never hung; check finished art is actually used.
   - Hangar pilots stand in their full flight kit (STAND). The naps and waves were drawn without the kit, so they're off until new sheets exist.
   - Test copy: own save cc-test-v2, starts at the opening movie and the Squad Leader choice; "Start over" on its title. The opening movie is tuned only after YBJ's voiceover.
+  - Clouds are drawn under planes, power-ups and enemy fire (drawClouds); your plane never blinks during your own air raid.

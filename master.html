@@ -1256,6 +1256,10 @@ const wingPos = i => {
 };
 // keep the whole formation on screen
 function formBounds() { let lo = 14, hi = W - 14; F.crew.forEach((q, i) => { if (i === F.cur || q.down) return; const sl = formSlot(i), half = FOOT[q.p.type] / 2; if (sl.dx < 0) lo = Math.max(lo, -sl.dx + half); else hi = Math.min(hi, W - sl.dx - half) }); return [lo, hi] }
+// clouds sit under everything you fight or pick up, so they never hide a power-up or enemy fire; wrecks and parachutes fall through them
+function drawClouds() {
+  if (!BG[bgi].vortex) for (const c of clouds) { if (BG[bgi].paint && paintCloud(c, false)) continue; cx.fillStyle = BG[bgi].sky ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.82)'; blob(c.x, c.y, c.s) }
+}
 function draw() {
   cx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   if (state === 'ui' && view === 'brief' && B) { drawBrief(); return }
@@ -1270,7 +1274,7 @@ function draw() {
   if (F && state !== 'ui') {
     drawShadows(); for (const e of enemies) if (e.g) drawEnemy(e);
     for (const b of bullets) if (b.bomb) { const im = fxImg('bomb', Math.min(4, 1 + Math.floor(b.t / .55 * 4))); if (sprOk(im)) { const ww = 16, hh = ww * im.naturalHeight / im.naturalWidth; cx.drawImage(im, b.x - ww / 2, b.y - hh / 2, ww, hh) } }
-    drawFx(true); drawWrecks(); drawChutes();
+    drawFx(true); drawWrecks(); drawChutes(); drawClouds();
     for (const it of items) drawItem(it); drawGrabs();
     for (const e of enemies) if (!e.g) drawEnemy(e);
     for (const b of bullets) if (!b.bomb && b.shell) { const im = SPR.fx['shell' + (1 + (Math.floor(T * 20) % 2))]; if (!sprOk(im)) continue; const w = b.src === 'bear' ? 11 : 9, h = w * im.naturalHeight / im.naturalWidth; cx.save(); cx.translate(b.x, b.y); cx.rotate(Math.atan2(b.vx, -b.vy)); cx.drawImage(im, -w / 2, -h * .22, w, h); cx.restore() }
@@ -1282,7 +1286,7 @@ function draw() {
         for (let j = 0; j < 6; j++) { cx.fillStyle = `rgba(255,255,255,${(1 - k) * .5})`; cx.beginPath(); cx.arc(q.x + q.dir * -e2 * 220 * (j / 6), q.y + e2 * 160 * (j / 6), 4, 0, 7); cx.fill() } }
       const sin = F.swapFx ? Math.min(1, F.swapFx.t / .3) : 1, oy = (1 - sin) * 90, ss = 1 + (1 - sin) * .5;
       if (sin < 1) { cx.strokeStyle = `rgba(255,230,109,${1 - sin})`; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(F.x, F.y + oy + 60); cx.lineTo(F.x, F.y + oy + 10); cx.stroke() }
-      if (F.shPop > 0 || !(F.inv > 0 && !F.swapFx && (T * 14 | 0) % 2)) { cx.save(); cx.translate(F.x, F.y + oy); cx.scale(ss, ss); cx.rotate((F.bank2 || 0) * .16); drawCraft(cur().p, 0, 0, T, { spin: true, roll: rollOf(cur().p.type), hp: cur().hp, max: cur().max, coat: F.shield > 0 ? { age: F.t - (F.shT || 0), left: F.shield } : F.shPop > 0 ? { age: 9, left: 9, pop: true } : null }); cx.restore() }
+      if (F.raid || F.shPop > 0 || !(F.inv > 0 && !F.swapFx && (T * 14 | 0) % 2)) { cx.save(); cx.translate(F.x, F.y + oy); cx.scale(ss, ss); cx.rotate((F.bank2 || 0) * .16); drawCraft(cur().p, 0, 0, T, { spin: true, roll: rollOf(cur().p.type), hp: cur().hp, max: cur().max, coat: F.shield > 0 ? { age: F.t - (F.shT || 0), left: F.shield } : F.shPop > 0 ? { age: 9, left: 9, pop: true } : null }); cx.restore() }
       if (F.flashT > 0 && !F.swapFx) { const B = BODY[cur().p.type], big = upOf(cur().p).guns === 2, im = big ? SPR.fx['bigMuz' + (1 + (Math.floor(T * 60) % 4))] : SPR.fx['muzzle' + (1 + (Math.floor(T * 60) % 3))];
         if (B && sprOk(im)) { const body = SPR[B.set].clean, k = B.len ? B.len / B.fh : B.span / B.fw, hh = body.naturalHeight * k, sz = (cur().p.type === 'bear' ? 22 : 18) * (big ? 1.6 : 1); cx.drawImage(im, F.x - sz / 2, F.y - hh / 2 - sz * .85, sz, sz) } }
       if (cur().hp / cur().max <= .25 || dmgStage(cur().hp, cur().max) === 'critical') drawFire(cur().p, F.x, F.y);
@@ -1301,7 +1305,7 @@ function draw() {
       else { cx.globalAlpha = k; cx.fillStyle = q.c; cx.beginPath(); cx.arc(q.x, q.y, q.r * (.5 + k * .5), 0, 7); cx.fill(); cx.globalAlpha = 1 }
     }
   }
-  if (!BG[bgi].vortex) for (const c of clouds) { if (BG[bgi].paint && paintCloud(c, false)) continue; cx.fillStyle = BG[bgi].sky ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.82)'; blob(c.x, c.y, c.s) }
+  if (!(F && state !== 'ui')) drawClouds();
   cx.restore();
   if (F && F.hurtT > 0 && state !== 'ui') { const a = F.hurtT / .3 * .38, g = cx.createRadialGradient(W / 2, H / 2, W * .62, W / 2, H / 2, H * .62); g.addColorStop(0, 'rgba(200,30,20,0)'); g.addColorStop(1, `rgba(200,30,20,${a})`); cx.fillStyle = g; cx.fillRect(0, 0, W, H) }
   if (flash > 0) { cx.fillStyle = `rgba(255,250,230,${flash * .8})`; cx.fillRect(0, 0, W, H) }
