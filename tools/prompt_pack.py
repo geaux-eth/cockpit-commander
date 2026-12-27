@@ -115,7 +115,7 @@ section{{display:grid;gap:12px;scroll-margin-top:66px}}.cards{{display:grid;gap:
 </style>
 <div class="top"><h1>{html.escape(data['title'])}</h1><p>Prompts, sounds, your picks, then everything else. For a prompt: Copy prompt, paste it into ChatGPT, then attach its references (Copy image and paste, or hold a picture to save it). Updated {html.escape(data['updated'])}.</p></div>
 <nav class="nav"><a href="#prompts">Prompts <span class="cnt" data-sec="p" data-n="1"></span></a><a href="#sounds">Sounds <span class="cnt" data-sec="s" data-n="1"></span></a><a href="#picks">Picks <span class="cnt" data-sec="k" data-n="1"></span></a><a href="#todo">Other</a></nav>
-<main><section id="prompts"><h2 class="sec">Prompts <span class="cnt" data-sec="p"></span></h2><div class="cards">{''.join(cards)}</div></section>{sounds}{todo}</main>
+<main><section id="prompts"><h2 class="sec">Prompts <span class="cnt" data-sec="p"></span></h2><div class="cards">{''.join(cards) or '<p class="note">Nothing to make right now.</p>'}</div></section>{sounds}{todo}</main>
 <div class="box" id="box"><img id="boxImg" alt=""><button id="boxX" aria-label="Close">✕</button></div><div class="toast" id="toast"></div>
 <script>
 {{
