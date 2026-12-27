@@ -5,31 +5,30 @@ const onScreen = e => !e.dead && e.y > -12 && e.y < H - 60 && e.x > -10 && e.x <
 function lockPts(e) { if (e.type === 'boss' && window.__NEWBOSS) return shipTargets(e, 7); if (isBig(e)) return [[0, 0]]; return [[0, 0]] }
 function bomb() {
   if (!F || F.bombs <= 0 || F.raid || state !== 'play') return;
-  F.bombs--; F.inv = Math.max(F.inv, 3.1); if (F.warm) F.warm.bombed = 1;
+  F.bombs--; F.inv = Math.max(F.inv, 2.2); if (F.warm) F.warm.bombed = 1;
   F.raid = { t: 0, lk: [], rk: [], seen: new Map(), n: 0, fired: false, gun: 0 }; radio = []; radK = 0; say('Ground crew, fire!', 1.15); haptic([60, 40, 120]);
 }
 function addLocks() {
-  const q = F.raid; for (const e of enemies) if (onScreen(e) && !q.seen.has(e) && !(isBig(e) && e.t < 3)) { q.seen.set(e, 1); for (const [dx, dy] of lockPts(e)) { const a = rnd(0, 6.28), d = rnd(120, 230); q.lk.push({ e, dx, dy, ox: Math.cos(a) * d, oy: Math.sin(a) * d, t: -q.n * .055, r: isBig(e) ? 19 : e.type === 'bomber' ? 46 : e.type === 'gun' ? 35 : Math.max(19, e.r * 1.25), rot: rnd(-2.4, 2.4), on: 0, shots: e.type === 'bomber' ? 4 : e.type === 'gun' ? 2 : 1 }); q.n++ } }
+  const q = F.raid; for (const e of enemies) if (onScreen(e) && !q.seen.has(e) && !(isBig(e) && e.t < 3)) { q.seen.set(e, 1); for (const [dx, dy] of lockPts(e)) { const a = rnd(0, 6.28), d = rnd(120, 230); q.lk.push({ e, dx, dy, ox: Math.cos(a) * d, oy: Math.sin(a) * d, t: -q.n * .035, r: isBig(e) ? 19 : e.type === 'bomber' ? 46 : e.type === 'gun' ? 35 : Math.max(19, e.r * 1.25), rot: rnd(-2.4, 2.4), on: 0, shots: e.type === 'bomber' ? 4 : e.type === 'gun' ? 2 : 1 }); q.n++ } }
 }
-const LK_IN = .42;   // how long one sight takes to close
+const LK_IN = .3;   // how long one sight takes to close
 function lkPos(l) { const k = Math.min(1, Math.max(0, l.t / LK_IN)), e = 1 - Math.pow(1 - k, 3); if (!l.e.dead) { l.px = l.e.x + l.dx; l.py = l.e.y + l.dy } return [l.px + l.ox * (1 - e), l.py + l.oy * (1 - e), e] }
 function stepRaid(dt) {
-  const q = F.raid; q.t += dt; if (q.t > .3 && !q.fired) addLocks();
+  const q = F.raid; q.t += dt; if (q.t > .2 && !q.fired) addLocks();
   for (const l of q.lk) { l.t += dt; if (l.on) l.on += dt; else if (l.t >= LK_IN) { l.on = .001; sp('lock', .5, .03, 1 + .03 * (q.n % 5)) } if (l.e.dead && !l.hit) l.hit = .001; if (l.hit) l.hit += dt }
-  const all = q.lk.every(l => l.on || l.hit);
-  if (!q.fired && q.t > .75 && (all || q.t > 1.7)) { q.fired = true; let i = 0; const L = q.lk.filter(l => !l.hit).sort((a, b) => b.e.y - a.e.y); for (let s = 0; s < 4; s++) for (const l of L) if (s < l.shots) { q.rk.push({ l, t: -.12 - i * .062, dur: .78 + rnd(-.05, .08), x0: clamp(W / 2 + ((i * 67) % 300) - 150 + rnd(-14, 14), 16, W - 16), sx: rnd(-90, 90), jx: s ? rnd(-26, 26) : 0, jy: s ? rnd(-14, 14) : 0, ro: rnd(0, 8), sm: 0 }); i++ } l_n = i }
-  for (const k of q.rk) {
-    const t0 = k.t; k.t += dt; if (k.t < 0) continue;
-    if (t0 < 0) { sp('launch', .5, .05, rnd(.9, 1.15)); sp('batt', .55, .11, rnd(.92, 1.08)); shake = Math.max(shake, .12); fx.push({ k: 'boomS', n: 7, x: k.x0, y: H - 2, t: 0, life: .3, size: 46 }); for (let j = 0; j < 3; j++) fx.push({ k: 'smokeL', n: 6, x: k.x0 + rnd(-14, 14), y: H - 4, vx: rnd(-26, 26), vy: rnd(-26, -8), t: 0, life: rnd(.7, 1), size: rnd(40, 58) }) }
-    const u = Math.min(1, k.t / k.dur), v = .35 * u + .65 * Math.pow(u, 1.9), [tx, ty] = lkPos(k.l), X = tx + k.jx, Y = ty + k.jy, cX = k.x0 + k.sx, cY = Math.min(H * .62, Y + 260), B0 = [k.x0, H + 34];
-    const x = (1 - v) * (1 - v) * B0[0] + 2 * v * (1 - v) * cX + v * v * X, y = (1 - v) * (1 - v) * B0[1] + 2 * v * (1 - v) * cY + v * v * Y; const px = k.x ?? x, py = k.y ?? y + 1; if (Math.hypot(x - px, y - py) > .3) k.a = Math.atan2(y - py, x - px); k.x = x; k.y = y;
-    k.sm -= Math.hypot(x - px, y - py); while (k.sm <= 0) { k.sm += 7.5; const b = 24 + k.sm; fx.push({ k: 'smokeL', n: 6, x: x - Math.cos(k.a) * b + rnd(-2, 2), y: y - Math.sin(k.a) * b + rnd(-2, 2), vx: rnd(-7, 7), vy: SCR * .5, t: .2, life: rnd(.72, .95), size: rnd(19, 25), under: 0 }) }
-    for (const b of ebullets) if (Math.hypot(b.x - x, b.y - y) < 34) { b.gone = true; if (b.kind) popShot(b); else burst(b.x, b.y, 2, '#ffe08a', 60) }
-    if (u >= 1) { k.gone = true; k.l.hit = k.l.hit || .001; const e = k.l.e, bs = isBig(e), sz = bs ? 74 : e.type === 'bomber' ? 90 : e.type === 'gun' ? 76 : 58; explode(X, Y, true, sz); shake = Math.max(shake, .3); fx.push({ frames: ['shHit1', 'shHit2'], x: X, y: Y, t: 0, life: .16, size: sz * .9 }); for (const b of ebullets) if (Math.hypot(b.x - X, b.y - Y) < 90) { b.gone = true; popShot(b) }
-      if (!e.dead) { if (bs) { e.lx = X; e.ly = Y; hurt(e, e.maxhp * .035, null) } else hurt(e, e.type === 'bomber' ? Math.max(e.maxhp * .3, 1) : e.type === 'gun' ? e.maxhp * .55 : 999, null) } }
+  // every sight has locked: one beat, the guns on the ground go off together, and everything locked is hit that instant. Nothing flies after anything (GEAUX, Dec 27)
+  if (!q.fired && q.t > .5 && (q.lk.every(l => l.on > .13 || l.hit) || q.t > 1.6)) {
+    q.fired = true; const L = q.lk.filter(l => !l.hit); for (let s = 0; s < 4; s++) L.forEach((l, i) => { if (s < l.shots) q.rk.push({ l, t: -.05 - s * .1 - i * .012, s, x0: clamp(W * (.16 + .17 * (i % 5)) + rnd(-12, 12), 16, W - 16), jx: s ? rnd(-26, 26) : 0, jy: s ? rnd(-14, 14) : 0 }) });
+    if (L.length) { sp('batt', 1, 0, .92); later.push({ t: .05, f: () => sp('batt', .7, 0, 1.12) }, { t: .11, f: () => sp('batt', .55, 0, 1) }); shake = Math.max(shake, .35); for (let g = 0; g < 5; g++) { const x = W * (.14 + .18 * g); fx.push({ k: 'boomS', n: 7, x, y: H - 6, t: 0, life: .3, size: 64 }); for (let z = 0; z < 3; z++) fx.push({ k: 'smokeL', n: 6, x: x + rnd(-16, 16), y: H - 6, vx: rnd(-30, 30), vy: rnd(-40, -10), t: 0, life: rnd(.7, 1), size: rnd(44, 62) }) } }
   }
-  ebullets = ebullets.filter(b => !b.gone); q.rk = q.rk.filter(k => !k.gone); q.lk = q.lk.filter(l => !(l.hit > .22));
-  if (q.fired && !q.rk.length && !q.lk.length || q.t > 6) F.raid = null; else if (q.t > 1.8 && !q.lk.length && !q.rk.length) F.raid = null;
+  for (const k of q.rk) {
+    k.t += dt; if (k.t < 0 || k.done) continue; k.done = true; const [tx, ty] = lkPos(k.l), X = tx + k.jx, Y = ty + k.jy; k.x = X; k.y = Y; k.age = 0; k.l.hit = k.l.hit || .001;
+    const e = k.l.e, bs = isBig(e), sz = bs ? 74 : e.type === 'bomber' ? 92 : e.type === 'gun' ? 80 : 62; explode(X, Y, true, sz); shake = Math.max(shake, .3); fx.push({ frames: ['shHit1', 'shHit2'], x: X, y: Y, t: 0, life: .16, size: sz * 1.1 });
+    if (!e.dead) { if (bs) { e.lx = X; e.ly = Y; hurt(e, e.maxhp * .035, null) } else hurt(e, e.type === 'bomber' ? Math.max(e.maxhp * .3, 1) : e.type === 'gun' ? e.maxhp * .55 : 999, null) }
+  }
+  if (q.fired && !q.swept) { q.swept = true; for (const b of ebullets) { b.gone = true; if (b.kind) popShot(b); else burst(b.x, b.y, 2, '#ffe08a', 60) } ebullets = [] }
+  for (const k of q.rk) if (k.done) k.age += dt; q.rk = q.rk.filter(k => !k.done || k.age < .1); q.lk = q.lk.filter(l => !(l.hit > .22));
+  if ((q.fired || q.t > 1.8) && !q.rk.length && !q.lk.length || q.t > 5) F.raid = null;
 }
 let l_n = 0;
 function drawRaid() {
@@ -39,7 +38,8 @@ function drawRaid() {
     const O = R3A[on && !blink ? 'lockO' : 'sightO'], I = R3A[on && !blink ? 'lockI' : 'sightI'], zo = R * 2 * 100 / 69 * sc, zi = R * 2 * 100 / 69 * (on ? .82 : 1.5 - .5 * e) * pop;
     cx.save(); cx.rotate(l.rot * (1 - e) + (on ? 0 : 0)); cx.drawImage(O, -zo / 2, -zo / 2, zo, zo); cx.restore();
     cx.save(); cx.rotate(on ? Math.PI / 4 * Math.max(0, 1 - l.on / .14) : -l.rot * (1 - e) + Math.PI / 4); cx.drawImage(I, -zi / 2, -zi / 2, zi, zi); cx.restore(); cx.restore() }
-  for (const k of q.rk) { if (k.t < 0 || k.a === undefined) continue; const u = Math.min(1, k.t / k.dur), im = R3A['rk' + (Math.floor(T * 22 + k.ro) % 8)], z = (.78 + .3 * u) * 52, w = z * 72 / 198; cx.save(); cx.translate(k.x, k.y); cx.rotate(k.a - Math.PI / 2); const f = fxImg('fire', 1 + (Math.floor(T * 20 + k.ro) % 6)); if (sprOk(f)) cx.drawImage(f, -w * .72, -z * .5 - w * 1.02, w * 1.44, w * 1.7); cx.drawImage(im, -w / 2, -z / 2, w, z); cx.restore() }
+  // the shells: a flash of light straight from the guns to the target, gone in a tenth of a second
+  for (const k of q.rk) { if (!k.done) continue; const u = k.age / .1, a = 1 - u, dx = k.x - k.x0, dy = k.y - H, L = Math.hypot(dx, dy), ang = Math.atan2(dy, dx); cx.save(); cx.translate(k.x0, H); cx.rotate(ang); cx.globalAlpha = a; for (const [w, c] of [[11, 'rgba(34,13,1,.85)'], [7, '#ff9a24'], [3.4, '#fff3cf']]) { cx.fillStyle = c; cx.beginPath(); cx.moveTo(L * u * .7, 0); cx.lineTo(L * .97, -w / 2); cx.lineTo(L, 0); cx.lineTo(L * .97, w / 2); cx.closePath(); cx.fill() } cx.restore() }
 }
 /* ===== THE DREADNOUGHT COMES APART ===== */
 const SK = 300 / 887 * 1.0, S0 = [295.5, 443.5];   // his drawing's pixels -> game units, and its centre

@@ -14,16 +14,16 @@ JS='''([type,seed,skill,maxT])=>{const g=window.__game,S=g.S; let s=seed; const 
    const before=new Set(g.en.filter(e=>!e.dead)); 
    if(lc===F.cur&&lh!==null&&c.hp<lh)hits+=lh-c.hp; lc=F.cur; lh=c.hp; g.step(1/60);
    for(const e of before) if(e.dead){const q=born.get(e); if(q&&q.h){(ttk[e.type]=ttk[e.type]||[]).push(F.t-q.h)} }
-   maxPow=Math.max(maxPow,F.pow); if(g.boss&&boss0===null)boss0=F.t; for(const q of F.crew) if(q.down&&!q.dl){q.dl=1;downs.push(+F.t.toFixed(0))}
+   maxPow=Math.max(maxPow,F.pow); for(const it of g.items||[]) if(it.k!=='hat'&&!it._n){it._n=1;(F.pu=F.pu||[]).push([it.k,+F.t.toFixed(0)])} if(g.boss&&boss0===null)boss0=F.t; for(const q of F.crew) if(q.down&&!q.dl){q.dl=1;downs.push(+F.t.toFixed(0))}
    if(F.ended||g.state!=='play')break }
  for(const k in ttk){const a=ttk[k].sort((x,y)=>x-y);ttk[k]=[a.length,+a[a.length>>1].toFixed(2)]}
- return {type,t:+F.t.toFixed(0),state:g.state,boss0:boss0&&+boss0.toFixed(0),bossHp:g.boss?+(g.boss.hp/g.boss.maxhp).toFixed(2):null,spawned:F.spawned,downed:F.downed,hits,downs,pow:maxPow,raids,left:F.bombs,ttk,xp:F.crew.map(c=>[c.p.type,c.xp,c.p.lvl,c.p.pts]),score:Math.round(F.score)}}'''
+ return {type,t:+F.t.toFixed(0),state:g.state,boss0:boss0&&+boss0.toFixed(0),bossHp:g.boss?+(g.boss.hp/g.boss.maxhp).toFixed(2):null,spawned:F.spawned,downed:F.downed,hits,downs,pow:maxPow,raids,left:F.bombs,ttk,xp:F.crew.map(c=>[c.p.type,c.xp,c.p.lvl,c.p.pts]),score:Math.round(F.score),pu:F.pu||[]}}'''
 async def main():
     async with async_playwright() as p:
         b,g=await opened(p,sys.argv[1]); 
         for ty in sys.argv[2].split(','):
             for sd in range(int(sys.argv[3])):
-                o=await g.evaluate(JS,[ty,1234+sd*77,int(sys.argv[4]) if len(sys.argv)>4 else 1,300]); print(o['type'],'WIN ' if o['bossHp'] is not None and o['bossHp']<=0 else 'lost','t',o['t'],'boss',o['boss0'],o['bossHp'],'down',o['downed'],'/',o['spawned'],'hits',o['hits'],'lostAt',o['downs'],'raids',o['raids'],o['left'],o['ttk'],[x[1] for x in o['xp']],[x[3] for x in o['xp']],o['score'],flush=True) 
+                o=await g.evaluate(JS,[ty,1234+sd*77,int(sys.argv[4]) if len(sys.argv)>4 else 1,300]); print(o['type'],'WIN ' if o['bossHp'] is not None and o['bossHp']<=0 else 'lost','t',o['t'],'boss',o['boss0'],o['bossHp'],'down',o['downed'],'/',o['spawned'],'hits',o['hits'],'lostAt',o['downs'],'raids',o['raids'],o['left'],o['ttk'],[x[1] for x in o['xp']],[x[3] for x in o['xp']],o['score'],'POWERUPS',len(o['pu']),''.join(x[0] for x in o['pu']),flush=True) 
                 await g.evaluate("(()=>{const G=window.__game;G.hangar()})()"); await g.wait_for_timeout(200)
         await b.close()
 asyncio.run(main())

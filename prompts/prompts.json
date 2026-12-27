@@ -1,6 +1,6 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 27",
+ "updated": "Dec 27, 9 am",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
@@ -8,7 +8,7 @@
    "id": "ground-strike",
    "name": "Ground crew rocket strike",
    "who": "Claude",
-   "note": "Preview sent Dec 27. Goes in once you say yes.",
+   "note": "Second preview sent Dec 27: instant direct hits. Goes in once you say yes.",
    "done": false
   },
   {
@@ -636,6 +636,18 @@
    "name": "Enemies and the boss",
    "items": [
     {
+     "id": "boss-alarm",
+     "name": "Dreadnought alarm",
+     "for": "When she arrives",
+     "src": "",
+     "done": false,
+     "who": "GEAUX",
+     "look": "The one you picked on Dec 21. The file never arrived.",
+     "made": false,
+     "file": "",
+     "unused": false
+    },
+    {
      "id": "eFire",
      "name": "Enemy guns",
      "for": "Gnome craft firing, quieter further away",
@@ -657,18 +669,6 @@
      "look": "",
      "made": false,
      "file": "prompts/snd/whiz.mp3",
-     "unused": false
-    },
-    {
-     "id": "alarm",
-     "name": "Boss warning",
-     "for": "WARNING, just before the boss",
-     "src": "beep-warning",
-     "done": true,
-     "who": "",
-     "look": "",
-     "made": false,
-     "file": "prompts/snd/alarm.mp3",
      "unused": false
     },
     {
@@ -738,14 +738,26 @@
     },
     {
      "id": "lowHp",
-     "name": "Last-hit warning",
-     "for": "One hit left",
+     "name": "Getting low",
+     "for": "Two hits left",
      "src": "autopilot-disconnected-warn",
      "done": true,
      "who": "",
      "look": "",
      "made": false,
      "file": "prompts/snd/lowHp.mp3",
+     "unused": false
+    },
+    {
+     "id": "alarm",
+     "name": "Last-hit alarm",
+     "for": "One hit left, then every 5 seconds",
+     "src": "beep-warning",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "prompts/snd/alarm.mp3",
      "unused": false
     }
    ]
@@ -1040,6 +1052,66 @@
    ]
   }
  ],
- "picks": [],
+ "picks": [
+  {
+   "id": "boss-words",
+   "name": "What should it say when the Dreadnought arrives?",
+   "q": "Replaces \"WARNING, Big one incoming\".",
+   "shape": "tall",
+   "options": [
+    {
+     "id": "name",
+     "name": "DREADNOUGHT",
+     "text": "Just her name.",
+     "img": "prompts/picks/warn_name.png"
+    },
+    {
+     "id": "flagship",
+     "name": "ENEMY FLAGSHIP",
+     "text": "With \"Dead ahead\" under it.",
+     "img": "prompts/picks/warn_flagship.png"
+    },
+    {
+     "id": "urgent",
+     "name": "Urgent slip",
+     "text": "A typed message, like a military document.",
+     "img": "prompts/picks/warn_urgent.png"
+    },
+    {
+     "id": "stations",
+     "name": "BATTLE STATIONS",
+     "text": "An order to your squadron.",
+     "img": "prompts/picks/warn_stations.png"
+    }
+   ]
+  },
+  {
+   "id": "pilot-corner",
+   "name": "Which pilot corner?",
+   "q": "Each picture shows full health, half, then the last hit.",
+   "now": "prompts/picks/corner_now.png",
+   "shape": "wide",
+   "options": [
+    {
+     "id": "a",
+     "name": "Behind his windscreen",
+     "text": "The glass cracks as he takes damage.",
+     "img": "prompts/picks/corner_a.png"
+    },
+    {
+     "id": "b",
+     "name": "Pilot and gauge",
+     "text": "Big pilot, with a cockpit gauge for health.",
+     "img": "prompts/picks/corner_b.png"
+    },
+    {
+     "id": "c",
+     "name": "Aircraft panel",
+     "text": "He leans out over a panel off his own plane.",
+     "img": "prompts/picks/corner_c.png"
+    }
+   ]
+  }
+ ],
  "pages": []
 }

@@ -30,6 +30,8 @@ r("    for (let i = 0; i < 6; i++) later.push({ t: i * .18, f: () => explode(e.x
 # the count shows the rocket
 r("const im = SPR.fx.puB, z = 34;","const im = window.__STRIKE ? R3A.rspin : SPR.fx.puB, z = 34;")
 r("{ const im = SPR.fx['pu' + it.k]; if (sprOk(im))","{ const im = it.k === 'B' && window.__STRIKE ? R3A.rspin : SPR.fx['pu' + it.k]; if (sprOk(im))")
+r('function coin(c) {','function coin(c) { if (window.__NOCOIN) return;')
+r("banner = { t: 2.2, a: 'WARNING'","if (!window.__NOBAN) banner = { t: 2.2, a: 'WARNING'")
 # write every sound down with its time, so the film gets the game's own sound
 r("function sp(k, g, gap, rate) {","function sp(k, g, gap, rate) {\n  if (window.__REC) { const key = Array.isArray(k) ? k[0] : k, name = Array.isArray(k) ? k[Math.floor(Math.random() * k.length)] : k; if (!SFX_SRC[name] && !(window.__XS || {})[name]) return true; if (gap && sfxLast[key] !== undefined && T - sfxLast[key] < gap) return true; sfxLast[key] = T; __r3.log.push([T, name, g, (rate || 1) * (1 + (Math.random() - .5) * .06)]); return true }")
 r("  radio: (dur) => {","  radio: (dur) => {\n    if (window.__REC) { sp(dur >= .2 ? 'radioOn' : 'radioOff', .5); return }")

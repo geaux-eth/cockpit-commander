@@ -16,6 +16,6 @@ async def main():
         for k,(w,h,u,cx,cz) in J.items(): cv2.imwrite(f'boss/{k}.png',dec(await g.evaluate('a=>top_(...a)',[k,w*S,h*S,u*S,cx,cz,0,5])))
         for r in range(8): cv2.imwrite(f'boss/rk{r}.png',dec(await g.evaluate('a=>top_(...a)',['rocket',120,330,70,0,0,r*22.5+10,5])))
         for k in ('sightO','sightI','lockO','lockI'): cv2.imwrite(f'boss/{k}.png',dec(await g.evaluate('a=>top_(...a)',[k,256,256,88,0,0,0,6])))
-        for n in range(24): cv2.imwrite(f'boss/ri{n}.png',dec(await g.evaluate('a=>spin_(...a)',['rocket',336,336,n*15,12,7,1])))
+        for n in range(24): cv2.imwrite(f'boss/ri{n}.png',dec(await g.evaluate('a=>spin_(...a)',['shell',336,336,n*15,12,7,1])))
         await b.close()
 if __name__=='__main__': asyncio.run(main())

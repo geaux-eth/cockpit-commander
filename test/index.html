@@ -424,6 +424,7 @@ function radioBed(on) {
 // one hit left: the engine misfires now and then (a cough, and the hum dips)
 function engCough(dt) {
   const c = F && F.crew[F.cur]; if (!c || c.hp !== 1 || state !== 'play') { if (F) F.coughT = 1.2; return }
+  F.lastT = (F.lastT || 0) + dt; if (F.lastT > 5) { F.lastT = 0; sp('alarm', .38) }   // and it keeps sounding, quieter, until he's repaired, swapped or down
   F.coughT = (F.coughT ?? 1.2) - dt; if (F.coughT > 0) return; F.coughT = rnd(2.6, 4.6);
   if (!sp(['cough1', 'cough2', 'cough3'], .5)) return;
   if (eng) { const t = ac.currentTime, g = eng.g.gain, v = MUS[eng.k].g; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v * .25, t + .06); g.linearRampToValueAtTime(v, t + .7) }
@@ -443,7 +444,7 @@ const sfx = {
   hit: (big) => { if (sp(big ? 'hitBig' : ['hitP1', 'hitP2', 'hitP3'], big ? .42 : .36)) return; noise(.25, .4); tone(300, 80, .25, 'square', .2) },
   hitE: (shell) => sp(['hitE1', 'hitE2', 'hitE3'], shell ? .38 : .26, .07, shell ? .8 : 1),
   deflect: (g) => sp('deflect', g || .6, .1),
-  eFire: (e) => { const d = Math.hypot(e.x - F.x, e.y - F.y); sp(['eFire1', 'eFire2', 'eFire3', 'eFire4'], .26 * Math.max(.35, 1 - d / 800), .45) }, lowHp: () => sp('lowHp', .55), chute: () => sp('chute', .45, .25), bossDie: () => sp('bossDie', 1),
+  eFire: (e) => { const d = Math.hypot(e.x - F.x, e.y - F.y); sp(['eFire1', 'eFire2', 'eFire3', 'eFire4'], .26 * Math.max(.35, 1 - d / 800), .45) }, lowHp: () => sp('lowHp', .4), lastHp: () => sp('alarm', .6), chute: () => sp('chute', .45, .25), bossDie: () => sp('bossDie', 1),
   get: () => { tone(600, 1200, .12, 'triangle', .25); setTimeout(() => tone(900, 1800, .1, 'triangle', .2), 70) },
   hat: () => { if (sp('hat', .5, .08)) return; tone(1200, 1800, .08, 'triangle', .15) }, bomb: () => { if (sp('bomb', .95)) return; noise(1, .6); tone(80, 25, 1, 'sawtooth', .35) },
   warn: () => { if (sp('alarm', .7, .5)) return; tone(440, 440, .2, 'square', .15); setTimeout(() => tone(440, 440, .2, 'square', .15), 300) },
@@ -685,9 +686,9 @@ function makeScript(si, school) {
 }
 const SPEC = {
   // small ones go down in a burst; a fighter is a short duel; a gunship and a bomber are real fights (GEAUX, Dec 27: "there really isn't a difference between the basic enemies and the bigger ones")
-  fly: { hp: 3, r: 13, pts: 100, xp: 8 }, dive: { hp: 6, r: 13, pts: 150, xp: 12 }, fighter: { hp: 26, r: 16, pts: 400, xp: 36 }, gun: { hp: 95, r: 29, pts: 1000, xp: 80 },
-  tank: { hp: 7, r: 15, pts: 300, xp: 30, g: 1 }, bomber: { hp: 260, r: 36, pts: 2500, xp: 160 },
-  boss: { hp: 1700, r: 60, pts: 15000, xp: 600 }, robot: { hp: 1100, r: 56, pts: 40000, xp: 1500 }, mage: { hp: 1500, r: 50, pts: 80000, xp: 3000 }
+  fly: { hp: 3, r: 13, pts: 100, xp: 8 }, dive: { hp: 6, r: 13, pts: 150, xp: 12 }, fighter: { hp: 20, r: 16, pts: 400, xp: 36 }, gun: { hp: 68, r: 29, pts: 1000, xp: 80 },
+  tank: { hp: 7, r: 15, pts: 300, xp: 30, g: 1 }, bomber: { hp: 175, r: 36, pts: 2500, xp: 160 },
+  boss: { hp: 1080, r: 60, pts: 15000, xp: 600 }, robot: { hp: 1100, r: 56, pts: 40000, xp: 1500 }, mage: { hp: 1500, r: 50, pts: 80000, xp: 3000 }
 };
 function addE(type, x, y, o) {
   const s = SPEC[type], mul = ((type === 'robot' || type === 'mage' ? 1 : 1 + F.si * .18) + F.loop * .6) * (F.school && s.hp > 20 ? .5 : 1);   // one cadet alone in Flight School gets softer big ones
@@ -722,7 +723,7 @@ function spawnWave(w) {
     if (bt === 'robot') boss = addE('robot', W / 2, -120, { form: 0, formT: 0 });
     else if (bt === 'mage') boss = addE('mage', W / 2, -100, { phase: 0 });
     else boss = addE('boss', W / 2, -120, { kind: bt, g: bt === 'fort' || bt === 'longship' });
-    sfx.warn(); banner = { t: 2.2, a: 'WARNING', b: bt === 'robot' ? 'The Robot Gnome' : bt === 'mage' ? 'The Mage' : 'Big one incoming' }; say(st.bw, 3.5);
+    if (st.boss === 'robot' || st.boss === 'mage') sfx.warn(); banner = { t: 2.2, a: 'WARNING', b: bt === 'robot' ? 'The Robot Gnome' : bt === 'mage' ? 'The Mage' : 'Big one incoming' }; say(st.bw, 3.5);
   }
 }
 
@@ -902,10 +903,10 @@ function kill(e) {
   if (isBoss) sfx.bossDie();
   if (!isBoss && F.st.ter !== 'robot' && F.st.ter !== 'vortex') { if (e.g) land(e.x, e.y, 30, true); else wreck(e) }
   if (!isBoss) { F.downed++; if (!F.school) cur().p.downed = (cur().p.downed || 0) + 1; const capOff = Math.random() < (e.type === 'fly' || e.type === 'dive' || e.type === 'fighter' ? .3 : .8); if (big || Math.random() < .3) chute(e.x, e.y, F.st.c[0], capOff); if (capOff) addItem('hat', e.x, e.y) }
-  if (e.type === 'gun') addItem(Math.random() < .55 ? 'P' : pickItem(), e.x, e.y);
-  if (e.type === 'tank' && Math.random() < .08) addItem(pickItem(), e.x, e.y);
-  if ((e.type === 'fly' || e.type === 'dive') && Math.random() < .02) addItem(pickItem(), e.x, e.y); if (e.type === 'fighter' && Math.random() < .3) addItem(pickItem(), e.x, e.y);
-  if (e.type === 'bomber') { addItem('P', e.x - 14, e.y); addItem('H', e.x + 14, e.y) }
+  if (e.type === 'gun') drop(Math.random() < .55 ? 'P' : pickItem(), e.x, e.y, .5);
+  if (e.type === 'tank' && Math.random() < .04) drop(pickItem(), e.x, e.y, 1);
+  if ((e.type === 'fly' || e.type === 'dive') && Math.random() < .006) drop(pickItem(), e.x, e.y, 1); if (e.type === 'fighter') drop(pickItem(), e.x, e.y, .1);
+  if (e.type === 'bomber') { addItem(F.crew.some(c => !c.down && !c.locked && c.hp < c.max) ? 'H' : 'P', e.x, e.y); F.dropT = F.t }
   if (isBoss) {
     shake = 1.2; haptic([80, 50, 160]); ebullets = []; for (const o of enemies) if (!o.dead && o !== e) { o.dead = true; explode(o.x, o.y, false) }
     for (let i = 0; i < 6; i++) later.push({ t: i * .18, f: () => explode(e.x + rnd(-50, 50), e.y + rnd(-30, 30), true, 130) });
@@ -917,6 +918,8 @@ function kill(e) {
 }
 function mageSay(ph) { say(['His shield only breaks to a FIGHTER! Get a Cock up there!', 'Shield changed! Only a BOMBER can crack it now!', 'Last shield! Only a HELICOPTER gets through!'][ph], 4) }
 function pickItem() { const r = Math.random(); return r < .35 ? 'P' : r < .55 ? 'S' : r < .75 ? 'B' : 'H' }
+// a power-up is an event, not a shower (GEAUX, Dec 27: "showing up way too frequently"): by chance, and never within 15 s of the last one
+function drop(k, x, y, chance) { if (F.t - (F.dropT ?? -9) < 15 || Math.random() >= chance) return; F.dropT = F.t; addItem(k, x, y) }
 function addItem(k, x, y) { items.push({ k, x, y, vx: rnd(-40, 40), vy: rnd(-90, -40), t: 0 }) }
 function getItem(it) {
   if (it.k === 'hat') { F.hats++; if (!F.school) S.hats[F.si] = (S.hats[F.si] || 0) + 1; F.score += 50; sfx.hat(); return }
@@ -925,7 +928,7 @@ function getItem(it) {
   if (it.k === 'P') { if (F.pow < 4) { F.pow++; coach() && pop(it.x, it.y, 'POWER UP') } else { F.score += 1000; pop(it.x, it.y, '+1000') } }
   if (it.k === 'S') { if (!(F.shield > 0)) F.shT = F.t; F.shield = 8; coach() && pop(it.x, it.y, 'SHIELD') }
   if (it.k === 'B') { F.bombs = Math.max(F.bombs, Math.min(5, F.bombs + 1)); coach() && pop(it.x, it.y, 'AIR RAID +1') }
-  if (it.k === 'H') { const c = cur(); c.hp = Math.min(c.max, c.hp + 2 + gearOf(c.p).fix); coach() && pop(it.x, it.y, 'REPAIR') }
+  if (it.k === 'H') { const c = cur(); c.hp = Math.min(c.max, c.hp + 3 + gearOf(c.p).fix); coach() && pop(it.x, it.y, 'REPAIR') }
   if (it.k === 'F') { if (aliveCount() >= 2 || F.school) { F.form = 10; coach() && pop(it.x, it.y, 'FORMATION!'); if (coach()) banner = { t: 1.6, a: 'FORMATION!', b: 'The whole squad flies' }; if (F.school) say("That's a full squadron, cadet: a fighter, a bomber and a helicopter. Pilots with a helmet fly all three.", 4) } else { F.score += 2000; pop(it.x, it.y, '+2000') } }
 }
 function playerHit(big) {
@@ -933,8 +936,7 @@ function playerHit(big) {
   if (F.shield > 0) { F.shield = 0; F.inv = 1; shieldBreak(); if (!sfx.deflect(.7)) sfx.hit(); return }
   const c = cur(); const kn = { cock: .6, rac: .75, bear: 1 }[c.p.type]; c.hp = F.warm ? Math.max(1, c.hp - 1) : c.hp - 1; if (F.warm) F.warm.heal = 1.6; F.inv = 1.4; shake = .16 * kn; F.hurtT = .3; sfx.hit(big); haptic([24]);
   if (upOf(c.p).armor) { burst(F.x, F.y - 6, 8 + 6 * upOf(c.p).armor, '#ffe9a8', 230); if (!sfx.deflect(.25 + .15 * upOf(c.p).armor)) tone(1900, 700, .07, 'square', .07) }   // armor plates: hits clank, spark and ricochet
-  if (c.hp === 1) sfx.lowHp();   // cockpit warning: one hit left
-  if (F.pow > 1) { F.pow--; addItem('P', F.x, F.y - 30) }
+  if (c.hp === 1) { sfx.lastHp(); F.lastT = 0 } else if (c.hp === 2) sfx.lowHp();   // his wave warning when he's getting low, the intense one on the last hit
   burst(F.x, F.y, 6, '#ff8a5c', 90 * kn);
   if (c.hp === 1 && aliveCount() > 1 && coach()) say(`${c.p.name}, you're smoking! Swap out!`, 3);
   if (c.hp <= 0) grounded();
