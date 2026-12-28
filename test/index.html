@@ -2350,7 +2350,7 @@ const FLY = {cock: "a/dca1eaaae595.mp4", bear: "a/3a9bae0ecfe7.mp4", rac: "a/77b
 // each aircraft turning a full circle (tools/models3d/turntable.py): the left frame
 const TURN = {cock: "a/42614b45a863.webp", bear: "a/fd7807e2c1aa.webp", rac: "a/e61e0a51e504.webp"};
 // each ace in the air, his propeller turning, and the Golden Gunner turning on its stand (tools/duel/flyart.py)
-const ACEFLY = ["a/685399c3e69d.webp", "a/7a14c9495271.webp", "a/de0ea7106f6f.webp", "a/2ff2e4b8a57e.webp", "a/08948a2cec79.webp", "a/d4ce765f8218.webp"], GOLDTURN = "a/d5c9e76efe04.webp";
+const ACEFLY = ["a/685399c3e69d.webp", "a/02a38ddd586b.webp", "a/de0ea7106f6f.webp", "a/2ff2e4b8a57e.webp", "a/08948a2cec79.webp", "a/d4ce765f8218.webp"], GOLDTURN = "a/d5c9e76efe04.webp";
 const PINBURN = "a/28725bfd9109.webp";
 const turnTag = t => `<img src="${TURN[t]}" alt="" onload="this.classList.add('on')">`;
 const flyUrl = {}; function flySrc(t) { const d = FLY[t]; if (!d.startsWith('data:')) return d; if (!flyUrl[t]) { const b = atob(d.split(',')[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); flyUrl[t] = URL.createObjectURL(new Blob([u], { type: 'video/mp4' })) } return flyUrl[t] }
