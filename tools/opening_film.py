@@ -19,10 +19,10 @@ def spr(f,w=None,h=None,gray=True,fade=0,sky=175):
     sz=(round(s.shape[1]*k),round(s.shape[0]*k)); ip=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC; p=cv2.resize(p,sz,interpolation=ip); a=np.clip(cv2.resize(a,sz,interpolation=ip),0,1); c=p/np.maximum(a[...,None],1e-3)
     if gray: l=c@np.float32([.114,.587,.299]); c=np.repeat(np.clip(32+l*.74,30,225)[...,None],3,2)
     return c*(1-fade)+sky*fade,a[...,None]
-def cap(lines,size=50):
-    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f=ImageFont.truetype('/home/claude/work/film/z.ttf',size); y=1160-len(lines)*size*1.18
+def cap(lines,size=50,bot=1060):   # bot = where the last line ends. Higher since Dec 28 (GEAUX: "a little low")
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f=ImageFont.truetype('/home/claude/work/film/z.ttf',size); y=bot-len(lines)*size*1.18
     for i,l in enumerate(lines): w=d.textlength(l,font=f); assert w<=660,(l,w); d.text(((W-w)/2,y+i*size*1.18),l,font=f,fill=(251,241,220,255))
-    n=np.array(im).astype(np.float32); gr=np.clip((np.arange(H)-(y-170))/200,0,1)[:,None,None]*.72
+    n=np.array(im).astype(np.float32); Y=np.arange(H); q=np.clip((Y-(y-190))/220,0,1); q=q*q*(3-2*q); z=np.clip((Y-(bot+10))/230,0,1) if bot<1160 else 0*Y; z=z*z*(3-2*z); gr=(q*(1-.62*z))[:,None,None]*.70   # a soft shade behind the words only; the ground below comes back
     return n[...,[2,1,0]],n[...,3:]/255,gr.astype(np.float32)
 def text(f,c,k):
     if k<=0: return f
@@ -51,7 +51,7 @@ WORDS=[['It was a good year','for Franky.'],['Never before had he collected','so
  ['Word of it traveled','far beyond The Pond.'],['Past Maple Meadow'],['and The Piney Woods,'],['past the mushroom kingdom','of Agarica'],['and the scorched walls','of Crying Sun Canyon,'],['beyond Gloomwater'],['and The Frozen Daggers,'],['until the legend of',"Franky's apples was known",'throughout the land.'],
  ['To a frog,','apples are currency.'],['To a gnome,','they are power.'],['Apples make','gnome magic possible.'],['No apples,'],['no magic.'],
  ['Then, driven by','a mysterious force,'],['gnomes from all across','the land began to gather.'],['United, they descended','on The Pond to take','the one thing they needed:'],["Franky's apples."]]
-L=[cap(x,50) for x in WORDS]
+L=[cap(x,50) for x in WORDS[:-1]]+[cap(WORDS[-1],50,1160)]   # he likes "Franky's apples." where it is, under the apple tree
 def lines(f,t,*ls):
     for i,a,b in ls: f=text(f,L[i],min(ez((t-a)/.55),1-ez((t-b)/.4)))
     return f
