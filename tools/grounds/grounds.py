@@ -105,7 +105,7 @@ def aether():
         x,y=r.rand()*W*1.1-W*.05,r.rand()*H; v=dens[int(y)%H,int(np.clip(x,0,W-1))]
         if v>.47: P.append((x,y,r.uniform(18,34)+min(1,(v-.47)/.12)*r.uniform(8,46),min(1,(v-.47)/.12)*46))
     def puff(xx,yy,R,z,k): d2=(xx*xx+yy*yy)/(R*R); return np.where(d2<1,np.sqrt(np.clip(1-d2,0,1))*R*.8+z,-1e3)
-    h,_=bumps(P,puff); on=h>-900; hh=np.where(on,h,-14).astype(np.float32); hh=blur(hh,1.6); l=light(hh,.62); s=shade_(np.where(on,hh,-40).astype(np.float32),.8,80,1.6); v=l*.66+np.clip(hh/110,0,1)*.34; t=tones(v,['#a9bccb','#c3cfd6','#dcdfdc','#eee8d8','#f9f2de'],7,.03); t=mix(t,bgr('#8fa6bd'),s*.38); img=mix(img,bgr('#6d96a6'),s*.35); img=mix(img,t,blur(on.astype(np.float32),1.1))
+    h,_=bumps(P,puff); on=h>-900; hh=np.where(on,h,-14).astype(np.float32); hh=blur(hh,1.6); l=light(hh,.62); s=shade_(np.where(on,hh,-40).astype(np.float32),.8,80,1.6); v=l*.66+np.clip(hh/110,0,1)*.34; t=tones(v,['#8fa9bb','#a9bcc6','#c4cfcf','#d9d8c9','#e6dfcb'],7,.03); t=mix(t,bgr('#8fa6bd'),s*.38); img=mix(img,bgr('#6d96a6'),s*.35); img=mix(img,t,blur(on.astype(np.float32),1.1))
     for q in [(250,470,1.15),(300,520,.8),(560,1330,1.2),(516,1392,.75),(612,1384,.7),(200,1900,.95)]: turret(img,*q)
     out(img,'aether',80)
 def turret(img,cx,cy,s):
@@ -135,5 +135,5 @@ def gloom():
         for k in range(r.randint(5,8)): limb(x,y,k*1.05+r.rand(),r.uniform(48,84),r.uniform(6,9),2)
         cv2.circle(tr,(int(x),int(y)),9,255,-1,cv2.LINE_AA)
     img=mix(img,bgr('#12101c'),blur(sh.astype(np.float32)/255,1.6)*.45); img=mix(img,bgr('#1d1822'),tr.astype(np.float32)/255); img=mix(img,bgr('#5b5468'),hi.astype(np.float32)/255*(tr>120)*.8)
-    mist=sm(.5,.78,warp(noise(330,120,4,sx=2.2),60,200,121)); img=mix(img,bgr('#8b78a8'),blur(mist,6)*.34); out(img,'gloom')
+    mist=sm(.5,.78,warp(noise(330,120,4,sx=2.2),60,200,121)); img=mix(img,bgr('#8b78a8'),blur(mist,6)*.34); img=img*.9+bgr('#a9a6cf')*.24; out(img,'gloom')
 for k in (sys.argv[1:] or ['timber','daggers','canyon','aether','gloom']): globals()[k]()

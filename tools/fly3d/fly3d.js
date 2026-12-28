@@ -2,7 +2,7 @@
 // Built into one script by build.sh. window.Fly3D = { ready(kind), start({kind,to,seconds,tier}), draw(t) -> canvas }
 import * as T from 'three';
 import { Ink, begin, group, add, box, rbox, cyl, cylz, rod, ball, plate, decal, tube, pic, loft, N } from './kit.js';
-import { MODELS } from './models.js';
+import { MODELS, ACES } from './models.js';
 const D = Math.PI / 180, cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (a, b, v) => { const t = cl((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }, lerp = (a, b, t) => a + (b - a) * t;
 const W3 = (x, y, h = 0) => new T.Vector3(x - 600, h, y - 400);   // map picture (1200 x 800) -> world, north up the screen
 const RUN0 = [806, 554], RUN1 = [916, 640], RL = Math.hypot(RUN1[0] - RUN0[0], RUN1[1] - RUN0[1]), RH = Math.atan2(RUN1[0] - RUN0[0], RUN1[1] - RUN0[1]);   // the runway, hangar door to cliff
@@ -79,7 +79,15 @@ function plan(kind, to, T0, o) { const dst = W3(...to); T0 += cl((Math.hypot(to[
 
 function size(w, h) { if (w === W && h === H) return; W = w; H = h; ink.size(w, h, 1); cam.fov = 56; cam.updateProjectionMatrix(); cur && 0 }
 const at = (A, t) => { const f = cl(t * 120, 0, A.length - 1.001), i = Math.floor(f), k = f - i; return A[i].map((v, j) => v + (A[i + 1][j] - v) * k) };
+/* ---- the duel: every angle of a loop (48) and of a bank (16), drawn once onto one sheet, a few at a time while you're still on the ground ---- */
+let dcv, dk; const SH = 8, CELL = 288;
+function sheetOf(who, up) { if (!dk) { dcv = document.createElement('canvas'); dk = new Ink(dcv); dk.size(CELL, CELL, 1); const c = dk.cam; c.fov = 18; c.up.set(0, 0, -1); c.near = 15; c.far = 24; c.position.set(0, 19.5, 0); c.lookAt(0, 0, 0); c.updateProjectionMatrix() }
+  const g = begin(); if (typeof who === 'number') ACES[who](); else MODELS.find(q => q.id === KIND[who][0]).make({ ...up }); g.updateMatrixWorld(true); const gear = g.getObjectByName('gear'); if (gear) gear.visible = false; const sp = g.userData.spin || []; sp.forEach(q => { q.visible = false });
+  const b = new T.Box3(), v = new T.Vector3(); g.traverseVisible(o => { if (o.isMesh) { const q = o.geometry.attributes.position; for (let i = 0; i < q.count; i += 3) { v.fromBufferAttribute(q, i).applyMatrix4(o.matrixWorld); b.expandByPoint(v) } } });
+  const w = new T.Group(); w.add(g); g.rotation.order = 'YXZ'; const out = document.createElement('canvas'); out.width = out.height = SH * CELL; const x = out.getContext('2d'), k = CELL / (2 * 19.5 * Math.tan(9 * D)), S2 = { cv: out, cell: CELL, n: 64, done: 0, span: (b.max.x - b.min.x) * k, len: (b.max.z - b.min.z) * k, unit: k, nose: sp[0] ? sp[0].position.z : 1.6, disc: 1.02, step(n = 1) { while (n-- > 0 && S2.done < 64) { const i = S2.done, p = i < 48 ? i * 7.5 : 0, r = i < 48 ? 0 : (i - 48 - 7.5) * 6; w.rotation.set(p * D, 0, 0); g.rotation.set(0, Math.PI, r * D); dk.scene.clear(); dk.scene.add(w); dk.draw(1.15); x.drawImage(dcv, i % SH * CELL, (i / SH | 0) * CELL); S2.done++ } if (S2.done === 64 && !S2.free) { S2.free = 1; g.traverse(q => { q.geometry?.dispose(); q.material?.dispose?.() }) } return S2.done === 64 } };
+  return S2 }
 window.Fly3D = {
+  sheet: sheetOf,
   init, ready(kind, up) { model(kind, up) },
   start(o) { const m = model(o.kind, o.up); if (cur) air.remove(cur.m); cur = { ...plan(o.kind, o.to, o.seconds, m), m, last: 0 }; air.add(m); const u = m.userData; if (o.shadow) { const t = shadow.userData[o.kind] ??= tx(o.shadow); shadow.material.uniforms.map.value = t; shadow.userData.r = o.shadow.naturalWidth / o.shadow.naturalHeight } else { shadow.material.uniforms.map.value = rad; shadow.userData.r = 1 } return cur.T },
   get plan() { return cur }, get cam() { return cam }, W3,

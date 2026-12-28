@@ -38,7 +38,7 @@ What it can't do: invent a new object from a typed description. Each new object 
 4. Should CD get to use the code in Nibble This itself, or only the finished tool?
 
 ## Where the code is
-Repo: `geaux-eth/cockpit-commander` (branch `main`). The tag `nibble-3d-tool-start` is a frozen copy from the day of this handoff. Squad Leader keeps changing, so **copy the files into a new repo of the tool's own** and leave the game's alone.
+Repo: `geaux-eth/cockpit-commander` (branch `main`). Commit `d18877e` is the copy from the day of this handoff, frozen: https://github.com/geaux-eth/cockpit-commander/tree/d18877ec9034e8c7bada5f25502fc1d8fcc0db9d Squad Leader keeps changing, so **copy the files into a new repo of the tool's own** and leave the game's alone.
 
 **Object builder** (folder `tools/models3d/site/`)
 - `kit.js`: the shapes (`loft`, `wing`, `cyl`, `ball`, `ring`, `tube`, `plate`, `decal`, `prop`, `wheel`...) and `Ink`, which draws the outlines.

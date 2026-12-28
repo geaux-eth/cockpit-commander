@@ -14,7 +14,7 @@ def recode(uri):
         if len(nb)>=len(b): nb=b
         open(cp,'wb').write(nb)
     return 'data:image/webp;base64,'+base64.b64encode(nb).decode()
-LATER=re.compile(r"^(c(E|G|BE|BG|RE)\d|office|officeIn|wallMap|wallFame|map\w+|corkClose|pegsClose|frameClose|park\w+|turR\d|j_\w+)$")
+LATER=re.compile(r"^(c(E|G|BE|BG|RE)\d|office|officeIn|wallMap|wallFame|map\w+|corkClose|pegsClose|frameClose|park\w+|turR\d|j_\w+|d_\w+)$")
 TEMPLATE=set(re.findall(r"\$\{UIK\.(\w+)\}",src))|{'gArmor','gEngine','gGuns'}
 # the 3D takeoff is its own file, loaded in the Hangar
 fm=re.search(r'<script type="text/plain" id="fly3dsrc">(.*?)</script>\n',src,re.S); FLY=fm.group(1); src=src[:fm.start()]+src[fm.end():]; FV=hashlib.sha1(FLY.encode()).hexdigest()[:8]
