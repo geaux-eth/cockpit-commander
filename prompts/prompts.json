@@ -20,7 +20,7 @@
   },
   {
    "id": "job-raid",
-   "name": "Strike Base (Bear)",
+   "name": "Base Strike (Bear)",
    "who": "Claude",
    "note": "In the test copy. Bomb a Gnome airfield, leave their bomber standing, and it's yours to fly on Patrol.",
    "done": true
@@ -36,7 +36,7 @@
    "id": "medals-br",
    "name": "Medals for the Bear and the Raccoon",
    "who": "Claude",
-   "note": "In the test copy. A bomb for each Strike Base and a rotor for each Night Raid, in each place's colors. The cabinet is wider and the stool is gone.",
+   "note": "In the test copy. A bomb for each Base Strike and a rotor for each Night Raid, in each place's colors. The cabinet is wider and the stool is gone.",
    "done": true
   },
   {
@@ -580,7 +580,7 @@
     {
      "id": "bomb-whistle",
      "name": "Falling bomb whistle",
-     "for": "Bombs you drop yourself: Strike Base and Enemy Convoy",
+     "for": "Bombs you drop yourself: Base Strike and Enemy Convoy",
      "src": "voicebosch falling whistle, the third one, sped up and quieter",
      "done": true,
      "who": "",
@@ -919,7 +919,7 @@
     {
      "id": "flyby",
      "name": "Flyby",
-     "for": "The captured bomber leaving after Strike Base",
+     "for": "The captured bomber leaving after Base Strike",
      "src": "kalsstockmedia small-propeller-plane-flyby",
      "done": true,
      "who": "",
