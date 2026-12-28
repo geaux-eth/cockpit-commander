@@ -12,6 +12,16 @@ async def m():
         N=48
         if 'pin' in sys.argv:
             F=trim([small(await g.evaluate('a=>burn(...a)',[n,36,1040,560]),520,280) for n in range(36)]); F[0].save(O+'blazeBurn.webp',save_all=True,append_images=F[1:],duration=50,loop=0,quality=74,method=4); print('pin',F[0].size,os.path.getsize(O+'blazeBurn.webp')//1024,'KB'); F[0].save(O+'blaze.webp',quality=90); await b.close(); return
+        if 'craft' in sys.argv:
+            for st,nm in ((('us','flyU'),) if 'us' in sys.argv else (('fi','flyF'),) if 'fi' in sys.argv else (('bo','flyB'),('he','flyR'))):
+                for i in range(6):
+                    F=[small(await g.evaluate('a=>fly(...a)',[i,n,N,840,680,st]),400,324) for n in (range(0,N,12) if look else range(N))]
+                    for f in F:
+                        a=np.asarray(f)[...,3]; e=[x for x,v in(('l',a[:,0]),('r',a[:,-1]),('t',a[0]),('b',a[-1])) if v.max()>20]
+                        if e: print('CUT OFF',nm,i,e)
+                    if look: [f.save(f'/tmp/{nm}{i}_{n}.png') for n,f in enumerate(F)]; continue
+                    F=trim(F); F[0].save(O+f'{nm}{i}.webp',save_all=True,append_images=F[1:],duration=42,loop=0,quality=66,method=4); print(nm,i,F[0].size,os.path.getsize(O+f'{nm}{i}.webp')//1024,'KB',flush=True)
+            await b.close(); return
         for i in ([int(q) for q in sys.argv[2:]] if 'only' in sys.argv else range(6)):
             F=[small(await g.evaluate('a=>fly(...a)',[i,n,N,840,680]),420,340) for n in (range(0,N,12) if look else range(N))]
             if look: [f.save(f'/tmp/fl{i}_{n}.png') for n,f in enumerate(F)]; continue

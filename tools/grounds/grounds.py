@@ -136,4 +136,44 @@ def gloom():
         cv2.circle(tr,(int(x),int(y)),9,255,-1,cv2.LINE_AA)
     img=mix(img,bgr('#12101c'),blur(sh.astype(np.float32)/255,1.6)*.45); img=mix(img,bgr('#1d1822'),tr.astype(np.float32)/255); img=mix(img,bgr('#5b5468'),hi.astype(np.float32)/255*(tr>120)*.8)
     mist=sm(.5,.78,warp(noise(330,120,4,sx=2.2),60,200,121)); img=mix(img,bgr('#8b78a8'),blur(mist,6)*.34); img=img*.9+bgr('#a9a6cf')*.24; out(img,'gloom')
+def agarica():   # the Mushroom Gnomes' meadow: giant caps, a dirt road and a stream (GEAUX, Dec 28: raids and thefts happen on land)
+    n=noise(260,201,4); img=tones(n,['#5f7b33','#6d8a3a','#7c9843','#8ba54d'],5); img=mix(img,bgr('#a9b65c'),sm(.62,.66,noise(120,203))*.7)
+    rv=np.abs(X-river(150,(60,34,14),.4)+(noise(120,205)-.5)*34); w=30; wat=1-sm(w,w+3,rv); bank=1-sm(w+9,w+14,rv+(noise(30,206)-.5)*14); img=mix(img,bgr('#c3a869'),bank*(1-wat)); wt=tones(noise(110,207,4,sx=.4),['#4a8a8d','#559799','#63a5a4'],6); wt=mix(wt,bgr('#b4d6cb'),sm(.70,.73,noise(24,208,2,sx=2.4))*.6)*(1-.25*sm(w-10,w,rv))[...,None]; img=mix(img,wt,wat)
+    keep=(rv>w+44); P=scatter(74,0,211,keep,mind=96); r=np.random.RandomState(212); P=[(x,y,r.uniform(26,58),0) for x,y in P]
+    def cap(xx,yy,R,z,k): d=np.hypot(xx,yy)/R; return np.where(d<1,np.sqrt(np.clip(1-d*d,0,1))*R*.62+14,-1e3)
+    h,ID=bumps(P,cap); on=h>-900; hh=np.where(on,h,0); sd=shade_(hh,.8,60,1.4); img=img*(1-.42*sd[...,None]); l=light(hh,.8); red=tones(l*.85+.1,['#9c332a','#bd4236','#d6564a','#e4705f'],7,.03); brn=tones(l*.85+.1,['#7b4f2c','#97643a','#b27b49','#c79361'],8,.03); al=blur(on.astype(np.float32),.8); img=mix(img,mix(red,brn,(ID>.62).astype(np.float32)),al)
+    for k,(x,y,R,_) in enumerate(P):
+        rr=np.random.RandomState(300+k)
+        for j in range(rr.randint(5,9)):
+            a,d=rr.rand()*6.28,R*np.sqrt(rr.rand())*.8; q=R*rr.uniform(.09,.17)*(1-.35*d/R); cx,cy=x+d*np.cos(a),(y+d*np.sin(a)); f=1-.42*(d/R)**2; pts=[(cx+q*np.cos(t)*(f if abs(np.cos(a))>.7 else 1),cy+q*np.sin(t)*(f if abs(np.sin(a))>.7 else 1)) for t in np.linspace(0,6.28,14)]; poly(img,pts,'#f3e2bd')
+    out(img,'agarica')
+# ---- each clan's airfield, laid over its own ground. LAY = where things stand (game units, the same list as in master.html)
+LAY=dict(gun=[(56,90),(306,330),(56,650),(56,1000)],hangar=[(290,130),(290,480),(72,830)],tank=[(70,235),(292,700)],dump=[(66,440),(296,880)],light=[(118,330),(244,590),(118,560),(240,800)],prize=[(284,1016)])
+KIND=[('timbered','agarica',['#a58a5a','#b59a68','#c4aa77'],'#8c7044','#f3e2bd','#5d4a2c'),('plank','timber',['#8d6038','#9a6b3f','#a87848'],'#6d4727','#e3d3a0','#3b2817'),('slab','daggers',['#8b959d','#9aa4ab','#a9b2b7'],'#6f7a83','#f5f4ec','#39444d'),('slab','canyon',['#c98f58','#d49c64','#deaa74'],'#a86f40','#f6e3bd','#6b4226'),('slab','aether',['#e9dfc6','#f1e9d4','#f8f2e2'],'#d3c7a6','#dba838','#9a8a5e'),('slab','gloom',['#4d4763','#58516f','#645c7c'],'#3b3650','#c9b6e6','#1b1826')]
+def field(i):
+    kind,g,C,line,mark,edge=KIND[i]; src=cv2.imread(O+g+'.webp').astype(np.float32); img=src.copy()
+    e=316+(noise(150,400+i,3)-.5)*56; d=np.abs(X-400)-e; on=1-sm(-1.5,1.5,d); sh=blur(np.roll(np.roll(on,14,0),12,1),5); img=img*(1-.45*(sh*(1-on))[...,None])
+    slab=tones(noise(120,410+i,4),C,5,.05)
+    if kind=='plank':
+        st=np.floor(Y/28); slab=slab*(1+.05*np.sin(st*12.9898*3.1))[...,None]; ln=(np.mod(Y,28)<2.2)|((np.mod(X+st*137.,216)<2.2)); slab=mix(slab,bgr(line),blur(ln.astype(np.float32),.5)*.9)
+    elif kind=='slab':
+        st=np.floor(Y/112); ln=(np.mod(Y,112)<2.6)|((np.mod(X+(st%2)*70,140)<2.6)); slab=mix(slab,bgr(line),blur(ln.astype(np.float32),.5)*.85); cr=sm(.505,.5,np.abs(noise(70,420+i,3)-.5)+.497)*0; slab=mix(slab,bgr(line),cr)
+    else: slab=mix(slab,bgr(line),sm(.60,.64,noise(44,421,3))*.35)
+    rim=sm(-13,-10,d); slab=mix(slab,bgr(edge),rim*.85); img=mix(img,slab,on)
+    rw=np.abs(X-400)-66; run=1-sm(-1,1,rw); dark=bgr(line)*.86; img=mix(img,tones(noise(90,430+i,3),['#%02x%02x%02x'%tuple(int(min(255,max(0,v*k))) for v in dark[::-1]) for k in (.92,1.,1.08)],3),run*.94)
+    img=mix(img,bgr(mark),(1-sm(0,1.5,np.abs(rw+8)-2.5))*.85); da=(np.abs(X-400)<4.5)&(np.mod(Y,160)<84); img=mix(img,bgr(mark),blur(da.astype(np.float32),.6)*.9)
+    px=lambda x,y:((x+20)*2,y*2)
+    def pad(x,y,R,ring=False):
+        x,y=px(x,y); dd=np.hypot(X-x,Y-y)-R; img[:]=mix(img,bgr(line)*.93,(1-sm(-1,1,dd))*.8); 
+        if ring: img[:]=mix(img,bgr(mark),(1-sm(0,1.5,np.abs(dd+12)-3))*.95)
+    for x,y in LAY['prize']:
+        X0,Y0=px(x,y); t=(np.abs(Y-Y0)<22)&(X>466)&(X<X0); img=mix(img,bgr(line)*.93,blur(t.astype(np.float32),.8)*.8); pad(x,y,112,True)
+    for k,R in(('hangar',0),('tank',62),('dump',56),('gun',62)):
+        for x,y in LAY[k]:
+            if R: pad(x,y,R)
+            X0,Y0=px(x,y+ (62 if k=='hangar' else 0))
+            if k=='hangar': t=(np.abs(Y-Y0)<20)&(np.abs(X-400)>64)&((X>400)==(X0>400))&(np.abs(X-400)<abs(X0-400)+20); img=mix(img,bgr(line)*.93,blur(t.astype(np.float32),.8)*.8)
+    out(img,f'field{i}',82)
+def fields():
+    for i in range(6): field(i)
 for k in (sys.argv[1:] or ['timber','daggers','canyon','aether','gloom']): globals()[k]()
