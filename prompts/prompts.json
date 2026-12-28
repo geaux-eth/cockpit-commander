@@ -69,16 +69,16 @@
   },
   {
    "id": "job-rescue",
-   "name": "Rescue (Raccoon)",
+   "name": "Pilot Rescue (Raccoon)",
    "who": "Claude",
    "note": "In the test copy. A pilot who goes down in a level you win is gone until you fly out and bring him home.",
    "done": true
   },
   {
    "id": "job-convoy",
-   "name": "Convoy (Bear)",
+   "name": "Enemy Convoy (Bear)",
    "who": "Claude",
-   "note": "In the test copy. Every tap drops a bomb. Destroy every truck before they get across the bridge.",
+   "note": "In the test copy. Every tap drops a bomb. Destroy every vehicle before the convoy reaches the end of the bridge.",
    "done": true
   },
   {
