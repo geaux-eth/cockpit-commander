@@ -1,0 +1,4 @@
+<!doctype html><body style="margin:0;background:#222"><script type="module">const q=new URLSearchParams(location.search);
+import {Stage,loadTex} from './engine.js';import {WORLDS} from './worlds.js';const st=new Stage(1152,720,+(q.get('ss')||1));for(let i=0;i<14;i++)await loadTex(`sky/k${String(i).padStart(2,'0')}.png`);
+const W={};window.shot=(n,t,fv,px,py)=>{let S=W[n];if(!S){S=W[n]=WORLDS[n]();S.p0=S.path}S.path=u=>{const [p,l,f,r]=S.p0(u),d=l.clone().sub(p),k=d.length();const right={x:-d.z/k,z:d.x/k};const l2=l.clone();l2.x+=right.x*k*px;l2.z+=right.z*k*px;l2.y+=k*py;return [p,l2,(f||60)*fv,(r||0)*.4]};S.vig=.12;st.frame(S,t);return st.c.toDataURL('image/jpeg',.96)};window.dur=n=>{const S=W[n]||WORLDS[n]();return S.D};window.ready=1;
+</script>

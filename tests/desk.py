@@ -1,4 +1,4 @@
-# the photo desk. desk.py <build> <out> page|room | make z,s,w,kind,who ...
+# the photo desk. desk.py <build> <out> page|room | make shape,picture,background,words,kind,who ...
 import sys,base64; sys.path.insert(0,__file__.rsplit('/',1)[0]); from play_lib import *; import os
 D,O,*J=sys.argv[1:]; os.makedirs(O,exist_ok=True); JS=open(__file__.rsplit('/',1)[0]+'/strays.js').read().split('\n',1)[1]
 async def main():
@@ -12,6 +12,6 @@ async def main():
             await g.click('[data-k=z][data-d="1"]',force=True); await g.click('[data-k=w][data-d="1"]',force=True); await snap('dc',1200); await g.click('[data-k=z][data-d="1"]',force=True); await snap('x',1200); await g.click('[data-k=png]',force=True); await snap('done',3000); await g.click('[data-act=dkAgain]',force=True); await g.click('[data-k=z][data-d="1"]',force=True); await g.click('[data-k=gif]',force=True); await snap('dev',900); await g.wait_for_selector('[data-act=dkSave],[data-act=dkShare]',timeout=120000); await snap('gif',800); await g.click('[data-act=dkAgain]',force=True); await g.click('[data-act=dkBack]',force=True); await snap('back',1200)
         else:
             for j in J[1:]:
-                z,s,w,k,i=j.split(','); t=await ev("""async([z,s,w,k,i])=>{const G=window.__game;G.DK.i=G.S.pilots.findIndex(p=>p.token==i);if(z!=="x"&&0){}G.S.pilots=G.S.pilots.filter(p=>[1358,1189,1654].includes(p.token));G.DK.i=G.S.pilots.findIndex(p=>p.token==i);G.DK.s=['fly','logo','sky','fire','night','squad','film'].indexOf(s);const t=performance.now(),r=await G.dkFile(G.dkMen(),{z,s,w,kind:k},()=>{});const u=new Uint8Array(await r.blob.arrayBuffer());let q='';for(let n=0;n<u.length;n+=32768)q+=String.fromCharCode(...u.subarray(n,n+32768));return [r.name,btoa(q),performance.now()-t]}""",[z,s,w,k,i]); d=base64.b64decode(t[1]); open(f'{O}/{t[0]}','wb').write(d); print(t[0],round(len(d)/1e6,2),'MB',round(t[2]/1000,1),'s',flush=True)
+                z,s,B,w,k,i=j.split(','); t=await ev("""async([z,s,B,w,k,i])=>{const G=window.__game;G.DK.i=G.S.pilots.findIndex(p=>p.token==i);if(z!=="x"&&0){}G.S.pilots=G.S.pilots.filter(p=>[1358,1189,1654].includes(p.token));G.DK.i=G.S.pilots.findIndex(p=>p.token==i);G.DK.s=['nft','logo','plane','squad','film','fire','night'].indexOf(s);const t=performance.now(),r=await G.dkFile(G.dkMen(),{z,s,b:B,w,kind:k},()=>{});const u=new Uint8Array(await r.blob.arrayBuffer());let q='';for(let n=0;n<u.length;n+=32768)q+=String.fromCharCode(...u.subarray(n,n+32768));return [r.name,btoa(q),performance.now()-t]}""",[z,s,B,w,k,i]); d=base64.b64decode(t[1]); open(f'{O}/{t[0]}','wb').write(d); print(t[0],round(len(d)/1e6,2),'MB',round(t[2]/1000,1),'s',flush=True)
         print('errors',g.errs[:4]); await b.close()
 asyncio.run(main())
