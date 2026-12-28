@@ -1,0 +1,15 @@
+<body style="margin:0"><canvas id=c></canvas><script type="module">
+import {T,Ink,begin,box,cylz,rbox,ball,rod,group,plate} from './site/kit.js';
+// the Squad Leader's ranks: the real metal pins of the 1940s Army Air Forces (flight officer, second lieutenant, first lieutenant, captain, major)
+const k=new Ink(c),D=Math.PI/180,G='#d8a53a',G2='#f1cd6a',S='#c3c8c6',S2='#e6e9e4';
+const bar=(x,a,b,w=.92)=>{ rbox(w,2.7,.26,.07,a,{at:[x,0,0]}); rbox(w-.24,2.46,.1,.04,b,{at:[x,0,.12]}) };
+const M={
+ r0(){ rbox(1.0,2.7,.26,.42,G,{at:[0,0,0]}); [1,-1].forEach(s=>rbox(.76,1.0,.1,.32,'#2f5f93',{at:[0,s*.71,.12]})) },
+ r1(){ bar(0,G,G2) }, r2(){ bar(0,S,S2) },
+ r3(){ [-.72,.72].forEach(x=>bar(x,S,S2,.82)); [.72,-.72].forEach(y=>box(.7,.3,.12,S,{at:[0,y,-.02]})) },
+ r4(){ const R=[[0,1.62],[.34,1.40],[.40,1.12],[.30,.98],[.74,1.02],[.98,.74],[.86,.44],[.52,.36],[.98,.30],[1.18,-.02],[1.02,-.34],[.58,-.36],[.86,-.50],[.92,-.80],[.66,-1.00],[.30,-.84],[.13,-.94]], P=[...R,[.11,-1.62],[-.11,-1.62],...R.slice(1).reverse().map(([x,y])=>[-x,y])];
+  plate(null,.2,G2,{path:s=>{ const n=P.length; const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2]; s.moveTo(...m(P[n-1],P[0])); for(let i=0;i<n;i++) s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n])); s.closePath() },bevel:.05});
+  rod([0,-1.5,.14],[0,1.3,.14],.035,'#a87a22'); [[.62,.78],[.05,.74],[-.62,.5]].forEach(([y,l])=>[1,-1].forEach(s=>rod([0,y-.18,.14],[s*l*.78,y+.12,.14],.028,'#a87a22'))) } };
+window.shot=(id,w,h)=>{ k.size(w,h,1); k.scene.clear(); const g=begin(); M[id](); g.rotation.set(-.16,.30,-.05); k.scene.add(g); const cam=k.cam,d=60,uh=3.9; cam.fov=2*Math.atan(uh/2/d)/D; cam.near=d-6; cam.far=d+6; cam.aspect=w/h; cam.updateProjectionMatrix(); cam.position.set(0,0,d); cam.lookAt(0,0,0); g.updateMatrixWorld(true); k.lw=h/110; k.draw(1); return c.toDataURL() };
+window.ready=1;
+</script>
