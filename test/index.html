@@ -92,12 +92,12 @@ const TEST_SQUAD = [
   { token: 1358, type: 'cock' }, { token: 44, type: 'cock' }, { token: 1189, type: 'bear' }, { token: 286, type: 'bear' }, { token: 1654, type: 'rac' }, { token: 573, type: 'rac' }
 ];
 const STAGES = [
-  { n: 'Agarica', foe: 'Mushroom Gnomes', ter: 'air', bg: 0, weak: 'cock', boss: 'blimp', c: ['#c0392b', '#f5e6c8'], brief: "Mushroom Gnomes are flying for Franky's apple vault in cap gliders, gunships and bombers. Fighters cut through them fastest.", bw: "That's the Mushroom Dreadnought! Knock out its engines and keep clear of those turrets!" },
-  { n: 'Timberwatch', foe: 'Forest Gnomes', ter: 'land', bg: 1, weak: 'bear', boss: 'fort', c: ['#2f6b34', '#a3c86b'], brief: "Forest Gnomes are hiding tanks under the treetops. Bring a bomber and dig 'em out.", bw: "Treetop fortress dead ahead. Bombs away!" },
-  { n: 'The Frozen Daggers', foe: 'Viking Gnomes', ter: 'sea', bg: 2, weak: 'rac', boss: 'longship', c: ['#7a5230', '#d9b56a'], brief: "Viking Gnomes are rowing longships across the water. A helicopter's guns track those boats.", bw: "That's their flagship. Sink it!" },
-  { n: 'Crying Sun Canyon', foe: 'Steam Gnomes', ter: 'land', bg: 3, weak: 'cock', boss: 'zeppelin', c: ['#5c5c5c', '#c9a26b'], brief: "Steam Gnomes are puffing through the canyon on trains and bombers. Fighters outrun the smoke.", bw: "Steam zeppelin coming in hot!" },
-  { n: 'Aetheris', foe: 'Light Magic Gnomes', ter: 'air', bg: 4, weak: 'rac', boss: 'castle', c: ['#e0b100', '#fff3b0'], brief: "Light Magic Gnomes zip around in sparkle craft. A helicopter's guns keep up with them.", bw: "A whole sky castle! Keep moving!" },
-  { n: 'Gloomwater', foe: 'Dark Magic Gnomes', ter: 'land', bg: 5, weak: null, boss: 'airship', c: ['#4a1f70', '#c77dff'], brief: "Dark Magic Gnomes. Purple smoke, nasty tricks, no weak spot. Fly smart, pilots.", bw: "Dark airship! Stay out of that smoke!" },
+  { n: 'Agarica', foe: 'Mushroom Clan', ter: 'air', bg: 0, weak: 'cock', boss: 'blimp', c: ['#c0392b', '#f5e6c8'], brief: "The Mushroom Clan is flying for Franky's apple vault in cap gliders, gunships and bombers. Fighters cut through them fastest.", bw: "That's the Mushroom Dreadnought! Knock out its engines and keep clear of those turrets!" },
+  { n: 'Timberwatch', foe: 'Forest Clan', ter: 'land', bg: 1, weak: 'bear', boss: 'fort', c: ['#2f6b34', '#a3c86b'], brief: "The Forest Clan is hiding tanks under the treetops. Bring a bomber and dig 'em out.", bw: "Treetop fortress dead ahead. Bombs away!" },
+  { n: 'The Frozen Daggers', foe: 'Viking Clan', ter: 'sea', bg: 2, weak: 'rac', boss: 'longship', c: ['#7a5230', '#d9b56a'], brief: "The Viking Clan is rowing longships across the water. A helicopter's guns track those boats.", bw: "That's their flagship. Sink it!" },
+  { n: 'Crying Sun Canyon', foe: 'Steam Clan', ter: 'land', bg: 3, weak: 'cock', boss: 'zeppelin', c: ['#5c5c5c', '#c9a26b'], brief: "The Steam Clan is puffing through the canyon on trains and bombers. Fighters outrun the smoke.", bw: "Steam zeppelin coming in hot!" },
+  { n: 'Aetheris', foe: 'Light Magic Clan', ter: 'air', bg: 4, weak: 'rac', boss: 'castle', c: ['#e0b100', '#fff3b0'], brief: "The Light Magic Clan zips around in sparkle craft. A helicopter's guns keep up with them.", bw: "A whole sky castle! Keep moving!" },
+  { n: 'Gloomwater', foe: 'Dark Magic Clan', ter: 'land', bg: 5, weak: null, boss: 'airship', c: ['#4a1f70', '#c77dff'], brief: "The Dark Magic Clan. Purple smoke, nasty tricks, no weak spot. Fly smart, pilots.", bw: "Dark airship! Stay out of that smoke!" },
   { n: 'Prodesta', foe: 'The Robot Gnome', ter: 'robot', bg: 6, weak: 'bear', boss: 'robot', c: ['#8d99ae', '#edf2f4'], brief: "The Robot Gnome. He transforms, and it's just you and him. Bombers crack that armor.", bw: "Here he comes!" },
   { n: 'The Vortex', foe: 'The Mage', ter: 'vortex', bg: 7, weak: null, boss: 'mage', c: ['#3c096c', '#e0aaff'], brief: "This is it, the Mage himself. His shield only breaks to one kind of aircraft at a time. You'll need a fighter, a bomber and a helicopter up there.", bw: "The Mage! Watch his shield and swap to match it!" }
 ];
@@ -673,7 +673,7 @@ function launch(si, school, patrol, job) {
 
 function missionStart() { const { si, st, school } = F; if (F.patrol) { banner = { t: 2.4, a: 'PATROL', b: PLACE(si) }; return }
   banner = school ? { t: 2.6, a: 'FLIGHT SCHOOL', b: 'Training flight' } : { t: 2.6, a: PLACE(si), b: '' };
-  say(school ? "Welcome aboard, cadet. You're flying one of our fighters. Show me what you've got against those Mushroom Gnomes!" : st.brief, 6) }
+  say(school ? "Welcome aboard, cadet. You're flying one of our fighters. Show me what you've got against the Mushroom Clan!" : st.brief, 6) }
 /* ================= the first flight: learn the controls before the mission starts ================= */
 // One thing at a time, on a paper card at the top; a gold ring marks the part of the screen it's about. Nothing here costs health, bombs or score.
 const FINGER = matchMedia('(pointer:coarse)').matches;

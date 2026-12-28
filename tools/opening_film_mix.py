@@ -3,7 +3,7 @@ import numpy as np, subprocess, re, sys
 from scipy.signal import butter,sosfilt
 SR=44100; A='/home/claude/cockpit-commander/audio/'; S='/home/claude/audio/sfx/src/'; rng=np.random.default_rng(4)
 def L(f,ss=0,af=None): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-i',f]+(['-af',af] if af else [])+['-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).reshape(-1,2).copy()
-D=[6.0,3.3,3.0,3.2,3.4,3.7,3.2,3.3,4.6,2.7,10.6,3.8,3.7,4.9,3.8]; T=np.cumsum([0]+D); FR,PO,ME,PI,AG,CA,GL,DA,LA,AP,GN,FO,AR,FL,TR,TOT=T; CUT,EYES,NOM,END=GN+5.75,GN+7.55,GN+8.15,GN+10.6
+D=[6.0,4.3,4.0,4.2,4.4,4.7,4.2,4.3,5.6,2.7,10.6,3.8,3.7,4.9,3.8]; T=np.cumsum([0]+D); FR,PO,ME,PI,AG,CA,GL,DA,LA,AP,GN,FO,AR,FL,TR,TOT=T; CUT,EYES,NOM,END=GN+5.75,GN+7.55,GN+8.15,GN+10.6
 m=np.zeros((int((TOT+.6)*SR),2),np.float32)
 def add(y,at,d,g,fi=.02,fo=.1):
     n=min(int(d*SR),len(y),len(m)-int(at*SR)); y=y[:n].copy(); y/=max(1e-6,np.sqrt((y**2).mean())); a,b=max(1,int(fi*SR)),max(1,int(fo*SR)); y[:a]*=np.linspace(0,1,a)[:,None]; y[-b:]*=np.linspace(1,0,b)[:,None]; i=int(at*SR); m[i:i+n]+=y*g
@@ -11,19 +11,19 @@ def air(d,lo,hi,rate=.5,depth=.6,o=2):   # moving air or water: shaped noise tha
     n=int(d*SR); x=rng.normal(0,1,(n,2)); x=sosfilt(butter(o,[lo,hi],'band',fs=SR,output='sos'),x,axis=0); k=np.interp(np.arange(n),np.linspace(0,n,max(3,int(d*rate*2)+2)),1-depth*rng.random(max(3,int(d*rate*2)+2))); return (x*k[:,None]).astype(np.float32)
 # the march on Franky's radio, left behind as the news travels: it thins out land by land and is gone before the apple
 rad=L(A+'radio.mp3'); add(rad,.1,6.4,.07,.3,.7); add(L(A+'radio.mp3',6.0,'highpass=f=350,lowpass=f=2600'),PO-.1,AG-PO+.5,.045,.5,2.5); add(L(A+'radio.mp3',19.2,'highpass=f=500,lowpass=f=1700'),AG-1.2,LA-AG+1.5,.02,1.5,3.0)
-add(L(S+'radio_chatter.mp3',28),ME+.3,8.5,.030,1.0,3.0); add(L(S+'radio_chatter.mp3',12,'lowpass=f=2200'),CA+1,8.6,.022,2.0,2.6)      # word of it, passed along
+add(L(S+'radio_chatter.mp3',28),ME+.3,11.5,.030,1.0,3.0); add(L(S+'radio_chatter.mp3',12,'lowpass=f=2200'),CA+1,11.6,.022,2.0,2.6)      # word of it, passed along
 st=np.tile(L(A+'sfx/sfx_static.mp3'),(8,1)); add(st,PO,AP-PO,.007,.6,1.4); add(st,AP,GN-AP,.006,.3,.3)
 # each land has its own air
-add(air(3.6,250,1500,.9,.75),PO-.1,3.6,.030,.25,.35); 
-for t_ in(.5,1.6,2.5): add(L(S+'splash_s.mp3',0,'lowpass=f=1500'),PO+t_,.6,.012,.05,.4)
-add(air(3.4,500,3200,.6,.5),ME-.1,3.4,.020,.25,.35)
-add(air(3.6,120,700,.45,.4),PI-.1,3.6,.034,.25,.4)
-add(air(3.8,300,1100,.4,.6),AG-.1,3.8,.024,.3,.4)
-f_=air(4.1,180,3600,1.2,.12); f_*=np.linspace(.12,1,len(f_))[:,None]**1.4; add(f_,CA-.1,4.1,.055,.2,.3)                                 # the two falls, louder as you reach them
-add(air(3.6,50,240,.4,.3),GL-.1,3.6,.040,.2,.4)
-for t_ in(.55,1.75,2.55): add(L(S+'splash_s.mp3',0,'asetrate=30000,aresample=44100,lowpass=f=1200'),GL+t_,.8,.018,.01,.6)
-w=air(3.7,420,900,1.4,.8,3)+.6*air(3.7,900,1500,1.1,.9,3); add(w,DA-.1,3.7,.058,.2,.5)                                                  # wind through the blades
-add(air(5.0,140,1200,.4,.4),LA-.1,5.0,.036,.4,1.6)
+add(air(4.6,250,1500,.9,.75),PO-.1,4.6,.030,.25,.35); 
+for t_ in(.5,1.6,2.7,3.6): add(L(S+'splash_s.mp3',0,'lowpass=f=1500'),PO+t_,.6,.012,.05,.4)
+add(air(4.4,500,3200,.6,.5),ME-.1,4.4,.020,.25,.35)
+add(air(4.6,120,700,.45,.4),PI-.1,4.6,.034,.25,.4)
+add(air(4.8,300,1100,.4,.6),AG-.1,4.8,.024,.3,.4)
+f_=air(5.1,180,3600,1.2,.12); f_*=np.linspace(.12,1,len(f_))[:,None]**1.4; add(f_,CA-.1,5.1,.055,.2,.3)                                 # the two falls, louder as you reach them
+add(air(4.6,50,240,.4,.3),GL-.1,4.6,.040,.2,.4)
+for t_ in(.55,1.85,3.3): add(L(S+'splash_s.mp3',0,'asetrate=30000,aresample=44100,lowpass=f=1200'),GL+t_,.8,.018,.01,.6)
+w=air(4.7,420,900,1.4,.8,3)+.6*air(4.7,900,1500,1.1,.9,3); add(w,DA-.1,4.7,.058,.2,.5)                                                  # wind through the blades
+add(air(6.0,140,1200,.4,.4),LA-.1,6.0,.036,.4,1.6)
 for t_ in(PO,ME,PI,AG,CA,GL,DA,LA): add(L(S+'whoosh_b.mp3',0,'lowpass=f=900'),max(0,t_-.22),.5,.012,.18,.25)                              # one breath of air on each cut
 # power: it hums, it climbs, and it is cut
 thud=L(A+'sfx/sfx_thud.mp3'); add(thud,GN+.05,.8,.13,.002,.4)

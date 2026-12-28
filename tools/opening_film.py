@@ -58,7 +58,7 @@ def lines(f,t,*ls):
 def s1(t,n):
     z=ez(t/6.2); return grain(lines(view(P1,556,560-20*z,1070-190*z),t,(0,.5,2.6),(1,3.0,5.7)),n)
 # word travels: nine places built in 3D (tools/worlds), each its own world; the camera never stops moving forward
-WF='/home/claude/worlds/f/'; WD=dict(pond=3.3,meadow=3.0,pines=3.2,agarica=3.4,canyon=3.7,gloom=3.2,daggers=3.3,land=4.6,force=3.8); LV={}
+WF='/home/claude/worlds/f/'; WD=dict(pond=4.3,meadow=4.0,pines=4.2,agarica=4.4,canyon=4.7,gloom=4.2,daggers=4.3,land=5.6,force=3.8); LV={}
 def wframe(n,t):
     im=cv2.imread(f'{WF}{n}/{min(int(t*FPS+.5),round(WD[n]*FPS)-1):04d}.jpg').astype(np.float32); g=im@np.float32([.13,.52,.35])
     if n not in LV:   # one print for the whole film: same blacks, same whites (night stays night)

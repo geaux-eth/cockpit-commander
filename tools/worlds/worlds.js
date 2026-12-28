@@ -3,7 +3,7 @@ import * as P from './props.js';const {C,mixc}=P;
 export const WORLDS={};
 const plane=(w,d,m,y=0,x=0,z=0,n=1)=>{const g=new THREE.PlaneGeometry(w,d,n,n);g.rotateX(-Math.PI/2);const q=new THREE.Mesh(g,m);q.position.set(x,y,z);q.frustumCulled=false;q.userData.nosh=1;return q};
 // ---------------------------------------------------------------- Maple Meadow: warm, open, round trees, a picnic, big white clouds
-WORLDS.meadow=()=>{srand(11);const D=3.0;
+WORLDS.meadow=()=>{srand(11);const D=4.0;
   const hz=(x,z)=>{const p=Math.sin(z*.07)*3.2+Math.sin(z*.031+1)*2;const d=Math.abs(x-p);return fbm(x*.035+3,z*.035,4)*7*sst(4,34,d)+fbm(x*.2,z*.2,2)*.35-.2+sst(-60,-150,z)*(6+9*fbm(x*.02,z*.02+4,3))};
   const pathx=z=>Math.sin(z*.07)*3.2+Math.sin(z*.031+1)*2;
   const S=world({D,light:[-.55,.62,.35],sun:[-.5,.32,-1],lit:'#fffaf0',shade:'#8d99a0',fog:'#dfe6da',fog2:'#fff3d4',fd:.0066,top:'#6fa3c2',hor:'#ecefdf',inkFar:[34,130],vig:.28,far:700});
@@ -26,7 +26,7 @@ WORLDS.meadow=()=>{srand(11);const D=3.0;
   S.path=path([[pathx(4)+.2,2.0,4],[pathx(-6),1.75,-6],[pathx(-17)+.3,2.1,-17],[pathx(-28),2.7,-28]],[[pathx(-10)-1,3.1,-14],[pathx(-26),3.2,-26],[pathx(-40),3.9,-42],[pathx(-60)+1,5,-62]],D,62);return S};
 
 // ---------------------------------------------------------------- The Pond: Franky's boot house on its lily pad; the news leaves over the water
-WORLDS.pond=()=>{srand(21);const D=3.3;
+WORLDS.pond=()=>{srand(21);const D=4.3;
   const S=world({D,light:[.5,.6,.45],sun:[.35,.3,-1],lit:'#fffaf0',shade:'#7f93a2',fog:'#dbe6de',fog2:'#fff1cf',fd:.0088,top:'#6c9fbd',hor:'#eef0dd',inkFar:[30,95],vig:.32});S.mirror=0;S.shadow=()=>[0,0,-12,30];
   S.scene.add(plane(400,400,water({a:'#3f7f86',b:'#5b9c9b',g:'#eaf5ea',ref:.42,flow:[.12,.25]}),0));
   const bank=(x,z)=>{const e=11+Math.sin(z*.13)*3+Math.sin(z*.31)*1.2-(z<-30?sst(-30,-46,z)*(11+Math.sin(z*.13)*3-3.2):0);return sst(e-1.5,e+3,Math.abs(x))*2.1-.7+fbm(x*.08,z*.08,3)*1.2*sst(e,e+8,Math.abs(x))+sst(-70,-170,z)*14*fbm(x*.02,z*.02+3,3)};
@@ -44,7 +44,7 @@ WORLDS.pond=()=>{srand(21);const D=3.3;
   specks(S,60,[[-8,.3,-28],[16,4,32]],'#fff6cf',.014,.9,[.2,.1,.1]);
   S.path=path([[2.6,1.1,9],[3.9,1.5,0],[5.4,2.8,-8],[3.4,6.2,-20]],[[-1.0,2.5,-13],[-.7,2.7,-13.5],[1.2,3.0,-24],[0,7.0,-58]],D,[60,66]);return S};
 // ---------------------------------------------------------------- The Piney Woods: dark, tall, still; light comes down in bars, and Timberwatch looks over it
-WORLDS.pines=()=>{srand(31);const D=3.2;const px=z=>Math.sin(z*.06)*2.4;
+WORLDS.pines=()=>{srand(31);const D=4.2;const px=z=>Math.sin(z*.06)*2.4;
   const h=(x,z)=>fbm(x*.07,z*.07,3)*3.4*sst(1.5,14,Math.abs(x-px(z)))+fbm(x*.4,z*.4,2)*.25;
   const S=world({D,light:[.55,.8,.12],sun:[.22,.52,-1],lit:'#fff6df',shade:'#65767a',fog:'#bccbbf',fog2:'#f6edcf',fd:.0165,top:'#8fa9a4',hor:'#e4ead6',inkFar:[24,75],vig:.42});S.shadow=p=>[p.x,0,p.z-22,36];
   S.scene.add(mesh(ground(180,170,140,150,h,(x,z)=>{const d=Math.abs(x-px(z))+(vn(x,z)-.5);return d<1.1?C('#b89d72'):mixc('#6e7f4c','#8a7d50',fbm(x*.16,z*.16,3)*1.6-.3)},0,-70,1.5),mat({id:1,rough:.5})));
@@ -61,7 +61,7 @@ WORLDS.pines=()=>{srand(31);const D=3.2;const px=z=>Math.sin(z*.06)*2.4;
   specks(S,150,[[-6,.3,-28],[12,8,30]],'#fff3c8',.011,.9,[.1,-.12,.05],{add:1});
   S.path=path([[px(3)+.1,1.7,3],[px(-6)-.2,1.6,-6],[px(-16),1.9,-16],[px(-28)+.2,2.6,-27]],[[px(-12),2.6,-12],[px(-22),3.4,-22],[px(-40),6.0,-42],[px(-58)+.6,9.6,-58]],D,62);return S};
 // ---------------------------------------------------------------- Agarica: a town of mushrooms the size of towers
-WORLDS.agarica=()=>{srand(41);const D=3.4;const px=z=>Math.sin(z*.075+.5)*2.6;
+WORLDS.agarica=()=>{srand(41);const D=4.4;const px=z=>Math.sin(z*.075+.5)*2.6;
   const h=(x,z)=>fbm(x*.06+9,z*.06,3)*4.2*sst(2,16,Math.abs(x-px(z)))+fbm(x*.35,z*.35,2)*.2-.1;
   const S=world({D,light:[-.5,.66,.42],sun:[-.25,.3,-1],lit:'#fff5e4',shade:'#83808f',fog:'#ead9c6',fog2:'#fff0cf',fd:.0098,top:'#7d9fae',hor:'#f6e6cc',inkFar:[34,110],vig:.34});S.shadow=p=>[p.x,0,p.z-26,44];
   S.scene.add(mesh(ground(200,200,140,150,h,(x,z)=>{const d=Math.abs(x-px(z))+(vn(x*1.2,z*1.2)-.5)*.8;return d<1.25?C('#dcc6a0'):d<1.5?C('#b9a176'):mixc('#8f9a5c','#b0a468',fbm(x*.1,z*.1,3)*1.5-.3)},0,-80,1.5),mat({id:1,rough:.3,tex:5})));
@@ -78,7 +78,7 @@ WORLDS.agarica=()=>{srand(41);const D=3.4;const px=z=>Math.sin(z*.075+.5)*2.6;
   for(let i=0;i<3;i++)puff(S,'mist',rr(-8,8),1.5,-28-i*14,60,5,'#fbeedb',.42,{speed:.05});specks(S,260,[[-10,.2,-44],[20,11,46]],'#fff7de',.017,.9,[.14,.2,.05]);
   S.path=path([[px(3),1.55,3],[px(-6)+.2,1.5,-6],[px(-16),1.9,-16],[px(-27),3.2,-27]],[[px(-9)-1.0,4.2,-10],[px(-20)+.6,5.4,-22],[px(-36),8,-38],[px(-62)+1,13.5,-62]],D,66);return S};
 // ---------------------------------------------------------------- Crying Sun Canyon: a sun-shaped hole in the rock, weeping two falls of water
-WORLDS.canyon=()=>{srand(51);const D=3.7;const px=z=>Math.sin(z*.05+.4)*5;const F=-88;
+WORLDS.canyon=()=>{srand(51);const D=4.7;const px=z=>Math.sin(z*.05+.4)*5;const F=-88;
   const wall=(x,z)=>{const d=Math.abs(x-px(z)),e=7.5+3.5*vn(z*.09,x>px(z)?3:8)+sst(-40,-72,z)*9;const k=sst(e,e+4.5,d);const st=17+9*fbm(x*.03,z*.03+(x>0?5:1),3);let y=k*st+sst(e+6,e+14,d)*9;return y+fbm(x*.3,z*.3,2)*.35};
   const S=world({D,light:[-.52,.62,.45],sun:[(px(F)-px(-37.5))/50.5-.010,20.6/50.5,-1],lit:'#fff1d8',shade:'#8a6a70',fog:'#f0cfa6',fog2:'#ffeec4',fd:.0079,top:'#cf9a68',hor:'#dd8f50',sunC:'#fffbe9',sunR:.088,sunG:3.2,inkFar:[60,190],vig:.34});S.shadow=p=>[p.x,0,p.z-32,56];
   S.scene.add(mesh(ground(130,125,190,190,wall,(x,z,y,n)=>y<1?mixc('#dcb27c','#c99461',fbm(x*.12,z*.12,3)*1.4-.2):mixc('#c06a42','#a85436',fbm(x*.05,z*.05+y*.3,3)),0,-52,1),mat({id:1,tex:2,rough:.4})));
@@ -106,7 +106,7 @@ WORLDS.canyon=()=>{srand(51);const D=3.7;const px=z=>Math.sin(z*.05+.4)*5;const 
   puff(S,'mist',px(F),2.5,F+9,44,9,'#fff3dc',.75,{speed:.12});[[-3.2,20,-70,9,34,.12],[3.4,20,-66,8,34,-.12],].forEach(q=>puff(S,'shaft',px(F)+q[0],q[1],q[2],q[3],q[4],'#ffe9b4',.13,{rz:q[5],add:1,soft:6}));specks(S,140,[[-7,.2,-36],[14,8,38]],'#fff0cc',.012,.8,[.5,.05,.2]);
   S.path=path([[px(4),1.9,4],[px(-10),2.0,-9],[px(-24),2.8,-23],[px(-38),4.6,-37]],[[px(-20),5,-22],[px(-50),12,-56],[px(F),21,F],[px(F),23.5,F]],D,64);return S};
 // ---------------------------------------------------------------- Gloomwater: night, black water, trees like hands
-WORLDS.gloom=()=>{srand(61);const D=3.2;
+WORLDS.gloom=()=>{srand(61);const D=4.2;
   const S=world({D,light:[-.3,.5,-.62],sun:[-.16,.33,-1],lit:'#cdd6e6',shade:'#39405a',fog:'#59617c',fog2:'#aab4c8',fd:.0165,fh:[.35,0,.32],top:'#1c2238',hor:'#5a637f',sunC:'#f4f3e2',sunR:.062,inkFar:[40,100],vig:.5,stars:.7});S.mirror=0;S.shadow=()=>[0,0,-24,40];
   S.scene.add(plane(400,400,water({a:'#161b2b',b:'#2b3349',g:'#c4cfe0',ref:.66,glint:.8,flow:[.05,.08]}),0));
   const h=(x,z)=>{const n=fbm(x*.075+4,z*.075+2,3);return (n-.52)*5*sst(2.2,7,Math.abs(x-Math.sin(z*.08)*1.8))-.55+(Math.abs(x)>26?sst(26,40,Math.abs(x))*2.4:0)};S.scene.add(mesh(ground(170,150,150,140,h,(x,z,y)=>y<.1?C('#3a3a36'):mixc('#4a5240','#5e5a4a',fbm(x*.2,z*.2,2)),0,-62,1.4),mat({id:1})));
@@ -120,7 +120,7 @@ WORLDS.gloom=()=>{srand(61);const D=3.2;
   [[0,-10],[3,-17],[-4,-25],[2,-34],[0,-46],[-3,-60]].forEach(([x,z],i)=>puff(S,'mist',x,1.0+i*.3,z,56,3.6+i*.8,'#aeb8cc',.62,{speed:.09,soft:4}));specks(S,60,[[-8,.4,-32],[16,3.5,32]],'#f3f6c8',.03,.95,[.12,.1,.05],{add:1,soft:1});
   S.path=path([[.2,1.1,4],[-.4,1.0,-6],[.5,1.15,-17],[.2,1.7,-29]],[[-.2,2.6,-14],[-.5,2.9,-26],[-1.6,4.2,-44],[-2.2,6,-60]],D,60,{bob:.05});return S};
 // ---------------------------------------------------------------- The Frozen Daggers: a fjord of blades, longships, blowing snow
-WORLDS.daggers=()=>{srand(71);const D=3.3;const px=z=>Math.sin(z*.03+.5)*7;
+WORLDS.daggers=()=>{srand(71);const D=4.3;const px=z=>Math.sin(z*.03+.5)*7;
   const S=world({D,light:[.62,.5,.35],sun:[.3,.17,-1],lit:'#ffffff',shade:'#66788f',fog:'#d3e1ea',fog2:'#fffaf0',fd:.0046,top:'#7ea6c4',hor:'#f1f5f3',sunC:'#fffdf2',sunR:.03,inkFar:[60,240],vig:.28,far:1200});S.mirror=0;S.shadow=()=>[0,0,-50,80];
   S.scene.add(plane(900,900,water({a:'#42718a',b:'#6b9bb0',g:'#ffffff',ref:.5,scale:.55,flow:[.2,.35],swell:.05}),0));
   const K=[2,5,9,13].map(s=>P.dagger(s)),L=[[],[],[],[]];[[-15,-26,7,30],[17,-34,8,38],[-22,-52,10,50],[24,-66,11,58],[-19,-84,10,46],[30,-104,14,76],[-34,-112,16,88],[14,-132,11,60],[-12,-150,13,84],[46,-150,20,110],[-60,-170,24,130],[4,-205,20,125],[70,-220,30,150],[-34,-235,24,140],[-100,-240,36,170],[36,-260,26,150]].forEach((q,i)=>L[i%4].push([M(px(q[1])+q[0],-1.5,q[1],rr(-.05,.05),i*1.7,(q[0]>0?.06:-.06),q[2],q[3],q[2])]));for(let i=0;i<46;i++){const z=rr(-190,-16),s=R()<.5?-1:1,x=px(z)+s*rr(13,40),r=rr(2,6);L[i%4].push([M(x,-1,z,0,rr(0,6),s*rr(0,.14),r,r*rr(2.2,4.6),r)])}K.forEach((k,i)=>S.scene.add(inst(k,mat({id:2+i,tex:3,rough:.3}),L[i])));
@@ -134,7 +134,7 @@ WORLDS.daggers=()=>{srand(71);const D=3.3;const px=z=>Math.sin(z*.03+.5)*7;
   S.path=path([[px(4)+.6,2.1,5],[px(-12)+.8,1.7,-11],[px(-30)+1.4,2.4,-30],[px(-52)+1.2,4.8,-52]],[[px(-30),5,-30],[px(-60),8,-64],[px(-110),15,-120],[px(-200),30,-205]],D,64,{bob:.09,roll:.03});return S};
 
 // ---------------------------------------------------------------- the whole land, from above the clouds
-WORLDS.land=()=>{srand(81);const D=4.6;
+WORLDS.land=()=>{srand(81);const D=5.6;
   const riv=z=>-6+Math.sin(z*.022+1)*26+Math.sin(z*.05)*7;
   const mesa=(x,z)=>{const d=Math.hypot((x+78)/46,(z+215)/40);const n=fbm(x*.045,z*.045,3);return sst(1.05,.82,d+(n-.5)*.7)*(17+11*Math.floor(n*5)/4)};
   const peak=(x,z)=>{const m=sst(-300,-400,z+x*.2);const a=Math.abs(fbm(x*.017+2,z*.017,4)-.47)*2;const fj=sst(5,30,Math.abs(x-62-(z+300)*.12));return m*(16+112*Math.pow(1-a,2.0)*(.55+.9*vn(x*.012+4,z*.012)))*fj};

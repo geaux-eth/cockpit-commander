@@ -1,5 +1,5 @@
-<!doctype html><body style="margin:0;background:#222"><script type="module">
-import {Stage,THREE,loadTex} from './engine.js';import {WORLDS} from './worlds.js';
+<!doctype html><body style="margin:0;background:#222"><script type="module">const q0=new URLSearchParams(location.search);
+import {Stage,THREE,loadTex} from './engine.js';import {WORLDS} from './worlds.js';if(q0.get('boss'))await import('./boss.js');
 const q=new URLSearchParams(location.search),ss=+(q.get('ss')||1);const st=new Stage(720,1280,ss);for(let i=0;i<14;i++)await loadTex(`sky/k${String(i).padStart(2,'0')}.png`);
 const W={};window.shot=(n,t,ql)=>{const S=W[n]||(W[n]=WORLDS[n]());st.frame(S,t);return st.c.toDataURL('image/jpeg',ql||.95)};window.names=Object.keys(WORLDS);window.dur=n=>(W[n]||(W[n]=WORLDS[n]())).D;window.ready=1;
 </script>
