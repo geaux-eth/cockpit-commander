@@ -1339,56 +1339,29 @@
  ],
  "picks": [
   {
-   "id": "blazing-wings",
-   "name": "Which Blazing Wings pin?",
-   "q": "These are stills. The clip in our chat, blazing-wings-options.mp4, shows the fire moving.",
-   "now": "prompts/picks/blaze_now.png",
+   "id": "gloomwater-wings",
+   "name": "Which wings for the Gloomwater ace?",
+   "q": "The other five are done. These three take after his bat-wing plane.",
+   "now": "prompts/picks/gloom_now.png",
    "shape": "wide",
    "options": [
     {
      "id": "a",
-     "name": "A: The flame in the middle",
-     "text": "Your idea: a real flame burning in the center of gold wings.",
-     "img": "prompts/picks/blaze_a.png"
+     "name": "A: Bat wings",
+     "text": "His own wings: purple skin, pale bones and a claw at the bend.",
+     "img": "prompts/picks/gloom_a.png"
     },
     {
      "id": "b",
-     "name": "B: Wings made of fire",
-     "text": "The feathers themselves are burning, with our N in the middle.",
-     "img": "prompts/picks/blaze_b.png"
+     "name": "B: Gold bat wings",
+     "text": "The same bat shape in the gold of Agarica's wings, purple in the middle.",
+     "img": "prompts/picks/gloom_b.png"
     },
     {
      "id": "c",
-     "name": "C: Through the ring of fire",
-     "text": "A gold fighter flying out of a burning ring, like the dogfight loop.",
-     "img": "prompts/picks/blaze_c.png"
-    },
-    {
-     "id": "d",
-     "name": "D: The burning propeller",
-     "text": "A spinning gold propeller throwing fire off its blades.",
-     "img": "prompts/picks/blaze_d.png"
-    }
-   ]
-  },
-  {
-   "id": "ace-wings",
-   "name": "Which wings for the six aces?",
-   "q": "Each set takes its colors from that ace's plane. Left to right, top to bottom: Agarica, Timberwatch, The Frozen Daggers, Crying Sun Canyon, Aetheris, Gloomwater.",
-   "now": "prompts/picks/acewings_now.png",
-   "shape": "wide",
-   "options": [
-    {
-     "id": "1",
-     "name": "1: Quiet",
-     "text": "Gold feathers with a line of his colors in each one.",
-     "img": "prompts/picks/acewings_1.png"
-    },
-    {
-     "id": "2",
-     "name": "2: Full color",
-     "text": "The feathers are painted like his plane, spots and leaf veins included.",
-     "img": "prompts/picks/acewings_2.png"
+     "name": "C: Nightfall",
+     "text": "The usual bars, going from pale purple down to almost black.",
+     "img": "prompts/picks/gloom_c.png"
     }
    ]
   }

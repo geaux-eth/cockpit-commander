@@ -52,9 +52,9 @@ def fireB(q):   # the feathers are fire (worked out a little wide, so no tip run
             xx=s*XX; x0,y0=.18,.12-.09*i; bend=.07*np.clip(xx-x0,0,3)**2*(1 if i<4 else .6); x,y=rot(xx-x0,YY-y0-bend,(a-90)*D); h,u=tongue(x,y,L,w,q,2*i+(s>0)+3,sp=2,cell=1.05,base=.2,sway=.17,eat=.8); h=h+.02*(5-i)
             best=(h,u) if best is None else (np.maximum(best[0],h),np.where(h>best[0],u,best[1]))
     return paint(*best)
-def fireC(q):   # a ring of fire: the loop
+def fireC(q):   # a ring of fire: the loop. The tips trail back, so it turns CLOCKWISE (GEAUX, Dec 28): two turns a loop, a new drawing every frame
     R=.98; r=np.hypot(X,Y); th=np.arctan2(Y,X); f=8*q; k=8/(2*np.pi)
-    sw=1.5*np.clip(r-R,0,2); a=noise(T1[2],(th-sw)*k*2,r*2.0-f*2); b=noise(T2[5],(th-sw)*k*4+2,r*2.6-f*3); c=noise(T1[8],(th-sw)*k*1,np.full_like(r,.0)+f)
+    sw=1.5*np.clip(r-R,0,2)-q*2*np.pi*2; a=noise(T1[2],(th-sw)*k*2,r*2.0-f*1); b=noise(T2[5],(th-sw)*k*4+2,r*2.6-f*1); c=noise(T1[8],(th-sw)*k*1,np.full_like(r,.0)+f)
     lift=.5+.5*np.clip(Y/np.maximum(r,.01),-1,1); L=(.38+.55*lift)*(.5+1.05*a*(.6+.8*c)); u=(r-(R-.13))/(L+.13); h=1.12-1.12*np.clip(u,0,None)**1.15-1.15*np.clip(u,0,1)*(b-.3); h=np.where(r<R-.13,1-(R-.13-r)/.045*1.2,h); return paint(h,np.clip(u,0,1)*.35)
 def fireD(q,ang):   # fire thrown off a turning propeller
     r=np.hypot(X,Y); th=np.arctan2(Y,X); best=None; f=8*q
@@ -83,7 +83,7 @@ def go(which,frames):
             if k=='a': o=over(base['a'],fireA(q))
             if k=='b': o=over(fireB(q),base['b'])
             if k=='c':
-                f=fireC(q); o=over(f,base['c']); fl=gf[(n*2)%5]; b=.03*np.sin(2*np.pi*n/N*2); s=shift(fl,.02,.02+b,.42,2*np.sin(2*np.pi*n/N)); M=cv2.getRotationMatrix2D((W/2,H/2+CY*PX),1.5*np.sin(2*np.pi*n/N),.52); M[1,2]+=-b*PX; p=fl.copy(); p[...,:3]*=p[...,3:]; p=cv2.warpAffine(p,M,(W,H),flags=cv2.INTER_AREA); p[...,:3]/=np.maximum(p[...,3:],1e-4); o=over(o,p)
+                f=fireC(n/N); o=over(f,base['c']); fl=gf[(n*2)%5]; b=.03*np.sin(2*np.pi*n/N*2); s=shift(fl,.02,.02+b,.42,2*np.sin(2*np.pi*n/N)); M=cv2.getRotationMatrix2D((W/2,H/2+CY*PX),1.5*np.sin(2*np.pi*n/N),.52); M[1,2]+=-b*PX; p=fl.copy(); p[...,:3]*=p[...,3:]; p=cv2.warpAffine(p,M,(W,H),flags=cv2.INTER_AREA); p[...,:3]/=np.maximum(p[...,3:],1e-4); o=over(o,p)
             if k=='d': ang=-120*10*n/N; o=over(over(base['d'],fireD(q,ang)),turn(prop,ang,.9))
             if k=='c': o=shift(o,0,.1,.92)
             o=np.concatenate([np.clip(o[...,:3],0,255),np.clip(o[...,3:],0,1)*255],2); F.append(o)
