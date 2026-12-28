@@ -219,8 +219,10 @@ Playbook: Nibble Games project, `claude/claude-playbook.md` (what Claude has lea
     - HIS PICKS (10:41 am), concepts only, not built ("Don't build out the final version"):
       - THE MAGE'S FORTRESS BECOMES A DRAGON, with no tree inside it ("that's weird"): its towers are the spine and tail, its lifting blades the wings, the gate its chest.
       - THE TREE STANDS ON ITS OWN ISLAND, and the Mage has wrapped the island in the Vortex: the same waterspout as in the opening movie. Tree and boss are always two separate things.
+      - THE MAGIC APPLES ARE GOLDEN and give off their own light (10:45 am). Franky's apples stay red.
+      - THE TREE STAYS HIDDEN UNTIL THE FINAL BATTLE (10:46 am: "that reveal should come during the final battle"). In the opening movie, and anywhere before that, the Vortex is a solid waterspout with nothing to be seen inside: never a tree, a glow or a hint. It only opens into ribbons in the last fight.
       - THE ROBOT GNOME IS THREE FIGHTS IN THIS ORDER: the jet, then the warrior, then the siege gun (six legs, his hat opens into the gun) as his final form.
-      - Look: art/concepts (mage-dragon, vortex-island, robot-three-fights). Scenes: tools/worlds/boss.js (BOSS=1 python3 shoot.py out.png 1.5 dragon:.5 vortex:.9 robJ:.5 robB:.5 robC:.5); sheets by concept_sheets.py. The robot's head, colors and gold fin come from #3295's own picture; the Mage himself is never modeled.
+      - Look: art/concepts (mage-dragon, vortex-island, golden-apple-tree, robot-three-fights). Scenes: tools/worlds/boss.js (BOSS=1 python3 shoot.py out.png 1.5 dragon:.5 vortex:.9 treeclose:.3 robJ:.5 robB:.5 robC:.5); sheets by concept_sheets.py. The robot's head, colors and gold fin come from #3295's own picture; the Mage himself is never modeled.
     - Suggested by Claude, NOT his yet: the tree is dying because the Mage takes too much, so he needs Franky's apples; the clans don't know; you never shoot the tree, you break his hold on it; when he falls the magic comes back to every clan and the war is over.
     - Each land in the movie is one second longer (71.2 s in all).
   - THE 3D TOOL FOR NIBBLE THIS moved to its own chat (GEAUX: "I don't want to keep talking about it here in this chat"): handoff/nibble-3d-tool-START-HERE.md, for his Nibbles Tools project. Don't bring it up here.
