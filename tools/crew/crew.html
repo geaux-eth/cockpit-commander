@@ -1,0 +1,43 @@
+<body style="margin:0"><canvas id=c></canvas><script type="module">
+import {T,Ink,begin,add,box,cyl,cylz,rod,ring,rbox,ball,wheel,tube,group,into,plate,loft,decal,pic,N} from './site/kit.js';
+const k=new Ink(c), D=Math.PI/180, S=[1,-1];
+// Eastway's ground crew (GEAUX, Dec 28): the anti-aircraft gun and what it guards, seen from straight above. Olive canvas, sandbags, the yellow N on black.
+const O='#9a9960',O2='#85854f',BAG=['#cdb98f','#bda87d','#c5b086'],ST='#6d7a6c',DK='#4a4541',YL='#f2b83c',WD='#a9713f',WD2='#bb8450';
+const nn=(t,x,y,z,r)=>decal([t],[x,y+3,z],[0,-1,0],r,r,{map:N(),up:[0,0,1],sh:0});
+const bag=(x,z,a,y=.2,i=0,s=1)=>rbox(.86*s,.44,.54*s,.18,BAG[((i%3)+3)%3],{at:[x,y,z],rot:[0,a,0]});
+const bagRing=(R,n,y,off=0,s=1,gap=null)=>{ for(let i=0;i<n;i++){ const a=(i+off)/n*360; if(gap&&gap(a))continue; bag(Math.cos(a*D)*R,Math.sin(a*D)*R,-a+90,y,i,s) } };
+const bagRow=(x0,z0,x1,z1,y=.2)=>{ const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/.82)),a=Math.atan2(z1-z0,x1-x0)/D; for(let i=0;i<n;i++){ const t=(i+.5)/n; bag(x0+(x1-x0)*t,z0+(z1-z0)*t,-a,y,i+Math.round(x0)) } };
+const crate=(x,z,w,d,h,y=0,r=0,cl=WD)=>group(g=>{ g.position.set(x,y,z); g.rotation.y=r*D; box(w,h,d,cl,{at:[0,h/2,0]}); [-1,0,1].forEach(i=>box(w/3-.05,.05,d-.04,i?WD2:cl,{at:[i*w/3,h+.02,0]})); S.forEach(s=>box(w,.07,.12,'#8a5a32',{at:[0,h+.05,s*(d/2-.12)]})) });
+let FT;
+const MK={
+ // the pit the big gun stands in: planks inside a ring of sandbags, open at the back for the crew
+ pit(){ cyl(2.05,2.1,.16,'#9b7a4e',{at:[0,.02,0]}); for(let i=-4;i<=4;i++){ const w=2*Math.sqrt(Math.max(.1,1.95*1.95-(i*.44)**2)); box(.38,.06,w,i%2?'#a98655':'#b7925f',{at:[i*.44,.12,0]}) } const gap=a=>a>248&&a<292; bagRing(2.38,18,.3,0,1,gap); bagRing(2.32,17,.62,.4,.95,gap); cyl(1.0,1.08,.24,'#7c7466',{at:[0,.2,0]}); ring(1.0,.07,DK,{at:[0,.33,0],rot:[90,0,0]}); [[-1.45,-1.0],[1.5,-.85]].forEach(([x,z],i)=>crate(x,z,.7,.46,.4,.14,i?-24:22,O)) },
+ // twin 40 mm: two long barrels with flash cones, a splinter shield each side, clips of shells, two seats
+ top(){ cyl(.86,.9,.2,ST,{at:[0,.5,0]}); box(1.5,.36,1.25,'#66735f',{at:[0,.78,-.1]}); box(.84,.4,1.1,'#7b8a72',{at:[0,1.05,-.15]}); S.forEach(s=>{ cylz(.13,.17,1.1,'#5a6458',{at:[s*.3,1.24,.85]}); cylz(.085,.11,1.5,DK,{at:[s*.3,1.24,1.9]}); cylz(.17,.09,.36,'#3a3733',{at:[s*.3,1.24,2.74]}); ring(.15,.035,'#57504a',{at:[s*.3,1.24,1.36]}); box(.26,.2,.62,YL,{at:[s*.3,1.4,-.12]}); [-.24,-.08,.08,.24].forEach(z=>box(.28,.06,.05,'#a36a1e',{at:[s*.3,1.5,z-.12]})); plate([[-.44,-.36],[.44,-.36],[.34,.42],[-.3,.42]],.09,'#7b8a72',{at:[s*.88,1.12,.42],rot:[-14,0,0]}); cyl(.27,.27,.12,'#8a5a32',{at:[s*.84,.86,-.62]}); box(.44,.4,.1,'#8a5a32',{at:[s*.84,1.0,-.9]}); ring(.2,.04,DK,{at:[s*.72,1.2,-.12],rot:[0,0,90]}) }) },
+ // the squad's second gun: one barrel, a smaller pit
+ pit2(){ cyl(1.3,1.35,.14,'#9b7a4e',{at:[0,.02,0]}); const gap=a=>a>244&&a<296; bagRing(1.6,12,.28,0,.95,gap); bagRing(1.55,11,.58,.4,.9,gap); cyl(.62,.68,.2,'#7c7466',{at:[0,.16,0]}) },
+ top2(){ cyl(.52,.56,.18,ST,{at:[0,.4,0]}); box(.66,.36,.9,'#7b8a72',{at:[0,.7,-.1]}); cylz(.12,.15,.8,'#5a6458',{at:[0,.9,.6]}); cylz(.08,.1,1.0,DK,{at:[0,.9,1.35]}); cylz(.15,.08,.26,'#3a3733',{at:[0,.9,1.92]}); box(.26,.2,.44,YL,{at:[0,1.0,-.1]}); S.forEach(s=>plate([[-.3,-.28],[.3,-.28],[.24,.3],[-.2,.3]],.08,'#7b8a72',{at:[s*.46,.84,.3],rot:[-14,0,0]})) },
+ // the command tent: ridge down the middle, guy ropes, the roundel on the roof
+ tent(){ const w=1.7,l=2.35,h=1.5; S.forEach(s=>{ const g=add(new T.BoxGeometry(Math.hypot(w,h),.07,l*2),s>0?O:O2,{at:[s*w/2,h/2+.12,0],rot:[0,0,-s*Math.atan2(h,w)/D]}); [-1.55,-.52,.52,1.55].forEach(z=>add(new T.BoxGeometry(Math.hypot(w,h),.02,.07),'#6a6d40',{at:[s*w/2,h/2+.18,z],rot:[0,0,-s*Math.atan2(h,w)/D]})); if(s>0) nn(g,.86,h,0,.62) }); rod([0,h+.14,-l-.1],[0,h+.14,l+.1],.07,'#a5a76b'); S.forEach(s=>S.forEach(z=>{ rod([s*w,.14,z*l*.9],[s*(w+.5),.02,z*(l*.9+.3)],.025,'#e2d6b2'); cyl(.06,.06,.14,'#8a5a32',{at:[s*(w+.52),.06,z*(l*.9+.32)]}) })); S.forEach(z=>plate([[-w,0],[w,0],[0,h]],.06,'#6f7244',{at:[0,.12,z*l]})) },
+ // supplies: crates and a canvas sheet tied over half of them
+ crates(){ crate(-.95,-.8,1.2,1.0,.85,0,4); crate(.45,-.95,1.25,.95,.7,0,-3,WD2); crate(-.9,.45,1.2,1.05,.7,0,-2,WD2); crate(-.72,-.2,.95,.8,.6,.85,12); const g=rbox(1.7,1.05,1.5,.2,O,{at:[.75,.52,.65],rot:[0,-6,0]}); [-.42,.42].forEach(z=>box(1.76,.05,.07,'#e2d6b2',{at:[.75+z*.1,1.06,.65+z],rot:[0,-6,0]})); nn(g,.75,1,.65,.44); crate(1.75,-.5,.6,.6,.5,0,20) },
+ // the radio truck
+ radio(){ [[-.72,1.55],[.72,1.55],[-.72,-1.2],[.72,-1.2]].forEach(([x,z])=>box(.26,.62,.7,DK,{at:[x,.3,z]})); rbox(1.36,.6,1.05,.2,O2,{at:[0,.62,2.05]}); rbox(1.5,.95,.95,.16,O,{at:[0,.85,1.2]}); box(1.2,.05,.22,'#c3dde2',{at:[0,1.02,1.74]}); const b=rbox(1.66,1.35,2.6,.14,O,{at:[0,.95,-.75]}); [-1.75,-.75,.25].forEach(z=>box(1.7,.05,.08,O2,{at:[0,1.65,z]})); nn(b,0,1.6,-1.25,.5); cyl(.24,.24,.12,'#57504a',{at:[.45,1.7,-.25]}); ring(.34,.05,'#e2d6b2',{at:[-.36,1.95,-.2],rot:[90,0,0]}); rod([-.36,1.6,-.2],[-.36,1.95,-.2],.04,DK); S.forEach(s=>cyl(.1,.1,.08,'#f7e7c1',{at:[s*.45,.7,2.6]})) },
+ // fuel drums inside a low wall of sandbags
+ fuel(){ [[-.62,-.6],[.32,-.72],[-.2,.18],[.78,.12],[-1.0,.32],[.3,.98]].forEach(([x,z],i)=>{ cyl(.42,.42,.86,i%3===1?'#b5483a':O,{at:[x,.43,z]}); ring(.41,.05,i%3===1?'#8e352a':O2,{at:[x,.86,z],rot:[90,0,0]}); cyl(.09,.09,.06,YL,{at:[x+.2,.88,z]}) }); bagRow(-1.7,1.55,1.55,1.55); bagRow(-1.72,1.3,-1.72,-1.35); bagRow(1.62,1.3,1.62,-1.35) },
+ // a barrage balloon, fat and silver, three fins at the back
+ balloon(){ const b=add(new T.SphereGeometry(1,48,32),'#b4bbb5',{at:[0,1.2,.25],scale:[1.06,.95,1.72]}); [-1.1,-.15,.95].forEach(z=>{ const q=Math.sqrt(1-((z)/1.72)**2); ring(1.065*q,.03,'#8f9791',{at:[0,1.2,z+.25],scale:[1,.92,1]}) }); S.forEach(s=>add(new T.SphereGeometry(1,28,18),'#9aa29c',{at:[s*.9,1.15,-1.3],scale:[.72,.22,.5],rot:[0,s*34,0]})); add(new T.SphereGeometry(1,28,18),'#a7afa9',{at:[0,1.9,-1.35],scale:[.24,.6,.5]}); nn(b,0,1.2,.6,.34) },
+ bags(){ bagRow(-1.6,.1,1.6,.1,.2); bagRow(-1.25,.1,1.25,.1,.56) },
+ // the flag that goes up over a place you hold
+ // ph = where the wave is (0..1). The cloth is one sheet with the N printed on it, so it ripples as one piece
+ flag(ph=0){ rod([0,-.6,0],[0,3.05,0],.075,'#8a5a32'); ball(.13,YL,{at:[0,3.1,0]}); FT??=pic(512,320,(x,w,h)=>{ x.fillStyle=YL; x.fillRect(0,0,w,h); x.fillStyle='#211d18'; x.beginPath(); x.arc(w/2,h/2,112,0,7); x.fill(); x.fillStyle='#f6c21c'; const n=[[74,194],[74,62],[108,62],[150,134],[150,62],[184,62],[184,194],[150,194],[108,122],[108,194]],q=112/126; x.beginPath(); n.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](w/2+(a-129)*q,h/2+(b-128)*q)); x.fill() });
+  const G=new T.PlaneGeometry(2.7,1.7,48,24),P=G.attributes.position; for(let i=0;i<P.count;i++){ const u=P.getX(i)/2.7+.5,v=P.getY(i); P.setXYZ(i,.06+u*2.58,2.02+v-.12*u*u+.05*Math.sin(u*7-ph*6.283+1)*u,.34*u**.8*Math.sin(u*6.6-ph*6.283+v*.35)) } G.computeVertexNormals(); add(G,'#ffffff',{map:FT}); },
+ balloonS(){ this.balloon(); S.forEach(s=>[-.9,.2,1.2].forEach(z=>rod([s*.5,.5,z+.1],[0,-.9,.3],.022,'#57504a'))); rod([0,-.9,.3],[0,-1.7,.3],.035,'#57504a') },
+ // a wooden supply crate for the counter and the prices
+ supply(){ box(1.5,1.15,1.15,WD,{at:[0,.58,0]}); [-.38,0,.38].forEach(y=>box(1.52,.3,1.17,y?WD2:WD,{at:[0,.58+y,0]})); S.forEach(s=>{ box(.18,1.2,1.24,'#8a5a32',{at:[s*.68,.6,0]}) }); const f=box(.86,.62,.04,'#f7e7c1',{at:[0,.6,.6]}); decal([f],[0,.6,3],[0,0,-1],.27,.27,{map:N(),up:[0,1,0],sh:0}) },
+};
+window.shot=(id,w,h,uw,o={})=>{ k.size(w,h,1); k.scene.clear(); const g=begin(); MK[id](o.ph); g.position.x=o.dx||0; k.scene.add(g); const cam=k.cam,uh=uw*h/w,d=90; cam.fov=2*Math.atan(uh/2/d)/D; cam.near=d-9; cam.far=d+9;
+ if(o.yaw===undefined){ g.rotation.y=Math.PI; cam.up.set(0,0,-1); cam.position.set(0,d,0); cam.lookAt(0,0,0) } else { const p=o.pitch*D,y=o.yaw*D,cy=o.cy||0; cam.up.set(0,1,0); cam.position.set(Math.sin(y)*Math.cos(p)*d,cy+Math.sin(p)*d,Math.cos(y)*Math.cos(p)*d); cam.lookAt(0,cy,0) }
+ g.updateMatrixWorld(true); if(o.lw)k.lw=o.lw; cam.updateProjectionMatrix(); k.draw(1); return c.toDataURL() };
+window.ready=1;
+</script>

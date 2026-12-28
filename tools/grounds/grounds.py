@@ -136,16 +136,17 @@ def gloom():
         cv2.circle(tr,(int(x),int(y)),9,255,-1,cv2.LINE_AA)
     img=mix(img,bgr('#12101c'),blur(sh.astype(np.float32)/255,1.6)*.45); img=mix(img,bgr('#1d1822'),tr.astype(np.float32)/255); img=mix(img,bgr('#5b5468'),hi.astype(np.float32)/255*(tr>120)*.8)
     mist=sm(.5,.78,warp(noise(330,120,4,sx=2.2),60,200,121)); img=mix(img,bgr('#8b78a8'),blur(mist,6)*.34); img=img*.9+bgr('#a9a6cf')*.24; out(img,'gloom')
-def agarica():   # the Mushroom Gnomes' meadow: giant caps, a dirt road and a stream (GEAUX, Dec 28: raids and thefts happen on land)
+def agarica(keepcap=lambda x,y,R:True,ret=False):   # the Mushroom Gnomes' meadow: giant caps, a dirt road and a stream (GEAUX, Dec 28: raids and thefts happen on land)
     n=noise(260,201,4); img=tones(n,['#5f7b33','#6d8a3a','#7c9843','#8ba54d'],5); img=mix(img,bgr('#a9b65c'),sm(.62,.66,noise(120,203))*.7)
     rv=np.abs(X-river(150,(60,34,14),.4)+(noise(120,205)-.5)*34); w=30; wat=1-sm(w,w+3,rv); bank=1-sm(w+9,w+14,rv+(noise(30,206)-.5)*14); img=mix(img,bgr('#c3a869'),bank*(1-wat)); wt=tones(noise(110,207,4,sx=.4),['#4a8a8d','#559799','#63a5a4'],6); wt=mix(wt,bgr('#b4d6cb'),sm(.70,.73,noise(24,208,2,sx=2.4))*.6)*(1-.25*sm(w-10,w,rv))[...,None]; img=mix(img,wt,wat)
-    keep=(rv>w+44); P=scatter(74,0,211,keep,mind=96); r=np.random.RandomState(212); P=[(x,y,r.uniform(26,58),0) for x,y in P]
+    keep=(rv>w+44); P=scatter(74,0,211,keep,mind=96); r=np.random.RandomState(212); P=[(x,y,r.uniform(26,58),0) for x,y in P]; P=[q if keepcap(*q[:3]) else (-900,q[1],q[2],0) for q in P]
     def cap(xx,yy,R,z,k): d=np.hypot(xx,yy)/R; return np.where(d<1,np.sqrt(np.clip(1-d*d,0,1))*R*.62+14,-1e3)
     h,ID=bumps(P,cap); on=h>-900; hh=np.where(on,h,0); sd=shade_(hh,.8,60,1.4); img=img*(1-.42*sd[...,None]); l=light(hh,.8); red=tones(l*.85+.1,['#9c332a','#bd4236','#d6564a','#e4705f'],7,.03); brn=tones(l*.85+.1,['#7b4f2c','#97643a','#b27b49','#c79361'],8,.03); al=blur(on.astype(np.float32),.8); img=mix(img,mix(red,brn,(ID>.62).astype(np.float32)),al)
     for k,(x,y,R,_) in enumerate(P):
         rr=np.random.RandomState(300+k)
         for j in range(rr.randint(5,9)):
             a,d=rr.rand()*6.28,R*np.sqrt(rr.rand())*.8; q=R*rr.uniform(.09,.17)*(1-.35*d/R); cx,cy=x+d*np.cos(a),(y+d*np.sin(a)); f=1-.42*(d/R)**2; pts=[(cx+q*np.cos(t)*(f if abs(np.cos(a))>.7 else 1),cy+q*np.sin(t)*(f if abs(np.sin(a))>.7 else 1)) for t in np.linspace(0,6.28,14)]; poly(img,pts,'#f3e2bd')
+    if ret: return img
     out(img,'agarica')
 # ---- each clan's airfield, laid over its own ground. LAY = where things stand (game units, the same list as in master.html)
 LAY=dict(gun=[(56,90),(306,330),(56,650),(56,1000)],hangar=[(290,130),(290,480),(72,830)],tank=[(70,235),(292,700)],dump=[(66,440),(296,880)],light=[(118,330),(244,590),(118,560),(240,800)],prize=[(284,1016)])
@@ -176,4 +177,20 @@ def field(i):
     out(img,f'field{i}',82)
 def fields():
     for i in range(6): field(i)
+coast=lambda x:(970+30*np.sin(x/52+.4)+17*np.sin(x/21+1.3))*2   # x in game units; the same line is in master.html (COAST)
+def finish(img): img=img+(noise(5,77,2)-.5)[...,None]*7+(noise(170,78,3)-.5)[...,None]*13; img=np.clip(img,0,255).astype(np.uint8); return cv2.medianBlur(grow(img,8),3)[8:-8,8:-8]
+def shore():   # where Agarica's meadow meets the sea (GEAUX, Dec 28: water and a little land first, then land and mushrooms): the last 420 of the tile, cut to a coast, see-through below it
+    c=coast(X/2-20)+(noise(70,501,3)-.5)*16; d=c-Y; img=agarica(lambda x,y,R:y+R*1.5<coast(x/2-20)-34 or y<900,True); n=noise(40,502,3)
+    sand=tones(noise(60,503,3)*.6+sm(0,90,d)*.4,['#c9ad72','#d8c08a','#e3d0a0'],4,.05); img=mix(img,sand,1-sm(46,56,d+(n-.5)*26)); wet=1-sm(5,16,d+(n-.5)*8); img=mix(img,bgr('#a98f5c'),wet*.75); img=finish(img).astype(np.float32)
+    foam=(1-sm(0,3,np.abs(d+7)-4.5))*.95; foam2=(1-sm(0,3,np.abs(d+24+(n-.5)*14)-2.2))*.6; shal=(1-sm(0,46,-d))*(d<=0)*.42; a=sm(-1.5,1.5,d); col=np.zeros_like(img)+bgr('#8fd0c8'); col=mix(col,bgr('#f3efdc'),np.maximum(foam,foam2)*(d<2)); al=np.maximum(a,np.maximum(shal,np.maximum(foam,foam2)*(d<2)))
+    rgb=mix(col,img,a); o=np.dstack([rgb,al*255])[1400:]; cv2.imwrite(O+'shore.webp',np.clip(o,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,86]); print('shore',o.shape)
+def hold0():   # the clearing Eastway holds at Agarica, for Ground Crew: 400 x 680 in the game, nothing scrolls
+    edge=(414+16*np.sin(X/2/40+.8)+9*np.sin(X/2/17))*2+(noise(60,601,3)-.5)*22; tk=np.abs(X-(400+70*np.sin(Y/210.)))-34+(noise(50,602,3)-.5)*16
+    img=agarica(lambda x,y,R:(y+R*1.3<830 and abs(x-(400+70*np.sin(y/210.)))>R+44) or y>1420,True); d=edge-Y; on=1-sm(-2,2,d); road=(1-sm(-2,2,tk))*(Y<1200); C=['#a58a5a','#b59a68','#c4aa77']; dirt=tones(noise(120,603,4),C,5,.05); dirt=mix(dirt,bgr('#8c7044'),sm(.60,.64,noise(44,604,3))*.35); m=np.maximum(on,road)
+    img=mix(img,bgr('#5d4a2c'),(np.maximum(1-sm(-2,2,d-9),(1-sm(-2,2,tk-7))*(Y<1200)))*.5); img=mix(img,dirt,m)
+    for q in(-13,13): img=mix(img,bgr('#8c7044'),(1-sm(3,5,np.abs(np.abs(X-(400+70*np.sin(Y/210.)))-13)))*(Y<900)*.18)
+    def pad(x,y,R): 
+        dd=np.hypot(X-(x+20)*2,Y-y*2)-R*2+(noise(30,605,2)-.5)*14; img[:]=mix(img,bgr('#94784a'),(1-sm(-2,2,dd))*.75)
+    for q in((180,524,48),(62,470,40),(312,456,32),(322,556,34),(256,592,30),(268,512,26)): pad(*q)
+    g=finish(img)[:1360]; cv2.imwrite(O+'hold0.webp',g,[cv2.IMWRITE_WEBP_QUALITY,86]); print('hold0',g.shape)
 for k in (sys.argv[1:] or ['timber','daggers','canyon','aether','gloom']): globals()[k]()
