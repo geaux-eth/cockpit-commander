@@ -2,7 +2,7 @@ import { T, begin, root0, into, group, add, loft, wing, oval, ball, cyl, cylz, b
 const D = Math.PI / 180, S = [1, -1];
 let chipT; const chips = (t, list, c = '#efc9a4') => list.forEach(([at, dir, w, h, up]) => decal(t, at, dir, w, h, { map: (chipT ??= {})[c] ??= pic(128, 128, x => { x.fillStyle = c; x.beginPath(); [[8, 60], [22, 34], [40, 42], [52, 16], [74, 26], [84, 10], [104, 34], [98, 52], [122, 66], [104, 84], [110, 104], [82, 98], [70, 120], [50, 100], [30, 112], [28, 86]].forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.fill() }), up: up || [0, 1, 0], round: false, sh: 0, g: 6 }));
 const shine = (t, at, dir, w, h, up) => decal(t, at, dir, w, h, { c: '#fff4d6', up, sh: 0, g: 8 });
-const legs = (pts, r, w = .2, c = '#a09484') => S.forEach(s => { const a = pts.top, b = pts.at; rod([s * a[0], a[1], a[2]], [s * (b[0] - w * .9), b[1] + r * .9, b[2]], .055, c); rod([s * (b[0] - w * .9), b[1] + r, b[2]], [s * (b[0] - w * .9), b[1], b[2]], .04, c); wheel([s * b[0], b[1], b[2]], r, w * .8) });
+const legs = (pts, r, w = .2, c = '#a09484') => group(q => { q.name = 'gear'; S.forEach(s => { const a = pts.top, b = pts.at; rod([s * a[0], a[1], a[2]], [s * (b[0] - w * .9), b[1] + r * .9, b[2]], .055, c); rod([s * (b[0] - w * .9), b[1] + r, b[2]], [s * (b[0] - w * .9), b[1], b[2]], .04, c); wheel([s * b[0], b[1], b[2]], r, w * .8) }) });
 const exhaust = (s, x, y, z, n = 4) => { for (let i = 0; i < n; i++) cylz(.065, .065, .17, '#9c7f6e', { at: [s * x, y, z - i * .17], rot: [0, s * 14, 0] }) };
 const roundel = (t, at, dir, r, up) => decal(t, at, dir, r, r, { map: N(), up, sh: 0 });
 

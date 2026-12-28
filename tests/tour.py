@@ -31,7 +31,7 @@ async def main():
         await tap('[data-act=prev]',1300); await snap('hangar_cock'); await at(50,470); await snap('file_cock'); await tap('[data-act=fileClose]'); await tap('[data-act=nextp]'); await tap('[data-act=nextp]',1500); await snap('hangar_rac')
         await at(230,400); await snap('upgrade_rac'); await tap('[data-act=wsSlot][data-k=engine]',1300); await snap('upgrade_part'); await tap('[data-act=wsTier][data-t="1"]'); await snap('upgrade_part2'); await tap('[data-act=wsSlot]'); await tap('[data-act=fileClose]',800)
         await tap('[data-act=ops]',250); await snap('walk',200); await snap('map',2300); await at(130,250); await snap('map_locked'); await at(188,232); 
-        await tap('[data-act=takeoff]',500); await snap('depart1',300); await snap('depart2',900); await snap('depart3',500); await snap('flight0',500)
+        await tap('[data-act=takeoff]',500); await snap('depart1',300); await snap('depart2',900); await snap('depart3',500); await g.wait_for_function('!window.__game.DEP',timeout=120000); await snap('flight0',900)
         await g.evaluate("(()=>{const G=window.__game;G.S.basics=true;})()"); await tap('body',0); 
         await g.keyboard.press('Escape'); await snap('pause'); await tap('[data-act=quit]',900); await snap('after_quit')
         await tap('[data-act=ops]',2600); await tap('[data-act=leaveOffice]',1800); await snap('back_in_hangar')

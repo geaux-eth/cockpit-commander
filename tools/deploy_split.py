@@ -14,8 +14,10 @@ def recode(uri):
         if len(nb)>=len(b): nb=b
         open(cp,'wb').write(nb)
     return 'data:image/webp;base64,'+base64.b64encode(nb).decode()
-LATER=re.compile(r"^(c(E|G|BE|BG|RE)\d|office|officeIn|wallMap|wallFame|mapClose|corkClose|pegsClose|frameClose|park\w+|turR\d|j_\w+)$")
+LATER=re.compile(r"^(c(E|G|BE|BG|RE)\d|office|officeIn|wallMap|wallFame|map\w+|corkClose|pegsClose|frameClose|park\w+|turR\d|j_\w+)$")
 TEMPLATE=set(re.findall(r"\$\{UIK\.(\w+)\}",src))|{'gArmor','gEngine','gGuns'}
+# the 3D takeoff is its own file, loaded in the Hangar
+fm=re.search(r'<script type="text/plain" id="fly3dsrc">(.*?)</script>\n',src,re.S); FLY=fm.group(1); src=src[:fm.start()]+src[fm.end():]; FV=hashlib.sha1(FLY.encode()).hexdigest()[:8]
 art={}; n=[0]
 files={}
 def later(uri):
@@ -47,7 +49,7 @@ src=re.sub(r'"data:image/webp;anim=1;base64,([A-Za-z0-9+/=]+)"',ani,src)
 # everything else still inline: re-encode too
 src=re.sub(r"data:image/webp;base64,[A-Za-z0-9+/=]{2000,}",lambda m:recode(m.group(0)),src)
 v=hashlib.sha1(json.dumps(art,sort_keys=True).encode()).hexdigest()[:8]
-src=src.replace('<script>','<script>window.ART_V="'+v+'";',1)
+src=src.replace('<script>','<script>window.ART_V="'+v+'";window.FLY_SRC="fly3d.js?v='+FV+'";',1)
 os.makedirs(out,exist_ok=True)
 # link preview for the live page (GEAUX, Dec 22): the cartridge picture at its own size, 1600 x 1000
 OG = """<title>SQUAD LEADER</title>
@@ -78,6 +80,7 @@ import shutil
 if os.path.isdir(os.path.join(out,'a')): shutil.rmtree(os.path.join(out,'a'))
 os.makedirs(os.path.join(out,'a'),exist_ok=True)
 for name,b in files.items(): open(os.path.join(out,name),'wb').write(b)
+open(os.path.join(out,'fly3d.js'),'w').write(FLY)
 open(os.path.join(out,'art.js'),'w').write('window.__artFill('+json.dumps(art)+');')
 if "'opening.mp4'" in src: shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','art','film','opening.mp4'), os.path.join(out,'opening.mp4'))
 print('art files',len(files),round(sum(len(b) for b in files.values())/1e6,2),'MB')

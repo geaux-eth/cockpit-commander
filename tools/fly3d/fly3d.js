@@ -1,0 +1,99 @@
+// The takeoff: Eastway in 3D standing on the campaign map, the real 3D aircraft rolls out, lifts off, banks round and flies to the mission.
+// Built into one script by build.sh. window.Fly3D = { ready(kind), start({kind,to,seconds,tier}), draw(t) -> canvas }
+import * as T from 'three';
+import { Ink, begin, group, add, box, rbox, cyl, cylz, rod, ball, plate, decal, tube, pic, loft, N } from './kit.js';
+import { MODELS } from './models.js';
+const D = Math.PI / 180, cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (a, b, v) => { const t = cl((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }, lerp = (a, b, t) => a + (b - a) * t;
+const W3 = (x, y, h = 0) => new T.Vector3(x - 600, h, y - 400);   // map picture (1200 x 800) -> world, north up the screen
+const RUN0 = [806, 554], RUN1 = [916, 640], RL = Math.hypot(RUN1[0] - RUN0[0], RUN1[1] - RUN0[1]), RH = Math.atan2(RUN1[0] - RUN0[0], RUN1[1] - RUN0[1]);   // the runway, hangar door to cliff
+const KIND = { cock: ['fighter', 6.6], bear: ['bomber', 6.6], rac: ['helicopter', 7] }, SIT = { cock: [20.3 * D, .78], bear: [16.9 * D, .85], rac: [0, .25] };
+let ink, cv, ground, air, front, cam, tex = {}, craft = {}, shadow, clouds = [], cur, props = [], dust = [], W = 0, H = 0, sock, noBoot;
+
+/* ---- Eastway Airfield ---- */
+const runway = () => pic(256, 1024, (x, w, h) => { x.fillStyle = '#5d5852'; x.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { x.fillStyle = i % 2 ? 'rgba(40,36,32,.16)' : 'rgba(150,140,126,.13)'; const y = (i * 137) % h; x.beginPath(); x.ellipse(30 + (i * 71) % 200, y, 26 + (i * 13) % 40, 9 + (i * 7) % 14, (i % 5) * .2 - .4, 0, 7); x.fill() }
+  x.strokeStyle = '#2a211a'; x.lineWidth = 18; x.strokeRect(4, 4, w - 8, h - 8); x.strokeStyle = '#efe3c8'; x.lineWidth = 7; x.strokeRect(22, 20, w - 44, h - 40); x.fillStyle = '#efe3c8'; for (let y = 190; y < h - 150; y += 104) x.fillRect(w / 2 - 8, y, 16, 58); for (let i = 0; i < 6; i++) if (i !== 2.5) x.fillRect(46 + i * 29, h - 120, 15, 74) });
+function eastway() { const g = begin(), CR = '#e2c48d', ST = '#a39e96', ST2 = '#8f8a83', IN = '#2f2925', WD = '#a5713f', WD2 = '#8b5b30';
+  g.position.copy(W3(...RUN0)); g.rotation.y = RH;
+  group(q => { q.position.set(0, 0, -34); const R = 35, L = 44, arc = (r, y0 = 0) => s => { s.moveTo(-r, y0); s.lineTo(-r, 4); s.absarc(0, 4, r, Math.PI, 0, true); s.lineTo(r, y0); s.closePath() };
+    // the tin roof: ribbed sheets, one after another
+    for (let i = 0; i < 7; i++) { const sh = new T.CylinderGeometry(R - (i % 2) * .7, R - (i % 2) * .7, L / 7, 40, 1, true, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2).rotateZ(0); const m = add(sh, i % 2 ? ST2 : ST, { at: [0, 4, -L / 2 + (i + .5) * L / 7] }); m.rotation.z = 0 }
+    [-1, 1].forEach(s => box(.8, 4, L, ST2, { at: [s * (R - .4), 2, 0] }));
+    // the front wall with the big door, the inside dark behind it
+    const front = plate(null, 1.6, CR, { bevel: .1, at: [0, 0, L / 2 - 1.2], path: s => { arc(R - 1.4)(s); const h = new T.Path(); h.moveTo(-25, .01); h.lineTo(-25, 17); h.lineTo(25, 17); h.lineTo(25, .01); h.closePath(); s.holes.push(h) } });
+    box(49.4, 17, .4, IN, { at: [0, 8.5, -L / 2 + 2], sh: 0 }); box(.4, 17, L - 4, '#3a322c', { at: [-24.8, 8.5, 0], sh: 0 }); box(.4, 17, L - 4, '#3a322c', { at: [24.8, 8.5, 0], sh: 0 }); box(49.4, .4, L - 4, '#3a322c', { at: [0, 17, 0], sh: 0 }); box(49.4, .2, L - 4, '#4a443d', { at: [0, .15, 0], sh: 0 });
+    tube(Array.from({ length: 25 }, (_, i) => { const a = Math.PI * i / 24; return [Math.cos(a) * R, 4 + Math.sin(a) * R, L / 2] }), 1.1, '#f0e4c6', { n: 60 }); [-1, 1].forEach(s => { box(2, 4.4, 2, '#f0e4c6', { at: [s * R, 2.2, L / 2] }); box(1.6, 17.5, 2.2, WD, { at: [s * 25.8, 8.7, L / 2 - .6] }) }); box(53.2, 1.8, 2.4, WD, { at: [0, 17.9, L / 2 - .6] });
+    [-16, 16].forEach(x => box(.35, 13, .3, '#c9a76d', { at: [x, 25, L / 2 + .1] })); add(new T.CircleGeometry(7.4, 40), '#fff', { at: [0, 28, L / 2 + .7], map: N(), sh: 0 }) });
+  const crate = (x, z, s, r, c = WD) => group(q => { q.position.set(x, 0, z); q.rotation.y = r * D; box(s, s, s, c, { at: [0, s / 2, 0] }); [-1, 1].forEach(e => { [s * .09, s * .91].forEach(y => { box(s * 1.03, s * .16, .5, WD2, { at: [0, y, e * s / 2] }); box(.5, s * .16, s * 1.03, WD2, { at: [e * s / 2, y, 0] }) }); [-1, 1].forEach(v => { box(s * .16, s, .5, WD2, { at: [v * s * .43, s / 2, e * s / 2] }); box(.5, s, s * .16, WD2, { at: [e * s / 2, s / 2, v * s * .43] }) }); rod([-s * .36, s * .2, e * s * .505], [s * .36, s * .8, e * s * .505], .45, WD2) }) });
+  crate(-43, 0, 10, 8); crate(-45, 12, 7.5, -14, '#b27f49'); crate(-43.5, 0, 6.5, 30, '#b27f49').position.y = 10; crate(44, -4, 9, -10);
+  const drum = (x, z, c) => { cyl(2.7, 2.7, 7.6, c, { at: [x, 3.8, z] }); [1.2, 3.8, 6.4].forEach(y => cyl(2.85, 2.85, .5, '#4c4741', { at: [x, y, z] })) }; drum(38, 9, '#b34b3a'); drum(44, 10, '#5b6b45'); drum(41, 15, '#5b6b45');
+  // the windsock, on a pole by the runway
+  group(q => { q.position.set(34, 0, 46); cyl(1.6, 2.2, 1.2, '#b9b2a0', { at: [0, .6, 0] }); rod([0, 0, 0], [0, 31, 0], .65, WD2); sock = group(k => { k.position.set(0, 30, 0); for (let i = 0; i < 5; i++) cylz(3.1 - i * .42, 3.5 - i * .42, 4.2, i % 2 ? '#f3e3c4' : '#c8432f', { at: [0, 0, 2.4 + i * 4.2] }) }); sock.rotation.set(8 * D, -112 * D, 0) });
+  const pine = (x, z, s) => group(q => { q.position.set(x, 0, z); q.scale.setScalar(s); cyl(.9, 1.2, 4, '#6b4526', { at: [0, 2, 0] }); [[6.6, 9, 7], [5.3, 8, 11.6], [3.8, 7, 16]].forEach(([r, h, y], i) => add(new T.ConeGeometry(r, h, 9), i % 2 ? '#4f5c2c' : '#566430', { at: [0, y, 0], rot: [0, i * 21, 0] })) });
+  [[-64, -30, 1.3], [-74, -14, 1], [-58, -52, 1.1], [62, -44, 1.25], [74, -30, .95], [58, 78, .9], [-88, 34, 1.15], [-98, 50, .9], [-80, 52, .8]].forEach(a => pine(...a));
+  const lamp = z => [-1, 1].forEach(s => { cyl(.5, .7, 1.6, '#4c4741', { at: [s * 27, .8, z] }); ball(.95, '#f6cf57', { at: [s * 27, 2, z] }) }); for (let i = 0; i < 6; i++) lamp(8 + i * (RL - 14) / 5);
+  return g }
+
+/* ---- the flat things: map, runway, shadows, clouds ---- */
+const V = `varying vec2 u; varying vec3 p; void main(){ u=uv; vec4 w=modelMatrix*vec4(position,1.); p=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
+const HAZE = `uniform vec3 eye; uniform vec3 hz; vec3 haze(vec3 c, vec3 p){ return mix(c,hz,smoothstep(330.,840.,distance(p,eye))); }`;
+const flat = (map, o = {}) => new T.ShaderMaterial({ vertexShader: V, fragmentShader: `precision highp float; varying vec2 u; varying vec3 p; uniform sampler2D map; uniform float al; uniform vec4 fade; ${HAZE} void main(){ vec4 c=texture2D(map,${o.uv || 'u'}); ${o.key || ''} float e=smoothstep(0.,fade.x,u.x)*smoothstep(0.,fade.x,1.-u.x)*smoothstep(0.,fade.y,u.y)*smoothstep(0.,fade.y,1.-u.y); if(fade.x<=0.) e=1.; ${o.edge ? 'vec2 m=vec2(u.x*1200.,(1.-u.y)*800.); e=smoothstep(46.,74.,m.x)*smoothstep(40.,70.,m.y)*(1.-smoothstep(1118.,1150.,m.x))*(1.-smoothstep(705.,738.,m.y));' : ''} ${o.sea ? 'e=smoothstep(60.,170.,p.x)*smoothstep(-250.,-120.,p.z);' : ''} gl_FragColor=vec4(${o.haze === 0 ? 'c.rgb' : 'haze(c.rgb,p)'},c.a*e*al); }`, uniforms: { map: { value: map }, al: { value: o.al ?? 1 }, fade: { value: new T.Vector4(o.fx || 0, o.fy || 0) }, eye: { value: new T.Vector3() }, hz: { value: new T.Color('#e9ecdd') } }, transparent: true, depthTest: !!o.depth, depthWrite: false });
+const tx = im => { const t = im.isTexture ? im : new T.Texture(im); t.colorSpace = T.NoColorSpace; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.anisotropy = 8; t.needsUpdate = true; return t };
+const seaOf = im => pic(512, 384, (x, w, h) => { const k = im.naturalWidth / 1200; x.drawImage(im, 1104 * k, 428 * k, 54 * k, 50 * k, 0, 0, w, h) });
+const lay = (w, h, m, x, y, o = 1) => { const q = new T.Mesh(new T.PlaneGeometry(w, h).rotateX(-Math.PI / 2), m); q.position.copy(W3(x, y, 0)); q.renderOrder = o; ground.add(q); return q };
+const rad = pic(64, 64, x => { const g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.55, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64) });
+
+function init(im) { if (ink) return true; cv = document.createElement('canvas');
+  try { ink = new Ink(cv) } catch (e) { ink = null; return false }
+  ink.r.autoClear = false; ink.q.blending = T.CustomBlending; ink.q.blendSrc = T.OneFactor; ink.q.blendDst = T.OneMinusSrcAlphaFactor; ink.q.blendSrcAlpha = T.OneFactor; ink.q.blendDstAlpha = T.OneMinusSrcAlphaFactor;
+  cam = ink.cam; cam.fov = 56; cam.near = 6; cam.far = 1500; ground = new T.Scene(); air = ink.scene; front = new T.Scene();
+  const sky = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ vertexShader: 'varying vec2 u; void main(){u=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: 'varying vec2 u; void main(){ gl_FragColor=vec4(mix(vec3(.914,.925,.867),vec3(.50,.68,.75),smoothstep(.62,1.05,u.y)),1.); }', depthTest: false, depthWrite: false })); sky.frustumCulled = false; sky.renderOrder = 0; ground.add(sky);
+  const mt = tx(im.map), seaT = tx(im.sea || seaOf(im.map)); seaT.wrapS = seaT.wrapT = T.MirroredRepeatWrapping; lay(3600, 3000, flat(seaT, { uv: 'u*vec2(52.,50.)', sea: 1 }), 600, 700, 1); lay(1200, 800, flat(mt, { edge: 1 }), 600, 400, 1.5); lay(275, 200, flat(tx(im.field), { fx: .04, fy: .05 }), 817.5, 570, 2); noBoot = lay(200, 160, flat(tx(im.noBoot), { fx: .06, fy: .07 }), 1005, 350, 2);
+  const e = eastway(); air.add(e);
+  const rw = new T.Mesh(new T.PlaneGeometry(50, RL).rotateX(-Math.PI / 2), flat(tx(runway()))); rw.position.copy(W3((RUN0[0] + RUN1[0]) / 2, (RUN0[1] + RUN1[1]) / 2)); rw.rotation.y = RH; rw.renderOrder = 4; ground.add(rw);
+  // soft shade where things stand on the ground
+  const shade = (x, z, w, d, al) => { const q = new T.Mesh(new T.PlaneGeometry(w, d).rotateX(-Math.PI / 2), flat(rad, { key: 'c.rgb=vec3(.12,.09,.05);', al, haze: 0 })); q.position.set(x, 0, z).applyAxisAngle(new T.Vector3(0, 1, 0), RH).add(W3(...RUN0)); q.rotation.y = RH; q.renderOrder = 3; ground.add(q) }; shade(9, -30, 112, 76, .55); shade(-41, 6, 34, 40, .4); shade(44, 6, 34, 46, .35); [[-64, -30], [-74, -14], [-58, -52], [62, -44], [74, -30], [58, 78], [-88, 34], [-98, 50], [-80, 52]].forEach(([x, z]) => shade(x + 4, z + 2, 26, 20, .4));
+  shadow = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), flat(rad, { key: 'c.rgb=vec3(.12,.09,.05);', al: .45, haze: 0 })); shadow.renderOrder = 5; ground.add(shadow);
+  im.clouds.forEach((c, i) => { const t = tx(c), a = c.naturalWidth / c.naturalHeight; for (const [x, y, h, w] of CL.filter((_, j) => j % im.clouds.length === i)) { const q = new T.Sprite(new T.ShaderMaterial({ vertexShader: 'varying vec2 u; uniform vec2 sz; void main(){u=uv; vec4 v=viewMatrix*modelMatrix*vec4(0.,0.,0.,1.); v.xy+=position.xy*sz; gl_Position=projectionMatrix*v; }', fragmentShader: 'varying vec2 u; uniform sampler2D map; uniform float al; void main(){ vec4 c=texture2D(map,u); gl_FragColor=vec4(c.rgb,c.a*al); }', uniforms: { map: { value: t }, al: { value: 1 }, sz: { value: new T.Vector2(w, w / a) } }, transparent: true, depthTest: false, depthWrite: false })); q.position.copy(W3(x, y, h)); q.frustumCulled = false; clouds.push(q) } });
+  dust = Array.from({ length: 16 }, () => { const q = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), flat(rad, { key: 'c.rgb=vec3(.93,.86,.70);', al: 0, haze: 0 })); q.renderOrder = 6; ground.add(q); return q });
+  return true }
+const CL = [[610, 330, 120, 150], [470, 420, 135, 170], [820, 250, 125, 160], [360, 260, 130, 180], [560, 170, 120, 170], [250, 420, 125, 160], [700, 180, 140, 190], [960, 180, 125, 150], [430, 560, 120, 150], [170, 240, 130, 190], [1040, 560, 120, 150], [330, 100, 135, 190]];
+
+function model(kind) { if (craft[kind]) return craft[kind]; const [id, s] = KIND[kind], m = MODELS.find(q => q.id === id), g = begin(); m.make(); const o = new T.Group(); o.add(g); g.scale.setScalar(s); g.updateMatrixWorld(true); const b = new T.Box3().setFromObject(g); o.userData = { spin: g.userData.spin, foot: -b.min.y, gear: g.getObjectByName('gear'), g, w: b.max.x - b.min.x, l: b.max.z - b.min.z }; o.rotation.order = 'YXZ'; return craft[kind] = o }
+
+/* ---- the flight, worked out before it starts: a real turn, with the bank that goes with it ---- */
+function plan(kind, to, T0) { const dst = W3(...to); T0 += cl((Math.hypot(to[0] - 860, to[1] - 600) - 300) / 480, 0, 1.1); const heli = kind === 'rac', o = model(kind), foot = o.userData.foot, S = heli && dst.z > 230, dt = 1 / 120, dir = [Math.sin(RH), Math.cos(RH)];
+  const p0 = heli ? 46 : -6, roll = heli ? 1.05 : kind === 'bear' ? 1.75 : 1.5, off = roll - .25;
+  const fly = Vc => { const P = [], h0 = W3(...RUN0); let x = h0.x + dir[0] * p0, z = h0.z + dir[1] * p0, a = RH, w = 0, v = 0, bank = 0, pit = -SIT[kind][0], y = foot, t = 0, near = 1e9, hit = 0; const fz = SIT[kind][1] * KIND[kind][1]; const da = () => { let e = Math.atan2(dst.x - x, dst.z - z) - a; while (e > Math.PI) e -= 6.2832; while (e < -Math.PI) e += 6.2832; return e }; let side = 0;
+    while (t < 12) { const e = da(), d = Math.hypot(dst.x - x, dst.z - z); near = Math.min(near, d); if (!hit && t > roll + .5 && (d < 14 || (d > near + 6 && d < 60))) hit = t; if (hit && t > hit + .9) break;
+      if (heli) { v = Vc * sm(.75, 2.3, t) } else v = t < .3 ? 0 : t < roll ? 118 * ((t - .3) / (roll - .3)) ** 1.6 : lerp(118, Vc, sm(roll + .35, roll + 2.3, t));
+      const go = heli ? .85 : roll + .18; if (t > go && !side) side = S ? Math.sign(e) : 1; /* round by the left, over the land; out to sea only for a rescue */ let want = t > go && !hit ? cl((Math.abs(e) > 1.9 && Math.sign(e) !== side ? side * 3 : e) * 3.1, -2.15, 2.15) : 0; if (heli) want *= 1.15; w += (want - w) * (1 - Math.exp(-dt * 5.5)); a += w * dt;
+      x += Math.sin(a) * v * dt; z += Math.cos(a) * v * dt; const bk = -cl(w * (heli ? .3 : .47), -1.05, 1.05); bank += (bk - bank) * (1 - Math.exp(-dt * 7));
+      const up = heli ? 26 * sm(.35, 1.5, t) + 34 * sm(1.3, 3.2, t) : 66 * sm(off + .05, off + 3.1, t) * 1, ny = foot + up, cy = (ny - y) / dt; y = ny; const pw = heli ? 15 * D * sm(.8, 1.6, t) * (1 - .55 * sm(2, 3.2, t)) : t < off ? -SIT[kind][0] * (1 - sm(.55, off * .82, t)) : -cl(cy / Math.max(90, v) * 1.25, 0, .34) ; pit += (pw - pit) * (1 - Math.exp(-dt * 6));
+      const gr = 1 - sm(0, 5, y - foot); P.push([x, y + gr * (foot * (Math.cos(pit) - 1) + fz * Math.sin(pit)), z, a, bank, pit, v]); t += dt } return { P, T: hit || t } };
+  let lo = 60, hi = 900, r; for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; r = fly(m); if (r.T > T0) lo = m; else hi = m }
+  // the camera: from the south, low by the runway, then up and after him; it never looks away from north by more than the map can stand
+  const look = S ? -.3 : cl(Math.atan2(dst.x - r.P[0][0], -(dst.z - r.P[0][2])), -.62, .4), C = []; let cx, cy, cz, tx, ty, tz;
+  r.P.forEach(([x, y, z, a, b, p, v], i) => { const t = i / 120, q = sm(roll * .7, roll + 2.1, t), az = lerp(.34, look, q), el = lerp(15, 40, q) * D, d = lerp(kind === 'bear' ? 150 : 124, kind === 'bear' ? 186 : 160, q) - 12 * sm(0, roll, t) * (1 - q), Tx = x + Math.sin(a) * lerp(6, 34, q), Ty = y + lerp(7, 2, q), Tz = z + Math.cos(a) * lerp(6, 34, q);
+    const k = i ? 1 - Math.exp(-(1 / 120) * lerp(9, 5.2, q)) : 1; tx = i ? tx + (Tx - tx) * k : Tx; ty = i ? ty + (Ty - ty) * k : Ty; tz = i ? tz + (Tz - tz) * k : Tz; C.push([tx - Math.sin(az) * Math.cos(el) * d, ty + Math.sin(el) * d, tz + Math.cos(az) * Math.cos(el) * d, tx, ty, tz]) });
+  return { P: r.P, C, T: r.T, roll, kind, foot, heli } }
+
+function size(w, h) { if (w === W && h === H) return; W = w; H = h; ink.size(w, h, 1); cam.fov = 56; cam.updateProjectionMatrix(); cur && 0 }
+const at = (A, t) => { const f = cl(t * 120, 0, A.length - 1.001), i = Math.floor(f), k = f - i; return A[i].map((v, j) => v + (A[i + 1][j] - v) * k) };
+window.Fly3D = {
+  init, ready(kind) { model(kind) },
+  start(o) { const m = model(o.kind); if (cur) air.remove(cur.m); cur = { ...plan(o.kind, o.to, o.seconds), m, last: 0 }; air.add(m); const u = m.userData; if (o.shadow) { const t = shadow.userData[o.kind] ??= tx(o.shadow); shadow.material.uniforms.map.value = t; shadow.userData.r = o.shadow.naturalWidth / o.shadow.naturalHeight } else { shadow.material.uniforms.map.value = rad; shadow.userData.r = 1 } return cur.T },
+  get plan() { return cur }, get cam() { return cam }, W3,
+  draw(t, w, h) { size(w, h); const c = cur, [x, y, z, a, b, p, v] = at(c.P, t), [ex, ey, ez, tx_, ty, tz] = at(c.C, t), u = c.m.userData, r = ink.r;
+    const shk = c.heli ? 0 : .22 * sm(0, .3, t) * (1 - sm(c.roll - .3, c.roll, t)); c.m.position.set(x, y + shk * Math.sin(t * 71), z); c.m.rotation.set(p, a, b + shk * .02 * Math.sin(t * 53));
+    const spun = c.heli ? sm(0, .9, t) : .75 + .25 * sm(0, .5, t); u.spin.forEach((q, i) => { q.rotation.z += (c.last ? cl(t - c.last, 0, .05) : 0) * (c.heli ? 21 : 27) * spun * (i % 2 ? -1 : 1) }); c.last = t; if (u.gear) { const k = sm(c.roll + .25, c.roll + 1, t); u.gear.visible = k < .98; u.gear.scale.setScalar(1 - k * .75); u.gear.position.y = k * .35 }
+    if (sock) { sock.rotation.y = (-112 + 9 * Math.sin(t * 3.1)) * D; sock.rotation.x = (8 + 5 * Math.sin(t * 4.3)) * D }
+    cam.position.set(ex, ey, ez); cam.up.set(0, 1, 0); cam.lookAt(tx_, ty, tz); cam.updateMatrixWorld();
+    const al = Math.max(0, y - c.foot), len = u.w * 1.02; shadow.position.set(x + al * .34 + 1.5, .1, z + al * .2 + 1); shadow.rotation.y = a + Math.PI; shadow.scale.set(len, 1, len / shadow.userData.r); shadow.material.uniforms.al.value = lerp(.5, .3, sm(0, 60, al));
+    dust.forEach((q, i) => { const s = i % 2 ? 1 : -1, t0 = c.heli ? .5 + i * .09 : .45 + i * (c.roll - .5) / 16, k = (t - t0) / .85; if (k <= 0 || k >= 1) { q.visible = false; return } q.visible = true; const g = at(c.P, t0), an = i * 2.4, R = c.heli ? 14 + 38 * k : 0; q.position.set(g[0] - Math.sin(g[3]) * 14 + Math.cos(g[3]) * s * (7 + 8 * k) * (c.heli ? 0 : 1) + Math.cos(an) * R, .2, g[2] - Math.cos(g[3]) * 14 - Math.sin(g[3]) * s * (7 + 8 * k) * (c.heli ? 0 : 1) + Math.sin(an) * R); q.scale.setScalar(6 + 22 * k); q.material.uniforms.al.value = .55 * Math.sin(Math.PI * Math.min(1, k * 1.15 + .1)) * (1 - k) });
+    // Franky's boot and Eastway never share the frame (GEAUX): while any of the airfield can be seen, his house is not on the map
+    const inV = (a, b) => { let l = 9, r_ = -9, u_ = 9, d_ = -9, any = false; for (const [X, Y, Z] of [[a[0], a[1], 0], [b[0], a[1], 0], [a[0], b[1], 0], [b[0], b[1], 0], [a[0], a[1], b[2] || 0], [b[0], b[1], b[2] || 0]]) { const q = W3(X, Y, Z).applyMatrix4(cam.matrixWorldInverse); if (q.z > -4) continue; q.applyMatrix4(cam.projectionMatrix); any = true; l = Math.min(l, q.x); r_ = Math.max(r_, q.x); u_ = Math.min(u_, q.y); d_ = Math.max(d_, q.y) } return any && l < 1 && r_ > -1 && u_ < 1 && d_ > -1 };
+    c.field = inV([745, 500], [940, 665, 40]); c.boot = inV([935, 295], [1085, 410]); const nb = noBoot.material.uniforms.al; nb.value = c.field || !c.seen ? 1 : Math.max(0, nb.value - .035); c.seen = 1;
+    ground.traverse(q => { if (q.material?.uniforms?.eye) q.material.uniforms.eye.value.copy(cam.position) });
+    r.setRenderTarget(null); r.setClearColor('#e9ecdd', 1); r.clear();
+    const F = new T.Vector3(tx_ - ex, ty - ey, tz - ez).normalize(), dp = q => (q.x - ex) * F.x + (q.y - ey) * F.y + (q.z - ez) * F.z, me = dp(c.m.position); clouds.forEach(q => { const k = dp(q.position); q.renderOrder = 1000 - k; q.material.uniforms.al.value = sm(80, 185, k) * .96 * (k > me + 60 ? 1 : sm(c.roll + .2, c.roll + 1.2, t)); (k > me ? ground : front).add(q) });
+    r.render(ground, cam); r.setClearColor(0, 0); ink.draw(1); r.render(front, cam); return cv } };
