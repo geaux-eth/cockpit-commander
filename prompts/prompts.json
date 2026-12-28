@@ -12,6 +12,13 @@
    "done": true
   },
   {
+   "id": "robot-fights",
+   "name": "The Robot Gnome: three fights",
+   "who": "Claude",
+   "note": "Your pick, Dec 28. First the jet, then the warrior, then the siege gun. Built when Prodesta is built.",
+   "done": false
+  },
+  {
    "id": "job-raid",
    "name": "Raid (Bear)",
    "who": "Claude",
@@ -41,9 +48,9 @@
   },
   {
    "id": "fortress-boss",
-   "name": "The flying fortress as the final boss",
-   "who": "GEAUX",
-   "note": "Decided Dec 28: the Mage fights you from the fortress, and it turns into something worse. Pick what, above.",
+   "name": "The last fight: the Mage and his dragon",
+   "who": "Claude",
+   "note": "Your pick, Dec 28. His fortress turns into a dragon. The tree stands on its own island inside the Vortex. Built when the last mission is built.",
    "done": false
   },
   {
@@ -1391,61 +1398,6 @@
    ]
   }
  ],
- "picks": [
-  {
-   "id": "castle-boss",
-   "name": "What does the fortress turn into?",
-   "q": "The last fight. The Mage is inside, and the tree is the heart of it.",
-   "now": "prompts/picks/boss_now.jpg",
-   "shape": "tall",
-   "options": [
-    {
-     "id": "a",
-     "name": "A: The dragon",
-     "text": "Its towers become a spine. Its lifting blades become wings. The tree is caged in its ribs.",
-     "img": "prompts/picks/bossA.jpg"
-    },
-    {
-     "id": "b",
-     "name": "B: The giant",
-     "text": "The fortress stands up. He is so big that only his top half fits on the screen.",
-     "img": "prompts/picks/bossB.jpg"
-    },
-    {
-     "id": "c",
-     "name": "C: Six heads",
-     "text": "The tree's roots tear the fortress open, and every root grows a head.",
-     "img": "prompts/picks/bossC.jpg"
-    }
-   ]
-  },
-  {
-   "id": "robot-boss",
-   "name": "Which machine for the Robot Gnome?",
-   "q": "The fight at Prodesta, right before the Mage.",
-   "now": "prompts/picks/rob_now.jpg",
-   "shape": "tall",
-   "options": [
-    {
-     "id": "a",
-     "name": "A: Six clans in one",
-     "text": "Built from what you shot down: a Steam boiler, a longship, a log gun, mushrooms, a bat wing and a crystal wing.",
-     "img": "prompts/picks/robA.jpg"
-    },
-    {
-     "id": "b",
-     "name": "B: Three shapes",
-     "text": "A jet, then a walker, then this. His hat is the nose of the jet.",
-     "img": "prompts/picks/robB.jpg"
-    },
-    {
-     "id": "c",
-     "name": "C: The siege gun",
-     "text": "Six legs, and a hat that opens into the biggest gun in the war.",
-     "img": "prompts/picks/robC.jpg"
-    }
-   ]
-  }
- ],
+ "picks": [],
  "pages": []
 }
