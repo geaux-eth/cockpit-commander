@@ -1,15 +1,71 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 28, 11 am",
+ "updated": "Dec 28, noon",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
   {
-   "id": "clan-words",
-   "name": "\"Clan\" in the game",
+   "id": "ui-look",
+   "name": "Play the test copy and OK the new look",
+   "who": "GEAUX",
+   "note": "Every screen is built. The live game keeps the old look until you say yes.",
+   "done": false
+  },
+  {
+   "id": "opening",
+   "name": "YBJ's recording of the opening",
+   "who": "GEAUX",
+   "note": "The movie is in the test copy. I time it to his voice once you send it.",
+   "done": false
+  },
+  {
+   "id": "ground-crew",
+   "name": "Ground Crew",
    "who": "Claude",
-   "note": "In the test copy. Locked places, the hat rack, the mission orders and Flight School say Mushroom Clan, Viking Clan and so on.",
-   "done": true
+   "note": "Next up. You defend a place you won from the ground with the big guns. Built once you OK the plan.",
+   "done": false
+  },
+  {
+   "id": "take-back",
+   "name": "Places on the map change as you win them",
+   "who": "Claude",
+   "note": "Held by the Gnomes at first, yours once you win.",
+   "done": false
+  },
+  {
+   "id": "leader-lead",
+   "name": "Squad Leader changes the whole squadron",
+   "who": "Claude",
+   "note": "Cock: everyone flies faster. Bear: everyone takes more hits. Raccoon: everyone repairs more.",
+   "done": false
+  },
+  {
+   "id": "leader-rank",
+   "name": "Squad Leader gets promoted",
+   "who": "Claude",
+   "note": "Only he earns rank, and each rank gives the squadron something new. The list of ranks comes to you first.",
+   "done": false
+  },
+  {
+   "id": "clan-fleets",
+   "name": "Missions 2 to 6",
+   "who": "Claude",
+   "note": "Timberwatch first. Each clan flies its own aircraft, from your turnarounds.",
+   "done": false
+  },
+  {
+   "id": "clan-caps",
+   "name": "Hats for the other Gnome clans",
+   "who": "Claude",
+   "note": "For the rest of the pegs. Waits until their missions are built.",
+   "done": false
+  },
+  {
+   "id": "hangar-moves",
+   "name": "Pilots move in the Hangar with their gear on",
+   "who": "Claude",
+   "note": "They stand still for now. The old naps and waves were drawn without the gear, so new ones need art.",
+   "done": false
   },
   {
    "id": "robot-fights",
@@ -19,10 +75,31 @@
    "done": false
   },
   {
+   "id": "fortress-boss",
+   "name": "The last fight: the Mage and his dragon",
+   "who": "Claude",
+   "note": "Your pick, Dec 28. His fortress turns into a dragon. The tree stands on its own island inside the Vortex. Built when the last mission is built.",
+   "done": false
+  },
+  {
+   "id": "leader-end",
+   "name": "The ending belongs to the Squad Leader",
+   "who": "Claude",
+   "note": "Whoever flies with him, he finishes the fight with the Mage.",
+   "done": false
+  },
+  {
+   "id": "clan-words",
+   "name": "\"Clan\" in the game",
+   "who": "Claude",
+   "note": "In the test copy. Locked places, the hat rack, the mission orders and Flight School say Mushroom Clan, Viking Clan and so on.",
+   "done": true
+  },
+  {
    "id": "job-raid",
    "name": "Base Strike (Bear)",
    "who": "Claude",
-   "note": "In the test copy. Bomb a Gnome airfield, leave their bomber standing, and it's yours to fly on Patrol.",
+   "note": "In the test copy, in the daytime. Bomb a Gnome airfield, leave their bomber standing, and it's yours to fly on Patrol.",
    "done": true
   },
   {
@@ -45,13 +122,6 @@
    "who": "Claude",
    "note": "Done Dec 28. A test measures every screen and stops me when something sticks out or is too big for its card.",
    "done": true
-  },
-  {
-   "id": "fortress-boss",
-   "name": "The last fight: the Mage and his dragon",
-   "who": "Claude",
-   "note": "Your pick, Dec 28. His fortress turns into a dragon. The tree stands on its own island inside the Vortex. Built when the last mission is built.",
-   "done": false
   },
   {
    "id": "round-dec27pm",
@@ -80,41 +150,6 @@
    "who": "Claude",
    "note": "Done Dec 27, in the test copy.",
    "done": true
-  },
-  {
-   "id": "leader-lead",
-   "name": "Squad Leader changes the whole squadron",
-   "who": "Claude",
-   "note": "Cock: everyone flies faster. Bear: everyone takes more hits. Raccoon: everyone repairs more.",
-   "done": false
-  },
-  {
-   "id": "leader-rank",
-   "name": "Squad Leader gets promoted",
-   "who": "Claude",
-   "note": "Only he earns rank, and each rank gives the squadron something new. The list of ranks comes to you first.",
-   "done": false
-  },
-  {
-   "id": "leader-end",
-   "name": "The ending belongs to the Squad Leader",
-   "who": "Claude",
-   "note": "Whoever flies with him, he finishes the fight with the Mage.",
-   "done": false
-  },
-  {
-   "id": "take-back",
-   "name": "Places on the map change as you win them",
-   "who": "Claude",
-   "note": "Held by the Gnomes at first, yours once you win.",
-   "done": false
-  },
-  {
-   "id": "ground-crew",
-   "name": "Ground Crew",
-   "who": "Claude",
-   "note": "After Patrol. You defend a place from the ground with the big guns.",
-   "done": false
   },
   {
    "id": "job-rescue",
@@ -180,46 +215,11 @@
    "done": true
   },
   {
-   "id": "ui-look",
-   "name": "Rebuild every screen in the new look",
-   "who": "Claude",
-   "note": "Every screen is built in the test copy. Your OK puts it in the live game.",
-   "done": false
-  },
-  {
-   "id": "opening",
-   "name": "Opening movie",
-   "who": "Claude",
-   "note": "It's in the test copy. Fine tuning waits for YBJ's voiceover.",
-   "done": false
-  },
-  {
-   "id": "hangar-moves",
-   "name": "Pilots move in the Hangar with their gear on",
-   "who": "Claude",
-   "note": "They stand still for now. The old naps and waves were drawn without the gear, so new ones need art.",
-   "done": false
-  },
-  {
-   "id": "clan-caps",
-   "name": "Hats for the other Gnome clans",
-   "who": "Claude",
-   "note": "For the rest of the pegs. Waits until their missions are built.",
-   "done": false
-  },
-  {
    "id": "sounds6",
-   "name": "Make three sounds from your files",
+   "name": "Three sounds from your files",
    "who": "Claude",
-   "note": "Hangar swipe, fighter dive and formation flyby. Takeoff is done.",
-   "done": false
-  },
-  {
-   "id": "clan-fleets",
-   "name": "Clan aircraft in missions 2 to 6",
-   "who": "Claude",
-   "note": "Forest, Viking, Steam, Light and Dark, from your turnarounds.",
-   "done": false
+   "note": "Done Dec 28, in the test copy: the Hangar swipe, an enemy fighter diving in, the whole squad arriving.",
+   "done": true
   },
   {
    "id": "boom-frames",
@@ -908,12 +908,12 @@
      "id": "formation",
      "name": "Formation flyby",
      "for": "The whole squad flying together",
-     "src": "will use small-propeller-plane-flyby 2 and 3",
-     "done": false,
-     "who": "Claude",
+     "src": "small-propeller-plane-flyby 2 and 3",
+     "done": true,
+     "who": "",
      "look": "",
      "made": false,
-     "file": "",
+     "file": "art/sfx_new/form.mp3",
      "unused": false
     },
     {
@@ -997,12 +997,12 @@
      "id": "fighter-dive",
      "name": "Mushroom fighter dive",
      "for": "Each pair arriving",
-     "src": "will use small-propeller-plane-flyby 2 and 3",
-     "done": false,
-     "who": "Claude",
+     "src": "small-propeller-plane-flyby 3",
+     "done": true,
+     "who": "",
      "look": "",
      "made": false,
-     "file": "",
+     "file": "art/sfx_new/dive.mp3",
      "unused": false
     },
     {
@@ -1191,13 +1191,13 @@
     {
      "id": "swipe",
      "name": "Hangar swipe whoosh",
-     "for": "Swiping between bays (a button click for now)",
-     "src": "will use whooshspace-shipwhizwizflybywooshswipe",
-     "done": false,
-     "who": "Claude",
+     "for": "Swiping between bays",
+     "src": "whooshspace-shipwhizwizflybywooshswipe",
+     "done": true,
+     "who": "",
      "look": "",
      "made": false,
-     "file": "",
+     "file": "art/sfx_new/swipe.mp3",
      "unused": false
     },
     {
@@ -1312,7 +1312,7 @@
      "for": "Was in the Briefing Room. Replaced: too playful",
      "src": "No file: code I wrote",
      "done": false,
-     "who": "GEAUX",
+     "who": "",
      "look": "small brass desk bell, single ding",
      "made": true,
      "file": "prompts/snd/brief-chime.mp3",
@@ -1336,7 +1336,7 @@
      "for": "Was in the Briefing Room. Replaced: too playful",
      "src": "No file: code I wrote",
      "done": false,
-     "who": "GEAUX",
+     "who": "",
      "look": "typewriter key, one soft click",
      "made": true,
      "file": "prompts/snd/typing.mp3",

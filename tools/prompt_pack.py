@@ -6,6 +6,13 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/prompt_site'
 data = json.load(open(os.path.join(ROOT, 'prompts', 'prompts.json')))
+# GEAUX, Dec 28: "completely remove things that are finished". The page shows only what is still open; prompts.json keeps the full record (sounds with their source files included).
+ALL = '--all' in sys.argv
+if not ALL:
+    data['prompts'] = [p for p in data['prompts'] if not p.get('done')]; data['todo'] = [x for x in data['todo'] if not x['done']]
+    for c in data['sound_cats']: c['items'] = [x for x in c['items'] if not x['done'] and not x['unused']]
+    data['sound_cats'] = [c for c in data['sound_cats'] if c['items']]
+    for d in ('refs', 'thumbs', 'snd'): shutil.rmtree(out + '/' + d, ignore_errors=True)
 os.makedirs(out + '/refs', exist_ok=True); os.makedirs(out + '/thumbs', exist_ok=True)
 seen = {}
 def add_ref(path):   # same picture used twice = one file
@@ -45,7 +52,7 @@ def snd(x):
     st = '<span class="st off">Not used</span>' if x['unused'] else f'<label class="stl"><input type="checkbox" class="chk" data-id="s-{x["id"]}" data-def="{1 if x["done"] else 0}" aria-label="{esc(x["name"])} done">{ICO}</label>'
     return f'<li class="item snd" data-made="{int(x["made"])}"><div class="sr">{play}<div class="sx"><b>{esc(x["name"])}</b>{f"<small>{esc(x['for'])}</small>" if x["for"] else ""}<small class="src">{esc(x["src"])}</small>{f"<div class=tags>{tags}</div>" if tags else ""}</div>{st}</div>{look}</li>'
 cats = ''.join(f'<details class="cat" open><summary>{esc(c["name"])} <span class="cc"></span></summary><ul class="list">{"".join(snd(x) for x in c["items"])}</ul></details>' for c in data['sound_cats'])
-sounds = f"""<section id="sounds"><h2 class="sec">Sounds <span class="cnt" data-sec="s"></span></h2><p class="note">{esc(data.get('sounds_note', ''))}</p>
+sounds = '' if not data['sound_cats'] else f"""<section id="sounds"><h2 class="sec">Sounds <span class="cnt" data-sec="s"></span></h2><p class="note">{esc(data.get('sounds_note', ''))}</p>
 <div class="flt" role="group" aria-label="Show"><button data-f="all" class="on">All</button><button data-f="open">Not done</button><button data-f="made">Made by Claude</button></div>{cats}</section>"""
 def pimg(f, alt, cls='pk'):   # a tap-to-enlarge picture for the picks and pages
     full, th = pic(f); return f'<button class="pic {cls}" data-full="{full}" aria-label="See it big: {esc(alt)}"><img src="{th}" alt="{esc(alt)}" loading="lazy"></button>'
@@ -60,12 +67,12 @@ def pick(p):
 def td(x):
     return f'<li class="item"><label class="tick"><input type="checkbox" class="chk" data-id="t-{x["id"]}" data-def="{1 if x["done"] else 0}"><span><b>{esc(x["name"])}</b><small>{esc(x["note"])}</small></span></label></li>'
 pages = ''.join(f'<div class="pg">{pimg(g["img"], g["n"], "pgp")}<div><b>{esc(g["n"])}</b><i class="who {"" if g["ok"] else "need"}">{esc(g["st"])}</i></div></div>' for g in data['pages'])
-todo = f"""<section id="picks"><h2 class="sec">Your picks <span class="cnt" data-sec="k"></span></h2><p class="note">Tap a picture to see it big. Tap Pick this and I get your answer; you can change it any time.</p>{''.join(pick(p) for p in data['picks'])}</section>
-<section id="todo"><h2 class="sec">Claude's list <span class="cnt" data-sec="t"></span></h2><p class="note">Nothing here needs you.</p>
-<ul class="list">{''.join(td(x) for x in data.get('todo', []))}</ul></section>"""
+todo = ('' if not data['picks'] else f"""<section id="picks"><h2 class="sec">Your picks <span class="cnt" data-sec="k"></span></h2><p class="note">Tap a picture to see it big. Tap Pick this and I get your answer; you can change it any time.</p>{''.join(pick(p) for p in data['picks'])}</section>
+""") + ''.join(f"""<section id="{k}"><h2 class="sec">{h}</h2><ul class="list">{''.join(td(x) for x in L)}</ul></section>""" for k, h, L in (('you', 'Needs you', [x for x in data['todo'] if x['who'] == 'GEAUX']), ('todo', "Claude's list", [x for x in data['todo'] if x['who'] != 'GEAUX'])) if L)
+prompts = '' if not cards else f"""<section id="prompts"><h2 class="sec">Prompts <span class="cnt" data-sec="p"></span></h2><p class="note">Copy the prompt, paste it into ChatGPT, then attach its references (Copy, or hold a picture to save it).</p><div class="cards">{''.join(cards)}</div></section>"""
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(data['title'])}</title>
-<meta name="claude:search" content="Art prompt pack for the game Squad Leader. Each numbered card has one image-generation prompt with a copy button and its own reference pictures right below it, which can be seen big, copied or opened. Below them, every sound in the game by category with a play button and a done or not done mark, then choices to make with pictures and a Pick button, and a to-do list. A checklist of prompts to run in order, styled like the game's teal and cream panels.">
+<meta name="claude:search" content="To-do list for the game Squad Leader: only what is still open. What needs GEAUX comes first, then what Claude is building. Art prompts, sounds and picture choices show up here only while they are open.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:light dark;--bg:#0f4650;--card:light-dark(#fbf1dc,#1d2b2e);--ink:light-dark(#2b2118,#f3ead6);--soft:light-dark(#6b5a44,#b9ad96);--red:#d93a2b;--gold:#f2b632;--line:light-dark(#2b2118,#0a0f10)}}
@@ -116,9 +123,8 @@ section{{display:grid;gap:12px;scroll-margin-top:66px}}.cards{{display:grid;gap:
 .pgs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;color:#fbf1dc}}.pg{{display:grid;gap:6px;align-content:start}}.pg>div{{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}}
 .toast{{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2b2118;color:#fbf1dc;padding:10px 16px;border-radius:10px;font-weight:700;display:none;z-index:10;max-width:90vw;text-align:center}}.toast.on{{display:block}}
 </style>
-<div class="top"><h1>{html.escape(data['title'])}</h1><p>Prompts, sounds, your picks, then everything else. For a prompt: Copy prompt, paste it into ChatGPT, then attach its references (Copy image and paste, or hold a picture to save it). Updated {html.escape(data['updated'])}.</p></div>
-<nav class="nav"><a href="#prompts">Prompts <span class="cnt" data-sec="p" data-n="1"></span></a><a href="#sounds">Sounds <span class="cnt" data-sec="s" data-n="1"></span></a><a href="#picks">Picks <span class="cnt" data-sec="k" data-n="1"></span></a><a href="#todo">Other</a></nav>
-<main><section id="prompts"><h2 class="sec">Prompts <span class="cnt" data-sec="p"></span></h2><div class="cards">{''.join(cards) or '<p class="note">Nothing to make right now.</p>'}</div></section>{sounds}{todo}</main>
+<div class="top"><h1>{html.escape(data['title'])}</h1><p>Only what's still open. Updated {html.escape(data['updated'])}.</p></div>
+<main>{prompts}{sounds}{todo}</main>
 <div class="box" id="box"><img id="boxImg" alt=""><button id="boxX" aria-label="Close">✕</button></div><div class="toast" id="toast"></div>
 <script>
 {{
