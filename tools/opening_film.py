@@ -64,8 +64,14 @@ def wframe(n,t):
     if n not in LV:   # one print for the whole film: same blacks, same whites (night stays night)
         q=[cv2.imread(f'{WF}{n}/{int(k*WD[n]*FPS):04d}.jpg').astype(np.float32)@np.float32([.13,.52,.35]) for k in(.15,.5,.85)]; lo,hi=np.percentile(np.stack(q)[:,::4,::4],[1.0,98.5]); top={'gloom':214,'force':206}.get(n,240); LV[n]=(lo,min(1.75,(top-16)/(hi-lo)))
     lo,k=LV[n]; x=np.clip((g-lo)*k+16,0,255); return np.clip(255*(x/255)**1.08,0,255).astype(np.uint8)
-def world(n,i,a=.3,b=None):
-    def fn(t,k): return grain(lines(g3(wframe(n,t)),t,(i,a,(b or WD[n]-.45))),k)
+def cframe(n,t): return cv2.imread(f'{WF}{n}/{min(int(t*FPS+.5),round(WD[n]*FPS)-1):04d}.jpg')
+def world(n,i,a=.3,b=None):   # the lands are in COLOR (GEAUX, Dec 28); the first one fills with color as the word leaves Franky's photo. The mysterious force stays black and white
+    def fn(t,k):
+        if n=='force': f=g3(wframe(n,t))
+        else:
+            f=cframe(n,t); q=ez(t/.7) if n=='pond' else 1
+            if q<1: f=cv2.addWeighted(g3(wframe(n,t)),1-q,f,q,0)
+        return grain(lines(f,t,(i,a,(b or WD[n]-.45))),k)
     return fn
 def ap(t,n): return grain(lines(view(P1,700,392-6*t,500-22*t),t,(10,.35,2.4)),n)
 OF=rd('intro/photo2_officers_final.png').astype(np.float32); k_=np.minimum(OF[...,2],OF[...,0])-OF[...,1]; oa=np.clip((200-k_)/130,0,1)[...,None]; _y,_x=np.mgrid[0:oa.shape[0],0:oa.shape[1]]; oa[(_x>=868)&(_y<479+(_x-868)*.86)]=0; _n,_l=cv2.connectedComponents((oa[...,0]>.4).astype(np.uint8)); oa[cv2.dilate((_l==_l[350,740]).astype(np.uint8),np.ones((3,3)))==0]=0; OF=OF*oa+0*(1-oa); ol=OF@np.float32([.114,.587,.299]); gb=np.linspace(96,150,OF.shape[0])[:,None]

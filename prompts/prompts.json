@@ -1,9 +1,44 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 27, 5:40 pm",
+ "updated": "Dec 28, 10 am",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
+  {
+   "id": "job-raid",
+   "name": "Raid (Bear)",
+   "who": "Claude",
+   "note": "In the test copy. Bomb a Gnome airfield, leave their bomber standing, and it's yours to fly on Patrol.",
+   "done": true
+  },
+  {
+   "id": "job-theft",
+   "name": "Theft (Raccoon)",
+   "who": "Claude",
+   "note": "In the test copy. Lift their helicopter out at night and get it home. Then it's yours to fly on Patrol.",
+   "done": true
+  },
+  {
+   "id": "medals-br",
+   "name": "Medals for the Bear and the Raccoon",
+   "who": "Claude",
+   "note": "In the test copy. A bomb for each Raid and a rotor for each Theft, in each place's colors. The cabinet is wider and the stool is gone.",
+   "done": true
+  },
+  {
+   "id": "size-check",
+   "name": "Size check on every screen",
+   "who": "Claude",
+   "note": "Done Dec 28. A test measures every screen and stops me when something sticks out or is too big for its card.",
+   "done": true
+  },
+  {
+   "id": "fortress-boss",
+   "name": "The flying fortress as the final boss",
+   "who": "GEAUX",
+   "note": "Your idea, Dec 28. Waiting on how it fits with the Mage.",
+   "done": false
+  },
   {
    "id": "round-dec27pm",
    "name": "Your Dec 27 afternoon notes",
@@ -85,8 +120,8 @@
    "id": "job-duel",
    "name": "Dogfight (Cock)",
    "who": "Claude",
-   "note": "One Gnome ace, one on one. Double-tap to loop over and come down behind him. The loop is approved.",
-   "done": false
+   "note": "In the test copy. One Gnome ace, one on one, in all six places.",
+   "done": true
   },
   {
    "id": "ground-strike",
@@ -106,7 +141,7 @@
    "id": "lands-3d",
    "name": "The lands in 3D for the opening movie",
    "who": "Claude",
-   "note": "In the test copy Dec 27. Nine places, each its own world, instead of the map.",
+   "note": "In the test copy. In color since Dec 28, with the falls coming out of the sun, the bridge joined up and Aetheris as a flying fortress.",
    "done": true
   },
   {
@@ -160,9 +195,9 @@
   },
   {
    "id": "sounds6",
-   "name": "Make four sounds from your files",
+   "name": "Make three sounds from your files",
    "who": "Claude",
-   "note": "Swipe, takeoff, fighter dive and flyby.",
+   "note": "Hangar swipe, fighter dive and formation flyby. Takeoff is done.",
    "done": false
   },
   {
@@ -269,24 +304,24 @@
     {
      "id": "m2",
      "name": "2. Timberwatch",
-     "src": "",
-     "done": false,
-     "who": "GEAUX",
-     "look": "WWII marching snare drums, sneaking, woodwinds",
+     "src": "moodmode (your Dec 28 file)",
+     "done": true,
+     "who": "",
+     "look": "",
      "made": false,
-     "file": "",
+     "file": "audio/mission2.mp3",
      "unused": false,
      "for": "Forest Gnomes hiding tanks under the trees"
     },
     {
      "id": "m3",
      "name": "3. The Frozen Daggers",
-     "src": "",
-     "done": false,
-     "who": "GEAUX",
-     "look": "viking war drums and horns, orchestral",
+     "src": "u_33aigmrb9v (your Dec 28 file)",
+     "done": true,
+     "who": "",
+     "look": "",
      "made": false,
-     "file": "",
+     "file": "audio/mission3.mp3",
      "unused": false,
      "for": "Viking Gnomes and their longships in the ice"
     },
@@ -305,48 +340,48 @@
     {
      "id": "m5",
      "name": "5. Aetheris",
-     "src": "",
-     "done": false,
-     "who": "GEAUX",
-     "look": "soaring heroic orchestral, choir, bright brass",
+     "src": "alexgrohl (your Dec 28 file)",
+     "done": true,
+     "who": "",
+     "look": "",
      "made": false,
-     "file": "",
+     "file": "audio/mission5.mp3",
      "unused": false,
-     "for": "Light Magic Gnomes and the castle on its cloud"
+     "for": "Light Magic Gnomes and their flying fortress"
     },
     {
      "id": "m6",
      "name": "6. Gloomwater",
-     "src": "",
-     "done": false,
-     "who": "GEAUX",
-     "look": "dark military march, low brass, night",
+     "src": "surprising_media-church-organ",
+     "done": true,
+     "who": "",
+     "look": "",
      "made": false,
-     "file": "",
+     "file": "audio/mission6.mp3",
      "unused": false,
      "for": "Dark Magic Gnomes in the swamp at night"
     },
     {
      "id": "m7",
      "name": "7. Prodesta",
-     "src": "",
-     "done": false,
-     "who": "GEAUX",
-     "look": "industrial war march, metal percussion, heavy brass",
+     "src": "beware from evil (your Dec 28 file)",
+     "done": true,
+     "who": "",
+     "look": "",
      "made": false,
-     "file": "",
+     "file": "audio/mission7.mp3",
      "unused": false,
      "for": "The Robot Gnome, one on one"
     },
     {
      "id": "m8",
      "name": "8. The Vortex",
-     "src": "",
-     "done": false,
-     "who": "GEAUX",
-     "look": "epic final battle, orchestra and choir",
+     "src": "mumarmds-final",
+     "done": true,
+     "who": "",
+     "look": "",
      "made": false,
-     "file": "",
+     "file": "audio/mission8.mp3",
      "unused": false,
      "for": "The Mage"
     }
@@ -531,13 +566,13 @@
     {
      "id": "bomb-whistle",
      "name": "Falling bomb whistle",
-     "for": "The Bear's bombs on the way down",
-     "src": "",
-     "done": false,
-     "who": "GEAUX",
-     "look": "WWII bomb falling whistle, 1 to 2 seconds",
+     "for": "Bombs you drop yourself: Raid and Enemy Convoy",
+     "src": "voicebosch falling whistle, the third one, sped up and quieter",
+     "done": true,
+     "who": "",
+     "look": "",
      "made": false,
-     "file": "",
+     "file": "art/sfx_new/whistle.mp3",
      "unused": false
     },
     {
@@ -846,13 +881,13 @@
     {
      "id": "takeoff",
      "name": "Engine start and takeoff",
-     "for": "Leaving the Hangar for a mission",
-     "src": "will use bubble-engine-starting and each plane's engine",
-     "done": false,
-     "who": "Claude",
+     "for": "The fighter and the bomber taking off",
+     "src": "freesound_community-61566 propeller start + kalsstockmedia flyby, mixed",
+     "done": true,
+     "who": "",
      "look": "",
      "made": false,
-     "file": "",
+     "file": "art/sfx_new/toff.mp3",
      "unused": false
     },
     {
@@ -865,6 +900,18 @@
      "look": "",
      "made": false,
      "file": "",
+     "unused": false
+    },
+    {
+     "id": "flyby",
+     "name": "Flyby",
+     "for": "The captured bomber leaving after a Raid",
+     "src": "kalsstockmedia small-propeller-plane-flyby",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "art/sfx_new/flyby.mp3",
      "unused": false
     }
    ]
@@ -1077,13 +1124,13 @@
     {
      "id": "level-up",
      "name": "Level up",
-     "for": "A pilot levels up",
-     "src": "No file: code I wrote",
-     "done": false,
-     "who": "GEAUX",
-     "look": "medal clink, small brass coin drop, chime",
-     "made": true,
-     "file": "prompts/snd/level-up.mp3",
+     "for": "The coin a pilot earns after a mission",
+     "src": "freesound 6313",
+     "done": true,
+     "who": "",
+     "look": "",
+     "made": false,
+     "file": "art/sfx_new/tada.mp3",
      "unused": false
     }
    ]
@@ -1141,14 +1188,14 @@
     },
     {
      "id": "teletype",
-     "name": "Cork-board teletype",
+     "name": "Cork-board typewriter",
      "for": "A job coming in on the cork board",
-     "src": "",
-     "done": false,
-     "who": "GEAUX",
-     "look": "teletype machine, 1940s, short burst",
+     "src": "patolenin typewriter, without the bell",
+     "done": true,
+     "who": "",
+     "look": "",
      "made": false,
-     "file": "",
+     "file": "art/sfx_new/tele.mp3",
      "unused": false
     },
     {
@@ -1337,34 +1384,6 @@
    ]
   }
  ],
- "picks": [
-  {
-   "id": "gloomwater-wings",
-   "name": "Which wings for the Gloomwater ace?",
-   "q": "The other five are done. These three take after his bat-wing plane.",
-   "now": "prompts/picks/gloom_now.png",
-   "shape": "wide",
-   "options": [
-    {
-     "id": "a",
-     "name": "A: Bat wings",
-     "text": "His own wings: purple skin, pale bones and a claw at the bend.",
-     "img": "prompts/picks/gloom_a.png"
-    },
-    {
-     "id": "b",
-     "name": "B: Gold bat wings",
-     "text": "The same bat shape in the gold of Agarica's wings, purple in the middle.",
-     "img": "prompts/picks/gloom_b.png"
-    },
-    {
-     "id": "c",
-     "name": "C: Nightfall",
-     "text": "The usual bars, going from pale purple down to almost black.",
-     "img": "prompts/picks/gloom_c.png"
-    }
-   ]
-  }
- ],
+ "picks": [],
  "pages": []
 }
