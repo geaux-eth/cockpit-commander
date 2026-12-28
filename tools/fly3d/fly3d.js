@@ -58,10 +58,10 @@ function init(im) { if (ink) return true; cv = document.createElement('canvas');
   return true }
 const CL = [[610, 330, 120, 150], [470, 420, 135, 170], [820, 250, 125, 160], [360, 260, 130, 180], [560, 170, 120, 170], [250, 420, 125, 160], [700, 180, 140, 190], [960, 180, 125, 150], [430, 560, 120, 150], [170, 240, 130, 190], [1040, 560, 120, 150], [330, 100, 135, 190]];
 
-function model(kind) { if (craft[kind]) return craft[kind]; const [id, s] = KIND[kind], m = MODELS.find(q => q.id === id), g = begin(); m.make(); const o = new T.Group(); o.add(g); g.scale.setScalar(s); g.updateMatrixWorld(true); const b = new T.Box3().setFromObject(g); o.userData = { spin: g.userData.spin, foot: -b.min.y, gear: g.getObjectByName('gear'), g, w: b.max.x - b.min.x, l: b.max.z - b.min.z }; o.rotation.order = 'YXZ'; return craft[kind] = o }
+function model(kind, up = {}) { const key = kind + (up.armor || 0) + (up.engine || 0) + (up.guns || 0); if (craft[key]) return craft[key]; for (const k in craft) { if (cur && craft[k] === cur.m) continue; craft[k].traverse(q => { q.geometry?.dispose(); q.material?.dispose() }); delete craft[k] } const [id, s] = KIND[kind], m = MODELS.find(q => q.id === id), g = begin(); m.make({ ...up, far: 1 }); const o = new T.Group(); o.add(g); g.scale.setScalar(s); g.updateMatrixWorld(true); const b = new T.Box3().setFromObject(g); o.userData = { spin: g.userData.spin, foot: -b.min.y, gear: g.getObjectByName('gear'), g, w: b.max.x - b.min.x, l: b.max.z - b.min.z }; o.rotation.order = 'YXZ'; return craft[key] = o }
 
 /* ---- the flight, worked out before it starts: a real turn, with the bank that goes with it ---- */
-function plan(kind, to, T0) { const dst = W3(...to); T0 += cl((Math.hypot(to[0] - 860, to[1] - 600) - 300) / 480, 0, 1.1); const heli = kind === 'rac', o = model(kind), foot = o.userData.foot, S = heli && dst.z > 230, dt = 1 / 120, dir = [Math.sin(RH), Math.cos(RH)];
+function plan(kind, to, T0, o) { const dst = W3(...to); T0 += cl((Math.hypot(to[0] - 860, to[1] - 600) - 300) / 480, 0, 1.1); const heli = kind === 'rac', foot = o.userData.foot, S = heli && dst.z > 230, dt = 1 / 120, dir = [Math.sin(RH), Math.cos(RH)];
   const p0 = heli ? 46 : -6, roll = heli ? 1.05 : kind === 'bear' ? 1.75 : 1.5, off = roll - .25;
   const fly = Vc => { const P = [], h0 = W3(...RUN0); let x = h0.x + dir[0] * p0, z = h0.z + dir[1] * p0, a = RH, w = 0, v = 0, bank = 0, pit = -SIT[kind][0], y = foot, t = 0, near = 1e9, hit = 0; const fz = SIT[kind][1] * KIND[kind][1]; const da = () => { let e = Math.atan2(dst.x - x, dst.z - z) - a; while (e > Math.PI) e -= 6.2832; while (e < -Math.PI) e += 6.2832; return e }; let side = 0;
     while (t < 12) { const e = da(), d = Math.hypot(dst.x - x, dst.z - z); near = Math.min(near, d); if (!hit && t > roll + .5 && (d < 14 || (d > near + 6 && d < 60))) hit = t; if (hit && t > hit + .9) break;
@@ -73,15 +73,15 @@ function plan(kind, to, T0) { const dst = W3(...to); T0 += cl((Math.hypot(to[0] 
   let lo = 60, hi = 900, r; for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; r = fly(m); if (r.T > T0) lo = m; else hi = m }
   // the camera: from the south, low by the runway, then up and after him; it never looks away from north by more than the map can stand
   const look = S ? -.3 : cl(Math.atan2(dst.x - r.P[0][0], -(dst.z - r.P[0][2])), -.62, .4), C = []; let cx, cy, cz, tx, ty, tz;
-  r.P.forEach(([x, y, z, a, b, p, v], i) => { const t = i / 120, q = sm(roll * .7, roll + 2.1, t), az = lerp(.34, look, q), el = lerp(15, 40, q) * D, d = lerp(kind === 'bear' ? 150 : 124, kind === 'bear' ? 186 : 160, q) - 12 * sm(0, roll, t) * (1 - q), Tx = x + Math.sin(a) * lerp(6, 34, q), Ty = y + lerp(7, 2, q), Tz = z + Math.cos(a) * lerp(6, 34, q);
+  r.P.forEach(([x, y, z, a, b, p, v], i) => { const t = i / 120, q = sm(roll * .7, roll + 2.1, t), az = lerp(.34, look, q), el = lerp(15, 40, q) * D, d = lerp(kind === 'bear' ? 132 : 108, kind === 'bear' ? 158 : 134, q) - 12 * sm(0, roll, t) * (1 - q), Tx = x + Math.sin(a) * lerp(6, 34, q), Ty = y + lerp(7, 2, q), Tz = z + Math.cos(a) * lerp(6, 34, q);
     const k = i ? 1 - Math.exp(-(1 / 120) * lerp(9, 5.2, q)) : 1; tx = i ? tx + (Tx - tx) * k : Tx; ty = i ? ty + (Ty - ty) * k : Ty; tz = i ? tz + (Tz - tz) * k : Tz; C.push([tx - Math.sin(az) * Math.cos(el) * d, ty + Math.sin(el) * d, tz + Math.cos(az) * Math.cos(el) * d, tx, ty, tz]) });
   return { P: r.P, C, T: r.T, roll, kind, foot, heli } }
 
 function size(w, h) { if (w === W && h === H) return; W = w; H = h; ink.size(w, h, 1); cam.fov = 56; cam.updateProjectionMatrix(); cur && 0 }
 const at = (A, t) => { const f = cl(t * 120, 0, A.length - 1.001), i = Math.floor(f), k = f - i; return A[i].map((v, j) => v + (A[i + 1][j] - v) * k) };
 window.Fly3D = {
-  init, ready(kind) { model(kind) },
-  start(o) { const m = model(o.kind); if (cur) air.remove(cur.m); cur = { ...plan(o.kind, o.to, o.seconds), m, last: 0 }; air.add(m); const u = m.userData; if (o.shadow) { const t = shadow.userData[o.kind] ??= tx(o.shadow); shadow.material.uniforms.map.value = t; shadow.userData.r = o.shadow.naturalWidth / o.shadow.naturalHeight } else { shadow.material.uniforms.map.value = rad; shadow.userData.r = 1 } return cur.T },
+  init, ready(kind, up) { model(kind, up) },
+  start(o) { const m = model(o.kind, o.up); if (cur) air.remove(cur.m); cur = { ...plan(o.kind, o.to, o.seconds, m), m, last: 0 }; air.add(m); const u = m.userData; if (o.shadow) { const t = shadow.userData[o.kind] ??= tx(o.shadow); shadow.material.uniforms.map.value = t; shadow.userData.r = o.shadow.naturalWidth / o.shadow.naturalHeight } else { shadow.material.uniforms.map.value = rad; shadow.userData.r = 1 } return cur.T },
   get plan() { return cur }, get cam() { return cam }, W3,
   draw(t, w, h) { size(w, h); const c = cur, [x, y, z, a, b, p, v] = at(c.P, t), [ex, ey, ez, tx_, ty, tz] = at(c.C, t), u = c.m.userData, r = ink.r;
     const shk = c.heli ? 0 : .22 * sm(0, .3, t) * (1 - sm(c.roll - .3, c.roll, t)); c.m.position.set(x, y + shk * Math.sin(t * 71), z); c.m.rotation.set(p, a, b + shk * .02 * Math.sin(t * 53));
@@ -96,4 +96,4 @@ window.Fly3D = {
     ground.traverse(q => { if (q.material?.uniforms?.eye) q.material.uniforms.eye.value.copy(cam.position) });
     r.setRenderTarget(null); r.setClearColor('#e9ecdd', 1); r.clear();
     const F = new T.Vector3(tx_ - ex, ty - ey, tz - ez).normalize(), dp = q => (q.x - ex) * F.x + (q.y - ey) * F.y + (q.z - ez) * F.z, me = dp(c.m.position); clouds.forEach(q => { const k = dp(q.position); q.renderOrder = 1000 - k; q.material.uniforms.al.value = sm(80, 185, k) * .96 * (k > me + 60 ? 1 : sm(c.roll + .2, c.roll + 1.2, t)); (k > me ? ground : front).add(q) });
-    r.render(ground, cam); r.setClearColor(0, 0); ink.draw(1); r.render(front, cam); return cv } };
+    r.render(ground, cam); r.setClearColor(0, 0); ink.draw(.72); r.render(front, cam); return cv } };

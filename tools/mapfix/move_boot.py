@@ -23,6 +23,9 @@ for y in range(328,406,7):
     for x in range(930,1078,17):
         s=G[0] if rng.random()<.75 else G[1]; s=s[:,::-1] if rng.random()<.5 else s; lay(s,x+rng.integers(-5,6),y+rng.integers(-2,3))
 m=soft((cv2.dilate(hole,np.ones((5,5),np.uint8))>0),2); M=np.clip(keep*(1-m)+M*m,0,255).astype(np.uint8)
+# 2b. the Frozen Daggers' sign hung right over the boot and read as its name (GEAUX): it moves up onto the mountains, beside the ships
+v6=old; d=np.abs(raw.astype(int)-v6).max(2)>28; d[:,:930]=0; d[:,1080:]=0; d[:250]=0; d[330:]=0; lx0,lx1,ly0,ly1=936,1074,254,330; lm=np.pad(d[ly0:ly1,lx0:lx1].astype(np.uint8)*255,12); lm=cv2.morphologyEx(lm,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8)); n,lb,st,_=cv2.connectedComponentsWithStats(lm); lm=(lb==1+st[1:,4].argmax()).astype(np.uint8)*255; f=lm.copy(); cv2.floodFill(f,None,(0,0),128); lm[f==0]=255; lm=lm[12:-12,12:-12]
+sg=v6[ly0:ly1,lx0:lx1].copy(); w_=soft(cv2.dilate(lm,np.ones((9,9),np.uint8))/255.,1.2); M[ly0:ly1,lx0:lx1]=np.clip(M[ly0:ly1,lx0:lx1]*(1-w_)+raw[ly0:ly1,lx0:lx1]*w_,0,255); q=soft(cv2.erode(lm,np.ones((3,3),np.uint8))/255.,.6); SX,SY=1052-69,178-38; M[SY:SY+76,SX:SX+138]=np.clip(M[SY:SY+76,SX:SX+138]*(1-q)+sg*q,0,255)
 cv2.imwrite('/home/claude/up/noboot.png',M[270:430,905:1105])   # the same grass with nobody home, for the takeoff: the boot is never in the airfield's frame
 # 3. the pond: the map's own water, a sandy bank, an inked edge
 k=8; w,h=170,110; X0,Y0=940,318; rgb=lambda s:[int(s[i:i+2],16)/255 for i in(1,3,5)]
@@ -54,10 +57,10 @@ over(layer(top),None)
 f=1.16; W2,H2=round(bw*f),round(bh*f); b2=cv2.resize(boot,(W2,H2),interpolation=cv2.INTER_CUBIC).astype(np.float32); q=cv2.resize(tight,(W2,H2),interpolation=cv2.INTER_AREA)[...,None]/255.
 X,Y=931,291; sh=np.zeros((h,w),np.uint8); cv2.ellipse(sh,(X-X0+50,Y-Y0+88),(38,8),-8,0,360,1,-1); s=soft(sh,2.5)*.38; r=M[Y0:Y0+h,X0:X0+w]; M[Y0:Y0+h,X0:X0+w]=np.clip(r*(1-s)+np.array([18,40,52])*s,0,255)
 r=M[Y:Y+H2,X:X+W2].astype(np.float32); M[Y:Y+H2,X:X+W2]=np.clip(r*(1-q)+b2*q,0,255)
-cv2.imwrite(R+'mapClose_v8.png',M)
+cv2.imwrite(R+'mapClose_v9.png',M)
 # 5. the same change on the map hanging on the Ops Room wall
 W=cv2.imread(R+'wallMap_v6.png'); o=cv2.ORB_create(6000); gr=lambda i:cv2.cvtColor(i,cv2.COLOR_BGR2GRAY); s=cv2.resize(old,(590,393),interpolation=cv2.INTER_AREA); k1,d1=o.detectAndCompute(gr(s),None); k2,d2=o.detectAndCompute(gr(W),None)
 mt=sorted(cv2.BFMatcher(cv2.NORM_HAMMING,True).match(d1,d2),key=lambda m:m.distance)[:900]; H,_=cv2.findHomography(np.float32([k1[m.queryIdx].pt for m in mt])*1200/590,np.float32([k2[m.trainIdx].pt for m in mt]),cv2.RANSAC,1.5)
 wp=lambda i:cv2.warpPerspective(cv2.GaussianBlur(i,(0,0),.8),H,(900,1200),flags=cv2.INTER_AREA).astype(np.float32); A,B=wp(old),wp(M); d=np.abs(cv2.GaussianBlur(M,(0,0),1).astype(int)-cv2.GaussianBlur(old,(0,0),1)).max(2)>6; d=cv2.dilate(d.astype(np.uint8)*255,np.ones((9,9),np.uint8)); dm=cv2.GaussianBlur(cv2.warpPerspective(d,H,(900,1200)),(0,0),1)[...,None]/255.
-lo=lambda i:cv2.GaussianBlur(i,(0,0),25); N=B*lo(W.astype(np.float32)+1)/lo(A+1); W2=np.clip(W*(1-dm)+N*dm,0,255).astype(np.uint8); cv2.imwrite(R+'wallMap_v8.png',W2)
-cv2.imwrite('/tmp/s.jpg',np.hstack([cv2.resize(M[270:470,860:1130],(1620,1200),interpolation=cv2.INTER_CUBIC),cv2.resize(W2[430:630,560:760],(1200,1200),interpolation=cv2.INTER_CUBIC)]))
+lo=lambda i:cv2.GaussianBlur(i,(0,0),25); N=B*lo(W.astype(np.float32)+1)/lo(A+1); W2=np.clip(W*(1-dm)+N*dm,0,255).astype(np.uint8); cv2.imwrite(R+'wallMap_v9.png',W2)
+cv2.imwrite('/tmp/s.jpg',np.hstack([cv2.resize(M[80:480,790:1190],(1200,1200),interpolation=cv2.INTER_CUBIC),cv2.resize(W2[430:630,560:760],(1200,1200),interpolation=cv2.INTER_CUBIC)]))
