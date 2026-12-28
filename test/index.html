@@ -2827,8 +2827,8 @@ let gpAt = -1, gpT = 0; const GPUP = { 1: 14, 4: 30 };   // which place is circl
 function drawMapMarks() {   // in the close-up's own pixels
   PLACES.forEach(([x, y], i) => { const done = S.cleared[i], next = i === S.stage, on = i === pickM;
     if (on) { if (gpAt !== i) { gpAt = i; gpT = T } const u = clamp((T - gpT) / .38, 0, 1), im = UI.gp_ring; if (sprOk(im)) { cx.save(); if (u < 1) { cx.beginPath(); cx.moveTo(x, y); cx.arc(x, y - 6, 150, -2.2, -2.2 + u * 6.283); cx.closePath(); cx.clip() } cx.drawImage(im, x - 92, y - 76 - (GPUP[i] || 0), 184, 144); cx.restore() } }
-    // whose place is it? The clan's own flag flies over it until you win it, then yours does; held for good adds sandbags round its foot
-    const fl = UI[done ? 'gc_flag' : 'cflag' + i]; if (i < 6 && sprOk(fl)) { const h = done ? 84 : 74, w = h * fl.naturalWidth / fl.naturalHeight, fx = x + 40, fy = y - 92 + 84 - h; cx.drawImage(fl, fx, fy, w, h); const gn = UI.gc_bags2; if ((S.held || {})[i] && sprOk(gn)) { const gw = 50; cx.drawImage(gn, fx - 20, y - 30, gw, gw * gn.naturalHeight / gn.naturalWidth) } }
+    // whose place is it? The clan's own flag flies over it until you win it, then yours does
+    const fl = UI[done ? 'gc_flag' : 'cflag' + i]; if (i < 6 && sprOk(fl)) { const h = done ? 84 : 74, w = h * fl.naturalWidth / fl.naturalHeight, fx = x + 40, fy = y - 92 + 84 - h; cx.drawImage(fl, fx, fy, w, h); }
     else if (done && sprOk(UI.gp_check)) cx.drawImage(UI.gp_check, x + 22, y - 92, 84, 78);
     if (next && !on && sprOk(UI.gp_arrow)) cx.drawImage(UI.gp_arrow, x - 98, y - 104, 82, 82) }) }
 // the squadron's record, pinned on the cork: next orders on the left, then every mission won. Drawn in the close-up's pixels
