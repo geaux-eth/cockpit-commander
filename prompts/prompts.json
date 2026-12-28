@@ -8,7 +8,14 @@
    "id": "ui-look",
    "name": "Play the test copy and OK the new look",
    "who": "GEAUX",
-   "note": "Every screen is built. The live game keeps the old look until you say yes.",
+   "note": "Every screen is built, Ground Crew and the Photo Desk too. The live game keeps the old look until you say yes.",
+   "done": false
+  },
+  {
+   "id": "aetheris-boss",
+   "name": "What do we fight at Aetheris?",
+   "who": "GEAUX",
+   "note": "It is a flying fortress now, and so is the last boss. My idea: the same one. You beat it at Aetheris and it gets away, then the Mage turns it into the dragon.",
    "done": false
   },
   {
@@ -19,10 +26,45 @@
    "done": false
   },
   {
-   "id": "ground-crew",
-   "name": "Ground Crew",
+   "id": "map-fortress",
+   "name": "Aetheris on the campaign map",
    "who": "Claude",
-   "note": "Next up. You defend a place you won from the ground with the big guns. Built once you OK the plan.",
+   "note": "It is still a castle there. It should be the flying fortress from the movie.",
+   "done": false
+  },
+  {
+   "id": "open-crew",
+   "name": "Ground Crew for people with no pilot",
+   "who": "Claude",
+   "note": "Any Nibble can work the gun. The way in for someone with no pilot comes next.",
+   "done": false
+  },
+  {
+   "id": "bomber-clip",
+   "name": "The bomber's video in the Briefing Room",
+   "who": "Claude",
+   "note": "Film it again over land, so you can see its bombs hit something.",
+   "done": false
+  },
+  {
+   "id": "clan-fleets",
+   "name": "Missions 2 to 6: aircraft, enemies on the ground and bosses",
+   "who": "Claude",
+   "note": "Timberwatch first. The grounds are painted. Everything flying over them is still a stand-in.",
+   "done": false
+  },
+  {
+   "id": "clan-caps",
+   "name": "Hats for the other five clans",
+   "who": "Claude",
+   "note": "Only the Mushroom Clan has its real hat. I try them in 3D first, from the real Gnomes.",
+   "done": false
+  },
+  {
+   "id": "ground-crew",
+   "name": "Ground Crew at the other five places",
+   "who": "Claude",
+   "note": "Agarica is in the test copy. The rest come with their missions. Night places get searchlights.",
    "done": false
   },
   {
@@ -47,17 +89,10 @@
    "done": false
   },
   {
-   "id": "clan-fleets",
-   "name": "Missions 2 to 6",
+   "id": "other-bodies",
+   "name": "Full-body art for the other pilots",
    "who": "Claude",
-   "note": "Timberwatch first. Each clan flies its own aircraft, from your turnarounds.",
-   "done": false
-  },
-  {
-   "id": "clan-caps",
-   "name": "Hats for the other Gnome clans",
-   "who": "Claude",
-   "note": "For the rest of the pegs. Waits until their missions are built.",
+   "note": "Only your three have it. Everyone else shows as his picture.",
    "done": false
   },
   {

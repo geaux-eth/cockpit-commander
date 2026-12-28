@@ -2,6 +2,7 @@
 // Built into one script by build.sh. window.Fly3D = { ready(kind), start({kind,to,seconds,tier}), draw(t) -> canvas }
 import * as T from 'three';
 import { Ink, begin, group, add, box, rbox, cyl, cylz, rod, ball, plate, decal, tube, pic, loft, N } from './kit.js';
+import { rideBack, rideFront } from './ride.js';
 import { MODELS, ACES, GILD, BOMBERS, HELIS, bareheads } from './models.js';
 const WON = { cock: ACES, bear: BOMBERS, rac: HELIS };
 const D = Math.PI / 180, cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (a, b, v) => { const t = cl((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }, lerp = (a, b, t) => a + (b - a) * t;
@@ -93,7 +94,11 @@ function poseOf(o) { const u = o.up || {}, key = o.kind + JSON.stringify(u); let
     const b = new T.Box3(), v = new T.Vector3(); g.traverseVisible(q => { if (q.isMesh) { const a = q.geometry.attributes.position; for (let i = 0; i < a.count; i += 3) b.expandByPoint(v.fromBufferAttribute(a, i).applyMatrix4(q.matrixWorld)) } }); const c = b.getCenter(new T.Vector3()), s = b.getSize(new T.Vector3()), i = new T.Group(), w = new T.Group(); g.position.sub(c); i.add(g); w.add(i); m = PZ[key] = { w, R: Math.max(s.x, s.z) / 2, spin: g.userData.spin || [] } }
   if (!pk) { pcv = document.createElement('canvas'); pk = new Ink(pcv); pk.scene.clear() } const W = Math.round(o.w), H = Math.round(o.h); if (pcv.width !== W || pcv.height !== H) pk.size(W, H, 1); pk.lw = Math.max(1.6, Math.min(W, H) / 190);
   m.w.rotation.set((o.pitch || 0) * D, (o.yaw || 0) * D, (o.roll || 0) * D, 'YXZ'); m.spin.forEach((q, i) => { q.rotation.z = (o.spin || 0) * D * (q.rotation.x < -1 || i % 2 === 0 ? 1 : -1) }); const c = pk.cam, d = m.R * 7, el = (o.el || 0) * D; c.fov = 2 * Math.atan(m.R * (o.fit || 1.02) / (W / H) / d) / D; c.aspect = W / H; c.near = d - m.R * 1.8; c.far = d + m.R * 1.8; c.up.set(0, 1, 0); c.position.set(0, Math.sin(el) * d, Math.cos(el) * d); c.lookAt(0, 0, 0); c.updateProjectionMatrix(); pk.scene.clear(); pk.scene.add(m.w); pk.draw(1); return pcv }
+// the open cockpit, one half at a time: o = { kind, half: 'back' | 'front', ph (scarf), spin (propeller), w, h, s (units across), x, y (what's in the middle) }
+const RF = {}; let RB, rk, rcv; function rideOf(o) { if (!rk) { rcv = document.createElement('canvas'); rk = new Ink(rcv) } const W = Math.round(o.w), H = Math.round(o.h); if (rcv.width !== W || rcv.height !== H) rk.size(W, H, 1); rk.lw = Math.max(1.6, Math.min(W, H) / 150); rk.scene.clear();
+  let g; if (o.half === 'back') { RB?.traverse(q => { q.geometry?.dispose(); q.material?.dispose?.() }); g = RB = begin(); rideBack(o.kind, o.ph) } else { g = RF[o.kind]; if (!g) { g = RF[o.kind] = begin(); g.userData.prop = rideFront(o.kind, 0) } g.userData.prop.rotation.z = o.spin * D } const w = new T.Group(); w.add(g); w.rotation.set((o.pitch ?? -3) * D, (o.yaw ?? 58) * D, 0, 'YXZ'); rk.scene.add(w); w.updateMatrixWorld(true); const c = rk.cam, d = 60, el = (o.el ?? 9) * D, uh = o.s * H / W; c.fov = 2 * Math.atan(uh / 2 / d) / D; c.aspect = W / H; c.near = d - 9; c.far = d + 9; c.up.set(0, 1, 0); c.position.set(o.x || 0, (o.y || 0) + Math.sin(el) * d, Math.cos(el) * d); c.lookAt(o.x || 0, o.y || 0, 0); c.updateProjectionMatrix(); rk.draw(1); return rcv }
 window.Fly3D = {
+  ride: rideOf,
   pose: poseOf,
   sheet: sheetOf,
   init, ready(kind, up) { model(kind, up) },
