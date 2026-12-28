@@ -14,7 +14,7 @@ def recode(uri):
         if len(nb)>=len(b): nb=b
         open(cp,'wb').write(nb)
     return 'data:image/webp;base64,'+base64.b64encode(nb).decode()
-LATER=re.compile(r"^(c(E|G|BE|BG|RE)\d|office|officeIn|wallMap|wallFame|mapClose|corkClose|pegsClose|frameClose|park\w+|turR\d)$")
+LATER=re.compile(r"^(c(E|G|BE|BG|RE)\d|office|officeIn|wallMap|wallFame|mapClose|corkClose|pegsClose|frameClose|park\w+|turR\d|j_\w+)$")
 TEMPLATE=set(re.findall(r"\$\{UIK\.(\w+)\}",src))|{'gArmor','gEngine','gGuns'}
 art={}; n=[0]
 files={}

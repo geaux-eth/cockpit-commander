@@ -68,10 +68,24 @@
    "done": false
   },
   {
-   "id": "jobs",
-   "name": "Jobs on the cork board",
+   "id": "job-rescue",
+   "name": "Rescue (Raccoon)",
    "who": "Claude",
-   "note": "After Ground Crew. Short ones for a single aircraft: a rescue, a bridge, a duel.",
+   "note": "In the test copy. A pilot who goes down in a level you win is gone until you fly out and bring him home.",
+   "done": true
+  },
+  {
+   "id": "job-convoy",
+   "name": "Convoy (Bear)",
+   "who": "Claude",
+   "note": "In the test copy. Every tap drops a bomb. Destroy every truck before they get across the bridge.",
+   "done": true
+  },
+  {
+   "id": "job-duel",
+   "name": "Duel (Cock)",
+   "who": "Claude",
+   "note": "One Gnome ace, one on one. Double-tap to loop over and come down behind him. The loop is approved.",
    "done": false
   },
   {

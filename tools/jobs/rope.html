@@ -1,0 +1,12 @@
+<body style="margin:0"><canvas id=c></canvas><script type="module">
+import {T,Ink,begin,tube,ball,cyl,cylz,rod,ring,add,rbox} from './site/kit.js'; const k=new Ink(c),D=Math.PI/180;
+// a real three-strand rope lying along z: one whole twist per 6 units, so it repeats
+const COL=['#d8b87c','#c9a566','#e2c68f'];
+const strand=(i,z0,z1,r=.62,R=.6,fr)=>{const n=Math.max(8,Math.round((z1-z0)*8)),P=[];for(let q=0;q<=n;q++){const z=z0+(z1-z0)*q/n,a=z/6*2*Math.PI+i*2.0944,e=fr?fr(z):0;P.push([Math.cos(a)*R*(1+e),Math.sin(a)*R*(1+e)*.6,z])}tube(P,r,COL[i],{n:n*2})};
+const wisps=(z,dir,i,n=5)=>{for(let q=0;q<n;q++){const a=(q/(n-1)-.5)*1.9+(i?0.5:-.5),L=1.5+((q*7)%3)*.45;const x0=Math.cos(z/6*6.283+i*2.0944)*.6;tube([[x0,.3,z],[x0+Math.sin(a)*L*.45,.45,z+dir*L*.5],[x0+Math.sin(a)*L,.35,z+dir*L*Math.cos(a)*.8]],.13,'#e2c68f',{n:10})}};
+const MK={ rope3(){for(let i=0;i<3;i++)strand(i,-9,9)},
+ rope2(){for(let i=0;i<2;i++)strand(i,-9,9,.6,.42)}, rope1(){strand(0,-9,9,.56,.16)},
+ fray(){strand(0,-6,-.5);strand(1,-6,-1.7);strand(2,-6,.4)},
+ hook(){ cyl(.5,.5,.9,'#8f9ca0',{at:[0,0,-1.9],rot:[90,0,0]}); ball(.72,'#7c8a8f',{at:[0,0,-1.2]}); const P=[];for(let i=0;i<=16;i++){const a=(-100+i*17)*D;P.push([Math.cos(a)*.95,0,.55+Math.sin(a)*.95])}tube([[0,0,-1],[0,0,-.7],...P],.3,'#aeb9bc',{n:60}) } };
+window.shot=(id,w,h,uw,lw)=>{ k.size(w,h,1); k.scene.clear(); const g=begin(); MK[id](); k.scene.add(g); g.updateMatrixWorld(true); const cam=k.cam,d=60,uh=uw*h/w; cam.fov=2*Math.atan(uh/2/d)/D; cam.near=d-6; cam.far=d+6; cam.up.set(0,0,-1); cam.position.set(0,d,0); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); k.lw=lw; k.draw(1); return c.toDataURL() }; window.ready=1;
+</script>
