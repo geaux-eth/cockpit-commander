@@ -1,3 +1,4 @@
+import os
 # the ground under each place, seen from straight above, painted soft with no outlines (like the Agarica sea). Loops top to bottom.
 # grounds.py [name ...]  ->  art/grounds/<name>.webp (800 x 2240: 400 x 1120 in the game)
 import sys,numpy as np,cv2
@@ -63,21 +64,33 @@ def tower(img,cx,cy,s=1.):
     poly(img,R(-20,-10,96,86),'#1d2414',.4,5); poly(img,R(-56,-46,56,46),'#6b4526'); 
     for i in range(9): poly(img,R(-54+i*12.2,-44,-44+i*12.2,44),'#9a6b3f' if i%2 else '#8d6038')
     a=[(cx-44*s,cy-36*s),(cx+44*s,cy-36*s),(cx+44*s,cy+36*s),(cx-44*s,cy+36*s)]; p,q=(cx-12*s,cy),(cx+12*s,cy); poly(img,[a[0],a[1],q,p],'#c5744a'); poly(img,[a[0],p,a[3]],'#b9673f'); poly(img,[a[1],a[2],q],'#9b5233'); poly(img,[a[2],a[3],p,q],'#8d492d')
-def daggers():
-    a=noise(330,41,5,.52); rg=1-np.abs(warp(noise(230,43,4,.5),40,140,44)-.5)*2; side=np.abs(X-river(400,(70,40,18),.6))/400; m=warp(side,46,170,47); land=sm(.50,.62,m*.8+a*.42-.02*rg); h=np.clip((m*.8+a*.42-.55),0,1)*(rg**5)*430+land*6; h=np.where(land>.02,h,0)
+def daggers(name='daggers',peaks=0):
+    a=noise(330,41,5,.52); rg=1-np.abs(warp(noise(230,43,4,.5),40,140,44)-.5)*2; side=np.abs(X-river(400,(70,40,18),.6))/400; m=warp(side,46,170,47); cl=peaks*sm(180,560,Y+(noise(120,64,3)-.5)*160)*(1-sm(1700,2060,Y+(noise(120,65,3)-.5)*160)); m=m+cl*.95; land=sm(.50,.62,m*.8+a*.42-.02*rg); h=np.clip((m*.8+a*.42-.55),0,1)*(rg**5)*430+land*6; h=np.where(land>.02,h,0)
     isl=[(330,300,64,150),(470,980,80,190),(560,1030,46,110),(300,1540,58,150),(262,1590,38,90),(500,2010,52,130)]
     def spire(xx,yy,R,z,k): an=np.arctan2(yy,xx)+k; d=np.hypot(xx,yy)/R/(1-.2*np.abs(np.sin(an*2.5+k))-.09*np.abs(np.sin(an*5.3))); return np.where(d<1,(1-d)**1.15*z+6,-1e3)
+    if peaks:   # range after range of knife-edged mountains: long ridge lines with peaks and saddles, spurs running down both sides, a lit face and a dark face
+        isl=[q for q in isl if cl[int(q[1])%H,int(q[0])]<.02]; rp=np.random.RandomState(23); hd=np.zeros((H,W),np.float32); wx=(noise(70,83,3)-.5)*26; wy=(noise(70,84,3)-.5)*26; XX,YY=X+wx,Y+wy
+        for r0 in range(14):
+            x=-90.; y=360+r0*158+rp.uniform(-20,20); V=[]; k=r0%2
+            while x<W+110: V.append((x,y,rp.uniform(150,225) if k%2 else rp.uniform(70,104))); k+=1; x+=rp.uniform(46,82); y+=rp.uniform(44,96)*(-1 if k%2 else 1)-rp.uniform(12,30)
+            S=0.
+            for (x0,y0,h0),(x1,y1,h1) in zip(V,V[1:]):
+                L=np.hypot(x1-x0,y1-y0); u=np.clip(((XX-x0)*(x1-x0)+(YY-y0)*(y1-y0))/(L*L),0,1); d=np.hypot(XX-x0-u*(x1-x0),YY-y0-u*(y1-y0)); sd=np.sign((XX-x0)*(y1-y0)-(YY-y0)*(x1-x0)); q=(S+u*L+d*.45)/44+sd*.23; tri=np.abs(q-np.floor(q)-.5)*2; e=h0+(h1-h0)*u-d*1.75+(tri-.5)*np.minimum(d*1.3,52); hd=np.maximum(hd,e.astype(np.float32)); S+=L
+        hd=hd+10+noise(34,85,3)*10; h=np.maximum(h*(1-cl),hd*sm(.15,.85,cl))
     hs,_=bumps(isl,spire); h=np.maximum(h,np.where(hs>-900,hs,0)); l=light(h,.55); s=shade_(h,1.05,95,1.6); on=sm(1.5,4.5,h)
     wt=tones(noise(210,52,4,sx=.6),['#2f5970','#37647b','#417187','#4c7d92'],6); wt=mix(wt,bgr('#b9d3d6'),sm(.71,.74,noise(24,58,2,sx=2.8))*.5); sh=blur((h>2).astype(np.float32),9); wt=mix(wt,bgr('#6f9fac'),sm(.05,.4,sh)*.5); wt=mix(wt,bgr('#dfeaea'),sm(.10,.14,sh+(noise(16,59,2)-.5)*.12)*(1-sm(.2,.26,sh))*.55)
-    rock=tones(l*.8+.08,['#3f4853','#566270','#75818c','#98a2a8'],9,.05); snow=tones(l*.8+.12,['#8fa6b6','#b9cad3','#dfe7e8','#f5f4ec'],10,.04); sn=sm(24,40,h+(noise(40,61,3)-.5)*46); t=mix(rock,snow,sn); img=mix(wt,t,on); img=mix(img,img*.0+bgr('#1f3850'),s*.42)
+    rock=tones(l*.8+.08,['#3f4853','#566270','#75818c','#98a2a8'],9,.05); snow=tones(l*.8+.12,['#8fa6b6','#b9cad3','#dfe7e8','#f5f4ec'],10,.04); sn=sm(24,40,h-cl*46+(noise(40,61,3)-.5)*46); t=mix(rock,snow,sn); img=mix(wt,t,on); img=mix(img,img*.0+bgr('#1f3850'),s*.42)
+    img=mix(img,bgr('#8fa0ab'),on*.26)   # quieter rock and snow, so what flies over it stands out
     r=np.random.RandomState(9)
     for _ in range(26):
         x,y=r.randint(120,680),r.randint(0,H); 
         if h[y%H,x]>1 or sh[y%H,x]>.12: continue
         n=r.randint(5,8); R=r.uniform(10,24); P=[(x+R*r.uniform(.7,1.1)*np.cos(k/n*6.283),y+R*r.uniform(.7,1.1)*np.sin(k/n*6.283)*.8) for k in range(n)]
         if y>40 and y<H-40: poly(img,[(a+4,b+6) for a,b in P],'#1f3f55',.45,2); poly(img,P,'#dce8e8'); poly(img,[(x+(a-x)*.72-2,y+(b-y)*.72-2) for a,b in P],'#f6f7f1')
-    for q in [(410,640,.25),(372,1330,-.2),(440,1760,.1)]: longship(img,*q)
-    out(img,'daggers')
+    if not peaks:
+        for q in [(410,640,.25),(372,1330,-.2),(440,1760,.1)]: longship(img,*q)
+    out(img,name)
+def daggersM(): daggers('daggersM',1)
 def longship(img,cx,cy,rot,s=1.15):
     c,sn=np.cos(rot),np.sin(rot); T=lambda L:[(cx+(x*c-y*sn)*s,cy+(x*sn+y*c)*s) for x,y in L]
     hull=[(0,-62),(9,-44),(14,-20),(15,8),(12,34),(5,52),(0,60),(-5,52),(-12,34),(-15,8),(-14,-20),(-9,-44)]; poly(img,[(x+11,y+15) for x,y in T(hull)],'#16324a',.5,3); poly(img,[(a,b) for a,b in T([(-3,62),(3,62),(12,104),(-12,104)])],'#cfe0e0',.35,3); poly(img,T(hull),'#6b4326'); poly(img,T([(x*.72,y*.86) for x,y in hull]),'#a9764a')
@@ -90,8 +103,8 @@ def canyon():
     # tall buttes on their own
     P=[(150,380,86,120),(660,760,100,150),(130,1240,78,120),(690,1500,70,110),(210,1960,96,150),(640,2110,60,90)]
     def butte(xx,yy,R,z,k): an=np.arctan2(yy,xx)+k*2; dd=np.hypot(xx,yy)/R/(1-.11*np.sin(an*3+k)-.07*np.sin(an*7+k*2)); return np.where(dd<1,40+z*sm(1,.72,dd)*.6+z*.4*sm(.66,.5,dd),-1e3)
-    b,_=bumps(P,butte); hh=np.maximum(hh,np.where(b>-900,b,0)); l=light(hh,.34); s=shade_(hh,.95,90,1.5); strata=(np.sin(hh*.42+noise(80,79)*3)*.5+.5)*.16; steep=1-sm(.5,.62,np.where(l>.63,1.26-l,l)); top=tones(noise(140,76,4)*.7+.15,['#bd7b46','#c98a50','#d59a5c','#dfab6c'],8); cl=tones(np.clip(l*.8+strata,0,1),['#6d3423','#8b452b','#a85836','#c37145','#d98e58'],9,.04); img=mix(top,cl,np.clip(steep*1.4,0,1)); wat=(1-sm(-.02,.02,(d-w)/250+(noise(70,81)-.5)*.12)); sand=(1-sm(.04,.09,(d-w)/250+(noise(50,82)-.5)*.1)); img=mix(img,tones(noise(60,83),['#d8b077','#e2be88'],5),sand*(hh<40))
-    wt=tones(noise(130,84,4,sx=.45),['#3f8d92','#4b9b9d','#5caaa8'],6); wt=mix(wt,bgr('#c4e2d3'),sm(.70,.73,noise(24,85,2,sx=.4))*.55); img=mix(img,wt,wat*(hh<30)); img=mix(img,bgr('#4a2226'),s*.46)
+    b,_=bumps(P,butte); hh=np.maximum(hh,np.where(b>-900,b,0)); l=light(hh,.34); s=shade_(hh,.95,90,1.5); strata=(np.sin(hh*.42+noise(80,79)*3)*.5+.5)*.16; steep=1-sm(.5,.62,np.where(l>.63,1.26-l,l)); top=tones(noise(140,76,4)*.7+.15,['#bd7b46','#c98a50','#d59a5c','#dfab6c'],8); cl=tones(np.clip(l*.8+strata,0,1),['#a4613b','#b06b41','#bf7a4b','#cc8a56','#d89a63'],9,.04); img=mix(top,cl,np.clip(steep*1.4,0,1)*.8); wat=(1-sm(-.02,.02,(d-w)/250+(noise(70,81)-.5)*.12)); sand=(1-sm(.04,.09,(d-w)/250+(noise(50,82)-.5)*.1)); img=mix(img,tones(noise(60,83),['#d8b077','#e2be88'],5),sand*(hh<40))
+    wt=tones(noise(130,84,4,sx=.45),['#3f8d92','#4b9b9d','#5caaa8'],6); wt=mix(wt,bgr('#c4e2d3'),sm(.70,.73,noise(24,85,2,sx=.4))*.55); img=mix(img,wt,wat*(hh<30)); img=mix(img,bgr('#8a4a30'),blur(s.astype(np.float32),3)*.30)
     r=np.random.RandomState(12)
     for _ in range(90):
         x,y=r.randint(10,W-10),r.randint(20,H-20)
@@ -139,13 +152,13 @@ def gloom():
 def agarica(keepcap=lambda x,y,R:True,ret=False):   # the Mushroom Gnomes' meadow: giant caps, a dirt road and a stream (GEAUX, Dec 28: raids and thefts happen on land)
     n=noise(260,201,4); img=tones(n,['#5f7b33','#6d8a3a','#7c9843','#8ba54d'],5); img=mix(img,bgr('#a9b65c'),sm(.62,.66,noise(120,203))*.7)
     rv=np.abs(X-river(150,(60,34,14),.4)+(noise(120,205)-.5)*34); w=30; wat=1-sm(w,w+3,rv); bank=1-sm(w+9,w+14,rv+(noise(30,206)-.5)*14); img=mix(img,bgr('#c3a869'),bank*(1-wat)); wt=tones(noise(110,207,4,sx=.4),['#4a8a8d','#559799','#63a5a4'],6); wt=mix(wt,bgr('#b4d6cb'),sm(.70,.73,noise(24,208,2,sx=2.4))*.6)*(1-.25*sm(w-10,w,rv))[...,None]; img=mix(img,wt,wat)
-    keep=(rv>w+44); P=scatter(74,0,211,keep,mind=96); r=np.random.RandomState(212); P=[(x,y,r.uniform(26,58),0) for x,y in P]; P=[q if keepcap(*q[:3]) else (-900,q[1],q[2],0) for q in P]
+    keep=(rv>w+44); P=scatter(48,0,211,keep,mind=122); r=np.random.RandomState(212); P=[(x,y,r.uniform(24,50),0) for x,y in P]; P=[q if keepcap(*q[:3]) else (-900,q[1],q[2],0) for q in P]
     def cap(xx,yy,R,z,k): d=np.hypot(xx,yy)/R; return np.where(d<1,np.sqrt(np.clip(1-d*d,0,1))*R*.62+14,-1e3)
-    h,ID=bumps(P,cap); on=h>-900; hh=np.where(on,h,0); sd=shade_(hh,.8,60,1.4); img=img*(1-.42*sd[...,None]); l=light(hh,.8); red=tones(l*.85+.1,['#9c332a','#bd4236','#d6564a','#e4705f'],7,.03); brn=tones(l*.85+.1,['#7b4f2c','#97643a','#b27b49','#c79361'],8,.03); al=blur(on.astype(np.float32),.8); img=mix(img,mix(red,brn,(ID>.62).astype(np.float32)),al)
+    h,ID=bumps(P,cap); on=h>-900; hh=np.where(on,h,0); sd=shade_(hh,.8,60,1.4); img=img*(1-.26*sd[...,None]); l=light(hh,.8); red=tones(l*.85+.1,['#97463a','#ad5346','#bf6555','#cd7a68'],7,.03); brn=tones(l*.85+.1,['#7d6340','#8d724b','#9c8159','#ab9168'],8,.03); al=blur(on.astype(np.float32),.8); img=mix(img,mix(red,brn,(ID>.62).astype(np.float32)),al)
     for k,(x,y,R,_) in enumerate(P):
         rr=np.random.RandomState(300+k)
         for j in range(rr.randint(5,9)):
-            a,d=rr.rand()*6.28,R*np.sqrt(rr.rand())*.8; q=R*rr.uniform(.09,.17)*(1-.35*d/R); cx,cy=x+d*np.cos(a),(y+d*np.sin(a)); f=1-.42*(d/R)**2; pts=[(cx+q*np.cos(t)*(f if abs(np.cos(a))>.7 else 1),cy+q*np.sin(t)*(f if abs(np.sin(a))>.7 else 1)) for t in np.linspace(0,6.28,14)]; poly(img,pts,'#f3e2bd')
+            a,d=rr.rand()*6.28,R*np.sqrt(rr.rand())*.8; q=R*rr.uniform(.09,.17)*(1-.35*d/R); cx,cy=x+d*np.cos(a),(y+d*np.sin(a)); f=1-.42*(d/R)**2; pts=[(cx+q*np.cos(t)*(f if abs(np.cos(a))>.7 else 1),cy+q*np.sin(t)*(f if abs(np.sin(a))>.7 else 1)) for t in np.linspace(0,6.28,14)]; poly(img,pts,'#dccda4')
     if ret: return img
     out(img,'agarica')
 # ---- each clan's airfield, laid over its own ground. LAY = where things stand (game units, the same list as in master.html)
@@ -193,4 +206,19 @@ def hold0():   # the clearing Eastway holds at Agarica, for Ground Crew: 400 x 6
         dd=np.hypot(X-(x+20)*2,Y-y*2)-R*2+(noise(30,605,2)-.5)*14; img[:]=mix(img,bgr('#94784a'),(1-sm(-2,2,dd))*.75)
     for q in((180,524,48),(62,470,40),(312,456,32),(322,556,34),(256,592,30),(268,512,26)): pad(*q)
     g=finish(img)[:1360]; cv2.imwrite(O+'hold0.webp',g,[cv2.IMWRITE_WEBP_QUALITY,86]); print('hold0',g.shape)
+# the same base at the other five places, each on its own ground (GEAUX, Dec 28): the place's painted land above, a clearing below in that land's own dirt, snow, sand, stone or mud
+HOLD={1:('timber',['#8f7448','#a08352','#ae9160'],'#46381f',.0),2:('daggers',['#c9d5da','#dbe4e5','#ebf0ec'],'#5d7684',.0),3:('canyon',['#c58f56','#d29d62','#dcab72'],'#6d3a24',.0),4:('aether',['#c9bda0','#d6cbae','#e2d8bd'],'#8392a4',.0),5:('gloom',['#4e4850','#5a535a','#675f66'],'#1c1a28',.0)}
+def holdN(i,off={1:560,2:300,3:300,4:700,5:200}):
+    global out; nm,C,ed,_=HOLD[i]; keep=[]; o0=out; out=lambda img,name,q=84: keep.append(img); globals()[nm](); out=o0; img=np.roll(keep[0],-off[i],0).astype(np.float32)
+    edge=(396+16*np.sin(X/2/40+.8+i)+9*np.sin(X/2/17+i*2))*2+(noise(60,601+i,3)-.5)*22; d=edge-Y; on=1-sm(-2,2,d)
+    dirt=tones(noise(120,603+i,4),C,5,.05); dk=bgr(C[0])*.84; dirt=mix(dirt,dk,sm(.60,.64,noise(44,604+i,3))*.35)
+    if i==4:   # stone paving on the clouds, the same stone as the fortress
+        gx,gy=X/2+4*np.sin(Y/90),Y/2; row=np.floor(gy/26); jx=((gx+row%2*21)%42); jy=gy%26; dirt=mix(dirt,bgr('#a2967c'),np.maximum(1-sm(.6,1.4,np.minimum(jx,42-jx)),1-sm(.6,1.4,np.minimum(jy,26-jy)))*.7)
+    img=mix(img,bgr(ed),blur((1-sm(-2,2,d-16)).astype(np.float32),5)*.5); img=mix(img,bgr(ed),1-sm(-2,2,d-7)); img=mix(img,dirt,on)
+    def pad(x,y,R):
+        dd=np.hypot(X-(x+20)*2,Y-y*2)-R*2+(noise(30,605,2)-.5)*14; img[:]=mix(img,dk,(1-sm(-2,2,dd))*.7)
+    for q in((180,524,48),(62,470,40),(312,456,32),(322,556,34),(256,592,30),(268,512,26)): pad(*q)
+    g=finish(img)[:1360]; cv2.imwrite(O+f'hold{i}.webp',g,[cv2.IMWRITE_WEBP_QUALITY,84]); print('hold',i,g.shape,os.path.getsize(O+f'hold{i}.webp')//1024)
+def holds():
+    for i in HOLD: holdN(i)
 for k in (sys.argv[1:] or ['timber','daggers','canyon','aether','gloom']): globals()[k]()

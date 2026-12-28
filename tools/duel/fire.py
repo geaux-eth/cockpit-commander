@@ -83,7 +83,7 @@ def go(which,frames):
             if k=='a': o=over(base['a'],fireA(q))
             if k=='b': o=over(fireB(q),base['b'])
             if k=='c':
-                f=fireC(n/N); o=over(f,base['c']); fl=gf[(n*2)%5]; b=.03*np.sin(2*np.pi*n/N*2); s=shift(fl,.02,.02+b,.42,2*np.sin(2*np.pi*n/N)); M=cv2.getRotationMatrix2D((W/2,H/2+CY*PX),1.5*np.sin(2*np.pi*n/N),.52); M[1,2]+=-b*PX; p=fl.copy(); p[...,:3]*=p[...,3:]; p=cv2.warpAffine(p,M,(W,H),flags=cv2.INTER_AREA); p[...,:3]/=np.maximum(p[...,3:],1e-4); o=over(o,p)
+                f=fireC(n/N); o=over(f,base['c']); fl=gf[(n*2)%5]; b=0; s=shift(fl,.02,.02,.42,0); M=cv2.getRotationMatrix2D((W/2,H/2+CY*PX),0,.52); M[1,2]+=-b*PX; p=fl.copy(); p[...,:3]*=p[...,3:]; p=cv2.warpAffine(p,M,(W,H),flags=cv2.INTER_AREA); p[...,:3]/=np.maximum(p[...,3:],1e-4); o=over(o,p)
             if k=='d': ang=-120*10*n/N; o=over(over(base['d'],fireD(q,ang)),turn(prop,ang,.9))
             if k=='c': o=shift(o,0,.1,.92)
             o=np.concatenate([np.clip(o[...,:3],0,255),np.clip(o[...,3:],0,1)*255],2); F.append(o)

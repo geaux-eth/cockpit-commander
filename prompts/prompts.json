@@ -1,6 +1,6 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 28, 2 PM",
+ "updated": "Dec 28, 6 PM",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
@@ -8,14 +8,7 @@
    "id": "ui-look",
    "name": "Play the test copy and OK the new look",
    "who": "GEAUX",
-   "note": "Every screen is built, Ground Crew and the Photo Desk too. The live game keeps the old look until you say yes.",
-   "done": false
-  },
-  {
-   "id": "aetheris-boss",
-   "name": "What do we fight at Aetheris?",
-   "who": "GEAUX",
-   "note": "It is a flying fortress now, and so is the last boss. My idea: the same one. You beat it at Aetheris and it gets away, then the Mage turns it into the dragon.",
+   "note": "All six Ground Crew places, the Photo Desk stickers and the flags on the map are in it. The live game keeps the old look until you say yes.",
    "done": false
   },
   {
@@ -26,17 +19,17 @@
    "done": false
   },
   {
-   "id": "map-fortress",
-   "name": "Aetheris on the campaign map",
-   "who": "Claude",
-   "note": "It is still a castle there. It should be the flying fortress from the movie.",
+   "id": "clan-caps",
+   "name": "The five clan hats: keep mine, or do you want to prompt them?",
+   "who": "GEAUX",
+   "note": "I made them in 3D from real Gnomes. They hang on the rack in the test copy now.",
    "done": false
   },
   {
-   "id": "open-crew",
-   "name": "Ground Crew for people with no pilot",
-   "who": "Claude",
-   "note": "Any Nibble can work the gun. The way in for someone with no pilot comes next.",
+   "id": "leader-rank",
+   "name": "OK the Squad Leader ranks",
+   "who": "GEAUX",
+   "note": "Lieutenant at the start. Captain at 2 places won: one more artillery shell each mission. Major at 4: everyone starts with a shield. Colonel at 6: his bonus doubles. General after Prodesta: the first pilot shot down each mission gets back in the fight.",
    "done": false
   },
   {
@@ -50,42 +43,7 @@
    "id": "clan-fleets",
    "name": "Missions 2 to 6: aircraft, enemies on the ground and bosses",
    "who": "Claude",
-   "note": "Timberwatch first. The grounds are painted. Everything flying over them is still a stand-in.",
-   "done": false
-  },
-  {
-   "id": "clan-caps",
-   "name": "Hats for the other five clans",
-   "who": "Claude",
-   "note": "Only the Mushroom Clan has its real hat. I try them in 3D first, from the real Gnomes.",
-   "done": false
-  },
-  {
-   "id": "ground-crew",
-   "name": "Ground Crew at the other five places",
-   "who": "Claude",
-   "note": "Agarica is in the test copy. The rest come with their missions. Night places get searchlights.",
-   "done": false
-  },
-  {
-   "id": "take-back",
-   "name": "Places on the map change as you win them",
-   "who": "Claude",
-   "note": "Held by the Gnomes at first, yours once you win.",
-   "done": false
-  },
-  {
-   "id": "leader-lead",
-   "name": "Squad Leader changes the whole squadron",
-   "who": "Claude",
-   "note": "Cock: everyone flies faster. Bear: everyone takes more hits. Raccoon: everyone repairs more.",
-   "done": false
-  },
-  {
-   "id": "leader-rank",
-   "name": "Squad Leader gets promoted",
-   "who": "Claude",
-   "note": "Only he earns rank, and each rank gives the squadron something new. The list of ranks comes to you first.",
+   "note": "Timberwatch first. The lands and every clan's aircraft are finished. What's left is what sits on the ground and a boss for each place.",
    "done": false
   },
   {
@@ -122,6 +80,48 @@
    "who": "Claude",
    "note": "Whoever flies with him, he finishes the fight with the Mage.",
    "done": false
+  },
+  {
+   "id": "aetheris-boss",
+   "name": "What do we fight at Aetheris?",
+   "who": "GEAUX",
+   "note": "His yes, Dec 28. One fortress: beaten at Aetheris, it gets away, and the Mage turns it into the dragon.",
+   "done": true
+  },
+  {
+   "id": "map-fortress",
+   "name": "Aetheris on the campaign map",
+   "who": "Claude",
+   "note": "Done Dec 28, in the test copy.",
+   "done": true
+  },
+  {
+   "id": "open-crew",
+   "name": "Ground Crew for people with no pilot",
+   "who": "Claude",
+   "note": "Done Dec 28, in the test copy. A Ground Crew button on the page for players with no pilot.",
+   "done": true
+  },
+  {
+   "id": "ground-crew",
+   "name": "Ground Crew at the other five places",
+   "who": "Claude",
+   "note": "Done Dec 28, all six places, in the test copy. The gun slides left and right on rails.",
+   "done": true
+  },
+  {
+   "id": "take-back",
+   "name": "Places on the map change as you win them",
+   "who": "Claude",
+   "note": "Done Dec 28, in the test copy. A clan flag flies until you win the place, then yours.",
+   "done": true
+  },
+  {
+   "id": "leader-lead",
+   "name": "Squad Leader changes the whole squadron",
+   "who": "Claude",
+   "note": "Done Dec 28, in the test copy.",
+   "done": true
   },
   {
    "id": "clan-words",
