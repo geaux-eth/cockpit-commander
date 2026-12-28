@@ -1,0 +1,5 @@
+// lists text on the page that breaks GEAUX's rule: a sentence that starts partway along a line and carries on to the next, or a last line of one or two words
+()=>{const out=[];const ui=document.getElementById('ui')||document.body;for(const el of ui.querySelectorAll('*')){if(el.closest('svg,style,script,button,video'))continue;const T=[...el.childNodes].filter(n=>n.nodeType===3&&n.data.trim());if(!T.length)continue;
+ const W=[];for(const n of T){const re=/\S+/g;let m;while(m=re.exec(n.data)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.width)W.push([m[0],Math.round(b.top)])}}
+ const L=[];for(const [w,y] of W){const l=L[L.length-1];if(l&&Math.abs(l.y-y)<5)l.w.push(w);else L.push({y,w:[w]})}if(L.length<2)continue;
+ const last=L[L.length-1].w,txt=L.map(l=>l.w.join(' ')).join(' / ');if(last.length<3&&W.length>5)out.push('STRAY '+txt);L.forEach((l,i)=>{if(i<L.length-1&&l.w.slice(0,-1).some(w=>/[.!?]["']?$/.test(w)))out.push('MIDLINE '+txt)})}return [...new Set(out)]}

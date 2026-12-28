@@ -4,7 +4,7 @@ D,O=sys.argv[1:3]; W,H,DP=(int(x) for x in (sys.argv[3:6] or (390,700,2))); os.m
 async def main():
     async with async_playwright() as p:
         b,g=await opened(p,D,w=W,h=H,dpr=DP); n=[0]
-        async def snap(k,w=500): n[0]+=1; await g.wait_for_timeout(w); await g.screenshot(path=f'{O}/{n[0]:02d}_{k}.png')
+        async def snap(k,w=500): n[0]+=1; await g.wait_for_timeout(w); await g.screenshot(path=f'{O}/{n[0]:02d}_{k}.png'); [print('LINES',k,q) for q in await g.evaluate(open('/home/claude/cockpit-commander/tests/strays.js').read().split('\n',1)[1])]
         async def at(x,y):
             r=await g.evaluate("(()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.left,r.top,r.width/360]})()"); await g.mouse.click(r[0]+x*r[2],r[1]+y*r[2])
         ev=g.evaluate

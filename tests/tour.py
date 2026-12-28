@@ -5,7 +5,7 @@ async def main():
     async with async_playwright() as p:
         port=serve(D); b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); c=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=DP,has_touch=True); g=await c.new_page(); errs=[]; g.on('pageerror',lambda e:errs.append(str(e)[:300]))
         n=[0]
-        async def snap(k,w=700): n[0]+=1; await g.wait_for_timeout(w); await g.screenshot(path=f'{O}/{n[0]:02d}_{k}.png')
+        async def snap(k,w=700): n[0]+=1; await g.wait_for_timeout(w); await g.screenshot(path=f'{O}/{n[0]:02d}_{k}.png'); [print('LINES',k,q) for q in await g.evaluate(open('/home/claude/cockpit-commander/tests/strays.js').read().split('\n',1)[1])]
         async def tap(s,w=300):
             try: await g.click(s,timeout=4000,force=True); await g.wait_for_timeout(w)
             except Exception as e: print('MISSING',s,str(e)[:90])

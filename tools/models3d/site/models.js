@@ -280,5 +280,16 @@ export const MODELS = [
   { id: 'hangar', name: 'The Hangar', set: 'Places', v: [0, 11], make: hangar, room: 1 }, { id: 'lineup', name: 'Every aircraft', set: 'Places', v: [24, 34], make: lineup, big: 1 } ];
 export const build = (m, u) => { const g = begin(); m.make(u); g.updateMatrixWorld(true); return g };
 
+// THE GOLDEN GUNNER: our fighter cast in gold on a walnut base, for earning every Medal of Accuracy (GEAUX, Dec 27)
+// BLAZING WINGS: a pilot's gold wings on fire, for winning every dogfight (GEAUX, Dec 27)
+const blazing = () => { const flame = (x, y, h, w, lean, c, z, k) => plate(null, .1, c, { at: [x, y, z], bevel: .02, path: p => { const H = h * k, W = w * k, t = lean * k; p.moveTo(-W, 0); p.bezierCurveTo(-W * 1.5, H * .34, -W * .15 + t * .1, H * .5, t, H); p.bezierCurveTo(t * .4 + W * .9, H * .72, W * 1.7, H * .4, W, 0); p.quadraticCurveTo(0, -W * .7, -W, 0) } }).name = 'flame';
+  S.forEach(s => [[.62, .3, 1.15, .27, .16], [1.05, .36, 1.5, .3, .3], [1.5, .44, 1.32, .29, .42], [1.93, .5, 1.05, .25, .46], [2.2, .56, .74, .17, .4]].forEach(([x, y, h, w, l], i) => { const b = -.42 + (i % 2) * .05; flame(s * x, y - .12, h, w, s * l, '#c8371d', b, 1); flame(s * x, y - .1, h, w, s * l, '#ef8a24', b + .1, .7); flame(s * x, y - .08, h, w, s * l, '#ffd650', b + .2, .4) }));
+  flame(0, .5, 1.3, .3, .06, '#c8371d', -.3, 1); flame(0, .5, 1.3, .3, .06, '#ef8a24', -.2, .72); flame(0, .5, 1.3, .3, .06, '#ffd650', -.1, .44); wings('#a32a1e', '#ffe9a8') };
+const goldTone = c => { const l = c.r * .3 + c.g * .59 + c.b * .11, R = [[0, '#7d5212'], [.24, '#a8741c'], [.42, '#d29a2b'], [.62, '#edbb45'], [.85, '#ffe08a'], [1.01, '#ffe9a8']]; let i = 0; while (i < R.length - 2 && l > R[i + 1][0]) i++; const k = Math.min(1, (l - R[i][0]) / (R[i + 1][0] - R[i][0])); return new T.Color(R[i][1]).convertLinearToSRGB().lerp(new T.Color(R[i + 1][1]).convertLinearToSRGB(), k) };
+const gunner = () => { const pl = group(g => { fighter(); g.position.set(0, 2.05, .1); g.rotation.set(-20 * D, 0, 24 * D, 'YXZ') });
+  pl.traverse(o => { if (!o.isMesh) return; const u = o.material.uniforms; if (u.hasMap.value) { u.hasMap.value = 0; u.map.value = null; u.c.value = new T.Color('#ffe9a8').convertLinearToSRGB() } else u.c.value = goldTone(u.c.value) }); const gear = pl.getObjectByName('gear'); if (gear) gear.visible = false;
+  tube([[0, -.72, -.55], [0, .1, -.62], [0, .95, -.38], [0, 1.72, .02]], .1, '#d29a2b'); cyl(.34, .44, .2, '#edbb45', { at: [0, -.72, -.55] });
+  cyl(1.28, 1.36, .5, '#6f3f22', { at: [0, -1.08, 0] }); cyl(1.42, 1.5, .24, '#8a5230', { at: [0, -1.44, 0] }); cyl(1.31, 1.31, .07, '#edbb45', { at: [0, -.84, 0] });
+  const pt = plate(Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? .1 : .24; return [q * Math.cos(a), q * Math.sin(a)] }), .1, '#ffe08a', { at: [0, -1.08, 1.34], bevel: .015 }) };
 // what the game and the picture tools need, not on the shelf
-export const ACES = [withHat(mushroom, .66, -.02, '#e2574a', '#f7dfb0', { dots: 1 }), withHat(forest, .54, -.05, '#4f7a35', '#8fb03d'), vikingF, steamF, withHat(light, .54, -.05, '#f0bb30', '#fff4d6'), darkF], CABINET = cabinet, MEDAL = medal, WINGS = wings;
+export const ACES = [withHat(mushroom, .66, -.02, '#e2574a', '#f7dfb0', { dots: 1 }), withHat(forest, .54, -.05, '#4f7a35', '#8fb03d'), vikingF, steamF, withHat(light, .54, -.05, '#f0bb30', '#fff4d6'), darkF], CABINET = cabinet, MEDAL = medal, WINGS = wings, GUNNER = gunner, BLAZING = blazing;
