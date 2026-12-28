@@ -1,0 +1,139 @@
+# the ground under each place, seen from straight above, painted soft with no outlines (like the Agarica sea). Loops top to bottom.
+# grounds.py [name ...]  ->  art/grounds/<name>.webp (800 x 2240: 400 x 1120 in the game)
+import sys,numpy as np,cv2
+W,H=800,2240; O='/home/claude/cockpit-commander/art/grounds/'
+Y,X=np.mgrid[0:H,0:W].astype(np.float32)
+def noise(cell,seed,octs=4,gain=.5,sx=1.):
+    r=np.random.RandomState(seed); out=np.zeros((H,W),np.float32); a=1; tot=0
+    for o in range(octs):
+        gy=max(2,round(H/cell*2**o)); gx=max(2,round(W/cell/sx*2**o)); g=r.rand(gy,gx).astype(np.float32); g=np.pad(g,((2,2),(2,2)),'wrap'); fy=(Y[:,0]/H*gy+2); fx=(X[0]/W*gx+2)
+        m=cv2.remap(g,np.tile(fx,(H,1)).astype(np.float32),np.tile(fy[:,None],(1,W)).astype(np.float32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_WRAP); out+=a*m; tot+=a; a*=gain
+    return out/tot
+def warp(h,amt,cell,seed): 
+    a=(noise(cell,seed,3)-.5)*2*amt; b=(noise(cell,seed+1,3)-.5)*2*amt; g=np.pad(h,((80,80),(80,80)),'wrap'); return cv2.remap(g,(X+a+80).astype(np.float32),(Y+b+80).astype(np.float32),cv2.INTER_LINEAR)
+def grow(a,k): return np.pad(a,((k,k),(k,k))+((0,0),)*(a.ndim-2),'wrap')
+def blur(a,s): k=int(s*3)+2; return cv2.GaussianBlur(grow(a,k),(0,0),s)[k:-k,k:-k]
+def light(h,k=1.): # sun from the upper left
+    gy=(np.roll(h,-1,0)-np.roll(h,1,0))*.5*k; gx=(np.roll(h,-1,1)-np.roll(h,1,1))*.5*k; n=np.sqrt(gx*gx+gy*gy+1); return (gx*.55+gy*.55+.63)/n   # rising toward lower right = lit
+def shade_(h,slope=.6,steps=60,st=1.5): # cast shadow to the lower right
+    s=np.zeros_like(h)
+    for i in range(1,steps):
+        d=int(round(i*st)); s=np.maximum(s,np.clip((np.roll(np.roll(h,d,0),int(d*.6),1)-h-d*slope)/3,0,1))
+    return blur(s,1.2)
+def tones(v,cols,seed=5,rough=.06): # a few flat tones with brushy edges
+    v=np.clip(v+(noise(26,seed,3)-.5)*rough*2+(noise(7,seed+9,2)-.5)*rough,0,.9999)*len(cols); i=v.astype(int); f=np.clip((v-i-.5)*9+.5,0,1)[...,None]; C=np.array([[int(c[k:k+2],16) for k in(5,3,1)] for c in cols],np.float32); j=np.clip(i+1,0,len(cols)-1); i=np.clip(i,0,len(cols)-1); lo=np.clip(v-i-.86,0,.14)[...,None]/.14; return C[i]*(1-lo)+C[j]*lo
+def bgr(c): return np.array([int(c[k:k+2],16) for k in(5,3,1)],np.float32)
+def mix(a,b,m): m=m[...,None] if m.ndim==2 else m; return a*(1-m)+b*m
+def sm(a,b,v): t=np.clip((v-a)/(b-a),0,1); return t*t*(3-2*t)
+def out(img,name,q=84):
+    img=img+(noise(5,77,2)-.5)[...,None]*7+(noise(170,78,3)-.5)[...,None]*13; img=np.clip(img,0,255).astype(np.uint8); g=cv2.medianBlur(grow(img,8),3)[8:-8,8:-8]; cv2.imwrite(O+name+'.webp',g,[cv2.IMWRITE_WEBP_QUALITY,q]); print(name,g.shape)
+def river(x0,amps,seed): y=Y/H*2*np.pi; return x0+amps[0]*np.sin(y+seed)+amps[1]*np.sin(2*y+seed*2.3)+amps[2]*np.sin(3*y+seed*.7)
+def bumps(list_,fn,base=None): # stamp little heightfields, tallest wins
+    h=np.full((H,W),-1e3,np.float32) if base is None else base; ID=np.zeros((H,W),np.float32)
+    for k,(cx,cy,R,z) in enumerate(list_):
+        r=int(R*1.3)+2; ys=np.arange(int(cy)-r,int(cy)+r+1); xs=np.arange(max(0,int(cx)-r),min(W,int(cx)+r+1)); 
+        if len(xs)<2: continue
+        yy,xx=np.meshgrid(ys-cy,xs-cx,indexing='ij'); v=fn(xx,yy,R,z,k).astype(np.float32); ix=np.ix_(ys%H,xs); cur=h[ix]; m=v>cur; cur[m]=v[m]; h[ix]=cur; q=ID[ix]; q[m]=(k*0.61803)%1; ID[ix]=q
+    return h,ID
+def scatter(n,rmin,seed,keep=None,mind=None):
+    r=np.random.RandomState(seed); P=[]
+    for _ in range(n*14):
+        x,y=r.rand()*W*1.06-W*.03,r.rand()*H; 
+        if keep is not None and not keep[int(y)%H,int(np.clip(x,0,W-1))]: continue
+        if all((x-a)**2+min(abs(y-b),H-abs(y-b))**2>(mind or rmin)**2 for a,b in P[-600:]): P.append((x,y))
+        if len(P)>=n: break
+    return P
+
+def timber():
+    rv=np.abs(X-river(470,(120,60,24),1.1)+(noise(120,3)-.5)*50); w=46+18*(noise(300,8)-.5); wat=1-sm(w,w+3,rv); bank=1-sm(w+12,w+17,rv+(noise(30,9)-.5)*18); clear=noise(430,21,3); cl=sm(.60,.63,clear)*(1-bank)
+    base=tones(noise(90,12),['#4c5a2c','#566432','#5f6d37'],3); grass=tones(noise(70,14),['#8a8a45','#97964d','#a3a056'],4); img=mix(base,grass,np.maximum(cl,bank*(1-wat))); img=mix(img,bgr('#b79a63'),bank*(1-wat)*sm(.45,.55,noise(60,31))*.8)
+    r=np.random.RandomState(4); keep=(rv>w+30)&(clear<.6); P=scatter(560,0,6,keep,mind=39); P=[(x,y,r.uniform(27,41),0) for x,y in P]
+    def pine(xx,yy,R,z,k):
+        a=np.arctan2(yy,xx)+k*1.7; d=np.hypot(xx,yy)/R; n=9+k%4; edge=1-.16*np.abs(np.sin(a*n/2+d*2.2)); q=d/edge; t=q*3.1; tier=np.floor(t); v=(1-q)*R*1.5+(1-(t-tier))*4.2; return np.where(q<1,v+20,-1e3)
+    h,ID=bumps(P,pine); on=h>-900; hh=np.where(on,h,0); s=shade_(hh,.9,46,1.3); l=light(hh,.8); v=l*.72+ID*.2+.02; t=tones(v,['#24371f','#2d4426','#37522d','#446336','#557640'],7,.05); img=img*(1-.45*s[...,None]); img=mix(img,t*(1-.16*s[...,None]),blur(on.astype(np.float32),.6))
+    wt=tones(noise(120,15,4,sx=.4),['#3d6d74','#47797f','#52868b'],6); sp=sm(.70,.73,noise(26,18,2,sx=2.4)); wt=mix(wt,bgr('#9fc0b8'),sp*.55); wt=wt*(1-.28*(sm(w-13,w,rv))[...,None]); img=mix(img,wt*(1-.25*s[...,None]),wat*(1-blur(on.astype(np.float32),.6)))
+    for (cx,cy) in [(170,560),(655,1660)]: tower(img,cx,cy)
+    out(img,'timber')
+def poly(img,pts,c,al=1.,blur_=0):
+    m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[np.round(np.array(pts)*16).astype(np.int32)],255,cv2.LINE_AA,4); m=m.astype(np.float32)/255*al; 
+    if blur_: m=blur(m,blur_)
+    img[:]=mix(img,bgr(c),m)
+def tower(img,cx,cy,s=1.):
+    R=lambda x0,y0,x1,y1:[(cx+x0*s,cy+y0*s),(cx+x1*s,cy+y0*s),(cx+x1*s,cy+y1*s),(cx+x0*s,cy+y1*s)]
+    poly(img,R(-20,-10,96,86),'#1d2414',.4,5); poly(img,R(-56,-46,56,46),'#6b4526'); 
+    for i in range(9): poly(img,R(-54+i*12.2,-44,-44+i*12.2,44),'#9a6b3f' if i%2 else '#8d6038')
+    a=[(cx-44*s,cy-36*s),(cx+44*s,cy-36*s),(cx+44*s,cy+36*s),(cx-44*s,cy+36*s)]; p,q=(cx-12*s,cy),(cx+12*s,cy); poly(img,[a[0],a[1],q,p],'#c5744a'); poly(img,[a[0],p,a[3]],'#b9673f'); poly(img,[a[1],a[2],q],'#9b5233'); poly(img,[a[2],a[3],p,q],'#8d492d')
+def daggers():
+    a=noise(330,41,5,.52); rg=1-np.abs(warp(noise(230,43,4,.5),40,140,44)-.5)*2; side=np.abs(X-river(400,(70,40,18),.6))/400; m=warp(side,46,170,47); land=sm(.50,.62,m*.8+a*.42-.02*rg); h=np.clip((m*.8+a*.42-.55),0,1)*(rg**5)*430+land*6; h=np.where(land>.02,h,0)
+    isl=[(330,300,64,150),(470,980,80,190),(560,1030,46,110),(300,1540,58,150),(262,1590,38,90),(500,2010,52,130)]
+    def spire(xx,yy,R,z,k): an=np.arctan2(yy,xx)+k; d=np.hypot(xx,yy)/R/(1-.2*np.abs(np.sin(an*2.5+k))-.09*np.abs(np.sin(an*5.3))); return np.where(d<1,(1-d)**1.15*z+6,-1e3)
+    hs,_=bumps(isl,spire); h=np.maximum(h,np.where(hs>-900,hs,0)); l=light(h,.55); s=shade_(h,1.05,95,1.6); on=sm(1.5,4.5,h)
+    wt=tones(noise(210,52,4,sx=.6),['#2f5970','#37647b','#417187','#4c7d92'],6); wt=mix(wt,bgr('#b9d3d6'),sm(.71,.74,noise(24,58,2,sx=2.8))*.5); sh=blur((h>2).astype(np.float32),9); wt=mix(wt,bgr('#6f9fac'),sm(.05,.4,sh)*.5); wt=mix(wt,bgr('#dfeaea'),sm(.10,.14,sh+(noise(16,59,2)-.5)*.12)*(1-sm(.2,.26,sh))*.55)
+    rock=tones(l*.8+.08,['#3f4853','#566270','#75818c','#98a2a8'],9,.05); snow=tones(l*.8+.12,['#8fa6b6','#b9cad3','#dfe7e8','#f5f4ec'],10,.04); sn=sm(24,40,h+(noise(40,61,3)-.5)*46); t=mix(rock,snow,sn); img=mix(wt,t,on); img=mix(img,img*.0+bgr('#1f3850'),s*.42)
+    r=np.random.RandomState(9)
+    for _ in range(26):
+        x,y=r.randint(120,680),r.randint(0,H); 
+        if h[y%H,x]>1 or sh[y%H,x]>.12: continue
+        n=r.randint(5,8); R=r.uniform(10,24); P=[(x+R*r.uniform(.7,1.1)*np.cos(k/n*6.283),y+R*r.uniform(.7,1.1)*np.sin(k/n*6.283)*.8) for k in range(n)]
+        if y>40 and y<H-40: poly(img,[(a+4,b+6) for a,b in P],'#1f3f55',.45,2); poly(img,P,'#dce8e8'); poly(img,[(x+(a-x)*.72-2,y+(b-y)*.72-2) for a,b in P],'#f6f7f1')
+    for q in [(410,640,.25),(372,1330,-.2),(440,1760,.1)]: longship(img,*q)
+    out(img,'daggers')
+def longship(img,cx,cy,rot,s=1.15):
+    c,sn=np.cos(rot),np.sin(rot); T=lambda L:[(cx+(x*c-y*sn)*s,cy+(x*sn+y*c)*s) for x,y in L]
+    hull=[(0,-62),(9,-44),(14,-20),(15,8),(12,34),(5,52),(0,60),(-5,52),(-12,34),(-15,8),(-14,-20),(-9,-44)]; poly(img,[(x+11,y+15) for x,y in T(hull)],'#16324a',.5,3); poly(img,[(a,b) for a,b in T([(-3,62),(3,62),(12,104),(-12,104)])],'#cfe0e0',.35,3); poly(img,T(hull),'#6b4326'); poly(img,T([(x*.72,y*.86) for x,y in hull]),'#a9764a')
+    for i in range(6): 
+        for e in(-1,1): poly(img,[(cx+((e*14+6*np.cos(k/12*6.283))*c-((-26+i*11)+6*np.sin(k/12*6.283))*sn)*s,cy+((e*14+6*np.cos(k/12*6.283))*sn+((-26+i*11)+6*np.sin(k/12*6.283))*c)*s) for k in range(12)],['#b5483a','#e6d9bd','#58789a'][i%3])
+    for i in range(7): poly(img,T([(-35+i*10,-9),(-25+i*10,-9),(-25+i*10,9),(-35+i*10,9)]),'#b5483a' if i%2==0 else '#efe3c8')
+    poly(img,T([(-37,-12),(37,-12),(37,-8),(-37,-8)]),'#5a3920')
+def canyon():
+    rx=river(400,(120,60,30),2.2)+(noise(150,71)-.5)*70; d=np.abs(X-rx); w=62+24*(noise(260,72)-.5); m=(d-w)/250+ (warp(noise(300,73,5,.55),40,130,74)-.5)*1.15; h=np.clip(m,0,1.1); lv=5; q=h*lv; st=np.floor(q)+sm(.0,.16,q-np.floor(q)); hh=np.where(m>0,st*26+noise(60,75,3)*5,0); hh=blur(hh.astype(np.float32),1.2)
+    # tall buttes on their own
+    P=[(150,380,86,120),(660,760,100,150),(130,1240,78,120),(690,1500,70,110),(210,1960,96,150),(640,2110,60,90)]
+    def butte(xx,yy,R,z,k): an=np.arctan2(yy,xx)+k*2; dd=np.hypot(xx,yy)/R/(1-.11*np.sin(an*3+k)-.07*np.sin(an*7+k*2)); return np.where(dd<1,40+z*sm(1,.72,dd)*.6+z*.4*sm(.66,.5,dd),-1e3)
+    b,_=bumps(P,butte); hh=np.maximum(hh,np.where(b>-900,b,0)); l=light(hh,.34); s=shade_(hh,.95,90,1.5); strata=(np.sin(hh*.42+noise(80,79)*3)*.5+.5)*.16; steep=1-sm(.5,.62,np.where(l>.63,1.26-l,l)); top=tones(noise(140,76,4)*.7+.15,['#bd7b46','#c98a50','#d59a5c','#dfab6c'],8); cl=tones(np.clip(l*.8+strata,0,1),['#6d3423','#8b452b','#a85836','#c37145','#d98e58'],9,.04); img=mix(top,cl,np.clip(steep*1.4,0,1)); wat=(1-sm(-.02,.02,(d-w)/250+(noise(70,81)-.5)*.12)); sand=(1-sm(.04,.09,(d-w)/250+(noise(50,82)-.5)*.1)); img=mix(img,tones(noise(60,83),['#d8b077','#e2be88'],5),sand*(hh<40))
+    wt=tones(noise(130,84,4,sx=.45),['#3f8d92','#4b9b9d','#5caaa8'],6); wt=mix(wt,bgr('#c4e2d3'),sm(.70,.73,noise(24,85,2,sx=.4))*.55); img=mix(img,wt,wat*(hh<30)); img=mix(img,bgr('#4a2226'),s*.46)
+    r=np.random.RandomState(12)
+    for _ in range(90):
+        x,y=r.randint(10,W-10),r.randint(20,H-20)
+        if wat[y,x]>.05 or steep[y,x]>.3: continue
+        R=r.uniform(4,9); poly(img,[(x+3+R*np.cos(k),y+4+R*np.sin(k)) for k in np.arange(0,6.28,.7)],'#4a2a1c',.4,1.5); poly(img,[(x+R*np.cos(k)*(1+.2*np.sin(k*4)),y+R*np.sin(k)) for k in np.arange(0,6.28,.5)],r.choice(['#7d8243','#8c8c4a','#a5613c'])) 
+    out(img,'canyon')
+def aether():
+    r=np.random.RandomState(20); land=tones(noise(240,91,4),['#7fa9ad','#8bb5b3','#9abfae','#a8c6a4'],6,.08); img=mix(land,bgr('#cfe3e2'),np.full((H,W),.45,np.float32)); dens=warp(noise(360,93,4,.5),50,160,94)
+    P=[]; 
+    for _ in range(5200):
+        x,y=r.rand()*W*1.1-W*.05,r.rand()*H; v=dens[int(y)%H,int(np.clip(x,0,W-1))]
+        if v>.47: P.append((x,y,r.uniform(18,34)+min(1,(v-.47)/.12)*r.uniform(8,46),min(1,(v-.47)/.12)*46))
+    def puff(xx,yy,R,z,k): d2=(xx*xx+yy*yy)/(R*R); return np.where(d2<1,np.sqrt(np.clip(1-d2,0,1))*R*.8+z,-1e3)
+    h,_=bumps(P,puff); on=h>-900; hh=np.where(on,h,-14).astype(np.float32); hh=blur(hh,1.6); l=light(hh,.62); s=shade_(np.where(on,hh,-40).astype(np.float32),.8,80,1.6); v=l*.66+np.clip(hh/110,0,1)*.34; t=tones(v,['#a9bccb','#c3cfd6','#dcdfdc','#eee8d8','#f9f2de'],7,.03); t=mix(t,bgr('#8fa6bd'),s*.38); img=mix(img,bgr('#6d96a6'),s*.35); img=mix(img,t,blur(on.astype(np.float32),1.1))
+    for q in [(250,470,1.15),(300,520,.8),(560,1330,1.2),(516,1392,.75),(612,1384,.7),(200,1900,.95)]: turret(img,*q)
+    out(img,'aether',80)
+def turret(img,cx,cy,s):
+    C=lambda R,dx=0,dy=0:[(cx+dx+R*s*np.cos(k),cy+dy+R*s*np.sin(k)) for k in np.linspace(0,6.283,40)[:-1]]
+    poly(img,C(48,22,30),'#7d93ab',.45,5); poly(img,C(50),'#d9cdb2')
+    for i in range(12): a=i/12*6.283; poly(img,[(cx+s*(50*np.cos(a)+7*np.cos(k)),cy+s*(50*np.sin(a)+7*np.sin(k))) for k in np.arange(.78,6.28,1.57)],'#efe5cc')
+    poly(img,C(42),'#b9aa8c'); n=16
+    for i in range(n): a,b=i/n*6.283,(i+1)/n*6.283; l=.5+.5*np.cos((a+b)/2-3.93); c=['#b07f22','#c8932b','#dba838','#efc558'][min(3,int(l*4))]; poly(img,[(cx-4*s,cy-6*s),(cx+37*s*np.cos(a),cy+37*s*np.sin(a)),(cx+37*s*np.cos(b),cy+37*s*np.sin(b))],c)
+    poly(img,C(5,-4*s,-6*s),'#fff1c4')
+def gloom():
+    n=warp(noise(300,101,5,.5),46,150,102); land=sm(.545,.565,n); h=np.clip((n-.55)*260,0,40)+land*3; h=h+land*noise(40,105,3)*9; l=light(h.astype(np.float32),.7); s=shade_(h.astype(np.float32),.7,30,1.3)
+    wt=tones(noise(200,106,4,sx=.6),['#2a2c40','#30334a','#383b54','#40445e'],6); wt=mix(wt,bgr('#7d80a0'),sm(.70,.73,noise(26,108,2,sx=2.6))*.38); near=blur(land,12); wt=mix(wt,bgr('#4b4a63'),sm(.08,.5,near)*.6)
+    mud=tones(l*.8+.1,['#2c2a30','#3a3639','#494541','#5a544a'],9); moss=tones(l*.8+.1,['#2f3a33','#3b483b','#4a5945'],10); g=mix(mud,moss,sm(.48,.55,noise(80,110))); img=mix(wt,g,land); img=mix(img,bgr('#14121f'),s*.5); r=np.random.RandomState(31)
+    for _ in range(130):
+        x,y=r.randint(6,W-6),r.randint(24,H-24)
+        if land[y,x]>.02 or near[y,x]<.04: continue
+        R=r.uniform(7,14); a0=r.rand()*6.28; P=[(x+R*np.cos(a0+k),y+R*.9*np.sin(a0+k)) for k in np.linspace(.35,5.93,16)]+[(x,y)]; poly(img,[(a+2,b+3) for a,b in P],'#14152a',.5,1.5); poly(img,P,r.choice(['#4c6350','#58705a','#64785a']))
+    sh=np.zeros((H,W),np.uint8); tr=np.zeros((H,W),np.uint8); hi=np.zeros((H,W),np.uint8)
+    def limb(x,y,a,L,w,d):
+        n=5; 
+        for i in range(n):
+            a+=r.uniform(-.38,.38); x1,y1=x+np.cos(a)*L/n,y+np.sin(a)*L/n; ww=max(1,int(round(w*(1-i/n*.45)))); 
+            for m,dx,dy,t in((sh,13,18,ww),(tr,0,0,ww),(hi,-ww*.22,-ww*.22,max(1,ww//3))): cv2.line(m,(int((x+dx)*8),int((y+dy)*8)),(int((x1+dx)*8),int((y1+dy)*8)),255,t,cv2.LINE_AA,3)
+            if d and i>0: limb(x1,y1,a+r.choice([-1,1])*r.uniform(.5,1.1),L*.55,w*.5,d-1)
+            x,y=x1,y1
+    for x,y in scatter(46,0,33,(land>.5)&(Y>130)&(Y<H-130),mind=118):
+        for k in range(r.randint(5,8)): limb(x,y,k*1.05+r.rand(),r.uniform(48,84),r.uniform(6,9),2)
+        cv2.circle(tr,(int(x),int(y)),9,255,-1,cv2.LINE_AA)
+    img=mix(img,bgr('#12101c'),blur(sh.astype(np.float32)/255,1.6)*.45); img=mix(img,bgr('#1d1822'),tr.astype(np.float32)/255); img=mix(img,bgr('#5b5468'),hi.astype(np.float32)/255*(tr>120)*.8)
+    mist=sm(.5,.78,warp(noise(330,120,4,sx=2.2),60,200,121)); img=mix(img,bgr('#8b78a8'),blur(mist,6)*.34); out(img,'gloom')
+for k in (sys.argv[1:] or ['timber','daggers','canyon','aether','gloom']): globals()[k]()
