@@ -20,14 +20,14 @@
   },
   {
    "id": "job-raid",
-   "name": "Raid (Bear)",
+   "name": "Strike Base (Bear)",
    "who": "Claude",
    "note": "In the test copy. Bomb a Gnome airfield, leave their bomber standing, and it's yours to fly on Patrol.",
    "done": true
   },
   {
    "id": "job-theft",
-   "name": "Theft (Raccoon)",
+   "name": "Night Raid (Raccoon)",
    "who": "Claude",
    "note": "In the test copy. Lift their helicopter out at night and get it home. Then it's yours to fly on Patrol.",
    "done": true
@@ -36,7 +36,7 @@
    "id": "medals-br",
    "name": "Medals for the Bear and the Raccoon",
    "who": "Claude",
-   "note": "In the test copy. A bomb for each Raid and a rotor for each Theft, in each place's colors. The cabinet is wider and the stool is gone.",
+   "note": "In the test copy. A bomb for each Strike Base and a rotor for each Night Raid, in each place's colors. The cabinet is wider and the stool is gone.",
    "done": true
   },
   {
@@ -580,7 +580,7 @@
     {
      "id": "bomb-whistle",
      "name": "Falling bomb whistle",
-     "for": "Bombs you drop yourself: Raid and Enemy Convoy",
+     "for": "Bombs you drop yourself: Strike Base and Enemy Convoy",
      "src": "voicebosch falling whistle, the third one, sped up and quieter",
      "done": true,
      "who": "",
@@ -919,7 +919,7 @@
     {
      "id": "flyby",
      "name": "Flyby",
-     "for": "The captured bomber leaving after a Raid",
+     "for": "The captured bomber leaving after Strike Base",
      "src": "kalsstockmedia small-propeller-plane-flyby",
      "done": true,
      "who": "",
