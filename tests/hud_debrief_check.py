@@ -9,7 +9,7 @@ async def main():
         await pg.click('[data-act=titleGo]', force=True); await pg.wait_for_timeout(400)
         await pg.evaluate("window.__game.briefSel('n44')"); await pg.click('[data-act=pickLeader][data-id=n44]'); await pg.fill('#sqn','A'); await pg.click('[data-act=confirmNames]'); await pg.wait_for_timeout(2000)
         await pg.evaluate("()=>window.__game.launch(0)"); await pg.wait_for_timeout(9000)
-        await pg.evaluate("()=>{window.__game.F.hats=7}"); await pg.wait_for_timeout(300)
+        await pg.evaluate("()=>{void 0}"); await pg.wait_for_timeout(300)
         await pg.screenshot(path='shots/hud_hats.png')
         await pg.evaluate("()=>window.__game.endMission('clear')"); await pg.wait_for_timeout(1200)
         await pg.screenshot(path='shots/debrief_clear.png')

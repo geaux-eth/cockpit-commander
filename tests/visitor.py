@@ -11,7 +11,7 @@ async def main():
             await ev("(()=>{const G=window.__game,F=G.F;F.downed=57;F.spawned=65;F.score=15420;F.gc.t=84;G.endMission('clear')})()"); await snap(n+'_held'); await tap('[data-act=crewNext]'); await snap(n+'_next'); await tap('[data-act=crewGo]'); await g.wait_for_timeout(1200); await ev("window.__game.endMission('quit')"); await snap(n+'_quit')
         print('errors',g.errs[:4],await ev("JSON.stringify([window.__game.S.held,window.__game.S.leader,window.__game.S.pilots.length])")); await b.close()
         b,g=await opened(p,D,lead='n1358',w=390,h=693,dpr=2); ev=g.evaluate
-        await ev("(()=>{const G=window.__game,S=G.S;S.basics=true;S.cleared={0:true,1:true,2:true};S.stage=3;S.held={0:1,1:1};S.hats={0:14,1:9,2:6,3:11,4:5,5:8};G.openMap()})()"); await snap('map',1800)
+        await ev("(()=>{const G=window.__game,S=G.S;S.basics=true;S.cleared={0:true,1:true,2:true};S.stage=3;S.held={0:1,1:1};S.cleared={0:true,1:true,2:true,3:true,4:true,5:true};S.stage=6;G.openMap()})()"); await snap('map',1800)
         await ev("window.__game.turn(0)"); await snap('wall',1300)
         async def at(x,y): r=await ev("(()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.left,r.top,r.width/360]})()"); await g.mouse.click(r[0]+x*r[2],r[1]+y*r[2])
         await at(248,195); await snap('rack',1500); print('errors',g.errs[:4]); await b.close()
