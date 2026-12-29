@@ -31,7 +31,7 @@ A title is a top spot that one player holds at a time, kept by Nibble This.
 Names follow the same setting as the board. If a player has theirs turned off, send no name and we'll show "A player".
 
 5. Nice to have, not needed to start:
-- An inbox note when someone takes your title: "obts is the new Warden of Agarica." It gives people a reason to come back and win it back.
+- An inbox note when someone takes your title: "Somebody just took Agarica from you." It gives people a reason to come back and win it back.
 - A player's current titles on their shelf.
 - A Titles tab on the game's leaderboard.
 - A way for the builder to clear a title if a score turns out to be a bug.

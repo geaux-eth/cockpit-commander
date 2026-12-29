@@ -8,7 +8,14 @@
    "id": "ui-look",
    "name": "Play the test copy and OK the new look",
    "who": "GEAUX",
-   "note": "New Dec 29: points instead of XP, loading up with supplies, bounties, Wardens, the hat rack, and Agarica free for everyone. The live game keeps the old look until you say yes.",
+   "note": "New Dec 29: memos on the bulletin board, Warden medals with turning propellers, the strike taught in the practice flight, points instead of XP, loading up with supplies, bounties, the hat rack, and Agarica free for everyone. The live game keeps the old look until you say yes.",
+   "done": false
+  },
+  {
+   "id": "leader-lines",
+   "name": "OK three new lines for Orpington",
+   "who": "GEAUX",
+   "note": "He says one of them right after the practice strike, depending on your Squad Leader. Cock: Well done! After every strike, our guns fire faster. Bear: Well done! Our ground crew always fires twice. Raccoon: Well done! Every strike patches up your aircraft, too.",
    "done": false
   },
   {
@@ -19,10 +26,10 @@
    "done": false
   },
   {
-   "id": "warden-server",
-   "name": "OK a small server for Wardens",
+   "id": "cd-titles",
+   "name": "Send CD the prompt about shared titles",
    "who": "GEAUX",
-   "note": "So everyone sees the same Wardens and the days they've held a title. Nibble This can't keep that for us. Nothing is set up until you say yes.",
+   "note": "It's in our chat, ready to copy. It asks Nibble This to keep who holds each place and for how long, so everyone sees the same Wardens.",
    "done": false
   },
   {
