@@ -79,6 +79,15 @@ def run(mode,seed=0,secs=6,**kw):
         j=np.argmin(X[:N,2]); j=(j+kw.get('jo',0))%N; pin=np.array([idx[r,(j+d)%N] for r in(0,1,2) for d in(-2,-1,0,1,2)]); 
         pinp=np.array([[d*.09,.02-abs(d)*.05-r*.06,.48] for r in(0,1,2) for d in(-2,-1,0,1,2)])
         X=X+(pinp[2]-X[idx[0,j]])
+    if mode=='photo':
+        ax=np.array(kw.get('axis',(1,-.45,.12)),float); ax/=np.linalg.norm(ax); up=np.array([0,1.,0]); u=np.cross(up,ax);u/=np.linalg.norm(u); v=np.cross(ax,u)
+        R0=rest+rng.normal(0,.012,rest.shape); X=R0[:,:1]*u*.55+R0[:,1:2]*v*1.25+R0[:,2:]*ax
+        r0=int(np.argmin(abs(s-band*.45))); j=int(np.argmax(X[r0*N:(r0+1)*N,1]))
+        rs=range(r0-3,r0+4); ds=range(-3,4)
+        pin=np.array([idx[r,(j+d)%N] for r in rs for d in ds]); X=X-X[idx[r0,j]]+np.array([0,.36,.75])
+        bx=np.array([1,-.3,0]); bx/=np.linalg.norm(bx)
+        pinp=np.array([np.array([0,.36-.10*(d/3)**2*1.6-.03*((r-r0)/3)**2,.75+d*.085])+bx*(s[r]-s[r0]) for r in rs for d in ds])
+        pa=np.array([-.2,-.6,-.1]); pb=np.array([0,0,.72]); pr=.05; kr=.3
     V=np.zeros_like(X); th=kw.get('th',.085); fr=30; rd=None
     dt=1/240
     for f in range(int(secs*fr)):
