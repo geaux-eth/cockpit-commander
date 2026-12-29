@@ -18,3 +18,9 @@ def cut(src,names):
         if not nm: continue
         x,y,w,h=st[i,:4]; g=cv2.dilate((lab==i).astype(np.uint8),np.ones((5,5))); im=np.dstack([c,al*255*g]).astype(np.uint8)[max(0,y-3):y+h+3,max(0,x-3):x+w+3]; im=Image.fromarray(im,'RGBA').convert('RGBa'); im=im.resize((round(im.width*480/im.height),480),Image.LANCZOS).convert('RGBA'); im.save(O+f'hat_{nm}.webp',quality=92); print(nm,im.size)
 if __name__=='__main__': cut(O+'src/clan_hats_sheet.png',[None,'viking','steam','light','dark'])
+def forest():   # GEAUX's green hat (Dec 28, 8:35 pm), off its magenta; the sliver sticking out behind the top right goes, like the others' half circles
+    a=np.array(Image.open(O+'src/forest_hat.png').convert('RGB')).astype(np.float32); print(a.shape); mg=np.clip((np.minimum(a[...,0],a[...,2])-a[...,1])/245,0,1); n,lab=cv2.connectedComponents((mg>.5).astype(np.uint8)); near=cv2.dilate(np.isin(lab,[i for i in range(1,n) if (lab==i).sum()>100]).astype(np.uint8),np.ones((11,11)))
+    al=np.where(near>0,1-mg,1.); al=np.clip((al-.05)/.9,0,1); e=(al<.999)&(al>0); c=a.copy(); c[e]=np.array([34,22,8]); lum=a.mean(2); cloth=((al>.5)&(lum>48)).astype(np.uint8); n,lab,st,_=cv2.connectedComponentsWithStats(cloth,connectivity=4); k=lab[300,650]; print('sliver',k,st[k]); P=(lab==k).astype(np.uint8); assert 0<k and st[k,4]<9000
+    big=np.isin(lab,[i for i in range(1,n) if st[i,4]>1500 and i!=k]).astype(np.uint8); d=cv2.GaussianBlur(cv2.distanceTransform(1-big,cv2.DIST_L2,5),(0,0),1.5); nr=cv2.dilate(P,np.ones((111,111)))>0; nr[430:]=False; al=np.where(nr,np.minimum(al,np.clip(21-d+.5,0,1)),al)
+    ys,xs=np.where(al>.5); y0,y1,x0,x1=ys.min(),ys.max(),xs.min(),xs.max(); im=Image.fromarray(np.dstack([c,al*255]).astype(np.uint8)[y0-3:y1+4,x0-3:x1+4],'RGBA').convert('RGBa'); im=im.resize((round(im.width*480/im.height),480),Image.LANCZOS).convert('RGBA'); im.save(O+'hat_forest.webp',quality=92); print('forest',im.size)
+if __name__=='__main__': forest()

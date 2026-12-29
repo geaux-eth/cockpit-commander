@@ -1,25 +1,30 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 28, 8:30 PM",
+ "updated": "Dec 28, 8:45 PM",
  "prompts": [
   {
-   "id": "forest-hat",
-   "title": "The Forest Clan's green hat for the hat rack",
-   "for": "The Timberwatch peg on the hat rack, and what drops there. Claude cuts it out.",
+   "id": "magic-hats",
+   "title": "The Light Magic and Dark Magic hats again, as real hats",
+   "for": "The Aetheris and Gloomwater pegs on the hat rack, and what drops there. Claude cuts them out.",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "The four finished ones: the look and the way they hang",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - finished clan trophies.png"
+     "Your finished green hat: the look and the way it hangs",
+     "/home/claude/cockpit-commander/art/refs/hats/Ref - finished green hat.png"
     ],
     [
      "Ref 2",
-     "Your green hat (the hat only)",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - Forest hat.png"
+     "Light Magic Gnome #1168 (the hat only)",
+     "/home/claude/cockpit-commander/art/refs/hats/Ref - Light Magic Gnome 1168.png"
+    ],
+    [
+     "Ref 3",
+     "Dark Magic Gnome #103 (the hat only)",
+     "/home/claude/cockpit-commander/art/refs/hats/Ref - Dark Magic Gnome 103.png"
     ]
    ],
-   "prompt": "Draw one trophy for a World War II flying game: the Forest Gnome's green hat, hanging limp by itself from a wall peg that can't be seen. It is the only thing in the picture. Tall portrait picture, flat magenta #FF00FF background. No peg, no hook, no rail, no wall, no Gnome, no face, no text, no shadow on the background.\n\nTHE LOOK (match Reference 1)\nReference 1 shows four finished trophies from the same set. The green hat must look like the fifth one in that row: same drawing style, same thick dark brown-black outline, same paper texture, same muted colors, same overall height and width, same way of hanging. Don't draw any of those four.\n\nHOW IT HANGS\nIt is soft old cloth thrown over a peg, like a dish towel over a knob, seen straight from the front. The peg is hidden inside: all you see of it is one small round bump at the very top. From that bump the cloth falls down narrow, then widens, and ends at the bottom in two or three soft, rounded, uneven lobes at different heights, with one lobe curling enough to show a little of the darker green inside. The left and right sides are not the same. Nothing shows behind the bump or beside it: no peg, no knob, no half circles, no lining sticking out. From the bump down, the hat's own outline is one clean line on each side, as in Reference 1.\nThree or four long folds run down from the bump, drawn as tapered dark strokes, thick in the middle and thin at the ends.\nIt is not stiff, round, stuffed or worn on a head. No diamond shape and no sharp point at the bottom.\n\nTHE HAT (Reference 2; use only the hat, ignore the leaf cloak, the monocle and the face)\nA soft, plain, deep green stocking cap.\nOne wide cream band goes all the way across it, a little below the middle, with the same green cloth above and below it. The band is about a fifth of the hat's height. It sags and bends with the folds, and the folds run through it.\nThe hat's long tip has flopped down along the lower left side. On the end of the tip is one round cream bead, about as wide as the bump at the top, with exactly three short dark threads hanging from it like a small tassel.\nNo spots, no belt, no buckle, no leaves, no stars, no patches.\n\nCOLOR\nA faded 1940s palette. The hat is a deep forest green, cooler and darker than the olive cloak in Reference 1, so the two are easy to tell apart. The band and the bead are aged cream. Nothing neon, no pure white.\n\nFINISH\nFlat 2D cartoon drawing in the style of Reference 1. Thick, even, slightly hand-drawn dark outline, thinner lines inside. Flat color with one soft darker shade along the folds and edges, and a very light old-paper texture. No light source, no shine, no 3D render, no gradients. Everything in sharp focus. The whole hat is inside the picture with empty magenta all round it.\n\nLast check: one green hat, one cream band, one cream bead with three threads, hanging limp from a hidden peg, with nothing sticking out behind the top.",
+   "prompt": "Draw two Gnome hats for a World War II flying game, each one hanging by itself from a wall peg that can't be seen. They are the only things in the picture. Wide landscape picture, flat cyan #00FFFF background. No pegs, no hooks, no wall, no Gnomes, no faces, no text, no shadows on the background.\n\nLAYOUT\nThe two hats hang side by side, seen straight from the front, with a wide empty cyan gap between them and round the edges of the picture. They are the same height, about three quarters of the picture's height. Nothing touches.\n\nTHEY MUST READ AS HATS AT A GLANCE\nReference 1 is a finished hat from the same set. Match it for all of this: the drawing style, the thick dark brown-black outline, the paper texture, the muted colors, and above all the way it hangs and still looks like a hat.\nEach one is a soft pointed Gnome hat, not a square of cloth. It must never look like a handkerchief, a napkin, a towel, a ghost or a cape.\nEvery hat has these four parts, all easy to see:\nA. THE TOP: one round bump where the hidden peg holds it. Nothing sticks out behind or beside the bump: no knob, no half circles, no lining.\nB. THE CROWN: the body of the hat, widening down from the bump, with three or four long folds drawn as tapered dark strokes.\nC. THE CUFF: a wide folded-up band running all the way across the lower part of the hat, about a quarter of the hat's height, with a thick outline along its top edge and its bottom edge. It is thicker than the crown and stands out a little past it on both sides. It sags and tilts a little with the folds. At the lower right, the hat's round opening shows as one dark oval, the way it does in Reference 1.\nD. THE TIP: the hat's long pointed tip has flopped over and hangs down the lower left side, past the cuff, narrowing to one soft point.\nThe bottom edge is the cuff's one smooth, wavy edge. No hanging corners, no separate flaps, no jagged hem.\n\nLEFT: THE LIGHT MAGIC GNOME'S HAT (Reference 2; use only the hat)\nThe crown and tip are pale cream-gold cloth with four or five faint, soft four-pointed patches in a slightly darker gold. The cuff is plain, deeper old gold, with no patches. One chubby cream five-pointed star with rounded points, about as wide as the cuff is tall, is pinned to the front of the crown just above the cuff, tilted a little. The magic is gone: no rays, no glow, no sparkles in the air.\n\nRIGHT: THE DARK MAGIC GNOME'S HAT (Reference 3; use only the hat)\nThe crown and tip are deep dusty purple cloth with three large faded skulls in a darker purple printed on it; the folds bend them, and one is cut off by the edge. The cuff is plain, darker purple, with no skulls. One thick ribbon of lighter lavender smoke is wrapped once round the hat just above the cuff, like a hat band, with one short curled end lifting off the cloth at the right. No other smoke, no dots, no drops.\n\nCOLOR\nA faded 1940s palette: cream, old gold, dusty purple, lavender. The references of the Gnomes are bright; use their designs but mute their colors to match Reference 1. Nothing neon, no pure white.\n\nFINISH\nFlat 2D cartoon drawing in the style of Reference 1. Thick, even, slightly hand-drawn dark outline, thinner lines inside. Flat color with one soft darker shade along the folds and edges, and a very light old-paper texture. No light source, no shine, no 3D render, no gradients. Everything in sharp focus.\n\nLast check: two pointed Gnome hats, each with a round bump on top, a wide cuff, a dark round opening at the lower right and a flopped tip at the lower left. Someone seeing them for one second would say \"hats\".",
    "done": false
   }
  ],
@@ -41,9 +46,9 @@
   },
   {
    "id": "clan-caps",
-   "name": "Run the green Forest hat prompt and send me the picture",
+   "name": "Run the Light Magic and Dark Magic hat prompt and send me the picture",
    "who": "GEAUX",
-   "note": "It's at the top of this page. The other four are hanging on the rack.",
+   "note": "It's at the top of this page. The two handkerchief ones stay on the rack until the new ones come.",
    "done": false
   },
   {
