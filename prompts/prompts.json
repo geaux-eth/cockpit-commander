@@ -3,43 +3,23 @@
  "updated": "Dec 28, 8:30 PM",
  "prompts": [
   {
-   "id": "clan-hats",
-   "title": "The other five clans' trophies for the hat rack",
-   "for": "The hat rack in the Ops Room, and what drops in those missions. Claude cuts them out.",
+   "id": "forest-hat",
+   "title": "The Forest Clan's green hat for the hat rack",
+   "for": "The Timberwatch peg on the hat rack, and what drops there. Claude cuts it out.",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "The finished Mushroom cap: the look and the way it hangs",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - finished Mushroom cap.png"
+     "The four finished ones: the look and the way they hang",
+     "/home/claude/cockpit-commander/art/refs/hats/Ref - finished clan trophies.png"
     ],
     [
      "Ref 2",
-     "The Forest hat (the hat only)",
+     "Your green hat (the hat only)",
      "/home/claude/cockpit-commander/art/refs/hats/Ref - Forest hat.png"
-    ],
-    [
-     "Ref 3",
-     "Viking Gnome #31 (his cloak only)",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - Viking Gnome 31.png"
-    ],
-    [
-     "Ref 4",
-     "Steam Gnome #304",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - Steam Gnome 304.png"
-    ],
-    [
-     "Ref 5",
-     "Light Magic Gnome #1168",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - Light Magic Gnome 1168.png"
-    ],
-    [
-     "Ref 6",
-     "Dark Magic Gnome #103",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - Dark Magic Gnome 103.png"
     ]
    ],
-   "prompt": "Draw five trophies for a World War II flying game: four Gnome hats and one Gnome cloak, each one hanging limp by itself from a wall peg that can't be seen. They are the only things in the picture. Wide landscape picture, flat cyan #00FFFF background. No pegs, no hooks, no rail, no wall, no Gnomes, no faces, no text, no shadows on the background.\n\nLAYOUT\nAll five hang side by side in one row, seen straight from the front. All five are the same height, about three quarters of the picture's height, and their tops line up. Leave a wide empty cyan gap between each one and the next, and round the edges of the picture. Nothing touches.\n\nHOW THEY HANG (match Reference 1, the finished red Mushroom cap)\nReference 1 is the look for all five: same drawing style, same thick dark brown-black outline, same muted colors, same way of hanging. Don't draw the Mushroom cap itself.\nEach piece is soft old cloth thrown over a peg, like a dish towel over a knob. The peg is hidden inside: all you see of it is one small round bump at the very top. From that bump the cloth falls down narrow, then widens, and ends at the bottom in two or three soft, rounded, uneven lobes at different heights. The left and right sides are not the same. Behind the bump, a small bit of the inside of the cloth shows on the left and on the right.\nA few long folds run down from the bump, drawn as tapered dark strokes, thick in the middle and thin at the ends.\nNone of them is stiff, round, stuffed or worn on a head. No diamond shapes and no sharp points at the bottom.\n\nTHE FIVE, FROM LEFT TO RIGHT\n1. The Forest Gnome's hat (Reference 2). Use only the hat and ignore the leaf cloak and the face. A soft, plain, deep green knitted stocking cap. One wide cream band runs all the way round it, low down, with a strip of the same green cloth showing below the band; the band sags and bends with the folds and is about a fifth of the hat's height. The hat's long tip has flopped down to the lower left. On the end of the tip is one small round cream bead with exactly three short dark threads hanging from it, like a little tassel. No spots, no belt, no buckle, no leaves.\n2. The Viking Gnome's cloak (Reference 3). This one is a cloak, not a hat. Use only what he wears on his shoulders and ignore his orange mushroom hat. A thick shaggy brown fur collar covers the top third: one single mass of fur with a scalloped edge of big rounded tufts and only a few short dark dashes inside it. A round gold medallion with a smaller, brighter gold circle in its middle holds the collar together at the front. Below it the wool cloak, the same green as in Reference 3, falls in deep soft folds and is longer than it is wide.\n3. The Steam Gnome's hat (Reference 4). Worn dark red-brown leather cap, sewn from panels, with two curved seams running down it. A pair of round goggles hangs round it on a tan leather strap, tilted, one lens lower than the other: pale grey metal rims with blue-grey sides, and purple lenses with one lighter purple streak across each. No steam and no monocle.\n4. The Light Magic Gnome's hat (Reference 5). Soft pale-gold cloth, a little darker gold toward the bottom, with four or five faint four-pointed sparkle shapes woven into it. One chubby cream five-pointed star with rounded points is pinned near the middle, slightly tilted. The magic is gone: no rays, no glow, no sparkles in the air.\n5. The Dark Magic Gnome's hat (Reference 6). Soft deep-purple cloth with three or four large faded skull shapes in a darker purple printed on it; the folds bend them, and one is cut off by the edge. One thin ribbon of lighter purple smoke curls out from under the hat's lower edge and drifts up one side, close to the cloth, with a curled end. No other smoke and no dots.\n\nCOLOR\nA faded 1940s palette: brick red, olive and moss green, warm brown, old gold, dusty purple, aged cream. The references of the Gnomes are bright; use their designs but mute their colors to match Reference 1. Nothing neon, no pure white.\n\nFINISH\nFlat 2D cartoon drawing in the style of Reference 1. Thick, even, slightly hand-drawn dark outline round each piece, thinner lines inside. Flat color with one soft darker shade along the folds and edges, and a very light old-paper texture. No light source, no shine, no 3D render, no gradients. Everything in sharp focus.\n\nLast check: exactly five separate pieces in one row, all the same height, each hanging limp from a hidden peg, the second one a cloak with a fur collar.",
+   "prompt": "Draw one trophy for a World War II flying game: the Forest Gnome's green hat, hanging limp by itself from a wall peg that can't be seen. It is the only thing in the picture. Tall portrait picture, flat magenta #FF00FF background. No peg, no hook, no rail, no wall, no Gnome, no face, no text, no shadow on the background.\n\nTHE LOOK (match Reference 1)\nReference 1 shows four finished trophies from the same set. The green hat must look like the fifth one in that row: same drawing style, same thick dark brown-black outline, same paper texture, same muted colors, same overall height and width, same way of hanging. Don't draw any of those four.\n\nHOW IT HANGS\nIt is soft old cloth thrown over a peg, like a dish towel over a knob, seen straight from the front. The peg is hidden inside: all you see of it is one small round bump at the very top. From that bump the cloth falls down narrow, then widens, and ends at the bottom in two or three soft, rounded, uneven lobes at different heights, with one lobe curling enough to show a little of the darker green inside. The left and right sides are not the same. Nothing shows behind the bump or beside it: no peg, no knob, no half circles, no lining sticking out. From the bump down, the hat's own outline is one clean line on each side, as in Reference 1.\nThree or four long folds run down from the bump, drawn as tapered dark strokes, thick in the middle and thin at the ends.\nIt is not stiff, round, stuffed or worn on a head. No diamond shape and no sharp point at the bottom.\n\nTHE HAT (Reference 2; use only the hat, ignore the leaf cloak, the monocle and the face)\nA soft, plain, deep green stocking cap.\nOne wide cream band goes all the way across it, a little below the middle, with the same green cloth above and below it. The band is about a fifth of the hat's height. It sags and bends with the folds, and the folds run through it.\nThe hat's long tip has flopped down along the lower left side. On the end of the tip is one round cream bead, about as wide as the bump at the top, with exactly three short dark threads hanging from it like a small tassel.\nNo spots, no belt, no buckle, no leaves, no stars, no patches.\n\nCOLOR\nA faded 1940s palette. The hat is a deep forest green, cooler and darker than the olive cloak in Reference 1, so the two are easy to tell apart. The band and the bead are aged cream. Nothing neon, no pure white.\n\nFINISH\nFlat 2D cartoon drawing in the style of Reference 1. Thick, even, slightly hand-drawn dark outline, thinner lines inside. Flat color with one soft darker shade along the folds and edges, and a very light old-paper texture. No light source, no shine, no 3D render, no gradients. Everything in sharp focus. The whole hat is inside the picture with empty magenta all round it.\n\nLast check: one green hat, one cream band, one cream bead with three threads, hanging limp from a hidden peg, with nothing sticking out behind the top.",
    "done": false
   }
  ],
@@ -61,9 +41,9 @@
   },
   {
    "id": "clan-caps",
-   "name": "Run the hat prompt and send me the picture",
+   "name": "Run the green Forest hat prompt and send me the picture",
    "who": "GEAUX",
-   "note": "It's at the top of this page, now with your green Forest hat. One picture has all five.",
+   "note": "It's at the top of this page. The other four are hanging on the rack.",
    "done": false
   },
   {
