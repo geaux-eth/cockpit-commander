@@ -88,6 +88,15 @@ def run(mode,seed=0,secs=6,**kw):
         bx=np.array([1,-.3,0]); bx/=np.linalg.norm(bx)
         pinp=np.array([np.array([0,.36-.10*(d/3)**2*1.6-.03*((r-r0)/3)**2,.75+d*.085])+bx*(s[r]-s[r0]) for r in rs for d in ds])
         pa=np.array([-.2,-.6,-.1]); pb=np.array([0,0,.72]); pr=.05; kr=.3
+    if mode=='front':
+        pa=np.array([0,-.12,-.1]); pb=np.array(kw.get('pb',(0,.12,1.0)),float); pr=.24; kr=.36
+        ax=pb-pa; ax/=np.linalg.norm(ax); u=np.array([1.,0,0]); v=np.cross(ax,u)
+        R0=rest+rng.normal(0,.012,rest.shape); rr=np.where(R0[:,2]<band,1,1)
+        X=R0[:,:1]*u+R0[:,1:2]*v+R0[:,2:]*ax
+        j=int(np.argmax(X[:N,1])); X=X+pa+ax*.18; X[:,1]-=X[j,1]-(pa+ax*.18)[1]-kr
+        rs=[r for r in range(nr) if s[r]<=band*kw.get('pinl',.9)]; ds=(-2,-1,0,1,2)
+        pin=np.array([idx[r,(j+d)%N] for r in rs for d in ds])
+        pinp=np.array([pa+ax*(.18+s[r])+np.array([np.sin(d*.29)*kr*(1 if idx[0,1]%N==1 else 1)*np.sign((X[idx[0,(j+1)%N]]-X[idx[0,j]])[0]),np.cos(d*.29)*kr,0]) for r in rs for d in ds])
     V=np.zeros_like(X); th=kw.get('th',.085); fr=30; rd=None
     dt=1/240
     for f in range(int(secs*fr)):

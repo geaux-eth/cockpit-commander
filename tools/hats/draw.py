@@ -49,7 +49,7 @@ def hat(kind):
     return ''.join(o),''.join(f)
 DEFS=f'''<clipPath id="cone"><path d="{CONE}"/></clipPath><clipPath id="band"><path d="{BANDF}"/></clipPath>
 <filter id="hand" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
-<feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 .25  0 0 0 0 .14  0 0 0 0 .06  .55 .55 0 0 -.52" result="gg"/><feComposite in="gg" in2="d" operator="in" result="gr"/><feMerge><feMergeNode in="d"/><feMergeNode in="gr"/></feMerge></filter>'''
+<feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 .25  0 0 0 0 .14  0 0 0 0 .06  .4 .4 0 0 -.42" result="gg"/><feComposite in="gg" in2="d" operator="in" result="gr"/><feMerge><feMergeNode in="d"/><feMergeNode in="gr"/></feMerge></filter>'''
 def svg(n,w,h,body,defs=''):
     open(n+'.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}"><defs>{DEFS}{defs}</defs>{body}</svg>'); subprocess.run(['rsvg-convert',n+'.svg','-o',n+'.png','--unlimited'],check=True)
 if __name__=='__main__':
