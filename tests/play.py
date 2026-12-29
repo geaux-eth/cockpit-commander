@@ -1,7 +1,8 @@
+# the kind given is the Squad Leader, so it flies first. Bots do worse starting in the fighter whoever leads (Dec 29: 5 of 10, against 9 of 10 starting in the bomber)
 # plays Mission 1 with a middling player: sees shots late, wobbles, never perfect. prints how long each enemy takes to kill, hits, XP
 import sys; sys.path.insert(0,__file__.rsplit('/',1)[0]); from play_lib import *
 JS='''([type,seed,skill,maxT])=>{const g=window.__game,S=g.S; let s=seed; const R=()=>(s=(s*16807)%2147483647)/2147483647;
- for(const p of S.pilots){p.up={armor:0,engine:0,guns:0}} S.cleared={};S.stage=0;S.deployed=['n1358','n1189','n1654'];S.lead={cock:'n1358',bear:'n1189',rac:'n1654'}[type]; g.launch(0);const F=g.F;
+ for(const p of S.pilots){p.up={armor:0,engine:0,guns:0}} S.cleared={};S.stage=0;S.deployed=['n1358','n1189','n1654'];S.lead={cock:'n1358',bear:'n1189',rac:'n1654'}[type]; S.leader=S.lead; g.launch(0);const F=g.F;
  const born=new Map(),ttk={},cnt={};let hits=0,lh=null,lc=F.cur,wob=0,tgx=180,think=0,downs=[],boss0=null,maxPow=1,close=0,raids=0,heal=0;
  const lead0=F.crew[F.cur].p;
  for(let i=0;i<60*maxT;i++){ const c=F.crew[F.cur],HW={cock:30,bear:46,rac:24}[c.p.type];

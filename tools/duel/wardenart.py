@@ -9,8 +9,12 @@ async def m():
             x=Image.open(io.BytesIO(base64.b64decode((await g.evaluate('a=>extra(...a)',[k,a,y,pt,w,h])).split(',')[1]))).convert('RGBA'); return x.crop(x.getbbox())
         def out(x,n,h): x=x.convert('RGBa').resize((round(x.width*h/x.height),h),Image.LANCZOS).convert('RGBA'); x.save(O+n+'.webp',quality=90); print(n,x.size,os.path.getsize(O+n+'.webp')); L.append(x)
         for i in range(8): out(await pic('wd',i,-10,4),f'warden{i}',420)
-        out(await pic('coin',0,-22,8,700,700),'coin',120)
-        S=Image.new('RGB',(2300,460),'#f0dfb6'); q=10
-        for x in L: S.paste(x,(q,10),x); q+=x.width+14
-        S.crop((0,0,q,460)).save('/tmp/w.jpg'); await b.close()
+        for m in ('compass','lamp'): out(await pic('wd',[0,m],-10,4),f'mid_{m}',420)
+        for k,a,y,pt,n,h in (('fmap',0,-9,5,'b_map',420),('want',0,0,0,'b_want',460),('tin',0,-14,2,'b_tin',420),('sup',0,-6,3,'b_star',460)): out(await pic(k,a,y,pt,1100,1100),n,h)
+        S=Image.new('RGB',(2700,960),'#cf9a5c'); q=10
+        
+        for n,x in enumerate(L):
+            if n==7: q=10
+            S.paste(x,(q,10+(n>6)*470),x); q+=x.width+14
+        S.save('/tmp/w.jpg'); await b.close()
 asyncio.run(m())

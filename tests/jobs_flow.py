@@ -12,8 +12,8 @@ async def main():
             r=await g.evaluate("(()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.left,r.top,r.width/360]})()"); await g.mouse.click(r[0]+x*r[2],r[1]+y*r[2]); await g.wait_for_timeout(300)
         ev=g.evaluate; await ev("(()=>{const G=window.__game;G.S.pilots=G.S.pilots.filter(p=>['n1358','n1189','n1654'].includes(p.id));G.hangar()})()")
         await ev("(()=>{const G=window.__game;G.launch(0);const F=G.F;F.score=29250;F.spawned=160;F.downed=145;for(const c of F.crew){c.xp=600;c.p.xp+=600;if(c.p.type==='bear')c.down=true}G.endMission('clear')})()"); await snap('mission_clear',1400); print(await ev("JSON.stringify(window.__game.S.pilots.map(p=>[p.id,p.mia]))"))
-        await tap('[data-act=hangar]',1200); await tap('[data-act=nextp]',1500); await snap('bay_missing'); await tap('.hc.a',2600); await snap('board_rescue',1200)
-        await tap('[data-act=jobGo]',1200); await snap('depart',200); await g.wait_for_function('window.__game.F&&window.__game.F.job',timeout=30000); await snap('rescue_start',900); print('job',await ev("window.__game.F.job.k+' '+window.__game.F.crew.length+' '+window.__game.F.job.men.map(m=>m.token)"))
+        await tap('[data-act=hangar]',1200); await tap('[data-act=nextp]',1500); await snap('bay_missing'); await tap('.hc.a',3400); await snap('board_rescue',1800)
+        await tap('[data-act=bountyGo]',1200); await snap('depart',200); await g.wait_for_function('window.__game.F&&window.__game.F.job',timeout=30000); await snap('rescue_start',900); print('job',await ev("window.__game.F.job.k+' '+window.__game.F.crew.length+' '+window.__game.F.job.men.map(m=>m.token)"))
         await g.keyboard.press('Escape'); await snap('paused'); await tap('[data-act=quit]',1200); print('after leaving',await ev("JSON.stringify(window.__game.S.pilots.filter(p=>p.mia).map(p=>[p.id,p.mia]))"))
         # fly it for real: put the helicopter over him and tap
         await ev("window.__game.goJob('rescue')"); await g.wait_for_function('window.__game.F&&window.__game.F.job',timeout=30000); await g.wait_for_timeout(300)

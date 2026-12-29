@@ -8,7 +8,7 @@ async def main():
         async def at(x,y):
             r=await ev("(()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.left,r.top,r.width/360]})()"); await g.mouse.click(r[0]+x*r[2],r[1]+y*r[2])
         await ev("(()=>{const G=window.__game,S=G.S;S.basics=true;S.cleared={0:true};S.stage=1;S.points=21250;S.best=19250;S.bests={0:19250};S.sup=130;S.held={};S.def={};G.openMap()})()"); await g.wait_for_timeout(1200); await ev("window.__game.turn(0)"); await g.wait_for_timeout(1000); await at(130,200); await snap('board',1300)
-        await g.click('[data-act=jobGo]',force=True); await snap('before'); await g.click('[data-act=crewBuy][data-k=gun2]',force=True); await snap('bought'); await g.click('[data-act=crewWho][data-d="1"]',force=True); await snap('who')
+        await ev("window.__game.boardGo('crew')"); await snap('before'); await g.click('[data-act=crewBuy][data-k=gun2]',force=True); await snap('bought'); await g.click('[data-act=crewWho][data-d="1"]',force=True); await snap('who')
         async def end(js,how,k): await ev(f"(()=>{{const G=window.__game;G.crewStart(0);const F=G.F;F.downed=57;F.spawned=65;F.score=15420;F.gc.t=84;{js};G.endMission('{how}')}})()"); await snap(k)
         await end('','fail','overrun'); await end('','clear','held'); await end('','clear','again'); await ev("window.__game.openMap()"); await snap('map',1500)
         print('errors',g.errs[:4],await ev("JSON.stringify([window.__game.S.sup,window.__game.S.held,window.__game.S.def,window.__game.S.gunner])")); await b.close()
