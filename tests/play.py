@@ -1,7 +1,7 @@
 # plays Mission 1 with a middling player: sees shots late, wobbles, never perfect. prints how long each enemy takes to kill, hits, XP
 import sys; sys.path.insert(0,__file__.rsplit('/',1)[0]); from play_lib import *
 JS='''([type,seed,skill,maxT])=>{const g=window.__game,S=g.S; let s=seed; const R=()=>(s=(s*16807)%2147483647)/2147483647;
- for(const p of S.pilots){p.lvl=1;p.xp=0;p.pts=0;p.up={armor:0,engine:0,guns:0}} S.cleared={};S.stage=0;S.deployed=['n1358','n1189','n1654'];S.lead={cock:'n1358',bear:'n1189',rac:'n1654'}[type]; g.launch(0);const F=g.F;
+ for(const p of S.pilots){p.up={armor:0,engine:0,guns:0}} S.cleared={};S.stage=0;S.deployed=['n1358','n1189','n1654'];S.lead={cock:'n1358',bear:'n1189',rac:'n1654'}[type]; g.launch(0);const F=g.F;
  const born=new Map(),ttk={},cnt={};let hits=0,lh=null,lc=F.cur,wob=0,tgx=180,think=0,downs=[],boss0=null,maxPow=1,close=0,raids=0,heal=0;
  const lead0=F.crew[F.cur].p;
  for(let i=0;i<60*maxT;i++){ const c=F.crew[F.cur],HW={cock:30,bear:46,rac:24}[c.p.type];
@@ -17,7 +17,7 @@ JS='''([type,seed,skill,maxT])=>{const g=window.__game,S=g.S; let s=seed; const 
    maxPow=Math.max(maxPow,F.pow); for(const it of g.items||[]) if(it.k!=='hat'&&!it._n){it._n=1;(F.pu=F.pu||[]).push([it.k,+F.t.toFixed(0)])} if(g.boss&&boss0===null)boss0=F.t; for(const q of F.crew) if(q.down&&!q.dl){q.dl=1;downs.push(+F.t.toFixed(0))}
    if(F.ended||g.state!=='play')break }
  for(const k in ttk){const a=ttk[k].sort((x,y)=>x-y);ttk[k]=[a.length,+a[a.length>>1].toFixed(2)]}
- return {type,t:+F.t.toFixed(0),state:g.state,boss0:boss0&&+boss0.toFixed(0),bossHp:g.boss?+(g.boss.hp/g.boss.maxhp).toFixed(2):null,spawned:F.spawned,downed:F.downed,hits,downs,pow:maxPow,raids,left:F.bombs,ttk,xp:F.crew.map(c=>[c.p.type,c.xp,c.p.lvl,c.p.pts]),score:Math.round(F.score),pu:F.pu||[]}}'''
+ return {type,t:+F.t.toFixed(0),state:g.state,boss0:boss0&&+boss0.toFixed(0),bossHp:g.boss?+(g.boss.hp/g.boss.maxhp).toFixed(2):null,spawned:F.spawned,downed:F.downed,hits,downs,pow:maxPow,raids,left:F.bombs,ttk,xp:F.crew.map(c=>[c.p.type,c.kills,0,0]),score:Math.round(F.score),pu:F.pu||[]}}'''
 async def main():
     async with async_playwright() as p:
         b,g=await opened(p,sys.argv[1]); 

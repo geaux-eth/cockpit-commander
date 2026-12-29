@@ -270,6 +270,17 @@ const medal = (k = 0) => { const [OL, CRM, RED] = RIB[k] || ['#6d6c3c', '#efdfb8
   rbox(W + .26, .26, .22, .1, BRS, { at: [0, 1.82, -.02] }); ring(.17, .05, BRS, { at: [0, -.52, .05] }); ring(.12, .045, '#a87c2e', { at: [0, -.72, .05], rot: [0, 90, 0] });
   const star = (R, r) => Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; return [q * Math.cos(a), q * Math.sin(a)] });
   group(g => { g.position.set(0, -1.72, 0); plate(star(1.12, .52), .16, '#c8923a', { bevel: .06 }); plate(star(.86, .4), .12, '#e3b45a', { at: [0, 0, .16], bevel: .04 }); cylz(.4, .4, .12, '#a87c2e', { at: [0, 0, .32] }); add(new T.CircleGeometry(.34, 40), '#fff', { at: [0, 0, .39], map: N(), sh: 0 }) }) };
+// THE WARDEN'S STAR (Dec 29): one for each place, worn by whoever holds the longest patrol there; it goes from pilot to pilot. A neck ribbon in the clan's colours, a gold sunburst, the clan's enamel, and a gold fighter over it
+const warden = (k = 0) => { const [A1, B1, C1] = RIB[k] || ['#b5483a', '#efdfb8', '#6d6c3c'], EN = ['#a8392c', '#3f6b3c', '#3d5f83', '#8f5b30', '#e9dfc0', '#4d3a63', '#6d747b', '#5a2f80'][k];
+  [-1, 1].forEach(s => [[.0, .2, A1], [.2, .44, B1], [.44, .72, C1], [.72, .96, B1], [.96, 1.16, A1]].forEach(([u, v, c]) => { const X = q => s * (-.06 + q); plate([[X(u) + s * 1.0, 3.3], [X(v) + s * 1.0, 3.3], [X(v) * .52, 1.62], [X(u) * .52, 1.62]], .1, c, { at: [0, 0, s * .05], bevel: .01 }) }));
+  rbox(1.34, .3, .26, .1, BRS, { at: [0, 1.6, .02] }); ring(.2, .06, '#a87c2e', { at: [0, 1.36, .06], rot: [0, 90, 0] });
+  const burst = (n, R, r, o = 0) => Array.from({ length: n * 2 }, (_, i) => { const a = Math.PI / 2 + o + i * Math.PI / n, q = i % 2 ? r : R; return [q * Math.cos(a), q * Math.sin(a)] });
+  plate(burst(8, 1.36, .84, Math.PI / 8), .14, '#c8923a', { bevel: .05 }); plate(burst(8, 1.44, .7), .14, '#f0c661', { at: [0, 0, .1], bevel: .05 });
+  cylz(.94, .94, .14, '#a87c2e', { at: [0, 0, .24] }); cylz(.82, .82, .12, EN, { at: [0, 0, .3] }); ring(.88, .07, '#f0c661', { at: [0, 0, .34] });
+  group(g => { g.position.set(0, .02, .62); g.rotation.set(Math.PI / 2, 0, Math.PI, 'ZXY'); g.scale.setScalar(.36); goldFighter() }) };
+// what points look like everywhere they're earned or spent: one gold coin with a star
+const coin = () => { cylz(1.2, 1.2, .3, '#d79a2c'); ring(1.12, .13, '#f0c661', { at: [0, 0, .13] }); cylz(1, 1, .06, '#c98a24', { at: [0, 0, .15] }); plate(Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? .37 : .82; return [q * Math.cos(a), q * Math.sin(a)] }), .16, '#ffe08a', { at: [0, 0, .2], bevel: .04 }) };
+export const WARDEN = warden, COIN = coin;
 export const MODELS = [
   { id: 'fighter', name: 'Fighter', set: 'Your squadron', v: [-38, 18], make: fighter, fly: 1 }, { id: 'bomber', name: 'Bomber', set: 'Your squadron', v: [-38, 18], make: bomber, fly: 1 }, { id: 'helicopter', name: 'Helicopter', set: 'Your squadron', v: [-38, 18], make: heli, fly: 1 },
   { id: 'fighter3', name: 'Fighter, full upgrades', set: 'Your squadron', v: [-38, 18], make: () => fighter({ armor: 2, engine: 2, guns: 2 }), fly: 1 }, { id: 'bomber3', name: 'Bomber, full upgrades', set: 'Your squadron', v: [-38, 18], make: () => bomber({ armor: 2, engine: 2, guns: 2 }), fly: 1 }, { id: 'helicopter3', name: 'Helicopter, full upgrades', set: 'Your squadron', v: [-38, 18], make: () => heli({ armor: 2, engine: 2, guns: 2 }), fly: 1 },
