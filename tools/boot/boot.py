@@ -1,0 +1,12 @@
+# the loading screen's first moment (GEAUX, Dec 29): the title's own sky as a small picture and the same meter, inside the page's first few KB. boot.py <build made without it or with it>
+import sys,base64,io,subprocess; sys.path.insert(0,'/home/claude/cockpit-commander/tests'); from play_lib import *; from PIL import Image
+H='/home/claude/cockpit-commander/tools/boot/'
+async def m():
+    async with async_playwright() as p:
+        port=serve(sys.argv[1]); b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); g=await b.new_page(viewport={'width':360,'height':640},device_scale_factor=2)
+        await g.goto(f'http://127.0.0.1:{port}/index.html'); await g.wait_for_function('window.__game',timeout=60000); await g.wait_for_timeout(1500)
+        r=await g.evaluate("()=>{const G=window.__game;return [G.titleSky(),G.titleGap()]}"); await b.close(); return r
+u,gap=asyncio.run(m()); im=Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB').resize((540,960),Image.LANCZOS); o=io.BytesIO(); im.save(o,'WEBP',quality=62,method=6); im.save('/tmp/boot.png')
+subprocess.run(['pyftsubset','/home/claude/bd/Panel.woff2','--text=LOADING','--flavor=woff2','--output-file=/tmp/ld.woff2'],check=True); f=base64.b64encode(open('/tmp/ld.woff2','rb').read()).decode()
+h=f'''<div id="boot"><style>@font-face{{font-family:Ld;src:url(data:font/woff2;base64,{f}) format('woff2')}}#boot{{position:fixed;inset:0;margin:auto;width:min(100vw,56.25vh);height:min(100vh,177.778vw);--v:calc(min(100vh,177.778vw)/640);background:url(data:image/webp;base64,{base64.b64encode(o.getvalue()).decode()}) center/100% 100%;z-index:9}}#boot div{{position:absolute;left:0;right:0;top:{gap:.3f}%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(8*var(--v))}}#boot p{{position:relative;margin:0;width:calc(158*var(--v));height:calc(46*var(--v));box-sizing:border-box;border:calc(2.6*var(--v)) solid #2b1a10;border-radius:calc(9*var(--v));background:#f7e7c1;overflow:hidden}}#boot i{{position:absolute;left:0;top:0;bottom:0;background:#f2b83c;width:2%;animation:bt 14s cubic-bezier(.1,.6,.3,1) forwards}}@keyframes bt{{to{{width:24%}}}}#boot b{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#2b1a10;font:400 calc(17*var(--v))/1 Ld,sans-serif;letter-spacing:.04em}}</style><div><p role="progressbar" aria-label="Loading"><i></i><b>LOADING</b></p></div></div>'''
+open(H+'boot.html','w').write(h); print('boot',len(h),'gap',gap)

@@ -49,7 +49,14 @@ src=re.sub(r'"data:image/webp;anim=1;base64,([A-Za-z0-9+/=]+)"',ani,src)
 # everything else still inline: re-encode too
 src=re.sub(r"data:image/webp;base64,[A-Za-z0-9+/=]{2000,}",lambda m:recode(m.group(0)),src)
 v=hashlib.sha1(json.dumps(art,sort_keys=True).encode()).hexdigest()[:8]
-src=src.replace('<script>','<script>window.ART_V="'+v+'";window.FLY_SRC="fly3d.js?v='+FV+'";',1)
+# the movie as the page plays it: a third smaller, the same picture. Made again whenever the movie changes
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); FM=os.path.join(R,'art/film/opening.mp4'); FW=os.path.join(R,'art/film/opening_web.mp4'); FH=os.path.join(R,'art/film/opening_web.from'); fh=hashlib.sha1(open(FM,'rb').read()).hexdigest()
+if not os.path.exists(FH) or open(FH).read()!=fh:
+    import subprocess; subprocess.run(['ffmpeg','-v','error','-y','-i',FM,'-c:v','libx264','-preset','slow','-crf','26','-maxrate','1700k','-bufsize','2600k','-pix_fmt','yuv420p','-g','60','-c:a','copy','-movflags','+faststart',FW],check=True); open(FH,'w').write(fh)
+fw=open(FW,'rb').read()
+src=src.replace('<script>','<script>window.ART_V="'+v+'";window.FLY_SRC="fly3d.js?v='+FV+'";window.FILM_SRC="opening.mp4?v='+hashlib.sha1(fw).hexdigest()[:8]+'";window.FILM_SZ='+str(len(fw))+';',1)
+# the title's sky and an empty meter, up while the page itself is still coming down
+b0='<body>\n<canvas id="c"'; assert src.count(b0)==1; src=src.replace(b0,'<body>\n'+open(os.path.join(R,'tools/boot/boot.html')).read().strip()+'\n<canvas id="c"')
 os.makedirs(out,exist_ok=True)
 # link preview for the live page (GEAUX, Dec 22): the cartridge picture at its own size, 1600 x 1000
 OG = """<title>SQUAD LEADER</title>
@@ -81,7 +88,8 @@ if os.path.isdir(os.path.join(out,'a')): shutil.rmtree(os.path.join(out,'a'))
 os.makedirs(os.path.join(out,'a'),exist_ok=True)
 for name,b in files.items(): open(os.path.join(out,name),'wb').write(b)
 open(os.path.join(out,'fly3d.js'),'w').write(FLY)
-open(os.path.join(out,'art.js'),'w').write('window.__artFill('+json.dumps(art)+');')
-if "'opening.mp4'" in src: shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','art','film','opening.mp4'), os.path.join(out,'opening.mp4'))
+sizes={k:len(b) for k,b in files.items()}; sizes['fly3d.js?v='+FV]=len(FLY.encode())
+open(os.path.join(out,'art.js'),'w').write('window.__artFill('+json.dumps(art)+','+json.dumps(sizes)+');')
+open(os.path.join(out,'opening.mp4'),'wb').write(fw)
 print('art files',len(files),round(sum(len(b) for b in files.values())/1e6,2),'MB')
 print('index.html',round(len(src)/1e6,2),'MB  art.js',round(os.path.getsize(os.path.join(out,'art.js'))/1e6,2),'MB  deferred',len(art))
