@@ -1,20 +1,18 @@
-# the Warden's Star for each place, and the coin that stands for points. Writes art/warden/*.webp
+# the Warden's Star for each place (warden0..7.webp without its propeller, wprop0..7.webp the propeller, which the page turns), and the coin that stands for points. Writes art/warden/*.webp
 import sys,asyncio,base64,io,os; sys.path.insert(0,'/home/claude/cockpit-commander/tools/models3d'); from shoot import *; from PIL import Image
 O='/home/claude/cockpit-commander/art/warden/'; os.makedirs(O,exist_ok=True)
 async def m():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']); g=await b.new_page(); g.on('pageerror',lambda e:print('ERR',str(e)[:400])); g.on('console',lambda e:print('LOG',e.text[:300]) if e.type=='error' else 0)
-        await g.goto(f'http://127.0.0.1:{sv.server_port}/tu.html'); await g.wait_for_function('window.ready',timeout=30000); L=[]
-        async def pic(k,a,y,pt,w=900,h=1100):
-            x=Image.open(io.BytesIO(base64.b64decode((await g.evaluate('a=>extra(...a)',[k,a,y,pt,w,h])).split(',')[1]))).convert('RGBA'); return x.crop(x.getbbox())
-        def out(x,n,h): x=x.convert('RGBa').resize((round(x.width*h/x.height),h),Image.LANCZOS).convert('RGBA'); x.save(O+n+'.webp',quality=90); print(n,x.size,os.path.getsize(O+n+'.webp')); L.append(x)
-        for i in range(8): out(await pic('wd',i,-10,4),f'warden{i}',420)
-        for m in ('compass','lamp'): out(await pic('wd',[0,m],-10,4),f'mid_{m}',420)
-        for k,a,y,pt,n,h in (('fmap',0,-9,5,'b_map',420),('want',0,0,0,'b_want',460),('tin',0,-14,2,'b_tin',420),('sup',0,-6,3,'b_star',460)): out(await pic(k,a,y,pt,1100,1100),n,h)
-        S=Image.new('RGB',(2700,960),'#cf9a5c'); q=10
-        
-        for n,x in enumerate(L):
-            if n==7: q=10
-            S.paste(x,(q,10+(n>6)*470),x); q+=x.width+14
-        S.save('/tmp/w.jpg'); await b.close()
+        await g.goto(f'http://127.0.0.1:{sv.server_port}/tu.html'); await g.wait_for_function('window.ready',timeout=30000)
+        async def flat(a,w,h,uw,cy): return Image.open(io.BytesIO(base64.b64decode((await g.evaluate('a=>flat(...a)',['wd',a,w,h,uw,cy])).split(',')[1]))).convert('RGBA')
+        A=[]
+        for i in range(8):
+            x=await flat([i,'body'],1150,1300,4.6,.9); bb=x.getbbox(); q=await flat([i,'prop'],1000,1000,4.0,0); r=round(.92*250); q=q.crop((500-r,500-r,500+r,500+r))
+            c=(575-bb[0],650+.9*250-bb[1]); x=x.crop(bb); k=420/x.height; f=(c[0]/x.width,c[1]/x.height,2*r/x.width); print(i,x.size,'centre',[round(v,4) for v in f],'alpha at edge',max(q.getchannel('A').crop((0,0,q.width,3)).getdata()))
+            sz=lambda im,k:im.convert('RGBa').resize((round(im.width*k),round(im.height*k)),Image.LANCZOS).convert('RGBA')
+            a,p2=sz(x,k),sz(q,k); a.save(O+f'warden{i}.webp',quality=92); p2.save(O+f'wprop{i}.webp',quality=92); z=a.copy(); p2r=p2.rotate(-22,3); z.alpha_composite(p2r,(round(f[0]*a.width-p2.width/2),round(f[1]*a.height-p2.height/2))); A.append(z)
+        S=Image.new('RGB',(4*400+40,2*450+20),'#efdeb5')
+        for i,x in enumerate(A): S.paste(x,(20+i%4*400+(400-x.width)//2,20+i//4*450),x)
+        S.save('/tmp/w.jpg',quality=92); S.save('/home/claude/bd/stars.png'); await b.close()
 asyncio.run(m())
