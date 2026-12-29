@@ -5068,8 +5068,8 @@ function missionStart() { const { si, st, school } = F; if (F.patrol) { banner =
 /* ================= the first flight: learn the controls before the mission starts ================= */
 // One thing at a time, on a paper card at the top; a gold ring marks the part of the screen it's about. Nothing here costs health, bombs or score.
 const FINGER = matchMedia('(pointer:coarse)').matches;
-// spoken by Orpington, right after your first strike (GEAUX, Dec 29: "He can tell you... You can practice an airstrike"). Waiting for GEAUX's OK on the words
-const LEADSAY = { cock: "Well done! After every strike, our guns fire faster.", bear: "Well done! Our ground crew always fires twice.", rac: "Well done! Every strike patches up your aircraft, too." };
+// spoken by Orpington, right after your first strike (GEAUX, Dec 29: "He can tell you... You can practice an airstrike"). GEAUX approved the words Dec 29, 10:39 am: don't change them
+const LEADSAY = { cock: "With a Cock in the lead, your guns fire faster after every strike.", bear: "With a Bear in the lead, you get extra ground crew support.", rac: "With a Raccoon in the lead, every strike repairs your aircraft." };
 function warmStart() { F.warm = { i: 0, t: 0, ok: 0, k: 0, mv: 0, lx: F.x, ly: F.y, b0: F.bombs, steps: ['fly', 'guns', 'hurt', 'bomb', ...(LEADSAY[strikeOf()] ? ['lead'] : []), 'item', ...(aliveCount() > 1 ? ['swap'] : []), 'pause', 'go'] } }
 const WTXT = { fly: [FINGER ? 'Drag anywhere to fly.' : 'Use the arrow keys to fly.'], guns: ['Your guns fire by themselves.', 'Shoot these three down.'], hurt: ['Red fire is theirs. Dodge it.', 'This bar is your health.'],
   bomb: FINGER ? ['Double-tap to call in', 'the ground crew.'] : ['Press Space to call in', 'the ground crew.'], item: ['Fly into power-ups', 'to pick them up.'], swap: FINGER ? ['Tap your pilot, then tap', 'another to switch aircraft.'] : ['Press Q to switch aircraft.'], pause: ['Pause any time, up here.'], go: ['Practice is over.', 'Here they come!'] };
@@ -5801,6 +5801,8 @@ function wrap1(s, maxW) { const words = s.split(' '), out = []; let line = ''; f
 function fillLines(t, maxW) { const L = wrap1(t, maxW).map(l => l.split(' ')), n = t.split(' ').length; if (L.length > 1 && n > 5) { const z = L[L.length - 1], y = L[L.length - 2]; while (z.length < 3 && y.length > 2 && cx.measureText(y[y.length - 1] + ' ' + z.join(' ')).width <= maxW) z.unshift(y.pop()) } return L.map(l => l.join(' ')) }
 function sentences(s, maxW) { return s.split(/(?<=[.!?]["']?)\s+(?=["']?[A-Z0-9])/).map(q => fillLines(q, maxW)) }
 // pages of up to n lines; a sentence isn't split over two pages if it fits on one
+// [size, pages]: the biggest lettering that fills every line and leaves no one or two words alone at the end
+function radioFit(t, maxW, n) { const S = t.split(/(?<=[.!?]["']?)\s+(?=["']?[A-Z0-9])/); for (const few of [4, 6]) for (let z = 14; z >= 12; z -= .5) { cx.font = z + 'px ' + BODYF; if (S.every(q => { const L = wrap1(q, maxW); return L.length < 2 || q.split(' ').length < few || L[L.length - 1].split(' ').length > 2 })) return [z, paged(t, maxW, n)] } cx.font = '14px ' + BODYF; return [14, paged(t, maxW, n)] }
 function paged(s, maxW, n) { const P = [[]]; for (const L of sentences(s, maxW)) { if (P[P.length - 1].length && P[P.length - 1].length + L.length > n) P.push([]); for (const l of L) { if (P[P.length - 1].length >= n) P.push([]); P[P.length - 1].push(l) } } return P }
 function blob(x, y, s) { cx.beginPath(); cx.arc(x, y, 26 * s, 0, 7); cx.arc(x + 24 * s, y + 6 * s, 20 * s, 0, 7); cx.arc(x - 24 * s, y + 8 * s, 18 * s, 0, 7); cx.arc(x + 4 * s, y + 14 * s, 22 * s, 0, 7); cx.fill() }
 // squad tray: lead pilot big on the left, wingmen small to the right (slots glide when you swap)
@@ -6525,13 +6527,13 @@ function drawHud() {
     const e = inK < 1 ? 1 - Math.pow(1 - inK, 3) * (1 - 1.7 * inK * (1 - inK)) : 1 - outK * outK;
     if (e > .01) {
       // the box slides out of the radio along the bottom strip, below where a plane can fly, so it never hides you; long lines turn the page by themselves
-      const bx = 101, bw = W - bx - 5, tx = bx + 74, hh = 92, top = H - 6 - hh; cx.font = '14px ' + BODYF;
-      const all = m.pg || (m.pg = paged(m.text, bx + bw - tx - 10, 3)), np = all.length, pg = Math.min(np - 1, Math.floor(m.age / (m.age + Math.max(m.t, .001)) * np)), lines = all[pg], per = lines.length, tipX = bx - 6, tipY = c.slot.y;
+      const bx = 101, bw = W - bx - 5, tx = bx + 73, hh = 92, top = H - 6 - hh;
+      if (!m.pg) [m.z, m.pg] = radioFit(m.text, bx + bw - tx - 8, 3); const all = m.pg, np = all.length, pg = Math.min(np - 1, Math.floor(m.age / (m.age + Math.max(m.t, .001)) * np)), lines = all[pg], per = lines.length, tipX = bx - 6, tipY = c.slot.y;
       cx.save(); cx.globalAlpha = Math.min(1, e * 1.4); cx.translate(tipX, tipY); cx.scale(e, e); cx.translate(-tipX, -tipY);
       nine(UI.n_form, 40, 54, 14, 18, bx, top, bw, hh);
       if (sprOk(orpImg)) { const ph = 64 * orpImg.naturalHeight / orpImg.naturalWidth; cx.save(); cx.beginPath(); cx.rect(bx + 7, top - 40, 80, hh + 40 - 7); cx.clip(); cx.drawImage(orpImg, bx + 8, top + hh - 7 - ph, 64, ph); cx.restore() }
       stencil('COMMANDER ORPINGTON', tx, top + 11.7, 9.5, '#fdf0d3');
-      cx.fillStyle = '#2b1a10'; cx.font = '14px ' + BODYF; cx.textAlign = 'left'; cx.textBaseline = 'middle'; lines.forEach((l, i) => cx.fillText(l, tx, top + 38 + (3 - per) * 8.5 + i * 17));
+      cx.fillStyle = '#2b1a10'; cx.font = m.z + 'px ' + BODYF; cx.textAlign = 'left'; cx.textBaseline = 'middle'; lines.forEach((l, i) => cx.fillText(l, tx, top + 38 + (3 - per) * 8.5 + i * 17));
       cx.restore();
     }
   }

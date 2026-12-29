@@ -1,5 +1,5 @@
 SQUAD LEADER: SCRIPT
-Updated December 28, 2026, 5:47 PM
+Updated December 29, 2026, 10:42 AM
 
 The voice is Commander Orpington, all the way through. One calm voice telling a history in plain words, then the same voice talking to you in the Briefing Room.
 
@@ -54,3 +54,13 @@ Which will you choose?
 Before we begin, you must choose your Squad Leader.
 Your Squad Leader will captain your squadron from the first mission to the last.
 This decision is permanent and can't be undone, so choose wisely.
+
+
+PART 3: DURING THE MISSIONS
+
+(After your first practice strike. The game plays one of these, depending on your Squad Leader.)
+With a Cock in the lead, your guns fire faster after every strike.
+With a Bear in the lead, you get extra ground crew support.
+With a Raccoon in the lead, every strike repairs your aircraft.
+
+(The other lines in the missions are still being written.)

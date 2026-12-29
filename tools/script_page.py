@@ -7,16 +7,19 @@ sents=lambda t:[x.strip() for p in t.split('|') for x in re.findall(r'[^.?!]+[.?
 intro=re.search(r"B\.step === 'intro'\) dlgSet\(\"([^\"]+)\"",g).group(1); kind=re.search(r"B\.step === 'kind'\) dlgSet\(\"([^\"]+)\"",g).group(1); K={k:re.search(k+r': "(Cocks|Bears|Raccoons)([^"]+)"',g) for k in('cock','bear','rac')}
 para=lambda t:'\n'.join(sents(t))
 room='\n\n'.join([para(intro)]+[para(K[k].group(1)+K[k].group(2)) for k in('cock','bear','rac')]+[para(kind)])
+# lines spoken in flight: only the ones GEAUX has approved, read out of the game (Dec 29: the three after the practice strike)
+L=dict(re.findall(r'(cock|bear|rac): "([^"]+)"',re.search(r"const LEADSAY = \{(.*?)\};",g).group(1))); assert len(L)==3
+fly='(After your first practice strike. The game plays one of these, depending on your Squad Leader.)\n'+'\n'.join(L[k] for k in('cock','bear','rac'))
 # the document and the game must agree
 n=lambda t:re.sub(r'[^a-z]+',' ',re.sub(r'\([^)]*\)','',t).lower()).strip(); doc=md[md.index('## Orpington')+12:md.index('\nNotes:')]; assert n(doc)==n(room),('script document and game differ',n(doc),n(room))
 film=open(R+'tools/opening_film.py').read(); w=re.search(r'# WORDS ON SCREEN, in order\nWORDS=(\[.*?\])\n',film,re.S)
 if w: assert n(' '.join(' '.join(x) for x in eval(w.group(1))))==n(movie),('movie captions and script differ',n(' '.join(' '.join(x) for x in eval(w.group(1)))),n(movie))
 now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-6))).strftime('%B %-d, %Y, %-I:%M %p')
 old=R+'script/state.json'; st=json.load(open(old)) if os.path.exists(old) else {}
-if st.get('movie')!=movie or st.get('room')!=room: st={'movie':movie,'room':room,'when':now}
+if st.get('movie')!=movie or st.get('room')!=room or st.get('fly')!=fly: st={'movie':movie,'room':room,'fly':fly,'when':now}
 json.dump(st,open(old,'w'),indent=1,ensure_ascii=False)
 VO='The voice is Commander Orpington, all the way through. One calm voice telling a history in plain words, then the same voice talking to you in the Briefing Room.'
-A='SQUAD LEADER: SCRIPT\nUpdated '+st['when']+'\n\n'+VO+'\n\nPART 1: THE OPENING MOVIE\n\n'+movie+'\n\n\nPART 2: THE BRIEFING ROOM\n\n'+room+'\n'
+A='SQUAD LEADER: SCRIPT\nUpdated '+st['when']+'\n\n'+VO+'\n\nPART 1: THE OPENING MOVIE\n\n'+movie+'\n\n\nPART 2: THE BRIEFING ROOM\n\n'+room+'\n\n\nPART 3: DURING THE MISSIONS\n\n'+fly+'\n\n(The other lines in the missions are still being written.)\n'
 open(R+'script/script.txt','w').write(A)
 LOG=[l for l in md.split('\n') if l.startswith('CHANGE ')]
 e=html.escape; b=lambda t:''.join('<p>'+'<br>'.join(('<i>'+e(l)+'</i>') if l.startswith('(') else e(l) for l in p.split('\n'))+'</p>' for p in t.split('\n\n'))
@@ -35,9 +38,9 @@ button{{font:400 17px 'Saira Stencil One','Special Elite',sans-serif;letter-spac
 <div class="sheet"><h1>Squad Leader: script</h1><p class="meta">Updated {e(st['when'])}</p><p>{e(VO)}</p><button class="main" data-c="all">Copy the whole script</button></div>
 <div class="sheet"><h2>Part 1: The opening movie</h2>{b(movie)}<button data-c="movie">Copy part 1</button></div>
 <div class="sheet"><h2>Part 2: The Briefing Room</h2>{b(room)}<button data-c="room">Copy part 2</button></div>
-<div class="sheet off"><h2>Part 3: During the missions</h2><p>Still being written. Please don't record these yet.</p></div>
+<div class="sheet"><h2>Part 3: During the missions</h2>{b(fly)}<p><i>The other lines in the missions are still being written.</i></p><button data-c="fly">Copy part 3</button></div>
 </main><script>
-const T={json.dumps({'all':A,'movie':movie,'room':room},ensure_ascii=False).replace('</','<\\/')};
+const T={json.dumps({'all':A,'movie':movie,'room':room,'fly':fly},ensure_ascii=False).replace('</','<\\/')};
 document.querySelectorAll('button').forEach(b=>{{const w=b.textContent;b.onclick=async()=>{{const t=T[b.dataset.c];let ok=false;try{{await navigator.clipboard.writeText(t);ok=true}}catch(e){{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);try{{ok=document.execCommand('copy')}}catch(e){{}}a.remove()}}b.textContent=ok?'Copied':'Select the text and copy it';setTimeout(()=>b.textContent=w,1800)}}}});
 </script></body></html>''')
 print('script page:',st['when'],len(A),'letters')
