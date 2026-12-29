@@ -1,30 +1,25 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 28, 8:45 PM",
+ "updated": "Dec 28, 9:25 PM",
  "prompts": [
   {
    "id": "magic-hats",
-   "title": "The Light Magic and Dark Magic hats again, as real hats",
+   "title": "The Light Magic and Dark Magic hats, hung by the headband",
    "for": "The Aetheris and Gloomwater pegs on the hat rack, and what drops there. Claude cuts them out.",
    "tool": "ChatGPT",
    "refs": [
     [
      "Ref 1",
-     "Your finished green hat: the look and the way it hangs",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - finished green hat.png"
+     "The sketch to copy: band on top, tip hanging down",
+     "/home/claude/cockpit-commander/art/refs/hats/Ref - how the hats hang.png"
     ],
     [
      "Ref 2",
-     "Light Magic Gnome #1168 (the hat only)",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - Light Magic Gnome 1168.png"
-    ],
-    [
-     "Ref 3",
-     "Dark Magic Gnome #103 (the hat only)",
-     "/home/claude/cockpit-commander/art/refs/hats/Ref - Dark Magic Gnome 103.png"
+     "The Viking cloak, for the finish only",
+     "/home/claude/cockpit-commander/art/refs/hats/Ref - finish.png"
     ]
    ],
-   "prompt": "Draw two Gnome hats for a World War II flying game, each one hanging by itself from a wall peg that can't be seen. They are the only things in the picture. Wide landscape picture, flat cyan #00FFFF background. No pegs, no hooks, no wall, no Gnomes, no faces, no text, no shadows on the background.\n\nLAYOUT\nThe two hats hang side by side, seen straight from the front, with a wide empty cyan gap between them and round the edges of the picture. They are the same height, about three quarters of the picture's height. Nothing touches.\n\nTHEY MUST READ AS HATS AT A GLANCE\nReference 1 is a finished hat from the same set. Match it for all of this: the drawing style, the thick dark brown-black outline, the paper texture, the muted colors, and above all the way it hangs and still looks like a hat.\nEach one is a soft pointed Gnome hat, not a square of cloth. It must never look like a handkerchief, a napkin, a towel, a ghost or a cape.\nEvery hat has these four parts, all easy to see:\nA. THE TOP: one round bump where the hidden peg holds it. Nothing sticks out behind or beside the bump: no knob, no half circles, no lining.\nB. THE CROWN: the body of the hat, widening down from the bump, with three or four long folds drawn as tapered dark strokes.\nC. THE CUFF: a wide folded-up band running all the way across the lower part of the hat, about a quarter of the hat's height, with a thick outline along its top edge and its bottom edge. It is thicker than the crown and stands out a little past it on both sides. It sags and tilts a little with the folds. At the lower right, the hat's round opening shows as one dark oval, the way it does in Reference 1.\nD. THE TIP: the hat's long pointed tip has flopped over and hangs down the lower left side, past the cuff, narrowing to one soft point.\nThe bottom edge is the cuff's one smooth, wavy edge. No hanging corners, no separate flaps, no jagged hem.\n\nLEFT: THE LIGHT MAGIC GNOME'S HAT (Reference 2; use only the hat)\nThe crown and tip are pale cream-gold cloth with four or five faint, soft four-pointed patches in a slightly darker gold. The cuff is plain, deeper old gold, with no patches. One chubby cream five-pointed star with rounded points, about as wide as the cuff is tall, is pinned to the front of the crown just above the cuff, tilted a little. The magic is gone: no rays, no glow, no sparkles in the air.\n\nRIGHT: THE DARK MAGIC GNOME'S HAT (Reference 3; use only the hat)\nThe crown and tip are deep dusty purple cloth with three large faded skulls in a darker purple printed on it; the folds bend them, and one is cut off by the edge. The cuff is plain, darker purple, with no skulls. One thick ribbon of lighter lavender smoke is wrapped once round the hat just above the cuff, like a hat band, with one short curled end lifting off the cloth at the right. No other smoke, no dots, no drops.\n\nCOLOR\nA faded 1940s palette: cream, old gold, dusty purple, lavender. The references of the Gnomes are bright; use their designs but mute their colors to match Reference 1. Nothing neon, no pure white.\n\nFINISH\nFlat 2D cartoon drawing in the style of Reference 1. Thick, even, slightly hand-drawn dark outline, thinner lines inside. Flat color with one soft darker shade along the folds and edges, and a very light old-paper texture. No light source, no shine, no 3D render, no gradients. Everything in sharp focus.\n\nLast check: two pointed Gnome hats, each with a round bump on top, a wide cuff, a dark round opening at the lower right and a flopped tip at the lower left. Someone seeing them for one second would say \"hats\".",
+   "prompt": "Redraw Reference 1 as finished art. Reference 1 is a simple sketch of two Gnome hats, each hanging by its headband from a wall peg that isn't drawn. Keep its layout exactly: the same two hats, the same places, the same sizes, the same outlines, the same tilt. Your job is the finish, not the pose. Wide landscape picture, flat cyan #00FFFF background, nothing else in it: no pegs, no hooks, no wall, no Gnomes, no text, no shadow on the background.\n\nHOW THE HATS HANG (the most important part)\nA Gnome hat is a long soft cone with a round headband at its wide end. Here the hat is off the head and upside down, the way a Christmas stocking hangs from a hook:\n- The HEADBAND is at the very TOP of the picture. It is the highest part of the hat.\n- The round OPENING faces up and a little toward us, so we look down into it: one wide dark oval at the top, with the back of the band showing behind it as a thin rim and the front of the band as a wide strip below it.\n- The CONE hangs straight down from the headband. It is widest at the band and gets narrower all the way down.\n- The TIP is the lowest point of the hat. It hangs loose near the bottom of the picture and curls a little to the left.\nNothing rises above the headband: no dome, no crown, no folded-over cloth. The opening never faces down. The hat never looks as if a head is inside it. Each hat has exactly one opening, at the top, and exactly one tip, at the bottom. Nothing folds back up, and no second tip or flap comes out from under the band.\n\nLEFT: THE LIGHT MAGIC GNOME'S HAT\nPale cream-gold cone with three soft four-pointed patches in darker gold. Wide plain headband in deeper old gold. One chubby cream five-pointed star with rounded points on the cone, just under the band. Dark brown inside the opening.\n\nRIGHT: THE DARK MAGIC GNOME'S HAT\nDusty purple cone with three faded skulls in darker purple printed on the cloth. Wide plain headband in darker purple. One thick lavender ribbon of smoke wrapped once round the hat right where the band meets the cone, with one short curled end lifting off at the right. Very dark purple inside the opening. No other smoke, no dots, no sparkles.\n\nCLOTH\nSoft and a little heavy, not a stiff ice cream cone: the band sags slightly, and four or five long folds run from the band down toward the tip, drawn as tapered dark strokes. The skulls and patches bend with the folds.\n\nFINISH\nReference 2 is a finished piece from the same set. Take only its finish: the thick, slightly hand-drawn dark brown-black outline, thinner lines inside, flat color with one soft darker shade along folds and edges, light old-paper texture. Don't copy its shape. Faded 1940s colors: cream, old gold, dusty purple, lavender. No neon, no pure white, no light source, no shine, no gradients, no 3D render. Everything in sharp focus.\n\nCheck before you finish: going from top to bottom, each hat is dark opening, headband, cone, tip.",
    "done": false
   }
  ],
@@ -48,7 +43,7 @@
    "id": "clan-caps",
    "name": "Run the Light Magic and Dark Magic hat prompt and send me the picture",
    "who": "GEAUX",
-   "note": "It's at the top of this page. The two handkerchief ones stay on the rack until the new ones come.",
+   "note": "It's at the top of this page. Start a new ChatGPT chat for it, so it doesn't copy the last two tries.",
    "done": false
   },
   {
