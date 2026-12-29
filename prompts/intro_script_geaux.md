@@ -73,10 +73,10 @@ Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pil
 
 Cocks pilot fighters. They're our fastest aircraft, built to chase down other planes. But they can't take many hits, and they struggle against targets on the ground.
 Bears pilot bombers. A bomber won't outrun anything, but it will still be flying when the others have gone down. Its guns sweep wide, and its bombs are made for tanks and ships.
-Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest enemy. Even when a raccoon is busy dodging, he's still hitting his target.
+Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest enemy. Even when a raccoon is busy dodging, the guns are still hitting the target.
 
 Which will you choose?
-Before we begin, you must choose your Squad Leader. He will captain your squadron from the first mission to the last. This decision is permanent and can't be undone, so choose wisely.
+Before we begin, you must choose your Squad Leader. Your Squad Leader will captain your squadron from the first mission to the last. This decision is permanent and can't be undone, so choose wisely.
 
 Notes: GEAUX doesn't like "That's you." (Dec 23). Timberwatch is IN The Piney Woods (GEAUX, Dec 23).
 
@@ -86,3 +86,5 @@ Changed by GEAUX, Dec 27: "Apples make gnome magic possible." is back (Claude ha
 Changed by GEAUX, Dec 27 (afternoon): the fighter and helicopter lines ("Yeah. Add those."). "No apples, no magic." stands alone as its own line, spoken in two halves: "No apples," first, then "no magic."
 Changed by GEAUX, Dec 27 (3:54 pm): "driven by a mysterious force" (was "an unseen force").
 Changed by GEAUX, Dec 27 (4:55 pm): the fighter line is "They're our fastest aircraft, built to chase down other planes." (his pick of two)
+
+Changed Dec 28 (5:44 pm; GEAUX: no he, him or his for our pilots): the raccoon line and the captain line in the Briefing Room.

@@ -1,6 +1,6 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 28, 5 PM",
+ "updated": "Dec 28, 6 PM",
  "prompts": [
   {
    "id": "clan-hats",
@@ -49,14 +49,14 @@
    "id": "ui-look",
    "name": "Play the test copy and OK the new look",
    "who": "GEAUX",
-   "note": "All six Ground Crew places, the Photo Desk stickers and the flags on the map are in it. The live game keeps the old look until you say yes.",
+   "note": "New since you last played: grease pencil on the map, ranks, and sentences that fill their box. The live game keeps the old look until you say yes.",
    "done": false
   },
   {
    "id": "opening",
    "name": "YBJ's recording of the opening",
    "who": "GEAUX",
-   "note": "The movie is in the test copy. I time it to his voice once you send it.",
+   "note": "The movie is in the test copy. I time it to YBJ's voice once you send it. Two Briefing Room lines changed Dec 28, so send YBJ the script page again.",
    "done": false
   },
   {
@@ -84,7 +84,7 @@
    "id": "other-bodies",
    "name": "Full-body art for the other pilots",
    "who": "Claude",
-   "note": "Only your three have it. Everyone else shows as his picture.",
+   "note": "Only your three have it. Every other pilot shows as a picture.",
    "done": false
   },
   {
@@ -112,7 +112,7 @@
    "id": "leader-end",
    "name": "The ending belongs to the Squad Leader",
    "who": "Claude",
-   "note": "Whoever flies with him, he finishes the fight with the Mage.",
+   "note": "Whoever else is flying, the Squad Leader finishes the fight with the Mage.",
    "done": false
   },
   {
