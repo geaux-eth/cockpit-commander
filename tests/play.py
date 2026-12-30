@@ -8,6 +8,7 @@ JS='''([type,seed,skill,maxT])=>{const g=window.__game,S=g.S; let s=seed; const 
  for(let i=0;i<60*maxT;i++){ const c=F.crew[F.cur],HW={cock:30,bear:46,rac:24}[c.p.type];
    think-=1; if(think<=0){ think=skill>1?10:18; let tg=null,bd=1e9;for(const e of TG()){if(e.dead||e.y<0||e.y>F.y-40)continue;const d=Math.abs(e.x-F.x)+(560-e.y)*.25-(e.r>20?110:e.type==='fighter'?40:0);if(d<bd){bd=d;tg=e}}
      tgx=tg?tg.x+(R()-.5)*22:180+(R()-.5)*120; let near=null,nd=1e9; for(const b of g.eb){const dy=F.y-b.y; if(dy<-6||dy>130)continue; const t=dy/Math.max(40,b.vy||40),px=b.x+b.vx*t; if(Math.abs(px-F.x)<HW&&dy<nd){nd=dy;near=px}} if(near!==null&&R()<(skill>1?.92:.72)) tgx=F.x+(near<F.x?HW+34:-HW-34); for(const it of (g.items||[])) if(it.k!=='hat'&&!it.gone&&it.y>120&&R()<.7) tgx=it.x }
+   { const it=(g.items||[]).filter(q=>q.y>150&&q.y<F.y+30).sort((a,b)=>b.y-a.y)[0]; if(it&&Math.abs(it.x-F.x)<230&&g.eb.filter(b=>Math.abs(b.x-F.x)<50&&b.y>F.y-150&&b.y<F.y).length<2) tgx=it.x; const W0=F.wp&&F.wp.k; if(W0&&W0!==F._w)(F.wps=F.wps||[]).push(W0+'@'+F.t.toFixed(0)); F._w=W0 }   // goes for what's on offer when it's safe (Dec 30)
    const v=(c.p.type==='cock'?320:c.p.type==='bear'?215:270)/60*1.25; F.x=Math.max(16,Math.min(344,F.x+Math.max(-v,Math.min(v,tgx-F.x)))); 
    if(F.bombs>0&&!F.raid&&F.t>8&&i%30===0){ let th=0; for(const b of g.eb) if(b.y>120) th++; const live=g.en.filter(e=>!e.dead&&e.y>0), big=live.some(e=>e.type==='bomber'||e.type==='boss'||e.type==='gun'); if((c.hp<=5&&(th>5||big))||(live.length>8&&th>8)||(big&&F.bombs>3)){ g.bomb&&g.bomb(); raids++ } }
    if(c.hp<=2&&F.crew.some((q,k)=>k!==F.cur&&!q.down&&q.hp>2)&&F.swapT<=0) g.swap&&g.swap();
@@ -18,14 +19,14 @@ JS='''([type,seed,skill,maxT])=>{const g=window.__game,S=g.S; let s=seed; const 
    maxPow=Math.max(maxPow,F.pow); for(const it of g.items||[]) if(it.k!=='hat'&&!it._n){it._n=1;(F.pu=F.pu||[]).push([it.k,+F.t.toFixed(0)])} if(g.boss&&boss0===null)boss0=F.t; for(const q of F.crew) if(q.down&&!q.dl){q.dl=1;downs.push(+F.t.toFixed(0))}
    if(F.ended||g.state!=='play')break }
  for(const k in ttk){const a=ttk[k].sort((x,y)=>x-y);ttk[k]=[a.length,+a[a.length>>1].toFixed(2)]}
- return {type,t:+F.t.toFixed(0),state:g.state,boss0:boss0&&+boss0.toFixed(0),bossHp:g.boss?+(g.boss.hp/g.boss.maxhp).toFixed(2):null,spawned:F.spawned,downed:F.downed,hits,downs,pow:maxPow,raids,left:F.bombs,ttk,xp:F.crew.map(c=>[c.p.type,c.kills,0,0]),score:Math.round(F.score),pu:F.pu||[]}}'''
+ return {type,t:+F.t.toFixed(0),state:g.state,boss0:boss0&&+boss0.toFixed(0),bossHp:g.boss?+(g.boss.hp/g.boss.maxhp).toFixed(2):null,spawned:F.spawned,downed:F.downed,hits,downs,pow:maxPow,raids,wps:F.wps,left:F.bombs,ttk,xp:F.crew.map(c=>[c.p.type,c.kills,0,0]),score:Math.round(F.score),pu:F.pu||[]}}'''
 import os; JS=JS.replace('@SI@',os.environ.get('SI','0'))   # SI=1 plays Timberwatch
 async def main():
     async with async_playwright() as p:
         b,g=await opened(p,sys.argv[1]); 
         for ty in sys.argv[2].split(','):
             for sd in range(int(sys.argv[3])):
-                o=await g.evaluate(JS,[ty,1234+sd*77,int(sys.argv[4]) if len(sys.argv)>4 else 1,300]); print(o['type'],'WIN ' if o['bossHp'] is not None and o['bossHp']<=0 else 'lost','t',o['t'],'boss',o['boss0'],o['bossHp'],'down',o['downed'],'/',o['spawned'],'hits',o['hits'],'lostAt',o['downs'],'raids',o['raids'],o['left'],o['ttk'],[x[1] for x in o['xp']],[x[3] for x in o['xp']],o['score'],'POWERUPS',len(o['pu']),''.join(x[0] for x in o['pu']),flush=True) 
+                o=await g.evaluate(JS,[ty,1234+sd*77,int(sys.argv[4]) if len(sys.argv)>4 else 1,300]); print(o['type'],'WIN ' if o['bossHp'] is not None and o['bossHp']<=0 else 'lost','t',o['t'],'boss',o['boss0'],o['bossHp'],'down',o['downed'],'/',o['spawned'],'hits',o['hits'],'lostAt',o['downs'],'raids',o['raids'],o['left'],o['ttk'],[x[1] for x in o['xp']],[x[3] for x in o['xp']],o['score'],'POWERUPS',len(o['pu']),' '.join(x[0] for x in o['pu']),'TOOK',o.get('wps'),flush=True) 
                 await g.evaluate("(()=>{const G=window.__game;G.hangar()})()"); await g.wait_for_timeout(200)
         await b.close()
 asyncio.run(main())

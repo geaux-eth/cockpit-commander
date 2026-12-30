@@ -1,5 +1,5 @@
 SQUAD LEADER: SCRIPT
-Updated December 29, 2026, 10:42 AM
+Updated December 30, 2026, 12:38 PM
 
 The voice is Commander Orpington, all the way through. One calm voice telling a history in plain words, then the same voice talking to you in the Briefing Room.
 
@@ -48,7 +48,7 @@ Its guns sweep wide, and its bombs are made for tanks and ships.
 
 Raccoons pilot helicopters.
 The guns are light, but they turn on their own to find the nearest enemy.
-Even when a raccoon is busy dodging, the guns are still hitting the target.
+Even when a raccoon is busy dodging, the guns still hit the target.
 
 Which will you choose?
 Before we begin, you must choose your Squad Leader.

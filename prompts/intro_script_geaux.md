@@ -73,7 +73,7 @@ Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pil
 
 Cocks pilot fighters. They're our fastest aircraft, built to chase down other planes. But they can't take many hits, and they struggle against targets on the ground.
 Bears pilot bombers. A bomber won't outrun anything, but it will still be flying when the others have gone down. Its guns sweep wide, and its bombs are made for tanks and ships.
-Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest enemy. Even when a raccoon is busy dodging, the guns are still hitting the target.
+Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest enemy. Even when a raccoon is busy dodging, the guns still hit the target.
 
 Which will you choose?
 Before we begin, you must choose your Squad Leader. Your Squad Leader will captain your squadron from the first mission to the last. This decision is permanent and can't be undone, so choose wisely.

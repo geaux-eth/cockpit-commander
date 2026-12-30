@@ -14,7 +14,7 @@ select{height:44px;border:2px solid var(--ink);border-radius:9px;background:var(
 .flt{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .k{min-height:44px;border:2px solid var(--ink);border-radius:9px;background:var(--pap);font:400 14px/1.1 Panel,sans-serif;letter-spacing:.3px;cursor:pointer;padding:0 12px;text-transform:uppercase}
 .k:hover{background:#fff8e4}.k:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.k[disabled]{opacity:.42;cursor:default}
-.k.on{background:var(--grn);color:#fff}.k.on.ed{background:var(--ink);color:var(--pap)}.k.go{background:var(--gold)}.flt .k{padding:0 4px;font-size:13px}.flt .on{background:var(--gold);color:var(--ink)}
+.k.on{background:var(--grn);color:#fff}.k.on.ed{background:var(--ink);color:var(--pap)}.k.go{background:var(--gold)}.flt .k{padding:0 4px;font-size:13px}.k.on.dl{background:var(--red);color:#fff}.gone textarea{text-decoration:line-through}.live .keys .r,.keys .l{display:none}.live .keys .l{display:block}.live .keys{grid-template-columns:repeat(2,1fr)}#upd{white-space:nowrap}#upd[disabled]{opacity:1;background:none;color:var(--pap);border-color:#ffffff40}.flt .on{background:var(--gold);color:var(--ink)}
 section{padding:20px 0 4px}.sh{color:var(--pap);display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;margin-bottom:12px}.sh h2{font:400 25px/1.15 Typed,monospace;margin:0}.sh p{margin:0;grid-column:1;opacity:.92}.sh .k{grid-column:2;grid-row:1/span 2;color:var(--ink)}
 .cols{display:grid;gap:16px}.shot{display:block;border:3px solid var(--ink);border-radius:10px;width:128px;cursor:zoom-in;padding:0;background:none;overflow:hidden}.shot img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top}
 @media(min-width:820px){.cols.p{grid-template-columns:210px 1fr}.shot{width:210px;position:sticky;top:128px;align-self:start}}
@@ -33,32 +33,32 @@ details.sm{background:#17495d;border-radius:10px;padding:0 12px}details.sm[open]
 .box{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:9;padding:14px;border:0;width:100%;cursor:zoom-out}.box.on{display:grid}.box img{max-width:100%;max-height:calc(100dvh - 28px);border:3px solid var(--pap);border-radius:10px}
 [hidden]{display:none!important}
 </style></head><body>
-<div class="wrap"><header class="top"><h1>Every word on screen</h1><p>Press Keep if a line is right. Press Edit to change it, then Save. Nothing changes in the game until you save it here.</p><p>Words in [brackets] are filled in by the game, so leave those in.</p></header></div>
-<div class="bar"><div class="wrap"><select id="go" aria-label="Go to a part of the game"></select><div class="cnt" id="cnt"></div><div class="flt" id="flt"><button class="k on" data-f="all">All</button><button class="k" data-f="left">Left</button><button class="k" data-f="idea">My ideas</button><button class="k" data-f="edit">Edited</button></div></div></div>
+<div class="wrap"><header class="top"><h1>Every word on screen</h1><p>Keep a line if it's right, edit it, or delete it. Update the list clears away everything you've done, so only what's left is showing.</p><p>Words in [brackets] are filled in by the game, so leave those in.</p></header></div>
+<div class="bar"><div class="wrap"><select id="go" aria-label="Go to a part of the game"></select><button class="k go" id="upd" type="button" disabled>Update the list</button><div class="flt" id="flt"><button class="k on" data-f="todo">To do</button><button class="k" data-f="done">Done</button><button class="k" data-f="idea">My ideas</button><button class="k" data-f="edit">Edited</button></div></div></div>
 <main class="wrap" id="main"></main><div class="wrap none" id="none" hidden>Nothing here.</div><div class="end"></div>
 <button class="box" id="box" aria-label="Close the picture"><img alt=""></button>
 <script>
 const DATA=/*DATA*/;
 const $=(s,r=document)=>r.querySelector(s),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const V={},IT={},EL={};let db=null,ready=false,flt='all';
+const V={},IT={},EL={};let db=null,ready=false,flt='todo';const HID=new Set();
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem('sl-w-'+k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('sl-w-'+k,JSON.stringify(v))}catch(e){}}};
-const state=i=>V[i.id]&&V[i.id].choice?V[i.id]:V['sec-'+i.sec]&&V['sec-'+i.sec].choice==='keep'?{choice:'keep',sec:1}:null;
+const state=i=>V[i.id]&&V[i.id].choice?V[i.id]:V['sec-'+i.sec]&&V['sec-'+i.sec].choice==='keep'||i.ok?{choice:'keep',sec:1}:null;
 const grow=t=>{if(!CSS.supports('field-sizing','content')){t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}};
 async function put(id,v){V[id]=v;ls.set(id,v);if(!db)return ready?'local':'wait';for(let n=0;n<3;n++){try{await db.doc('words/'+id).set(v);return 'ok'}catch(e){await new Promise(r=>setTimeout(r,900*(n+1)))}}return 'fail'}
 const SAY={ok:'Saved.',local:'Saved on this device only. Sign in to Claude to send it.',wait:'Saving\u2026',fail:'Not saved. Check your connection and press it again.'};
 function paint(i){const e=EL[i.id];if(!e)return;const s=state(i),t=e.t;if(e.live)return;
-  t.readOnly=true;t.value=s&&s.choice==='edit'?s.text:i.t;grow(t);e.keep.classList.toggle('on',!!s&&s.choice==='keep');e.edit.classList.toggle('on',!!s&&s.choice==='edit');e.edit.classList.add('ed');e.save.disabled=true;e.save.classList.remove('go');
-  e.root.classList.toggle('done',!!s);e.mark.textContent=s?(s.choice==='keep'?'Kept':'Edited'):'';e.was.hidden=!(s&&s.choice==='edit');e.was.textContent='Was: '+i.t;if(e.idea)e.idea.hidden=!!s}
-function live(i,text){const e=EL[i.id];e.live=true;e.t.readOnly=false;if(text!=null)e.t.value=text;grow(e.t);e.keep.classList.remove('on');e.edit.classList.add('on','ed');e.save.disabled=false;e.save.classList.add('go');e.st.textContent='';e.t.focus({preventScroll:true});e.t.setSelectionRange(e.t.value.length,e.t.value.length)}
+  t.readOnly=true;t.value=s&&s.choice==='edit'?s.text:i.t;grow(t);e.keep.classList.toggle('on',!!s&&s.choice==='keep');e.edit.classList.toggle('on',!!s&&s.choice==='edit');e.edit.classList.add('ed');e.del.classList.toggle('on',!!s&&s.choice==='delete');e.del.classList.add('dl');e.root.classList.remove('live');e.root.classList.toggle('gone',!!s&&s.choice==='delete');
+  e.root.classList.toggle('done',!!s);e.mark.textContent=s?{keep:'Kept',edit:'Edited',delete:'Deleted'}[s.choice]:'';e.was.hidden=!(s&&s.choice==='edit');e.was.textContent='Was: '+i.t;if(e.idea)e.idea.hidden=!!s}
+function live(i,text){const e=EL[i.id];e.live=true;e.t.readOnly=false;if(text!=null)e.t.value=text;grow(e.t);e.root.classList.add('live');e.root.classList.remove('gone','done');e.st.textContent='';e.t.focus({preventScroll:true});e.t.setSelectionRange(e.t.value.length,e.t.value.length)}
 async function done(i,v){const e=EL[i.id];e.live=false;try{localStorage.removeItem('sl-w-draft-'+i.id)}catch(x){}const p=put(i.id,v);paint(i);count();e.st.className='st';e.st.textContent=SAY.wait;const r=await p;if(r!=='wait')e.st.textContent=SAY[r];if(r==='fail')e.st.classList.add('bad');if(r==='wait')pend.add(i.id)}
 const pend=new Set();
 function item(i){const r=mk('div','it'),w=mk('div','wh');w.append(mk('span','',i.w+(i.y?' (your own words)':'')));const mark=mk('b');w.append(mark);
   const t=mk('textarea');t.rows=1;t.value=i.t;t.readOnly=true;t.setAttribute('aria-label',i.w);t.oninput=()=>{grow(t);ls.set('draft-'+i.id,t.value)};
-  const keys=mk('div','keys'),K=(x,f)=>{const b=mk('button','k',x);b.type='button';b.onclick=f;keys.append(b);return b};
-  const keep=K('Keep',()=>done(i,{id:i.id,choice:'keep',text:i.t,at:Date.now()})),edit=K('Edit',()=>{const e=EL[i.id];if(e.live)t.focus();else live(i)}),save=K('Save',()=>{const x=t.value.trim();done(i,!x||x===i.t?{id:i.id,choice:'keep',text:i.t,at:Date.now()}:{id:i.id,choice:'edit',text:x.slice(0,3000),was:i.t,at:Date.now()})});
+  const keys=mk('div','keys'),K=(x,f,c)=>{const b=mk('button','k '+c,x);b.type='button';b.onclick=f;keys.append(b);return b};
+  const keep=K('Keep',()=>done(i,{id:i.id,choice:'keep',text:i.t,at:Date.now()}),'r'),edit=K('Edit',()=>live(i),'r'),del=K('Delete',()=>done(i,{id:i.id,choice:'delete',text:i.t,at:Date.now()}),'r'),cancel=K('Cancel',()=>{EL[i.id].live=false;try{localStorage.removeItem('sl-w-draft-'+i.id)}catch(x){}EL[i.id].st.textContent='';paint(i)},'l'),save=K('Save',()=>{const x=t.value.trim();done(i,!x||x===i.t?{id:i.id,choice:'keep',text:i.t,at:Date.now()}:{id:i.id,choice:'edit',text:x.slice(0,3000),was:i.t,at:Date.now()})},'l go');
   const was=mk('div','was'),st=mk('div','st');st.setAttribute('role','status');let idea=null;r.append(w,t);
   if(i.i){idea=mk('div','idea');const d=mk('div');d.append(mk('small','','My idea'),document.createTextNode(i.i));const b=mk('button','k','Use it');b.type='button';b.onclick=()=>live(i,i.i);idea.append(d,b);r.append(idea)}
-  r.append(was,keys,st);EL[i.id]={root:r,t,keep,edit,save,mark,was,st,idea,live:false};return r}
+  r.append(was,keys,st);EL[i.id]={root:r,t,keep,edit,del,save,mark,was,st,idea,live:false};return r}
 const main=$('#main'),go=$('#go');
 for(const s of DATA){const sec=mk('section');sec.id='s-'+s.k;s.el=sec;const h=mk('div','sh');h.append(mk('h2','',s.t),mk('p','',s.n));const all=mk('button','k','Keep the rest');all.type='button';h.append(all);s.all=all;
   all.onclick=async()=>{if(s.items.some(i=>EL[i.id].live)){all.textContent='Save your edit first';setTimeout(()=>all.textContent='Keep the rest',2200);return}all.textContent='Saving\u2026';const r=await put('sec-'+s.k,{id:'sec-'+s.k,choice:'keep',at:Date.now()});all.textContent=r==='fail'?'Not saved':'Keep the rest';if(r==='wait')pend.add('sec-'+s.k);s.items.forEach(paint);count()};
@@ -67,17 +67,22 @@ for(const s of DATA){const sec=mk('section');sec.id='s-'+s.k;s.el=sec;const h=mk
   if(sm.length){const d=mk('details','sm'),su=mk('summary'),l=mk('div','list');s.sum=su;s.det=d;s.sm=sm;d.append(su,l);sm.forEach(i=>l.append(item(i)));d.ontoggle=()=>d.open&&sm.forEach(i=>grow(EL[i.id].t));right.append(d)}
   cols.append(right);sec.append(h,cols);main.append(sec);const o=mk('option');o.value=s.k;s.opt=o;go.append(o)}
 $('#box').onclick=()=>$('#box').classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')$('#box').classList.remove('on')});
-go.onchange=()=>{const s=DATA.find(s=>s.k===go.value);if(s.el.hidden)setF('all');s.el.scrollIntoView()};
-function count(){let n=0,all=0;for(const s of DATA){const k=s.items.filter(state).length;n+=k;all+=s.items.length;s.opt.textContent=s.t+(k===s.items.length?' (done)':' ('+(s.items.length-k)+' left)');s.all.disabled=k===s.items.length;if(s.sum){const x=s.sm.filter(i=>!state(i)).length;s.sum.textContent=s.sm.length+' buttons and small labels'+(x?', '+x+' left':', done')}}$('#cnt').textContent=n+' of '+all+' done'}
-function setF(f){flt=f;document.querySelectorAll('#flt .k').forEach(b=>b.classList.toggle('on',b.dataset.f===f));let any=0;for(const s of DATA){let v=0,vs=0;for(const i of s.items){const st=state(i),ok=f==='all'||(f==='left'&&!st)||(f==='idea'&&i.i)||(f==='edit'&&st&&st.choice==='edit');EL[i.id].root.hidden=!ok;if(ok){v++;if(i.s)vs++}}s.el.hidden=!v;if(s.det){s.det.hidden=!vs;if(f==='edit')s.det.open=!!vs}any+=v}$('#none').hidden=!!any;for(const i of Object.values(IT))if(!EL[i.id].root.hidden)grow(EL[i.id].t)}
+go.onchange=()=>{const s=DATA.find(s=>s.k===go.value);if(s.el.hidden)setF('done');s.el.scrollIntoView()};
+// what's done stays where it is until Update the list is pressed, so nothing jumps while you read
+const isLeft=i=>!state(i)||EL[i.id].live;
+function count(){let n=0,all=0,wait=0;for(const s of DATA){const k=s.items.filter(i=>!isLeft(i)).length;n+=k;all+=s.items.length;wait+=s.items.filter(i=>!isLeft(i)&&!HID.has(i.id)).length;s.opt.textContent=s.t+(k===s.items.length?' (done)':' ('+(s.items.length-k)+' left)');s.all.disabled=k===s.items.length;if(s.sum){const x=s.sm.filter(isLeft).length;s.sum.textContent=s.sm.length+' buttons and small labels'+(x?', '+x+' left':', done')}}
+  $('[data-f=todo]').textContent='To do '+(all-n);$('[data-f=done]').textContent='Done '+n;const u=$('#upd');u.disabled=!wait;u.textContent=wait?'Update the list':'List is up to date'}
+function hideDone(){for(const i of Object.values(IT))isLeft(i)?HID.delete(i.id):HID.add(i.id)}
+$('#upd').onclick=()=>{const c=DATA.findIndex(s=>s.k===go.value);hideDone();setF('todo');count();const to=DATA.slice(Math.max(0,c)).find(s=>!s.el.hidden)||DATA.find(s=>!s.el.hidden);if(to){go.value=to.k;to.el.scrollIntoView()}else scrollTo(0,0)};
+function setF(f){flt=f;document.querySelectorAll('#flt .k').forEach(b=>b.classList.toggle('on',b.dataset.f===f));let any=0;for(const s of DATA){let v=0,vs=0;for(const i of s.items){const st=state(i),ok=EL[i.id].live||(f==='todo'&&!HID.has(i.id))||(f==='done'&&!!st)||(f==='idea'&&i.i)||(f==='edit'&&st&&st.choice==='edit');EL[i.id].root.hidden=!ok;if(ok){v++;if(i.s)vs++}}s.el.hidden=!v;if(s.det){s.det.hidden=!vs;if(f==='edit'||f==='done'||vs===v)s.det.open=!!vs}any+=v}$('#none').hidden=!!any;$('#none').textContent=f==='todo'?'All done. Every line has an answer.':'Nothing here yet.';for(const i of Object.values(IT))if(!EL[i.id].root.hidden)grow(EL[i.id].t)}
 $('#flt').onclick=e=>{const f=e.target.dataset&&e.target.dataset.f;if(f){setF(f);const y=main.getBoundingClientRect().top+scrollY-120;if(scrollY>y)scrollTo(0,y)}};
 for(const id of [...Object.keys(IT),...DATA.map(s=>'sec-'+s.k)]){const v=ls.get(id);if(v)V[id]=v}
-Object.values(IT).forEach(paint);count();
+Object.values(IT).forEach(paint);hideDone();setF('todo');count();
 for(const i of Object.values(IT)){const d=ls.get('draft-'+i.id);if(typeof d==='string'){const y=scrollY;live(i,d);EL[i.id].t.blur();scrollTo(0,y);EL[i.id].st.textContent='You typed this but didn\u2019t save it yet.';const D=DATA.find(s=>s.k===i.sec);if(i.s&&D.det)D.det.open=true}}
 let vt=0;addEventListener('scroll',()=>{if(vt)return;vt=setTimeout(()=>{vt=0;let c=null;for(const s of DATA)if(!s.el.hidden&&s.el.getBoundingClientRect().top<200)c=s;if(c&&document.activeElement!==go)go.value=c.k},150)},{passive:true});
 addEventListener('beforeunload',e=>{if(Object.values(EL).some(x=>x.live))e.preventDefault()});
 (async()=>{const t=setTimeout(()=>{ready=true;flush()},12000);try{if(window.claude&&claude.use)db=await claude.use('db')}catch(e){}clearTimeout(t);ready=true;
-  if(db)db.collection('words').limit(1000).onSnapshot(sn=>{for(const d of sn.docs){const v=d.data(),o=V[d.id];if(!v||typeof v.choice!=='string'||(o&&(o.at||0)>(v.at||0)))continue;V[d.id]=v;ls.set(d.id,v)}Object.values(IT).forEach(paint);count()},()=>{});
+  if(db)db.collection('words').limit(1000).onSnapshot(sn=>{for(const d of sn.docs){const v=d.data(),o=V[d.id];if(!v||typeof v.choice!=='string'||(o&&(o.at||0)>(v.at||0)))continue;V[d.id]=v;ls.set(d.id,v)}Object.values(IT).forEach(paint);if(!db.seen){db.seen=1;hideDone();setF(flt)}count()},()=>{});
   flush()})();
 async function flush(){for(const id of [...pend]){pend.delete(id);const r=await put(id,V[id]);if(EL[id])EL[id].st.textContent=SAY[r]}}
 window.__w={V,IT,EL,DATA};

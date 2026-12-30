@@ -27,7 +27,7 @@ Eastway Airfield is Franky's last line of defense. || Right after || yours
 Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pilot them. || Right after || yours
 Cocks pilot fighters. They're our fastest aircraft, built to chase down other planes. But they can't take many hits, and they struggle against targets on the ground. || The fighter || yours
 Bears pilot bombers. A bomber won't outrun anything, but it will still be flying when the others have gone down. Its guns sweep wide, and its bombs are made for tanks and ships. || The bomber || yours
-Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest enemy. Even when a raccoon is busy dodging, the guns are still hitting the target. || The helicopter || yours
+Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest enemy. Even when a raccoon is busy dodging, the guns still hit the target. || The helicopter || ok
 Which will you choose? || After the tour || yours
 Before we begin, you must choose your Squad Leader. Your Squad Leader will captain your squadron from the first mission to the last. This decision is permanent and can't be undone, so choose wisely. || After the tour || yours
 Tap to watch || On each aircraft's video
@@ -343,7 +343,7 @@ NEW WARDEN! || Title
 You flew over [Agarica] || Under the title
 You are the Warden of [Agarica] || Under the title
 You are still the Warden of [Agarica] || Under the title
-Hold the title as long as you can. Your days start counting now. || New Warden
+Hold the title as long as you can. || New Warden || ok
 You raised the score to beat. || Still the Warden
 Warden: [name], [18,400] || When you didn't beat it
 Checking the Warden's score. || For a moment, while Nibble This answers

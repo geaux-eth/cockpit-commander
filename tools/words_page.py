@@ -1,5 +1,5 @@
 """Builds the words page (an artifact): every bit of text a player reads, from tools/words/words.txt, with Keep / Edit / Save on each.
-A line in words.txt: text || where it shows [|| yours or -  || a suggestion]. '# Title|note|key' starts a section. [brackets] = filled in by the game.
+A line in words.txt: text || where it shows [|| yours or - (or ok = he already settled this wording, so it starts out done) || a suggestion]. '# Title|note|key' starts a section. [brackets] = filled in by the game.
 Answers live in the artifact's database: collection `words`, doc = item id {id, choice: keep|edit, text, was, at}; doc `sec-<key>` = the whole section kept.
 Run: python3 tools/words_page.py <out dir>"""
 import json, sys, os, hashlib, shutil
@@ -12,7 +12,7 @@ for l in open(R + 'words.txt'):
     p = [x.strip() for x in l.split(' || ')]; s = secs[-1]; i = s['k'] + '-' + hashlib.sha1((p[0] + '|' + p[1]).encode()).hexdigest()[:8]
     assert i not in used, l; used.add(i)
     w = p[1].lower(); small = s['k'] not in ('movie', 'brief') and not (len(p) > 2 and p[2] == 'yours') and len(p) < 4 and (w.startswith(('button', 'label', 'row', 'bar', 'picture choice', 'background choice', 'shape choice')) or (len(p[0].split()) < 4 and p[0][-1] not in '.!?'))
-    s['items'].append(dict(id=i, t=p[0], w=p[1], y=int(len(p) > 2 and p[2] == 'yours'), i=p[3] if len(p) > 3 else '', s=int(small)))
+    s['items'].append(dict(id=i, t=p[0], w=p[1], y=int(len(p) > 2 and p[2] == 'yours'), ok=int(len(p) > 2 and p[2] == 'ok'), i=p[3] if len(p) > 3 else '', s=int(small)))
 for s in secs:
     f = R + 'shots/' + s['k'] + '.webp'; s['p'] = int(os.path.exists(f))
     if s['p']: shutil.copy(f, out + '/shots/')
