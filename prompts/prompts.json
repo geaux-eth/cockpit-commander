@@ -30,13 +30,13 @@
    "name": "The bomber's video in the Briefing Room",
    "who": "Claude",
    "note": "Film it again over land, so you can see its bombs hit something.",
-   "done": false
+   "done": true
   },
   {
    "id": "clan-fleets",
-   "name": "Missions 2 to 6: aircraft, enemies on the ground and bosses",
+   "name": "Missions 3 to 6: enemies on the ground, at sea and in the air, and a boss for each",
    "who": "Claude",
-   "note": "Timberwatch first. The lands and every clan's aircraft are finished. What's left is what sits on the ground and a boss for each place.",
+   "note": "Timberwatch is built. Next is The Frozen Daggers. The lands and every clan's aircraft are finished; what's left is what sits on the ground or the water, and a boss for each place.",
    "done": false
   },
   {

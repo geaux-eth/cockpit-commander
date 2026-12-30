@@ -94,7 +94,8 @@ VICTORY! || When the last boss goes down
 # Agarica|What Orpington says on the way in, and when the boss shows up.|w_agarica
 The Mushroom Clan is flying for Franky's apple vault in cap gliders, gunships and bombers. Fighters cut through them fastest. || Orders on the map, and over the radio at the start || - || Agarica is the closest of the Gnome lands, and the Mushroom Clan launches from there. Cross the water, break their squadrons, and they never reach Franky.
 That's the Mushroom Dreadnought! Knock out its engines and keep clear of those turrets! || Boss || - || That's the Dreadnought. Take out the guns first, then go for the furnace.
-# Timberwatch|This mission isn't built yet, so the words can still be anything.|w_pines
+# Timberwatch|What Orpington says on the way in, and when the fortress comes into sight.|w_pines
+TIMBERWATCH || Under the hazard tape, when the fortress is close
 The Forest Clan is hiding tanks under the treetops. Bring a bomber and dig 'em out. || Orders || - || The Forest Clan won't come out to meet you. Their guns are dug in under the trees, and those towers can see for miles. Find them before they find you.
 Treetop fortress dead ahead. Bombs away! || Boss || - || There's Timberwatch itself. Every one of those towers is a gun. Bring it down.
 # The Frozen Daggers|Not built yet.|w_daggers

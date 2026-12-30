@@ -2,11 +2,11 @@
 # plays Mission 1 with a middling player: sees shots late, wobbles, never perfect. prints how long each enemy takes to kill, hits, XP
 import sys; sys.path.insert(0,__file__.rsplit('/',1)[0]); from play_lib import *
 JS='''([type,seed,skill,maxT])=>{const g=window.__game,S=g.S; let s=seed; const R=()=>(s=(s*16807)%2147483647)/2147483647;
- for(const p of S.pilots){p.up={armor:0,engine:0,guns:0}} S.cleared={};S.stage=0;S.deployed=['n1358','n1189','n1654'];S.lead={cock:'n1358',bear:'n1189',rac:'n1654'}[type]; S.leader=S.lead; g.launch(0);const F=g.F;
+ for(const p of S.pilots){p.up={armor:0,engine:0,guns:0}} const SI=@SI@;S.cleared=SI?{0:true}:{};S.stage=SI;S.deployed=['n1358','n1189','n1654'];S.lead={cock:'n1358',bear:'n1189',rac:'n1654'}[type]; if(SI){const L=S.pilots.find(p=>p.id===S.lead);L.up.guns=1;L.kit=1} S.leader=S.lead; g.launch(SI);const F=g.F; const TG=()=>g.en.filter(e=>!e.hid).flatMap(e=>e.q?(e.q.set?(e.q.tw.some(t=>!t.dead)?e.q.tw.filter(t=>!t.dead).map(t=>({x:e.q.x+t.dx,y:e.q.y+t.dy-27,r:30,type:'twr'})):[{x:e.q.x+(R()-.5)*50,y:e.q.y-30,r:60,type:'boss'}]):[]):[e]);
  const born=new Map(),ttk={},cnt={};let hits=0,lh=null,lc=F.cur,wob=0,tgx=180,think=0,downs=[],boss0=null,maxPow=1,close=0,raids=0,heal=0;
  const lead0=F.crew[F.cur].p;
  for(let i=0;i<60*maxT;i++){ const c=F.crew[F.cur],HW={cock:30,bear:46,rac:24}[c.p.type];
-   think-=1; if(think<=0){ think=skill>1?10:18; let tg=null,bd=1e9;for(const e of g.en){if(e.dead||e.y<0||e.y>F.y-40)continue;const d=Math.abs(e.x-F.x)+(560-e.y)*.25-(e.r>20?110:e.type==='fighter'?40:0);if(d<bd){bd=d;tg=e}}
+   think-=1; if(think<=0){ think=skill>1?10:18; let tg=null,bd=1e9;for(const e of TG()){if(e.dead||e.y<0||e.y>F.y-40)continue;const d=Math.abs(e.x-F.x)+(560-e.y)*.25-(e.r>20?110:e.type==='fighter'?40:0);if(d<bd){bd=d;tg=e}}
      tgx=tg?tg.x+(R()-.5)*22:180+(R()-.5)*120; let near=null,nd=1e9; for(const b of g.eb){const dy=F.y-b.y; if(dy<-6||dy>130)continue; const t=dy/Math.max(40,b.vy||40),px=b.x+b.vx*t; if(Math.abs(px-F.x)<HW&&dy<nd){nd=dy;near=px}} if(near!==null&&R()<(skill>1?.92:.72)) tgx=F.x+(near<F.x?HW+34:-HW-34); for(const it of (g.items||[])) if(it.k!=='hat'&&!it.gone&&it.y>120&&R()<.7) tgx=it.x }
    const v=(c.p.type==='cock'?320:c.p.type==='bear'?215:270)/60*1.25; F.x=Math.max(16,Math.min(344,F.x+Math.max(-v,Math.min(v,tgx-F.x)))); 
    if(F.bombs>0&&!F.raid&&F.t>8&&i%30===0){ let th=0; for(const b of g.eb) if(b.y>120) th++; const live=g.en.filter(e=>!e.dead&&e.y>0), big=live.some(e=>e.type==='bomber'||e.type==='boss'||e.type==='gun'); if((c.hp<=5&&(th>5||big))||(live.length>8&&th>8)||(big&&F.bombs>3)){ g.bomb&&g.bomb(); raids++ } }
@@ -19,6 +19,7 @@ JS='''([type,seed,skill,maxT])=>{const g=window.__game,S=g.S; let s=seed; const 
    if(F.ended||g.state!=='play')break }
  for(const k in ttk){const a=ttk[k].sort((x,y)=>x-y);ttk[k]=[a.length,+a[a.length>>1].toFixed(2)]}
  return {type,t:+F.t.toFixed(0),state:g.state,boss0:boss0&&+boss0.toFixed(0),bossHp:g.boss?+(g.boss.hp/g.boss.maxhp).toFixed(2):null,spawned:F.spawned,downed:F.downed,hits,downs,pow:maxPow,raids,left:F.bombs,ttk,xp:F.crew.map(c=>[c.p.type,c.kills,0,0]),score:Math.round(F.score),pu:F.pu||[]}}'''
+import os; JS=JS.replace('@SI@',os.environ.get('SI','0'))   # SI=1 plays Timberwatch
 async def main():
     async with async_playwright() as p:
         b,g=await opened(p,sys.argv[1]); 

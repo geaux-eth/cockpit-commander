@@ -207,6 +207,50 @@ def hold0():   # the clearing Eastway holds at Agarica, for Ground Crew: 400 x 6
     for q in((180,524,48),(62,470,40),(312,456,32),(322,556,34),(256,592,30),(268,512,26)): pad(*q)
     g=finish(img)[:1360]; cv2.imwrite(O+'hold0.webp',g,[cv2.IMWRITE_WEBP_QUALITY,86]); print('hold0',g.shape)
 # the same base at the other five places, each on its own ground (GEAUX, Dec 28): the place's painted land above, a clearing below in that land's own dirt, snow, sand, stone or mud
+# ---- TIMBERWATCH, mission 2 (GEAUX, Dec 30): two stretches of forest that take turns (same river and road at both ends), then the clearing the fortress stands in.
+TP='/home/claude/cockpit-commander/art/timber/'
+def wave(x0,a): y=Y/H*2*np.pi; return x0+a[0]*np.sin(y)+a[1]*np.sin(2*y)+a[2]*np.sin(3*y)
+ROAD={'a':(520,(80,20,-10)),'b':(520,(-30,75,-10))}; RIV={'a':(150,(50,-18,8)),'b':(150,(-40,30,6))}   # the game drives tanks with the same numbers (ROADS in master.html)
+def pineR(xx,yy,R,z,k):
+    a=np.arctan2(yy,xx)+k*1.7; d=np.hypot(xx,yy)/R; n=9+k%4; edge=1-.16*np.abs(np.sin(a*n/2+d*2.2)); q=d/edge; t=q*3.1; tier=np.floor(t); v=(1-q)*R*1.5+(1-(t-tier))*4.2; return np.where(q<1,v+20,-1e3)
+def pinesOn(img,P,soft=None):
+    h,ID=bumps(P,pineR); on=h>-900; hh=np.where(on,h,0); s=shade_(hh,.9,46,1.3); l=light(hh,.8); v=l*.72+ID*.2+.02; t=tones(v,['#24371f','#2d4426','#37522d','#446336','#557640'],7,.05); img=img*(1-.45*s[...,None]); return mix(img,t*(1-.16*s[...,None]),blur(on.astype(np.float32),.6)),on,s
+def paste(img,name,cx,cy,k=2/3,dim=.2,sh=(9,13),flip=False):   # a modeled thing standing on the ground: its shadow first, then the thing itself, a little quieter than what flies
+    q=cv2.imread(TP+'parts/'+name+'.png',-1).astype(np.float32); q=q[:,::-1] if flip else q; q[...,:3]*=q[...,3:]/255; q=cv2.resize(q,None,fx=k,fy=k,interpolation=cv2.INTER_AREA); a=q[...,3]/255; h,w=a.shape; x0,y0=int(cx-w/2),int(cy-h/2)
+    A=np.zeros((H,W),np.float32); C=np.zeros((H,W,3),np.float32); ys=np.arange(y0,y0+h); xs=np.arange(x0,x0+w); oy=(ys>=0)&(ys<H); ox=(xs>=0)&(xs<W); A[np.ix_(ys[oy],xs[ox])]=a[np.ix_(oy,ox)]; C[np.ix_(ys[oy],xs[ox])]=q[np.ix_(oy,ox)][...,:3]
+    S=np.zeros_like(A)
+    for i in range(1,9): S=np.maximum(S,np.roll(np.roll(A,int(sh[1]*i/4),0),int(sh[0]*i/4),1))
+    img=img*(1-.42*blur(S,2.2)*(1-A))[...,None]; rgb=C/np.maximum(A,.02)[...,None]; rgb=rgb*(1-dim)+bgr('#5d6a3c')*dim; return mix(img,rgb,A)
+def forest(kind):
+    rx=wave(*ROAD[kind]) if kind!='c' else None; vx=wave(*RIV[kind]) if kind!='c' else None
+    if kind=='c':   # the road runs up to the gate, the river leaves by the left edge
+        u=np.clip((H-Y)/(H-1180),0,1); e=u*u*(3-2*u); rx=520+(400-520)*e+90/H*2*np.pi*(H-Y)*-1*(1-u)**2*.9; vx=150-38/H*2*np.pi*(H-Y)*(1-u)-330*np.clip((H-Y)/900,0,1)**1.7
+    rv=np.abs(X-vx+(noise(110,3)-.5)*34); w=34+12*(noise(300,8)-.5); wat=1-sm(w,w+3,rv); bank=1-sm(w+10,w+15,rv+(noise(30,9)-.5)*16)
+    rd=np.abs(X-rx+(noise(60,41)-.5)*9); road=1-sm(40,45,rd+(noise(16,42)-.5)*9); 
+    if kind=='c': road=road*sm(1130,1165,Y)
+    base=tones(noise(90,12),['#4c5a2c','#566432','#5f6d37'],3); grass=tones(noise(70,14),['#7f8142','#8b8c49','#989650'],4); dirt=tones(noise(60,44),['#8f7448','#9c8052','#a98c5c'],8); ew=1-sm(70,260,np.minimum(Y,H-Y)); clear=noise(430,21 if kind=='a' else 27,3)*(1-ew)+noise(430,21,3)*ew; cl=sm(.62,.65,clear)*(1-bank)
+    huts={'a':[('hut_0',352,560,0),('piles_0',330,1500,1),('hut_0',690,1790,1)],'b':[('piles_0',330,420,0),('hut_0',318,640,0),('hut_0',704,1120,1),('piles_0',344,1690,1)],'c':[]}[kind]
+    yard=np.zeros((H,W),np.float32)
+    for n,x,y,f in huts: yard=np.maximum(yard,1-sm(92,112,np.hypot(X-x,(Y-y)*1.12)+(noise(40,51)-.5)*50))
+    if kind=='c': yard=np.maximum(yard,1-sm(.99,1.03,((np.abs(X-400)/372)**3.2+(np.abs(Y-895)/292)**3.2)+(noise(50,52)-.5)*.10))
+    img=mix(base,grass,np.maximum(np.maximum(cl,bank*(1-wat)),yard)); img=mix(img,dirt,yard*sm(.44,.52,noise(70,53))*.85); img=mix(img,bgr('#b79a63'),bank*(1-wat)*sm(.45,.55,noise(60,31))*.8)
+    img=mix(img,dirt*1.06,road); 
+    for o in (-17,17): img=img*(1-.13*(1-sm(4,7,np.abs(X-rx-o+(noise(40,45)-.5)*6)))*road)[...,None]
+    img=img*(1-.16*(sm(33,42,rd)*road))[...,None]
+    keep=(rv>w+27)&(rd>70)&(clear<.62)&(yard<.05); ek=(np.abs(X-wave(*RIV['a'])+(noise(110,3)-.5)*34)>w+27)&(np.abs(X-wave(*ROAD['a'])+(noise(60,41)-.5)*9)>70)&(noise(430,21,3)<.62)&(np.minimum(Y,H-Y)<48); r=np.random.RandomState(4); E0=[(x,y,r.uniform(27,41),0) for x,y in scatter(60,0,71,ek,mind=39)]; P=[p for p in scatter(560,0,6 if kind=='a' else 16 if kind=='b' else 26,keep&(np.minimum(Y,H-Y)>=48),mind=39) if all((p[0]-a[0])**2+min(abs(p[1]-a[1]),H-abs(p[1]-a[1]))**2>1500 for a in E0)]; P=E0+[(x,y,r.uniform(27,41),0) for x,y in P]
+    img,on,s=pinesOn(img,P); wt=tones(noise(120,15,4,sx=.4),['#3d6d74','#47797f','#52868b'],6); sp=sm(.70,.73,noise(26,18,2,sx=2.4)); wt=mix(wt,bgr('#9fc0b8'),sp*.5); wt=wt*(1-.28*(sm(w-13,w,rv))[...,None]); img=mix(img,wt*(1-.25*s[...,None]),wat*(1-blur(on.astype(np.float32),.6)))
+    for n,x,y,f in huts: img=paste(img,n,x,y,flip=bool(f))
+    if kind=='c': img=paste(img,'fort_0',400,900,dim=.12,sh=(8,10))
+    img=img*.95; out(img,'timber'+kind.upper())
+def rgba(img,a,name,x0,y0,x1,y1): img=np.clip(img,0,255); q=np.dstack([img,np.clip(a,0,1)*255])[y0:y1,x0:x1].astype(np.uint8); cv2.imwrite(TP+name+'.png',q); print(name,q.shape)
+def caps():   # the treetops that hide a gun: the forest's own pines, in two halves that pull apart; and the bare patch a tower or a gun pit stands on
+    base=np.zeros((H,W,3),np.float32)+bgr('#2d4426'); r=np.random.RandomState(9)
+    for n,P in (('capL',[(-34,-30),(-52,6),(-20,4),(-36,40),(-8,-46),(-10,34)]),('capR',[(30,-34),(52,2),(20,-2),(36,36),(8,18),(56,-30)])):
+        L=[(400+x,1000+y,r.uniform(27,35),i*3) for i,(x,y) in enumerate(P)]; h,ID=bumps(L,pineR); on=h>-900; img,_,_=pinesOn(base,L); rgba(img*.95,blur(on.astype(np.float32),.6),n,300,900,500,1100)
+    d=np.hypot(X-400,(Y-1000)*1.1)+(noise(38,61)-.5)*46; a=1-sm(78,92,d); g=mix(tones(noise(70,14),['#7f8142','#8b8c49','#989650'],4),tones(noise(60,44),['#8f7448','#9c8052','#a98c5c'],8),sm(.42,.5,noise(50,62))*(1-sm(50,70,d))); g=g*(1-.34*(1-sm(0,26,(X-400+90)*.6+(Y-1000+80)*.8-10)))[...,None]; g=g*(1-.3*sm(64,84,d))[...,None]; rgba(g*.95,a,'glade',290,890,510,1110)
+def timberA(): forest('a')
+def timberB(): forest('b')
+def timberC(): forest('c')
 HOLD={1:('timber',['#8f7448','#a08352','#ae9160'],'#46381f',.0),2:('daggers',['#c9d5da','#dbe4e5','#ebf0ec'],'#5d7684',.0),3:('canyon',['#c58f56','#d29d62','#dcab72'],'#6d3a24',.0),4:('aether',['#c9bda0','#d6cbae','#e2d8bd'],'#8392a4',.0),5:('gloom',['#4e4850','#5a535a','#675f66'],'#1c1a28',.0)}
 def holdN(i,off={1:560,2:300,3:300,4:700,5:200}):
     global out; nm,C,ed,_=HOLD[i]; keep=[]; o0=out; out=lambda img,name,q=84: keep.append(img); globals()[nm](); out=o0; img=np.roll(keep[0],-off[i],0).astype(np.float32)
