@@ -88,6 +88,8 @@ The whole squad flies || Under FORMATION!
 [Pilot's name] TAKES THE LEAD || When you switch pilots
 WARNING || Hazard tape, before every boss || yours
 INCOMING ENEMY AIRSHIP || Second message, before the Dreadnought || yours
+INCOMING ENEMY WARSHIP || Second message, before DRAKKEN
+DRAKKEN || Third message, her name || yours
 DREADNOUGHT || Third message || yours
 MISSION CLEAR || When the boss goes down
 VICTORY! || When the last boss goes down
@@ -98,7 +100,7 @@ That's the Mushroom Dreadnought! Knock out its engines and keep clear of those t
 TIMBERWATCH || Under the hazard tape, when the fortress is close
 The Forest Clan is hiding tanks under the treetops. Bring a bomber and dig 'em out. || Orders || - || The Forest Clan won't come out to meet you. Their guns are dug in under the trees, and those towers can see for miles. Find them before they find you.
 Treetop fortress dead ahead. Bombs away! || Boss || - || There's Timberwatch itself. Every one of those towers is a gun. Bring it down.
-# The Frozen Daggers|Not built yet.|w_daggers
+# The Frozen Daggers|What Orpington says on the way in, and when DRAKKEN arrives.|w_daggers
 The Viking Clan is rowing longships across the water. A helicopter's guns track those boats. || Orders || - || The Vikings were raiding this coast long before anyone heard about the apples. Their longships hold the water and their fighters hold the mountains. Take both.
 That's their flagship. Sink it! || Boss || - || That's the chief's own ship. Send it to the bottom.
 # Crying Sun Canyon|Not built yet.|w_canyon

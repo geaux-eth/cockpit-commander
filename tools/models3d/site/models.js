@@ -85,7 +85,7 @@ const forest = () => { const W = '#a5693a', L = '#e3ab63', G = '#8fb03d', g2 = '
   prop([0, 0, 1.42], .98, 2, '#c57f3f', null, '#d9924c', .16, 'z', .14) };
 
 // GEAUX, Dec 30, 4:47 pm: "Only the DRAKKEN has the dragon heads on the boats. The rest are just boats." plainV(true) builds the Viking aircraft without theirs
-let heads = true; export const plainV = v => { heads = !v };
+let heads = false; export const plainV = v => { heads = !v };
 const viking = () => { const C = '#cbb8a0', Y = '#e8ab33', W = '#a86c3a', G = '#a39484';
   group(g => { g.position.y = 1.35; g.scale.setScalar(1);
     loft([[-2.75, .1, .1], [-2.3, .4, .4], [-1.5, .82, .82], [-.4, 1.1, 1.1], [.7, 1.14, 1.14], [1.7, .86, .86], [2.35, .42, .42], [2.62, .05, .05]], (z, a) => [C, 'e' + (z > 1.0 ? 2 : z > -1 ? 1 : 0) + Math.floor(a / 60)]).forEach(m => m.material.uniforms.sh.value = 0);

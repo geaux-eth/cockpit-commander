@@ -64,16 +64,17 @@ def tower(img,cx,cy,s=1.):
     poly(img,R(-20,-10,96,86),'#1d2414',.4,5); poly(img,R(-56,-46,56,46),'#6b4526'); 
     for i in range(9): poly(img,R(-54+i*12.2,-44,-44+i*12.2,44),'#9a6b3f' if i%2 else '#8d6038')
     a=[(cx-44*s,cy-36*s),(cx+44*s,cy-36*s),(cx+44*s,cy+36*s),(cx-44*s,cy+36*s)]; p,q=(cx-12*s,cy),(cx+12*s,cy); poly(img,[a[0],a[1],q,p],'#c5744a'); poly(img,[a[0],p,a[3]],'#b9673f'); poly(img,[a[1],a[2],q],'#9b5233'); poly(img,[a[2],a[3],p,q],'#8d492d')
-def daggers(name='daggers',peaks=0,wide=0):
-    a=noise(330,41,5,.52); rg=1-np.abs(warp(noise(230,43,4,.5),40,140,44)-.5)*2; side=np.abs(X-river(400,(70,40,18),.6))/400; side=side*(1,.66,.44)[wide]; m=warp(side,46,170,47); cl=peaks*sm(180,560,Y+(noise(120,64,3)-.5)*160)*(1-sm(1700,2060,Y+(noise(120,65,3)-.5)*160)); m=m+cl*.95; land=sm(.50,.62,m*.8+a*.42-.02*rg); h=np.clip((m*.8+a*.42-.55),0,1)*(rg**5)*430+land*6; h=np.where(land>.02,h,0)
+def daggers(name='daggers',peaks=0,wide=0,o={}):
+    a=noise(330,41,5,.52); rg=1-np.abs(warp(noise(230,43,4,.5),40,140,44)-.5)*2; side=np.abs(X-river(400,(70,40,18),.6))/400; side=side*(1,.66,.44)[wide] if not o else np.abs(X-river(400,(70,40,18),.6)-o.get('sh',0)*np.sin(np.pi*sm(260,1980,Y))**2)/400*(.66+(.44-.66)*(1-sm(420,1800,Y))*o.get('open',0)) if o.get('open')!=9 else np.abs(X-river(400,(70,40,18),.6))/400*.44; m=warp(side,46,170,47); cl=peaks*sm(180,560,Y+(noise(120,64,3)-.5)*160)*(1-sm(1700,2060,Y+(noise(120,65,3)-.5)*160)); m=m+cl*.95; land=sm(.50,.62,m*.8+a*.42-.02*rg); h=np.clip((m*.8+a*.42-.55),0,1)*(rg**5)*430+land*6; h=np.where(land>.02,h,0)
     isl=[(330,300,64,150),(470,980,80,190),(560,1030,46,110),(300,1540,58,150),(262,1590,38,90),(500,2010,52,130)]
     if wide: isl=[[(150,300,58,150),(664,1000,70,180),(690,1100,44,110),(170,1650,56,150)],[(70,420,60,150),(740,1330,70,180)]][wide-1]
+    isl=o.get('isl',isl)
     def spire(xx,yy,R,z,k): an=np.arctan2(yy,xx)+k; d=np.hypot(xx,yy)/R/(1-.2*np.abs(np.sin(an*2.5+k))-.09*np.abs(np.sin(an*5.3))); return np.where(d<1,(1-d)**1.15*z+6,-1e3)
     if peaks:   # range after range of knife-edged mountains: long ridge lines with peaks and saddles, spurs running down both sides, a lit face and a dark face
-        isl=[q for q in isl if cl[int(q[1])%H,int(q[0])]<.02]; rp=np.random.RandomState(23); hd=np.zeros((H,W),np.float32); wx=(noise(70,83,3)-.5)*26; wy=(noise(70,84,3)-.5)*26; XX,YY=X+wx,Y+wy
+        isl=[q for q in isl if cl[int(q[1])%H,int(q[0])]<.02]; rp=np.random.RandomState(o.get('seed',23)); hd=np.zeros((H,W),np.float32); wx=(noise(70,83,3)-.5)*26; wy=(noise(70,84,3)-.5)*26; XX,YY=X+wx,Y+wy
         for r0 in range(14):
-            x=-90.; y=360+r0*158+rp.uniform(-20,20); V=[]; k=r0%2
-            while x<W+110: V.append((x,y,rp.uniform(150,225) if k%2 else rp.uniform(70,104))); k+=1; x+=rp.uniform(46,82); y+=rp.uniform(44,96)*(-1 if k%2 else 1)-rp.uniform(12,30)
+            x=-90.; y=360+r0*158+rp.uniform(-20,20)-o.get('dn',0)*430; V=[]; k=r0%2
+            while x<W+110: V.append((x,y,rp.uniform(150,225) if k%2 else rp.uniform(70,104))); k+=1; x+=rp.uniform(46,82); y+=rp.uniform(44,96)*(-1 if k%2 else 1)-rp.uniform(12,30)*(1-2*o.get('dn',0))
             S=0.
             for (x0,y0,h0),(x1,y1,h1) in zip(V,V[1:]):
                 L=np.hypot(x1-x0,y1-y0); u=np.clip(((XX-x0)*(x1-x0)+(YY-y0)*(y1-y0))/(L*L),0,1); d=np.hypot(XX-x0-u*(x1-x0),YY-y0-u*(y1-y0)); sd=np.sign((XX-x0)*(y1-y0)-(YY-y0)*(x1-x0)); q=(S+u*L+d*.45)/44+sd*.23; tri=np.abs(q-np.floor(q)-.5)*2; e=h0+(h1-h0)*u-d*1.75+(tri-.5)*np.minimum(d*1.3,52); hd=np.maximum(hd,e.astype(np.float32)); S+=L
@@ -91,6 +92,14 @@ def daggers(name='daggers',peaks=0,wide=0):
     if not peaks and not wide:
         for q in [(410,640,.25),(372,1330,-.2),(440,1760,.1)]: longship(img,*q)
     out(img,name)
+    if o: open('/tmp/ground_'+name+'.txt','w').write(','.join(''.join('1' if on[r*32:r*32+32,c*32:c*32+32].mean()>.35 else '0' for c in range(25)) for r in range(70)))
+# Mission 3 in one piece (Dec 30): every one of these has the same edges, so they follow each other in any order; dg5 opens out onto the sea and joins daggersS
+def dg0(): daggers('dg0',0,1,{'isl':[(150,300,58,150),(664,1000,70,180),(170,1650,56,150)]})
+def dg1(): daggers('dg1',0,1,{'sh':150,'isl':[(360,620,54,150),(660,1500,66,180)]})
+def dg2(): daggers('dg2',1,1,{'seed':23})
+def dg3(): daggers('dg3',1,1,{'seed':61,'dn':1})
+def dg5(): daggers('dg5',0,1,{'open':1,'isl':[(110,560,56,150),(700,900,70,180),(150,1500,60,160)]})
+def dg6(): daggers('dg6',0,2,{'open':9,'isl':[(70,420,60,150),(740,1330,70,180)]})
 def daggersM(): daggers('daggersM',1)
 def daggersF(): daggers('daggersF',0,1)   # Mission 3: a fjord wide enough for real ships
 def daggersS(): daggers('daggersS',0,2)   # and the open water at its mouth, for DRAKKEN
