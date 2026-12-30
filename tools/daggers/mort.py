@@ -21,7 +21,7 @@ def foam(t):
     k=t*2.2; a,b=int(k)%4,(int(k)+1)%4; n=nz[a]*(1-k%1)+nz[b]*(k%1); m1=np.clip((d1+(n-.5)*.28-.34)*14,0,1)*.9; m2=np.clip((d2+(n-.5)*.24-.2)*9,0,1)*.4; m=np.maximum(m1,m2); m=cv2.GaussianBlur(m,(0,0),.7); return np.dstack([m*.93,m*.97,m*.97,m])
 boomS=[L(R+f'fx2/boomS{i}.png',34) for i in range(1,8)]; boomB=[L(R+f'fx2/boomB{i}.png',92) for i in range(1,8)]; spl=[L(R+f'splash{i}.webp',78) for i in range(1,6)]; smk=[L(R+f'smokeL{i}.webp',34) for i in range(1,7)]
 bu,bd=(lambda i:np.dstack([np.clip(i[...,:3]*1.25,0,i[...,3:]),i[...,3]]))(L('/tmp/bs/mbombU_0.png')),(lambda i:np.dstack([np.clip(i[...,:3]*1.25,0,i[...,3:]),i[...,3]]))(L('/tmp/bs/mbombD_0.png'))
-fly=L(R+'fighter-clean.webp',62); prop=[L(R+f'prop-s{i}.webp',32) for i in (1,2,3)] if __import__('os').path.exists(R+'prop-s3.webp') else [L(R+'prop-s1.webp',32)]
+fly=L(R+'fighter-clean.webp',62); prop=[L(R+f'prop2/e{i}.png',32) for i in (1,2,3,4)]
 sha=np.pad(fly,((20,20),(20,20),(0,0))); sha[...,:3]=0; sh2=cv2.GaussianBlur(sha,(0,0),3); shell=L(R+'eShell.webp',22); glow=np.zeros((80,80,4),np.float32); yy,xx=np.mgrid[0:80,0:80]; gg=np.clip(1-np.hypot(xx-40,yy-40)/38,0,1)**1.4*.7; glow[...]=np.dstack([gg*.92,gg*.12,gg*.08,gg])
 blob=np.zeros((160,160,4),np.float32); y2,x2=np.mgrid[0:160,0:160]; blob[...,3]=np.clip((1-np.hypot((x2-80)/72,(y2-80)/60))*3.2,0,1)
 SX,SY=180,206; tube=lambda i:(SX+(-1,1)[i%2]*12.3,SY+[69,82,95.5,109][i//2])
@@ -66,7 +66,7 @@ for f in range(N):
         u=t-t0; 
         if 0<=u<.16: put(c,boomS[min(6,int(u/.16*7))],x0,y0,.6)
         if u>=.05 and y0+vy*u<660: X,Y=x0+vx*u,y0+vy*u; put(c,glow,X,Y,.5); put(c,shell,X,Y,.8,1,np.degrees(np.arctan2(vx,vy)))
-    x,y,dx=P[f]; put(c,sh2,x+18,y+24,.9,.4); put(c,fly,x,y,1,1,-dx*2.2); put(c,prop[f%len(prop)],x-dx*.35,y-26,1)
+    x,y,dx=P[f]; put(c,sh2,x+18,y+24,.9,.4); put(c,fly,x,y,1,1,-dx*2.2); put(c,prop[int(t*24)%4],x-dx*.35,y-24.2,1)
     if f%4==0 and 0: pr.append(t)
     for i,ta,tl,xx_,yy_ in B:   # leaving: straight up at the camera
         u=(t-ta)/.95; X0,Y0=tube(i); X0+=sx-SX; Y0+=sy-SY
