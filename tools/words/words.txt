@@ -1,0 +1,465 @@
+# Title screen|The first thing anyone sees.|title
+LOADING || Meter while the movie loads
+The connection dropped. Trying again. || Under the meter, only if the internet drops
+TAP TO START || Button
+Watch the opening || Button, once you've seen the movie
+Start over || Button, test copy only
+Skip || Button in the corner of the movie
+# Opening movie|Words on screen while the narrator reads them.|movie
+It was a good year for Franky. || Franky with his crates || yours
+Never before had he collected so many apples. || Franky with his crates || yours
+Word of it traveled far beyond The Pond. || The Pond || yours
+Past Maple Meadow and The Piney Woods, || Flying over both || yours
+past the mushroom kingdom of Agarica || Agarica || yours
+and the scorched walls of Crying Sun Canyon, || The canyon || yours
+beyond Gloomwater and The Frozen Daggers, || Flying over both || yours
+until the legend of Franky's apples was known throughout the land. || The whole land || yours
+To a frog, apples are currency. || The apple in his glove || yours
+To a gnome, they are power. || The Gnome's face || yours
+Apples make gnome magic possible. || The Gnome's face || yours
+No apples, no magic. || The light goes out || yours
+Then, driven by a mysterious force, gnomes from all across the land began to gather. || The storm, then the army || yours
+United, they descended on The Pond to take the one thing they needed: || The fleet || yours
+Franky's apples. || The circled tree || yours
+# Briefing Room: the tour|Commander Orpington, in his text box.|brief
+Welcome, soldier. I'm Commander Orpington. || First thing he says || yours
+Eastway Airfield is Franky's last line of defense. || Right after || yours
+Fighters. Bombers. Helicopters. All available to the Nibbles brave enough to pilot them. || Right after || yours
+Cocks pilot fighters. They're our fastest aircraft, built to chase down other planes. But they can't take many hits, and they struggle against targets on the ground. || The fighter || yours
+Bears pilot bombers. A bomber won't outrun anything, but it will still be flying when the others have gone down. Its guns sweep wide, and its bombs are made for tanks and ships. || The bomber || yours
+Raccoons pilot helicopters. The guns are light, but they turn on their own to find the nearest enemy. Even when a raccoon is busy dodging, the guns are still hitting the target. || The helicopter || yours
+Which will you choose? || After the tour || yours
+Before we begin, you must choose your Squad Leader. Your Squad Leader will captain your squadron from the first mission to the last. This decision is permanent and can't be undone, so choose wisely. || After the tour || yours
+Tap to watch || On each aircraft's video
+Tap to close || On the big video
+Read again || Bottom of the text box
+Watch the briefing again || Button
+# Briefing Room: choosing|Picking a Squad Leader and naming the squadron.|choose
+Each one gives the whole squadron a bonus. || Under his question
+Squad bonus: [+5% speed] || On the card for each pilot
++5% speed || The Cock's squad bonus
++1 hit || The Bear's squad bonus
+better repairs || The Raccoon's squad bonus
+Your [Bear] pilots || Title, when you hold more than one of a kind
+Choose this pilot || Button
+No [fighter] pilot has answered the call. Want a [Cock] to be your Squad Leader? Recruit one now. Once you choose, it's for good. || Orpington, about an empty seat
+Get a [Cock] pilot || Button to OpenSea
+[Pilot's name], [fighter] pilot. Make this pilot your Squad Leader? This can't be undone. || Orpington, before it's final
+Everyone gets [+5% speed]. || On the same card
+A free flight kit. || On the same card
+Not yet || Button
+I'm sure || Button
+[Cock] #[1358] it is. Now name your squadron and your Squad Leader. || Orpington, after you choose || - || [Cock] #[1358]. Good. Every squadron needs a name, and so does the pilot who leads it.
+Squadron name || Label on the name card
+e.g. Vault Aces || Gray example in the name box
+Squad Leader's name || Label on the name card
+Accept || Button
+# Practice flight|One thing at a time, before the first mission.|practice
+PRACTICE || Title across the sky
+SKIP || Button
+Drag anywhere to fly. || Phone
+Use the arrow keys to fly. || PC
+Your guns fire by themselves. || Card
+Shoot these three down. || Card
+Red fire is theirs. Dodge it. || Card
+This bar is your health. || Card
+Double-tap to call in the ground crew. || Phone
+Press Space to call in the ground crew. || PC
+With a Cock in the lead, your guns fire faster after every strike. || Orpington, if your Squad Leader is a Cock || yours
+With a Bear in the lead, you get extra ground crew support. || Orpington, if your Squad Leader is a Bear || yours
+With a Raccoon in the lead, every strike repairs your aircraft. || Orpington, if your Squad Leader is a Raccoon || yours
+Fly into power-ups to pick them up. || Card
+Tap your pilot, then tap another to switch aircraft. || Phone
+Press Q to switch aircraft. || PC
+Pause any time, up here. || Card, by the pause key
+Practice is over. Here they come! || Last card || - || That's all the practice you get. Here they come.
+# In the air|What shows up while you're flying, in any mission.|air
+Ground crew, fire! || Orpington, when you call a strike
+Formation's up! Grab it and bring the whole squad in! || Orpington, first time the flying helmet drops || - || There's the signal for the whole squadron. Grab it and they'll join you.
+[Pilot's name], you're smoking! Swap out! || Orpington, first mission only || - || [Pilot's name], you're trailing smoke. Get somebody else up there.
+[Pilot's name] is down and grounded for this mission! [Pilot's name], you've got the lead! || Orpington, first mission only || - || [Pilot's name] bailed out. [Pilot's name], it's yours now.
+Great flying, pilots! Head home for your debrief. || Orpington, when you win || - || That's the last of them. Good work. Come on home.
+POWER UP || When you pick up better guns
+SHIELD || When you pick up a shield
+SHELL +1 || When you pick up an artillery shell
+REPAIR || When you pick up a repair
+FORMATION! || When you pick up the flying helmet
+The whole squad flies || Under FORMATION!
+[Pilot's name] TAKES THE LEAD || When you switch pilots
+WARNING || Hazard tape, before every boss || yours
+INCOMING ENEMY AIRSHIP || Second message, before the Dreadnought || yours
+DREADNOUGHT || Third message || yours
+MISSION CLEAR || When the boss goes down
+VICTORY! || When the last boss goes down
+# Agarica|What Orpington says on the way in, and when the boss shows up.|w_agarica
+The Mushroom Clan is flying for Franky's apple vault in cap gliders, gunships and bombers. Fighters cut through them fastest. || Orders on the map, and over the radio at the start || - || Agarica is the closest of the Gnome lands, and the Mushroom Clan launches from there. Cross the water, break their squadrons, and they never reach Franky.
+That's the Mushroom Dreadnought! Knock out its engines and keep clear of those turrets! || Boss || - || That's the Dreadnought. Take out the guns first, then go for the furnace.
+# Timberwatch|This mission isn't built yet, so the words can still be anything.|w_pines
+The Forest Clan is hiding tanks under the treetops. Bring a bomber and dig 'em out. || Orders || - || The Forest Clan won't come out to meet you. Their guns are dug in under the trees, and those towers can see for miles. Find them before they find you.
+Treetop fortress dead ahead. Bombs away! || Boss || - || There's Timberwatch itself. Every one of those towers is a gun. Bring it down.
+# The Frozen Daggers|Not built yet.|w_daggers
+The Viking Clan is rowing longships across the water. A helicopter's guns track those boats. || Orders || - || The Vikings were raiding this coast long before anyone heard about the apples. Their longships hold the water and their fighters hold the mountains. Take both.
+That's their flagship. Sink it! || Boss || - || That's the chief's own ship. Send it to the bottom.
+# Crying Sun Canyon|Not built yet.|w_canyon
+The Steam Clan is puffing through the canyon on trains and bombers. Fighters outrun the smoke. || Orders || - || Everything the Steam Clan builds goes out through that canyon by rail. Cut the line, and every other clan goes short.
+Steam zeppelin coming in hot! || Boss || - || Zeppelin, coming over the rim. Don't let it get above you.
+# Aetheris|Not built yet.|w_land
+The Light Magic Clan zips around in sparkle craft. A helicopter's guns keep up with them. || Orders || - || Aetheris has never landed. It sits above the clouds with more guns than we have hangars, and the Light Magic Clan will meet you on the way up.
+A whole sky castle! Keep moving! || Boss || - || That's the fortress. Go for the rotors. Without them it can't hold the sky.
+# Gloomwater|Not built yet.|w_gloom
+The Dark Magic Clan. Purple smoke, nasty tricks, no weak spot. Fly smart, pilots. || Orders || - || Fog and dead trees, and the Dark Magic Clan likes it that way. They'll vanish in front of you and come back behind you. Trust your guns, not your eyes.
+Dark airship! Stay out of that smoke! || Boss || - || Something big in the fog. Stay out of that smoke.
+# Prodesta|Not built yet. The fight becomes the jet, the warrior, then the siege gun.|w_prodesta
+The Robot Gnome. He transforms, and it's just you and him. Bombers crack that armor. || Orders || - || Every aircraft the gnomes fly was built in Prodesta. The one who builds them is still in there, and he has built something for himself.
+Here he comes! || Boss || - || There he is. Whatever that is he's wearing, shoot it.
+TRANSFORM! || Across the sky, when he changes
+Jet form || Under it || - || The jet
+Walker form || Under it || - || The warrior
+Titan form || Under it || - || The siege gun
+He's a jet! || Orpington || - || He can fly. Fighters, stay on him.
+He's walking on the ground now. Bombs will hit him! || Orpington || - || He's on the ground now. Bombers, he's all yours.
+Titan form! Everything he's got! || Orpington || - || His hat's opening up. That's a gun. Move!
+# The Vortex|Not built yet. Nobody hears about the Mage before this.|w_vortex
+This is it, the Mage himself. His shield only breaks to one kind of aircraft at a time. You'll need a fighter, a bomber and a helicopter up there. || Orders || - || This is where the order came from. He's called the Mage, and he's inside that storm. His shield only opens to one kind of aircraft at a time, so everybody flies.
+The Mage! Watch his shield and swap to match it! || Boss || - || There he is. Watch that shield and send up whoever can break it.
+His shield only breaks to a FIGHTER! Get a Cock up there! || Orpington || - || Only a fighter gets through that one. Send up a Cock.
+Shield changed! Only a BOMBER can crack it now! || Orpington || - || He's changed it. Now it takes a bomber.
+Last shield! Only a HELICOPTER gets through! || Orpington || - || One more. Get a helicopter up there.
+You did it! The Mage is beaten and Franky's apples are safe! || Orpington, when he falls || - || It's finished. The Mage is done, and the magic is going home. So should you.
+The Mage is beaten || Title on the last page
+Franky's apples are safe, pilots. But the Gnomes never quit. Your next tour starts harder. || Orpington, on the last page || - || Franky's apples are safe, and every clan has its magic back. The war is over, soldier. You ended it.
+# After a mission|The page that sums it up.|clear
+Mission clear || Stamp when you win
+Squad grounded || Stamp when you lose
+Fine flying. [85] Gnomes sent home by parachute. || Orpington, when you win || - || Good work. [85] Gnomes are walking home today.
+Everybody bailed out safe. Patch up in the Hangar and try again. || Orpington, when you lose || - || Everybody got out. Patch up your aircraft and we'll go again.
+Score || Label
+Shot down || Label
+[78] of [85] || Under it
+Medal of Accuracy || Title
+You shot down [84]%. || Under it
+Shoot down 90% to earn it. || When you didn't
+Points earned || Label
+Points for beating your best || Label, when you fly a place again
+Your best here || Label
+Squadron points || Label
+No points this time. Win the mission to earn them. || When you lose
+Your pilots || Label
+Down at sea. Go and rescue this pilot. || On a pilot's row
+Down at sea. Back in 1 mission. || On a pilot's row
+See the bounties || Button
+Rescue pilot || Button
+Hangar || Button
+Next mission || Button
+Try again || Button
+# The Hangar|Your aircraft and pilots.|hangar
+Squad Leader || Under the leader's name
+[Fighter] pilot || Under any other pilot's name
+Upgrades || On the aircraft's card
+Upgrade ready || On the aircraft's card, when you can afford one
+Bounties || Button
+Choose a mission || Button
+Rescue pilot. On the board. || When a pilot is missing and you hold a Raccoon
+On the way. Back in 1 mission. || When a pilot is missing and you don't
+# Pilot's file|Tap a pilot in the Hangar.|file
+Rename || Button
+Missions || Label
+Shot down || Label
+Armor || Bar
+Speed || Bar
+Firepower || Bar
+Flight kit || Title
+Flying helmet || All pilots
+Parachute || Cock
+Compass belt || Cock
+Sheepskin jacket || Bear
+Bomb-aimer's case || Bear
+Survival vest || Raccoon
+Tool belt || Raccoon
++5% firepower || What the helmet gives
++5% speed || What the compass belt gives
++1 hit || What the jacket, vest or parachute gives
++1 artillery shell || What the bomb-aimer's case gives
+Better repairs || What the tool belt gives
+Next: [+15%] || Under each piece
++15% firepower || The helmet, bigger bonus
++15% speed || The compass belt, bigger bonus
++2 hits || The jacket, vest or parachute, bigger bonus
++2 artillery shells || The bomb-aimer's case, bigger bonus
+Best repairs || The tool belt, bigger bonus
+Change pilot || Button
+Who flies the [bomber]? || Title when you change pilots
+[2] upgrades, flying now || On each pilot's row
+Down at sea. The rescue is on the board || On a missing pilot's row
+# Ranks|Your Squad Leader's rank, and what each one gives.|ranks
+RANKS || Title
+PROMOTED! || Title, when you earn one
+Flight Officer || Rank 1
+Where every Squad Leader starts. || Under it
+Second Lieutenant || Rank 2
+Win 2 places. || How to earn it
+One more artillery shell every mission. || What it gives
+First Lieutenant || Rank 3
+Win 4 places. || How to earn it
+Every mission starts with a shield. || What it gives
+Captain || Rank 4
+Win 6 places. || How to earn it
+The bonus doubles: [+10% speed]. || What it gives
+Major || Rank 5
+Win Prodesta. || How to earn it
+Every mission opens with the whole squadron flying together. || What it gives
+Ground crew strikes make your guns fire faster. || Your leader's strike: Cock
+Ground crew strikes hit twice. || Your leader's strike: Bear
+Ground crew strikes repair you. || Your leader's strike: Raccoon
+Rank now || Label
+Earned || Label
+Continue || Button
+# Upgrades|Tap an aircraft in the Hangar.|upgrade
+Upgrade the [fighter] || Title
+Takes [13] hits || Armor
+[70] of 100 || Speed and Firepower
+Factory paint || Armor, first part
+Riveted plates || Armor, second part
+Full plating || Armor, third part
+Stock engine || Speed, first part
+Tuned engine || Speed, second part
+Super-charger || Speed, third part
+Twin guns || Firepower, first part
+Four guns || Firepower, second part
+Cannons || Firepower, third part
+Golden cannons || Firepower, last part
+Heavy shells that splash onto nearby enemies. || Under Cannons
+The hardest hits in the squadron. || Under Golden cannons || - || Nothing we build hits harder.
+Win the Golden Gunner to unlock these. || Under Golden cannons, when locked
+gear bonus || Gold part of a bar
+this upgrade || Blue part of a bar
+Upgrade || Button
+Look || Button, when you can't afford it
+Fully upgraded || Label
+Installed || Label
+Next || Label
+Later || Label
+Replaced || Label
+Locked || Button
+Not enough points || Button
+Install [four guns] || Button
+Install [four guns] first || Button
+Wear gold || Button, after the Golden Gunner
+Factory paint || Button, to take the gold off
+# Ops Room|The four walls and what's on them.|ops
+Tap the board to read the memos. Tap the hat rack to see your hats. Tap the desk to make a picture for your profile. || Ops Room
+Every mission starts here. Tap the map to pick where to fly, or the cabinet to see your medals. || The map
+Tap a memo to open it. || The board
+A pilot is down at sea. Tap the telegram. || The board, when a pilot is missing
+Nothing here yet. Win your first mission and memos start going up. || The board, at the start || - || Nothing yet. Win one, and people start asking for you.
+One from every place you beat. || Hat rack
+Beat a place and its hat goes up here. || Hat rack, empty || - || Empty pegs. Beat a clan and its hat goes up here.
+Pilots who leave your squadron are remembered here. A pilot who comes back to your wallet flies again with every upgrade. || Wall of Fame, empty
+Pilots who left the squadron. Tap the wall, then a frame. || Wall of Fame
+PILOT No. [1358] || Plate under a photo
+[Fighter] pilot, [6] missions, [212] shot down. Retired. Back in your wallet, this pilot flies again. || Under a photo
+WANTED: BOUNTIES || Painted on the poster
+GROUND CREW || Painted on the blueprint
+PATROL || Painted on the page of notes
+TELEGRAM. PILOT DOWN AT SEA. SEND THE HELICOPTER. RESCUE || Painted on the telegram
+# The map|Tap a place to see its orders.|map
+Held by the [Forest Clan]. Win [Agarica] first. || A place you can't reach yet
+The last battle takes all three: a fighter, a bomber and a helicopter. Win [Prodesta] first. || The Vortex, locked
+This one takes all three: a fighter, a bomber and a helicopter. || The Vortex, when you're missing one
+You earned its Medal of Accuracy. || A place you've won
+Medal of Accuracy: shoot down 90%. || A place you've won, no medal yet
+Warden: [name], [3 days]. Best patrol: [18,400]. || A place you've won
+It has no Warden yet. Patrol it to take the title. || A place you've won
+Patrol || Button
+Fly again || Button
+Wardens || Button
+Take off || Button
+# Load up|Spend supplies before takeoff.|load
+LOAD UP || Title
+Take up to two things with you. They only last for this mission. || Under it
+Artillery shell || Name
+One more ground crew strike. || Under it
+Repair kit || Name
+One repair when you're low. || Under it
+Squadron call || Name
+Tap it to bring in your other pilots. || Under it
+Put it back || Button
+# Bounties|The wanted poster, the instructions and how each one ends.|bounty
+BOUNTIES || Title
+Each one pays once. || Under it
+Your Squad Leader earns more points for a [Dogfight]. || Under it || yours
+Dogfight || Name || yours
+Defeat your opponent. || Instructions || yours
+Earn his wings. || Instructions || yours
+Base Strike || Name || yours
+Tap to drop bombs. || Instructions || yours
+Destroy everything except their bomber. || Instructions
+Night Raid || Name || yours
+Stay out of the searchlights. || Instructions
+Hover over their helicopter, then tap to drop the hook. || Instructions
+Enemy Convoy || Name || yours
+On the long bridge || Under the name
+Destroy every vehicle before the convoy reaches the end of the bridge. || Instructions || yours
+Pilot Rescue || Name || yours
+Your pilot is down at sea. || Under it
+Hover over floating pilots. || Instructions || yours
+Tap to drop the rescue rope. || Instructions || yours
+Collected || On a bounty you've been paid for
+DEFEATED! || Dogfight won || yours
+You took down the ace of [Timberwatch] || Dogfight won || yours
+His wings go in your cabinet. || Dogfight won || yours
+You were taken down by the ace of [Timberwatch] || Dogfight lost
+Dodge him until your loop is ready. Then go over the top. || Dogfight lost
+CAPTURED! || Base Strike won
+You captured the bomber of [Timberwatch] || Base Strike won
+You didn't get the bomber of [Timberwatch] || Base Strike lost
+YOU HIT IT || Base Strike lost, bombed the prize
+Hold your bombs when you pass its stand. || Under it
+[9] of [14] destroyed. Take out their guns first. || Base Strike lost
+STOLEN! || Night Raid won
+You stole the helicopter of [Gloomwater] || Night Raid won
+You didn't get the helicopter of [Gloomwater] || Night Raid lost
+IT FELL || Night Raid lost, dropped it
+Three hits snap the cable. Dodge as you carry it home. || Under it
+The guns only fire when a light finds you. || Night Raid lost
+You can fly it on patrol. || When you win an enemy aircraft
+SHOT DOWN || Any bounty lost
+Convoy destroyed || Convoy won
+They got across || Convoy lost
+[8] of [12] vehicles destroyed. || Under it
+Pilots home || Rescue won
+[Names] are back in the squadron and ready to fly. || Under it
+Rescue failed || Rescue lost
+[Pilot's name] made it back, but [names] are still out there. || Under it
+Bounty paid || Label over the points
+The bounty is still up: [15,000] points || When you lose
+You already collected this bounty. || When you win it again
+Double tap! || When your loop is ready
+# Patrol and Wardens|Fly over a place you've won for as long as you can.|warden
+PATROL OVER || Title
+NEW BEST! || Title
+NEW WARDEN! || Title
+You flew over [Agarica] || Under the title
+You are the Warden of [Agarica] || Under the title
+You are still the Warden of [Agarica] || Under the title
+Hold the title as long as you can. Your days start counting now. || New Warden
+You raised the score to beat. || Still the Warden
+Warden: [name], [18,400] || When you didn't beat it
+Held for [3 days] || Under it
+That score is good enough to be the Warden. Get a pilot to hold the title. || Someone with no pilot
+Time || Label
+Patrol again || Button
+The best patrol over a place makes you its Warden. Beat it and the title is yours. || Wardens page
+Held the longest: [name], [Agarica] || Wardens page
+Every title is open. || Wardens page, nobody yet
+No Warden yet || On a place
+Win it first || On a place
+# Ground Crew|Holding a place from the ground.|crew
+The Gnomes are coming back for this place. Hold it once and it is yours for good. || Before the fight || - || They want this place back. Hold it once and they won't try again.
+This place is yours for good. Play it again for a better score and more supplies. || Once you've held it
+Slide left and right. The gun fires by itself. || Phone
+Move the mouse left and right. The gun fires by itself. || PC
+Shoot down their bombs too. || Instructions
+On the gun || Label
+Eastway gunner || When you hold no Nibbles
+Defenses || Title
+Sandbags || Defense
+The base can take more hits. || Under it
+Second gun || Defense
+It picks its own targets. || Under it
+Barrage balloons || Defense
+Low flyers crash into them. || Under it
+Ready || On one you've bought
+Work the gun || Button
+HELD! || Title, won
+They never got through. || Under it
+Your best score here. || Under it
+OVERRUN || Title, lost
+You held them off for [48] seconds. || Under it
+Supplies || Label
+Spend supplies on defenses, or load up before a mission. || Won
+You keep your supplies. Build up your defenses and try again. || Lost
+Next place || Button
+Play again || Button
+# Medals and trophies|The cabinet and the big prizes.|medals
+Tap a place to see what you can win there. Earn all eight stars to win the Golden Gunner. Win every dogfight to win the Blazing Wings. || Medal cabinet
+Star: shoot down 90% in the mission. || Not won yet
+Wings: beat the ace in a dogfight. || Not won yet
+Bomb: capture the bomber in Base Strike. || Not won yet
+Rotor: steal the helicopter in Night Raid. || Not won yet
+Star: you shot down 90%. || Won
+Wings: you beat the ace. || Won
+Bomb: you captured the bomber. || Won
+Rotor: you stole the helicopter. || Won
+GOLDEN GUNNER || Title
+You earned every Medal of Accuracy. || Under it
+It stands on your medal cabinet in the Ops Room. || Under it
+Your squadron flies in gold. Your guns start every mission at full power. Golden cannons are unlocked. || Under it
+Earn all eight Medals of Accuracy to win it. You have [3] so far. || Not won yet
+BLAZING WINGS || Title
+You won every dogfight. || Under it
+The pin goes in your medal cabinet in the Ops Room. || Under it
+Blazing Wings: win every dogfight. || Not won yet
+# Playing without a pilot|What someone sees with no pilot-helmet Nibble.|free
+You can still fly. Agarica is open to everyone. || Orpington || - || Eastway doesn't turn anybody away. Take one of ours and fly over Agarica.
+Needs a [Cock] with a pilot helmet. || On each aircraft
+The fastest. Strong guns that fire straight ahead. || The fighter
+Slow and tough. Wide shots, drops bombs on land and sea targets. || The bomber
+Light guns that aim themselves at the nearest enemy. || The helicopter
+Eastway fighter || Name of the aircraft on loan
+Eastway bomber || Name of the aircraft on loan
+Eastway helicopter || Name of the aircraft on loan
+Fly for free || Button
+Get a pilot || Button
+Free for everyone. We'll lend you the aircraft. || Agarica page
+Your [52,000] points are waiting for your first pilot. || Agarica page, after a win
+Bring down the Dreadnought. || The mission
+See how long you can last. || Patrol
+Defend [Agarica]. || Ground Crew
+Win the mission first. || On anything still closed
+Fly || Button
+Play || Button
+Pick your aircraft || Title
+Get a [Bear] pilot to fly it yourself. || When you win an enemy aircraft on loan
+# Photo Desk|Profile pictures and banners.|desk
+PHOTO DESK || Title
+Who || Row
+Picture || Row
+Background || Row
+Shape || Row
+Stickers || Row
+Just the Nibble || Picture choice
+On the logo || Picture choice
+Old film || Picture choice
+Ring of fire || Picture choice
+Moving sky || Background choice
+Sunset || Background choice
+Franky's house || Background choice
+Square || Shape choice
+Discord banner || Shape choice
+Twitter banner || Shape choice
+Tap a sticker in the picture to change it. || Hint
+Drag it to move it. Pinch to size it. || Hint
+Twitter banners can't move. || Hint
+Make a picture || Button
+Make a GIF || Button
+Developing || While it's being made
+READY || Title when it's done
+Save it, then upload it to your profile. || Under it
+Hold your finger on the picture to save it. || Phone
+On Discord, a moving profile picture needs Nitro. || Under a GIF
+On Discord, a banner needs Nitro. || Under a banner
+Save || Button
+Save or share || Button, phone
+Stop || Button, while it's being made
+# Pause|What it says before you leave.|pause
+Paused || Title
+Sound is on || Button
+Sound is off || Button
+Resume || Button
+Leave || Button
+Head home || Button, on a patrol
+Leave now and you earn no points. || Mission
+Head home any time. Your score still counts. || Patrol
+Leave now and the bounty stays on the board. || Bounty
+Leave now and you can try again from the board. || Rescue and Ground Crew
