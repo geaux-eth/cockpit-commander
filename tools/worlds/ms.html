@@ -1,0 +1,4 @@
+<!doctype html><body style="margin:0;background:#222"><script type="module">const q=new URLSearchParams(location.search);
+import {Stage,loadTex} from './engine.js';import {WORLDS} from './worlds.js';await import('./mapscene.js');const st=new Stage(+q.get('w'),+q.get('h'),+(q.get('ss')||1));for(let i=0;i<14;i++)await loadTex(`sky/k${String(i).padStart(2,'0')}.png`);
+window.shot=n=>{const S=WORLDS[n]();st.frame(S,0);return st.c.toDataURL('image/png')};window.ready=1;
+</script>

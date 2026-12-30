@@ -86,13 +86,13 @@ export class Stage{
       c=mix(c,uSunC,exp(-a*a/(uSunR*uSunR*uSunG))*.6);c=mix(c,uSunC,smoothstep(uSunR*1.03,uSunR*.97,a));
       if(uStar>0.){vec2 g=vec2(atan(v.x,-v.z)*60.,v.y*60.);vec2 i=floor(g);float h=h2(i);vec2 f=fract(g)-.5-(vec2(h2(i+3.),h2(i+7.))-.5)*.7;c+=uStar*step(.86,h)*smoothstep(.10*h,.03,length(f))*smoothstep(.05,.3,v.y);}
       o0=vec4(c,0.);o1=vec4(.5,.5,0.,1e-5);}`});
-    this.post=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,depthTest:false,depthWrite:false,uniforms:{a:{value:this.g.textures[0]},b:{value:this.g.textures[1]},px:{value:new THREE.Vector2(1/this.w,1/this.h)},k:{value:ss},uInkC:{value:new THREE.Color('#17110f')},uLine:{value:1},uT:U.uT,uVig:{value:.25}},vertexShader:`out vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-      fragmentShader:`precision highp float;in vec2 u;out vec4 o;uniform sampler2D a,b;uniform vec2 px;uniform float k,uLine,uVig;uniform vec3 uInkC;${NOI}
+    this.post=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,depthTest:false,depthWrite:false,uniforms:{a:{value:this.g.textures[0]},b:{value:this.g.textures[1]},px:{value:new THREE.Vector2(1/this.w,1/this.h)},k:{value:ss},uInkC:{value:new THREE.Color('#17110f')},uLine:{value:1},uLap:{value:1},uT:U.uT,uVig:{value:.25}},vertexShader:`out vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+      fragmentShader:`precision highp float;in vec2 u;out vec4 o;uniform sampler2D a,b;uniform vec2 px;uniform float k,uLine,uLap,uVig;uniform vec3 uInkC;${NOI}
       void main(){vec2 w=(vec2(n2(u*vec2(55.,98.)),n2(u*vec2(55.,98.)+31.))-.5)*px*k*2.2;vec2 p=u+w;vec4 c=texture(a,p),g=texture(b,p);float z=g.w;
        float far=smoothstep(1./14.,1./70.,z);vec2 pw=(vec2(n2(u*vec2(130.,231.)),n2(u*vec2(130.,231.)+77.))-.5)*px*k*5.*far;vec3 cc=texture(a,p+pw).rgb;
        float e=0.;for(int i=0;i<12;i++){int q=i%4;int ring=i/4;float r=(ring==0?.8:(ring==1?1.7:2.7))*k*uLine;vec2 dr=q==0?vec2(1,0):(q==1?vec2(0,1):(q==2?vec2(.707,.707):vec2(.707,-.707)));vec4 s=texture(b,p+dr*px*r),t=texture(b,p-dr*px*r);float zm=max(z,max(s.w,t.w));
          float al=2.9*k*uLine*clamp(pow(zm*7.,.5),.27,1.);if(r>al+.35*k&&ring>0)continue;
-         float lap=abs(s.w+t.w-2.*z)/zm;float ed=smoothstep(.05,.10,lap);
+         float lap=abs(s.w+t.w-2.*z)/zm*uLap;float ed=smoothstep(.05,.10,lap);
          if(abs(s.z-t.z)>.004||abs(s.z-g.z)>.004)ed=max(ed,smoothstep(.004,.012,lap)*.9+.0);
          float cr=smoothstep(.30,.5,length(s.xy-t.xy))*step(abs(s.z-t.z),.004)*.55*step(float(ring),.5);
          float ik=c.a;if(s.w>z)ik=max(ik,texture(a,p+dr*px*r).a);if(t.w>z)ik=max(ik,texture(a,p-dr*px*r).a);e=max(e,max(ed,cr)*ik);}
@@ -102,7 +102,7 @@ export class Stage{
   }
   full(m,t){this.q.material=m;this.r.setRenderTarget(t);this.r.render(this.qs,this.qc)}
   frame(S,t){const r=this.r,cam=S.cam;U.uT.value=t;S.update&&S.update(t);const [p,l,f,roll]=S.path(t);cam.fov=f||60;cam.aspect=this.w/this.h;cam.near=.08;cam.far=S.far||900;cam.updateProjectionMatrix();cam.position.copy(p);cam.up.set(Math.sin(roll||0),Math.cos(roll||0),0);cam.lookAt(l);cam.updateMatrixWorld();
-    S.apply();this.sky.uniforms.uStar.value=S.stars||0;this.post.uniforms.uLine.value=S.line||1;this.fin.uniforms.uVig.value=S.vig??.3;this.fin.uniforms.uExp.value=S.exp||1;
+    S.apply();this.sky.uniforms.uStar.value=S.stars||0;this.post.uniforms.uLine.value=S.line||1;this.post.uniforms.uLap.value=S.lap||1;this.fin.uniforms.uVig.value=S.vig??.3;this.fin.uniforms.uExp.value=S.exp||1;
     // shadows
     if(S.shadow){const [x,y,z,s]=S.shadow(p,l),L=U.uL.value.clone().normalize(),lc=this.lc;Object.assign(lc,{left:-s,right:s,top:s,bottom:-s,near:1,far:s*6});lc.position.set(x,y,z).addScaledVector(L,s*3);lc.up.set(0,1,.01);lc.lookAt(x,y,z);lc.updateMatrixWorld();lc.updateProjectionMatrix();U.uSMat.value.multiplyMatrices(lc.projectionMatrix,lc.matrixWorldInverse);
       const hid=[];S.scene.traverse(o=>{if(o.isMesh&&o.userData.nosh&&o.visible){o.visible=false;hid.push(o)}});S.scene.overrideMaterial=this.dm;r.setRenderTarget(this.sm);r.setClearColor(0xffffff,1);r.clear();r.render(S.scene,lc);S.scene.overrideMaterial=null;hid.forEach(o=>o.visible=true);U.uShOn.value=1}else U.uShOn.value=0;
