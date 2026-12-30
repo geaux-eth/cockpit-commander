@@ -64,9 +64,10 @@ def tower(img,cx,cy,s=1.):
     poly(img,R(-20,-10,96,86),'#1d2414',.4,5); poly(img,R(-56,-46,56,46),'#6b4526'); 
     for i in range(9): poly(img,R(-54+i*12.2,-44,-44+i*12.2,44),'#9a6b3f' if i%2 else '#8d6038')
     a=[(cx-44*s,cy-36*s),(cx+44*s,cy-36*s),(cx+44*s,cy+36*s),(cx-44*s,cy+36*s)]; p,q=(cx-12*s,cy),(cx+12*s,cy); poly(img,[a[0],a[1],q,p],'#c5744a'); poly(img,[a[0],p,a[3]],'#b9673f'); poly(img,[a[1],a[2],q],'#9b5233'); poly(img,[a[2],a[3],p,q],'#8d492d')
-def daggers(name='daggers',peaks=0):
-    a=noise(330,41,5,.52); rg=1-np.abs(warp(noise(230,43,4,.5),40,140,44)-.5)*2; side=np.abs(X-river(400,(70,40,18),.6))/400; m=warp(side,46,170,47); cl=peaks*sm(180,560,Y+(noise(120,64,3)-.5)*160)*(1-sm(1700,2060,Y+(noise(120,65,3)-.5)*160)); m=m+cl*.95; land=sm(.50,.62,m*.8+a*.42-.02*rg); h=np.clip((m*.8+a*.42-.55),0,1)*(rg**5)*430+land*6; h=np.where(land>.02,h,0)
+def daggers(name='daggers',peaks=0,wide=0):
+    a=noise(330,41,5,.52); rg=1-np.abs(warp(noise(230,43,4,.5),40,140,44)-.5)*2; side=np.abs(X-river(400,(70,40,18),.6))/400; side=side*(1,.66,.44)[wide]; m=warp(side,46,170,47); cl=peaks*sm(180,560,Y+(noise(120,64,3)-.5)*160)*(1-sm(1700,2060,Y+(noise(120,65,3)-.5)*160)); m=m+cl*.95; land=sm(.50,.62,m*.8+a*.42-.02*rg); h=np.clip((m*.8+a*.42-.55),0,1)*(rg**5)*430+land*6; h=np.where(land>.02,h,0)
     isl=[(330,300,64,150),(470,980,80,190),(560,1030,46,110),(300,1540,58,150),(262,1590,38,90),(500,2010,52,130)]
+    if wide: isl=[[(150,300,58,150),(664,1000,70,180),(690,1100,44,110),(170,1650,56,150)],[(70,420,60,150),(740,1330,70,180)]][wide-1]
     def spire(xx,yy,R,z,k): an=np.arctan2(yy,xx)+k; d=np.hypot(xx,yy)/R/(1-.2*np.abs(np.sin(an*2.5+k))-.09*np.abs(np.sin(an*5.3))); return np.where(d<1,(1-d)**1.15*z+6,-1e3)
     if peaks:   # range after range of knife-edged mountains: long ridge lines with peaks and saddles, spurs running down both sides, a lit face and a dark face
         isl=[q for q in isl if cl[int(q[1])%H,int(q[0])]<.02]; rp=np.random.RandomState(23); hd=np.zeros((H,W),np.float32); wx=(noise(70,83,3)-.5)*26; wy=(noise(70,84,3)-.5)*26; XX,YY=X+wx,Y+wy
@@ -87,10 +88,12 @@ def daggers(name='daggers',peaks=0):
         if h[y%H,x]>1 or sh[y%H,x]>.12: continue
         n=r.randint(5,8); R=r.uniform(10,24); P=[(x+R*r.uniform(.7,1.1)*np.cos(k/n*6.283),y+R*r.uniform(.7,1.1)*np.sin(k/n*6.283)*.8) for k in range(n)]
         if y>40 and y<H-40: poly(img,[(a+4,b+6) for a,b in P],'#1f3f55',.45,2); poly(img,P,'#dce8e8'); poly(img,[(x+(a-x)*.72-2,y+(b-y)*.72-2) for a,b in P],'#f6f7f1')
-    if not peaks:
+    if not peaks and not wide:
         for q in [(410,640,.25),(372,1330,-.2),(440,1760,.1)]: longship(img,*q)
     out(img,name)
 def daggersM(): daggers('daggersM',1)
+def daggersF(): daggers('daggersF',0,1)   # Mission 3: a fjord wide enough for real ships
+def daggersS(): daggers('daggersS',0,2)   # and the open water at its mouth, for DRAKKEN
 def longship(img,cx,cy,rot,s=1.15):
     c,sn=np.cos(rot),np.sin(rot); T=lambda L:[(cx+(x*c-y*sn)*s,cy+(x*sn+y*c)*s) for x,y in L]
     hull=[(0,-62),(9,-44),(14,-20),(15,8),(12,34),(5,52),(0,60),(-5,52),(-12,34),(-15,8),(-14,-20),(-9,-44)]; poly(img,[(x+11,y+15) for x,y in T(hull)],'#16324a',.5,3); poly(img,[(a,b) for a,b in T([(-3,62),(3,62),(12,104),(-12,104)])],'#cfe0e0',.35,3); poly(img,T(hull),'#6b4326'); poly(img,T([(x*.72,y*.86) for x,y in hull]),'#a9764a')

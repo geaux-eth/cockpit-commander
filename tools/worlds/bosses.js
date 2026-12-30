@@ -15,6 +15,22 @@ const gunH=(k,x,y,z,t,s,c,n=3,o={})=>{const m=mul(M(x,y,z,0,t,0),M(0,0,0,0,0,0,s
  k.add(bx(W*2.3,.5,.4),mul(m,M(0,2.1,-1.9)),IR2,85);for(const a of [-1,1])k.add(cx(.32,.32,.7,10),mul(m,M(a*(W*1.15+.1),2.1,-1.9)),GLD,88)};
 const shieldD=(k,m,r,c1,c2)=>{k.add(cyl(r,r,.22,20),m,c1,60);k.add(cyl(r*1.06,r*1.06,.12,20),mul(m,M(0,-.05,0)),IR2,61);for(let i=0;i<2;i++){const q=new THREE.Shape();q.moveTo(0,0);q.absarc(0,0,r*.95,i*Math.PI,i*Math.PI+Math.PI/2,false);q.closePath();k.add(new THREE.ExtrudeGeometry(q,{depth:.06,bevelEnabled:false}).rotateX(-1.5708),mul(m,M(0,.1,0)),c2,62)}k.add(ball(1),mul(m,M(0,.12,0,0,0,0,r*.3)),GLD,63)};
 
+const ext=(k,P,d,m,c,id,b=.15)=>{const q=new THREE.Shape();P.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));q.closePath();k.add(new THREE.ExtrudeGeometry(q,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:1}).rotateX(-1.5708),m,c,id)},mirX=(P,s)=>P.map(([x,y])=>[x*s,y]);
+const dragonH=(k,h,SK='#4a4f52')=>{const mir=mirX,ex=(P,d,m,c,id,b)=>ext(k,P,d,m,c,id,b||.1);
+   // skull and upper jaw: wide at the cheeks, pinched behind the nostrils, a hooked beak
+   ex([[0,2.2],[1.5,1.9],[2.1,.7],[1.75,-.7],[1.05,-1.8],[.95,-2.7],[1.3,-3.5],[1.0,-4.2],[0,-4.9],[-1.0,-4.2],[-1.3,-3.5],[-.95,-2.7],[-1.05,-1.8],[-1.75,-.7],[-2.1,.7],[-1.5,1.9]],1.0,mul(h,M(0,.75,0,-.16,0,0)),W2,33,.18);
+   ex([[0,2.0],[.9,.8],[.42,-1.2],[.55,-2.8],[0,-4.3],[-.55,-2.8],[-.42,-1.2],[-.9,.8]],.4,mul(h,M(0,1.85,0,-.16,0,0)),SK,38);for(let i=0;i<5;i++)k.add(cone(.36-.03*i,1.5-.14*i,4),mul(h,M(0,2.75-.0*i,-.9+i*.95,-.7,0,0)),GLD,31);
+   for(const s of [-1,1]){
+     // fangs, outside the lip where you can count them
+     for(let i=0;i<6;i++)k.add(cone(.24,[1.0,1.5,.9,.9,1.5,1.0][i],5),mul(h,M(s*[1.95,1.62,1.28,1.2,1.42,1.12][i],.5,.4+i*.76,3.0,0,s*-.75)),'#f4ecd6',48);
+     // eyes: slits of fire under iron brows that sweep back into spikes
+     k.add(ball(2),mul(h,M(s*1.25,2.0,.55,0,s*-.55,0,.4,.36,.95)),'#ff7a1c',39);k.add(ball(2),mul(h,M(s*1.24,2.2,.62,0,s*-.55,0,.2,.26,.62)),'#ffe07a',40);
+     ex(mir([[.2,-1.5],[1.05,-.75],[2.3,.35],[3.5,2.9],[1.9,1.7],[.8,.5]],s),.42,mul(h,M(0,2.25,0,.02,0,s*-.12)),SK,41);
+     // cheek frill
+     ex(mir([[1.6,-.3],[2.6,-.2],[3.9,1.4],[2.9,1.2],[3.3,2.7],[2.1,1.9],[1.5,1.2]],s),.35,mul(h,M(0,.9,0,0,0,s*-.2)),RED,49);
+     // horns go BACK, long and twisted: a dragon, not a bull
+     k.add(tube([[0,0,0],[s*.9,1.3,-1.4],[s*1.9,1.9,-3.4],[s*1.5,2.4,-5.4],[s*2.1,3.2,-7.0]],.56,.05,22,9),mul(h,M(s*.95,1.9,-1.3)),CRM,42);k.add(cyl(.72,.72,.45,14),mul(h,M(s*1.05,2.15,-1.5,-.8,0,s*-.5)),GLD,43);
+     k.add(ball(1),mul(h,M(s*.62,1.75,3.95,0,0,0,.34,.24,.4)),W1,45);k.add(ball(1),mul(h,M(s*.66,1.92,4.12,0,0,0,.17,.14,.22)),'#1a0d08',50)}};
 /* ===== THE VIKING FLAGSHIP: a longship as big as a battleship ===== */
 const HL=27,hw=z=>{const t=Math.abs(z)/HL;return 7.7*Math.pow(Math.max(0,1-Math.pow(t,2.7)),.7)},sheer=z=>2.6+3.6*Math.pow(Math.abs(z)/HL,3);
 const flagship=(k,o={})=>{srand(11);const st=o.st||0,N=44,zs=Array.from({length:N+1},(_,i)=>-HL+2*HL*i/N);
@@ -40,20 +56,7 @@ const flagship=(k,o={})=>{srand(11);const st=o.st||0,N=44,zs=Array.from({length:
    // lower jaw, long and open, and the barrel lying in it
    ex([[-1.3,0],[1.3,0],[1.25,-3.2],[.85,-5.6],[-.85,-5.6],[-1.25,-3.2]],.5,mul(h,M(0,-1.1,.2,.16,0,0)),W3,35);ex([[-1.0,0],[1.0,0],[.95,-3.0],[.6,-5.2],[-.6,-5.2],[-.95,-3.0]],.2,mul(h,M(0,-.62,.2,.16,0,0)),'#7a2226',44);
    k.add(cz(.62,.72,5.6,18),mul(h,M(0,.0,3.6,.1,0,0)),IR2,34);for(const z of [2.6,4.6])k.add(cz(.78,.78,.35,18),mul(h,M(0,.05-z*.04,z,.1,0,0)),GLD,36);k.add(cz(.95,.95,.9,18),mul(h,M(0,-.35,6.5,.1,0,0)),'#2c3033',37);k.add(cz(.62,.62,.2,16),mul(h,M(0,-.4,6.98,.1,0,0)),'#ff8a1f',46);k.add(cz(.36,.36,.22,14),mul(h,M(0,-.4,7.0,.1,0,0)),'#fff1c0',47);
-   // skull and upper jaw: wide at the cheeks, pinched behind the nostrils, a hooked beak
-   ex([[0,2.2],[1.5,1.9],[2.1,.7],[1.75,-.7],[1.05,-1.8],[.95,-2.7],[1.3,-3.5],[1.0,-4.2],[0,-4.9],[-1.0,-4.2],[-1.3,-3.5],[-.95,-2.7],[-1.05,-1.8],[-1.75,-.7],[-2.1,.7],[-1.5,1.9]],1.0,mul(h,M(0,.75,0,-.16,0,0)),W2,33,.18);
-   ex([[0,2.0],[.9,.8],[.42,-1.2],[.55,-2.8],[0,-4.3],[-.55,-2.8],[-.42,-1.2],[-.9,.8]],.4,mul(h,M(0,1.85,0,-.16,0,0)),SK,38);for(let i=0;i<5;i++)k.add(cone(.36-.03*i,1.5-.14*i,4),mul(h,M(0,2.75-.0*i,-.9+i*.95,-.7,0,0)),GLD,31);
-   for(const s of [-1,1]){
-     // fangs, outside the lip where you can count them
-     for(let i=0;i<6;i++)k.add(cone(.24,[1.0,1.5,.9,.9,1.5,1.0][i],5),mul(h,M(s*[1.95,1.62,1.28,1.2,1.42,1.12][i],.5,.4+i*.76,3.0,0,s*-.75)),'#f4ecd6',48);
-     // eyes: slits of fire under iron brows that sweep back into spikes
-     k.add(ball(2),mul(h,M(s*1.25,2.0,.55,0,s*-.55,0,.4,.36,.95)),'#ff7a1c',39);k.add(ball(2),mul(h,M(s*1.24,2.2,.62,0,s*-.55,0,.2,.26,.62)),'#ffe07a',40);
-     ex(mir([[.2,-1.5],[1.05,-.75],[2.3,.35],[3.5,2.9],[1.9,1.7],[.8,.5]],s),.42,mul(h,M(0,2.25,0,.02,0,s*-.12)),SK,41);
-     // cheek frill
-     ex(mir([[1.6,-.3],[2.6,-.2],[3.9,1.4],[2.9,1.2],[3.3,2.7],[2.1,1.9],[1.5,1.2]],s),.35,mul(h,M(0,.9,0,0,0,s*-.2)),RED,49);
-     // horns go BACK, long and twisted: a dragon, not a bull
-     k.add(tube([[0,0,0],[s*.9,1.3,-1.4],[s*1.9,1.9,-3.4],[s*1.5,2.4,-5.4],[s*2.1,3.2,-7.0]],.56,.05,22,9),mul(h,M(s*.95,1.9,-1.3)),CRM,42);k.add(cyl(.72,.72,.45,14),mul(h,M(s*1.05,2.15,-1.5,-.8,0,s*-.5)),GLD,43);
-     k.add(ball(1),mul(h,M(s*.62,1.75,3.95,0,0,0,.34,.24,.4)),W1,45);k.add(ball(1),mul(h,M(s*.66,1.92,4.12,0,0,0,.17,.14,.22)),'#1a0d08',50)}}
+   dragonH(k,h)}
   // tail at the stern
   {k.add(tube([[0,1.6,-22],[0,5.0,-25.4],[0,8.4,-26.4],[0,10.8,-25.0],[0,10.4,-23.2],[0,9.0,-23.4]],1.6,.45,34,12),null,W2,43);for(let i=0;i<5;i++)k.add(cyl(1.5-i*.13,1.58-i*.13,.3,14),M(0,3.0+i*1.3,-23.6-Math.sin(i*.5)*2.4,-.7+i*.16,0,0),i%2?RED:GLD,44)}
   // the main battery: three triple turrets stepping up toward the bridge, one more astern
@@ -131,7 +134,6 @@ const WT=k=>{const L=22;wbase(k,L,{});plateBox(k,M(0,2.1,-1.6),12.2,4.4,L-5,BK,1
   for(let i=0;i<9;i++){const x=(i-4)*1.6,b=[1.75,1,1.35,.95,1.25][Math.abs(i-4)===4?0:Math.abs(i-4)];tooth(k,M(0,0,0),x,3.6,11.0+Math.pow(x/6.4,2)*1.5+b*.75,.74,2.3*b,x*-.03,'#f0e8d2')}
   for(let i=0;i<8;i++){const x=(i-3.5)*1.75,b=i===0||i===7?1.6:1;k.add(cone(.66*Math.sqrt(b),2.3*b,6).rotateX(-1.25),M(x,2.9,15.0+Math.pow(Math.abs(x)/6.2,2)*1.3-b*.3,0,x*.04,0),'#d9d0b8',38)}};
 // WARPATH's last car without a mouth (GEAUX, Dec 30, 3:50 pm: "I don't like the mouth on the train"): 0 a rolling gun fortress, 1 an iron war mask, 2 a barred furnace
-const ext=(k,P,d,m,c,id,b=.15)=>{const q=new THREE.Shape();P.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));q.closePath();k.add(new THREE.ExtrudeGeometry(q,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:1}).rotateX(-1.5708),m,c,id)},mirX=(P,s)=>P.map(([x,y])=>[x*s,y]);
 const WT2=v=>k=>{const L=22;wbase(k,L,{});
   if(v===0){plateBox(k,M(0,2.1,-2.4),12.2,3.6,L-6,BK,10,1.2);warStripes(k,M(0,5.76,0),10,-10.2);
     // a round citadel with four long guns, and a twin at each shoulder, over a stepped iron stern
@@ -206,6 +208,28 @@ const gator=(k,o={})=>{srand(6);const open=o.open?1:0,trap=o.trap?1:0;
   // lanterns along its sides, so you can follow it under the water
   for(const z of [-13,-6.5,1,7])for(const s of [-1,1]){const [w,h]=at(z);k.add(ball(2),M(gx(z)+s*w*.93,h*.32,z,0,0,0,.5),PUL,41);k.add(cx(.6,.6,.3,14),M(gx(z)+s*w*.9,h*.3,z),IR2,42)}
 };
+/* ===== THE VIKING FLEET of The Frozen Daggers: smaller ships, mines and a cliff gun ===== */
+const longship=(k,L,W,o={})=>{const hl=L/2,hw=z=>W*Math.pow(Math.max(0,1-Math.pow(Math.abs(z)/hl,2.4)),.75),sh=z=>1.7+2.2*Math.pow(Math.abs(z)/hl,3),N=30,zs=Array.from({length:N+1},(_,i)=>-hl+L*i/N);
+  for(const s of [-1,1])for(let j=0;j<4;j++)both(k,zs.map(z=>{const w=hw(z),y0=-.9+j*(sh(z)+.9)/4,y1=y0+(sh(z)+.9)/4+.1,f=v=>.62+.38*Math.sqrt((v+.9)/(sh(z)+.9));return[[s*(w*f(y0)+.1),y0,z],[s*(w*f(y1)+.02),y1,z]]}),o.iron?[IR,IR2][j%2]:[W3,W2][j%2],1+j);
+  for(const s of [-1,1])k.add(tube(zs.filter((z,i)=>i%2===0).map(z=>[s*hw(z),sh(z)+.08,z]),.24,.24,40,8),null,o.iron?IR2:W1,9);
+  for(let x=-W;x<=W;x+=.7){let a=null;for(let z=0;z<hl;z+=.15)if(hw(z)>Math.abs(x)+.3)a=z;if(a)k.add(bx(.64,.2,a*2),M(x,.9,0),pick([W1,'#a87340','#b98450']),20+Math.abs(Math.round(x))%4)}
+  if(o.oars)for(const s of [-1,1])for(let i=0;i<o.oars;i++){const z=(i-(o.oars-1)/2)*1.9+(o.oz||0),q=M(s*(hw(z)-.2),1.0,z,0,s>0?-.35:.35,s*-.2);k.add(cx(.13,.13,3.6,7),mul(q,M(s*1.7,0,0)),'#c79a5e',12);k.add(bx(1.4,.12,.55),mul(q,M(s*3.8,0,0)),RED,13)}
+  if(o.shields)for(const s of [-1,1])for(let i=0;i<o.shields;i++){const z=(i-(o.shields-1)/2)*2.0;shieldD(k,M(s*(hw(z)+.3),sh(z)-.05,z,0,0,s*-.8),.85,i%2?RED:CRM,i%2?CRM:'#4f6d78')}
+  // a carved prow and a curled stern
+  k.add(tube([[0,1.0,hl-2],[0,2.6,hl-.2],[0,4.4,hl+.3],[0,5.2,hl+1.4]],.62,.42,18,10),null,W2,30);dragonH(k,mul(M(0,5.0,hl+1.5,.3,0,0),M(0,0,0,0,0,0,.74)));
+  k.add(tube([[0,1.0,-hl+2],[0,2.8,-hl],[0,4.6,-hl-.2],[0,5.0,-hl+1.1]],.55,.18,18,10),null,W2,34);return{hw,sh,hl}};
+const sailS=(k,z,W2x,c1,c2,h=8)=>{k.add(cyl(.28,.36,h,10),M(0,h/2+.6,z),W3,68);k.add(cx(.2,.2,W2x+.8,8),M(0,h,z+.15),W3,69);const n=7;for(let i=0;i<n;i++){const x0=-W2x/2+W2x*i/n,x1=x0+W2x/n,f=x=>1.7*Math.cos(x/W2x*2.6),rows=[];for(let j=0;j<=6;j++){const v=j/6,y=h-.1-(h-3.4)*v,b=Math.sin(v*2.7)*1.3+.15;rows.push([[x0,y,z+.3+f(x0)*b*.62],[x1,y,z+.3+f(x1)*b*.62]])}both(k,rows,i%2?c1:c2,70+i)}k.add(cyl(.7,.55,.7,12),M(0,h+.9,z),W2,79)};
+const crossbow=(k,m)=>{k.add(cyl(2.1,2.3,.6,24),m,IR2,130);k.add(bx(1.0,.8,6.6),mul(m,M(0,.9,-.2)),W2,132);for(const s of [-1,1]){k.add(tube([[s*.4,1.1,2.9],[s*2.0,1.2,3.0],[s*3.4,1.2,2.0],[s*4.2,1.2,.4]],.46,.18,18,9),m,'#7d3a28',134);k.add(tube([[s*4.1,1.3,.4],[0,1.5,-2.8]],.09,.09,4,6),m,'#eadcb4',137)}k.add(cz(.2,.2,6.4,10),mul(m,M(0,1.5,.4)),'#8b9294',139);{const q=new THREE.Shape();[[0,2.6],[.9,.1],[.3,.5],[.3,-.4],[-.3,-.4],[-.3,.5],[-.9,.1]].forEach(([x,y],i)=>i?q.lineTo(x,-y):q.moveTo(x,-y));q.closePath();k.add(new THREE.ExtrudeGeometry(q,{depth:.3,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1}).rotateX(-1.5708),mul(m,M(0,1.35,3.6)),'#dfe3e4',140)}};
+const raider=k=>{srand(21);longship(k,17,2.5,{oars:5,oz:-.6});sailS(k,-1.6,6.6,'#b8402c',CRM,7);gunH(k,0,1.0,3.6,0,.42,'#66727a',1,{L:4,r:.6})};
+const harpooner=k=>{srand(22);longship(k,23,3.5,{shields:6});sailS(k,-6.2,8.4,'#34292a','#4f6d78',8);crossbow(k,M(0,1.4,4.0));for(let i=0;i<3;i++)k.add(new THREE.TorusGeometry(.75-.1*i,.15,8,18).rotateX(1.5708),M(-1.7,1.2+i*.22,-1.6),'#d9c08a',141)};
+// the shield ship: a roof of shields that opens to let two guns out
+const tortoise=(k,open)=>{srand(23);const {hw}=longship(k,26,4.6,{iron:1});for(const z of [-9.6,9.0])k.add(up(3.6,1.4,2.2),M(0,1.0,z),IR2,40);
+  if(open)for(const z of [-3.6,3.6])gunH(k,0,1.4,z,z>0?.12:-.1,.86,'#66727a',2,{L:3.6,r:.42,stripe:GLD});
+  for(let r=0;r<6;r++)for(const s of [-1,1])for(const c of [0,1]){const z=(r-2.5)*2.75,x=s*(c?3.6:1.45)*(open?(c?1.28:1.0):1),m=open?M(s*(c?5.5:4.3),c?1.7:3.0,z,0,0,s*(c?-1.0:-1.25)):M(x,(c?2.7:3.9),z,.12,0,s*-(c?.62:.2));shieldD(k,m,1.62,(r+c+(s>0?1:0))%2?RED:CRM,(r+c+(s>0?1:0))%2?'#2f2b2a':'#4f6d78')}};
+const mine=(k,i)=>{k.add(ball(3),M(0,0,0,0,0,0,2.2),'#4b5458',1);k.add(cyl(2.24,2.24,.42,30),M(0,.3,0,.35,0,.1),RED,2);const D=[[0,1,0]];for(let j=0;j<6;j++){const a=j*1.0472+.35;D.push([Math.cos(a)*.86,.42,Math.sin(a)*.86])}for(const d of D){const v=V(...d).normalize(),q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),v);k.add(cyl(.42,.55,.45,12),new THREE.Matrix4().compose(v.clone().multiplyScalar(2.3),q,V(1,1,1)),IR2,3);k.add(cyl(.24,.3,.75,10),new THREE.Matrix4().compose(v.clone().multiplyScalar(2.8),q,V(1,1,1)),GLD,4)}};
+const cliffgun=k=>{srand(24);const RK='#66717a',SN='#e9f0f2';for(let i=0;i<13;i++){const a=i/13*6.283,r=5.2+rr(-.6,.8);k.add(new THREE.DodecahedronGeometry(rr(1.7,2.5),0),M(Math.cos(a)*r,-.2,Math.sin(a)*r,rr(0,3),rr(0,3),0),pick([RK,'#59646c','#747f87']),1+i%3);}for(let i=0;i<9;i++){const a=i/9*6.283+.3,r=5.5+rr(-.4,.5),n=11,q=new THREE.Shape();for(let j=0;j<n;j++){const b=j/n*6.283,d=rr(.75,1.25);j?q.lineTo(Math.cos(b)*d*1.5,Math.sin(b)*d):q.moveTo(Math.cos(b)*d*1.5,Math.sin(b)*d)}q.closePath();k.add(new THREE.ExtrudeGeometry(q,{depth:.25,bevelEnabled:true,bevelSize:.25,bevelThickness:.25,bevelSegments:2}).rotateX(-1.5708),M(Math.cos(a)*r,1.35,Math.sin(a)*r,0,-a+1.57,0),pick([SN,'#d5e1e6']),5)}k.add(cyl(4.6,5.0,1.4,28),M(0,.6,0),W3,10);for(let x=-4;x<=4;x+=.8)k.add(bx(.74,.2,2*Math.sqrt(Math.max(.1,20-x*x))),M(x,1.4,0),pick([W1,'#a87340','#b98450']),11+Math.round(x)%3);gunH(k,0,1.5,-.6,0,1.05,'#66727a',2,{L:4.4,r:.46,stripe:RED});for(const s of [-1,1])shieldD(k,M(s*2.9,2.4,2.8,1.0,s*.5,0),1.25,s>0?RED:CRM,s>0?CRM:'#4f6d78')};
+// DRAKKEN's mortar bomb: nose up as it leaves, tail up as it comes down
+const mbomb=(k,up2)=>{const m=M(0,0,0,up2?-.25:3.1416+.95,0,up2?.2:-.2);k.add(lathe([[.5,-3.0],[.5,-2.0],[.8,-1.6],[1.3,-.6],[1.35,.5],[1.1,1.7],[.55,2.6],[.01,2.9]],26),m,'#66727a',1);k.add(cyl(1.38,1.38,.5,26),mul(m,M(0,.2,0)),RED,2);k.add(cyl(.32,.42,.5,14),mul(m,M(0,2.9,0)),GLD,3);for(let i=0;i<6;i++)k.add(bx(.16,1.5,1.3),mul(mul(m,M(0,-2.5,0,0,i*1.0472,0)),M(0,0,.95)),IR,4)};
 const I=(w,h,f,o={})=>({n:1,wu:w,hu:h,f,...o});
-export const ITEMS={flagship:I(40,80,k=>flagship(k),{oz:-1}),engine:I(16,38,k=>engine(k),{oz:-3}),guncar:I(13,26,gunCar,{oz:-1}),bigcar:I(13,30,bigCar,{oz:-1}),fuelcar:I(13,24,fuelCar,{oz:-1}),flakcar:I(13,24,flakCar,{oz:-1}),flagA:I(40,80,k=>flagship(k,{deck:1}),{oz:-1}),flagB:I(40,80,k=>flagship(k,{deck:2}),{oz:-1}),flagC:I(40,80,k=>flagship(k,{deck:3}),{oz:-1}),wengine:I(22,62,WE,{oz:-6}),wgun:I(22,32,WG,{oz:-1}),wbig:I(22,44,WB,{oz:0}),wfuel:I(22,32,WF,{oz:-1}),wtail:I(26,44,WT,{oz:1}),wtailA:I(26,44,WT2(0),{oz:1}),wtailB:I(26,44,WT2(1),{oz:1}),wtailC:I(26,44,WT2(2),{oz:1}),wtrack:I(24,34,k=>WR(k,34.4)),wbridge:I(34,40,k=>{WTR(k,70.2);WR(k,71.4)}),track:I(18,34,k=>rails(k,34.4)),bridge:I(24,40,k=>{trestle(k,40.5);rails(k,40.5)},{oz:0}),gator:I(36,70,k=>gator(k,{open:1}),{oz:1}),gatorTrap:I(36,70,k=>gator(k,{trap:1}),{oz:1}),gatorShut:I(36,70,k=>gator(k),{oz:1})};
+export const ITEMS={flagship:I(40,80,k=>flagship(k),{oz:-1}),engine:I(16,38,k=>engine(k),{oz:-3}),guncar:I(13,26,gunCar,{oz:-1}),bigcar:I(13,30,bigCar,{oz:-1}),fuelcar:I(13,24,fuelCar,{oz:-1}),flakcar:I(13,24,flakCar,{oz:-1}),flagA:I(40,80,k=>flagship(k,{deck:1}),{oz:-1}),flagB:I(40,80,k=>flagship(k,{deck:2}),{oz:-1}),flagC:I(40,80,k=>flagship(k,{deck:3}),{oz:-1}),raider:I(14,26,raider,{oz:0}),harpooner:I(16,34,harpooner),tortoise:I(18,36,k=>tortoise(k,0)),tortoiseO:I(18,36,k=>tortoise(k,1)),mine:I(8,8,mine),cliffgun:I(20,22,cliffgun),mbombU:I(8,8,k=>mbomb(k,1)),mbombD:I(8,8,k=>mbomb(k,0)),wengine:I(22,62,WE,{oz:-6}),wgun:I(22,32,WG,{oz:-1}),wbig:I(22,44,WB,{oz:0}),wfuel:I(22,32,WF,{oz:-1}),wtail:I(26,44,WT,{oz:1}),wtailA:I(26,44,WT2(0),{oz:1}),wtailB:I(26,44,WT2(1),{oz:1}),wtailC:I(26,44,WT2(2),{oz:1}),wtrack:I(24,34,k=>WR(k,34.4)),wbridge:I(34,40,k=>{WTR(k,70.2);WR(k,71.4)}),track:I(18,34,k=>rails(k,34.4)),bridge:I(24,40,k=>{trestle(k,40.5);rails(k,40.5)},{oz:0}),gator:I(36,70,k=>gator(k,{open:1}),{oz:1}),gatorTrap:I(36,70,k=>gator(k,{trap:1}),{oz:1}),gatorShut:I(36,70,k=>gator(k),{oz:1})};
 export const make=(name,i)=>{const it=ITEMS[name],k=new Kit();srand(1);it.f(k,i);return wrap(k,it)};export const OUT=0,TH=0,DK=0;
