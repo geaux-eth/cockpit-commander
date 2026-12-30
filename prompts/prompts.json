@@ -44,34 +44,41 @@
    "name": "Pick the boss names",
    "who": "GEAUX",
    "note": "The list is in our chat: one big name for each boss.",
+   "done": true
+  },
+  {
+   "id": "robot-name",
+   "name": "The Robot Gnome's name",
+   "who": "GEAUX",
+   "note": "You're asking his owner. Pictures of his three forms are in our chat.",
    "done": false
   },
   {
    "id": "frozen-daggers",
    "name": "Build The Frozen Daggers",
    "who": "Claude",
-   "note": "Its own water and mountains, the Viking fleet, and the longship flagship as the boss.",
+   "note": "Its own water and mountains, the Viking fleet, and DRAKKEN, the longship, as the boss.",
    "done": false
   },
   {
    "id": "crying-sun",
    "name": "Build Crying Sun Canyon",
    "who": "Claude",
-   "note": "The armored train is the boss. The bomber switches to tap-to-drop bombs for it, with bomb power-ups to pick up during the fight.",
+   "note": "WARPATH, the armored train, is the boss. The bomber switches to tap-to-drop bombs for it, with bomb power-ups to pick up during the fight.",
    "done": false
   },
   {
    "id": "gloomwater",
    "name": "Build Gloomwater",
    "who": "Claude",
-   "note": "The alligator submarine is the boss. No aircraft has an edge, and the bomber uses bombs there too.",
+   "note": "DOOMTOOTH, the alligator submarine, is the boss. No aircraft has an edge, and the bomber uses bombs there too.",
    "done": false
   },
   {
    "id": "clan-fleets",
    "name": "Build Aetheris",
    "who": "Claude",
-   "note": "The flying fortress is the boss: knock out its four rotors one at a time. The land and the aircraft are finished.",
+   "note": "TONITRUS, the flying fortress, is the boss: knock out its four rotors one at a time. The land and the aircraft are finished.",
    "done": false
   },
   {

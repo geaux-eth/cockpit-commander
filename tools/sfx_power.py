@@ -21,3 +21,10 @@ for p in R.integers(0,len(t)-900,190): cr[p:p+900]+=R.uniform(.5,2)*R.standard_n
 save(env(np.tanh((x+flt(cr,'high',1500)*1.6)*.42),.12,.5),'fire')
 # picking one up: a quick rise that lands on a thump
 t=T(.55); f=np.interp(t,[0,.4,.55],[140,880,880]); x=np.sin(2*np.pi*np.cumsum(f)/SR)+.4*np.sign(np.sin(2*np.pi*np.cumsum(f*.5)/SR)); x=flt(x,'low',3500)*np.interp(t,[0,.38,.4,.55],[.15,.9,1,0]); k=int(.38*SR); q=T(.17)[:len(x)-k]; x[k:]+=np.sin(2*np.pi*np.cumsum(np.interp(q,[0,.12],[160,50]))/SR)*np.exp(-q*14)*1.5; save(env(x,.01,.06),'wpget',.8)
+# lightning, held back: a heavy hum you feel, with the arc fizzing on top (GEAUX, Dec 30: "we just need a powerful hum")
+t=T(7.3); a=.72+.28*np.sin(2*np.pi*7.5*t)*np.sin(2*np.pi*.9*t+1); x=sum(np.sin(2*np.pi*60*h*t+p)*g for h,g,p in [(1,1,0),(2,.95,.4),(3,.5,1.1),(4,.42,2),(6,.22,.7),(9,.12,.2)]); x=np.tanh(x*1.5)*a; fz=flt(R.standard_normal(len(t)),'band',[2600,8200]); sq=np.maximum(0,np.sin(2*np.pi*120*t))**6; g=flt(R.standard_normal(len(t)),'low',14); g=np.clip(g/g.std()*.5+.35,0,1.6)
+save(env(x*.72+fz/fz.std()*sq*g*.34,.12,.35),'zhum',.8)
+# the saw blades: steel spinning up and cutting air
+t=T(.34); x=sum(np.sin(2*np.pi*f*t*(1+.03*np.exp(-t*9))+p)*g*np.exp(-t*d) for f,g,p,d in [(1870,.8,0,9),(2790,.6,1,11),(4130,.45,2,14),(5520,.3,.4,18)]); w=flt(R.standard_normal(len(t)),'band',[900,6000]); w=w/w.std()*(.5+.5*np.sin(2*np.pi*46*t))*np.exp(-t*7)*.55; save(env(x*.5+w,.003,.12),'saw',.75)
+# a giant shell leaving the barrel: the crack, the thump and the roll after it
+t=T(.85); x=np.tanh(np.sin(2*np.pi*np.cumsum(np.interp(t,[0,.05,.5],[210,70,34]))/SR)*np.exp(-t*4.6)*2.6)+flt(R.standard_normal(len(t)),'low',900)/.2*np.exp(-t*9)*.22+flt(R.standard_normal(len(t)),'high',1800)*np.exp(-t*60)*1.2; save(env(np.tanh(x*1.1),.001,.3),'bigshell',.9)
