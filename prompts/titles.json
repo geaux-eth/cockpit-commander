@@ -1,0 +1,50 @@
+[
+ {
+  "id": "agarica",
+  "label": "Warden of Agarica",
+  "picture": "https://geaux-eth.github.io/cockpit-commander/titles/agarica.png",
+  "order": "high"
+ },
+ {
+  "id": "timberwatch",
+  "label": "Warden of Timberwatch",
+  "picture": "https://geaux-eth.github.io/cockpit-commander/titles/timberwatch.png",
+  "order": "high"
+ },
+ {
+  "id": "frozen-daggers",
+  "label": "Warden of The Frozen Daggers",
+  "picture": "https://geaux-eth.github.io/cockpit-commander/titles/frozen-daggers.png",
+  "order": "high"
+ },
+ {
+  "id": "crying-sun-canyon",
+  "label": "Warden of Crying Sun Canyon",
+  "picture": "https://geaux-eth.github.io/cockpit-commander/titles/crying-sun-canyon.png",
+  "order": "high"
+ },
+ {
+  "id": "aetheris",
+  "label": "Warden of Aetheris",
+  "picture": "https://geaux-eth.github.io/cockpit-commander/titles/aetheris.png",
+  "order": "high"
+ },
+ {
+  "id": "gloomwater",
+  "label": "Warden of Gloomwater",
+  "picture": "https://geaux-eth.github.io/cockpit-commander/titles/gloomwater.png",
+  "order": "high"
+ },
+ {
+  "id": "prodesta",
+  "label": "Warden of Prodesta",
+  "picture": "https://geaux-eth.github.io/cockpit-commander/titles/prodesta.png",
+  "order": "high"
+ },
+ {
+  "id": "vortex",
+  "label": "Warden of The Vortex",
+  "picture": "https://geaux-eth.github.io/cockpit-commander/titles/vortex.png",
+  "order": "high"
+ }
+]

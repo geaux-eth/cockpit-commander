@@ -346,12 +346,16 @@ You are still the Warden of [Agarica] || Under the title
 Hold the title as long as you can. Your days start counting now. || New Warden
 You raised the score to beat. || Still the Warden
 Warden: [name], [18,400] || When you didn't beat it
+Checking the Warden's score. || For a moment, while Nibble This answers
+That score didn't get through to Nibble This. Fly it again to take the title. || When the connection drops
+That score didn't get through to Nibble This. You still hold the title. || When the connection drops and you're the Warden
+It has no Warden yet. || When nobody holds it
 Held for [3 days] || Under it
 That score is good enough to be the Warden. Get a pilot to hold the title. || Someone with no pilot
 Time || Label
 Patrol again || Button
 The best patrol over a place makes you its Warden. Beat it and the title is yours. || Wardens page
-Held the longest: [name], [Agarica] || Wardens page
+Held the longest: [name], [Agarica], [12 days] || Wardens page
 Every title is open. || Wardens page, nobody yet
 No Warden yet || On a place
 Win it first || On a place

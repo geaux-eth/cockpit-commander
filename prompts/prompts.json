@@ -23,6 +23,13 @@
    "name": "Send CD the prompt about shared titles",
    "who": "GEAUX",
    "note": "It's in our chat, ready to copy. It asks Nibble This to keep who holds each place and for how long, so everyone sees the same Wardens.",
+   "done": true
+  },
+  {
+   "id": "titles-declare",
+   "name": "Add the eight Warden titles to the game's page on Nibble This",
+   "who": "Claude",
+   "note": "CD built shared titles on Dec 30 and the game's side is finished. The titles can only be added once SQUAD LEADER is on Nibble This, even as a private preview. That waits for GEAUX's go-ahead.",
    "done": false
   },
   {
