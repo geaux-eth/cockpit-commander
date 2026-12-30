@@ -38,27 +38,28 @@ def rail(c,z,y0,n):
     for j in range(n+1): l=Image.new('RGBA',c.size); l.paste(b,(round(180*K-b.width/2),round(y0*K-b.height/2)+j*b.height)); c.alpha_composite(l)
 def train():
     c=tile('canyon',120); z=.62; rail(c,z,20,4); lay=Image.new('RGBA',c.size); y=60; prev=None
-    for n,ln,off in (('wengine',30,8),('wbig',30,0),('wtail',24,-6)):
+    for n,ln,off in (('wengine',30,8),('wbig',30,0),('wtailA',24,-6)):
         L=ln*z*10*.9135; y=y if prev is None else y+prev/2+L/2+5; prev=L; put(lay,pc(n,z),180,y+off*z*0)
     shadow(c,lay,26,34,5,.5); c.alpha_composite(lay)
     for s in (-1,1):
         for r in range(3):
             for i in range(4): spr(c,f'smokeD{1+i}',180+s*(17+i*7),36+r*24+i*13,17+i*9,.93-.16*i)
     fire(c,180,281,46); spr(c,'boomS2',180,292,30)
-    for x in (171,180,189): fire(c,x,399,22)
-    shells(c,[(180,330,0),(150,470,16),(212,480,-14),(120,440,40),(244,452,-40),(180,520,0)]); craft(c,196,592,'bomber-clean',92); return c
+    for x in (166,175.5,184.5,194): fire(c,x,441,18)
+    for x in (132,228): fire(c,x,436,14)
+    shells(c,[(180,330,0),(150,492,16),(210,498,-14),(108,470,34),(252,474,-34),(180,530,0)]); craft(c,196,592,'bomber-clean',92); return c
 def gat():
-    c=tile('gloom',60); s=pc('gator',.84); l=Image.new('RGBA',c.size); l.paste(s,(round(180*K-s.width/2),round(262*K-s.height/2))); return c,l
+    c=tile('gloom',60); s=pc('gatorShut',.84); l=Image.new('RGBA',c.size); l.paste(s,(round(180*K-s.width/2),round(262*K-s.height/2))); return c,l
 def sub():
     c,l=gat(); foam(c,l,40,10,(74,66,104),.55); foam(c,l,100,4,(176,170,205),.85); g=Image.new('RGBA',c.size); d=ImageDraw.Draw(g); a=np.asarray(l); m=(a[...,0]>205)&(a[...,2]>235)&(a[...,3]>200)&(a[...,1]<200); o=(a[...,0]>235)&(a[...,1]>120)&(a[...,1]<235)&(a[...,2]<140)&(a[...,3]>200)
     c.alpha_composite(l)
     for mk,col,st in ((m,(190,140,255),1.25),(o,(255,150,40),1.35)):
         k=Image.fromarray((mk*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(26)).point(lambda v:min(255,int(v*st*3))); c.paste(Image.new('RGBA',c.size,col+(255,)),(0,0),k.point(lambda v:int(v*.55)))
         k=Image.fromarray((mk*255).astype(np.uint8)); c.paste(l,(0,0),k)
-    spr(c,'boomS2',180,486,34); shells(c,[(180,520,0),(132,516,16),(230,516,-16)]); craft(c,262,592); return c
+    shells(c,[(180,520,0),(132,516,16),(230,516,-16)]); craft(c,262,592); return c
 def line():   # the whole of WARPATH, lying on its side
     global W,H; W,H=360*K,1000*K; c=tile('canyon',60); z=.72; rail(c,z,20,6); lay=Image.new('RGBA',c.size); y=150; prev=None
-    for n,ln in (('wengine',30),('wfuel',20),('wbig',30),('wgun',19),('wtail',24)):
+    for n,ln in (('wengine',30),('wfuel',20),('wbig',30),('wgun',19),('wtailA',24)):
         L=ln*z*10*.9135; y=y if prev is None else y+prev/2+L/2+6; prev=L; put(lay,pc(n,z),180,y)
     shadow(c,lay,26,34,5,.5); c.alpha_composite(lay); return c.convert('RGB')
 P=[flag().convert('RGB'),train().convert('RGB'),sub().convert('RGB')]; o=Image.new('RGB',(W*3+40,H),'#17181c')
