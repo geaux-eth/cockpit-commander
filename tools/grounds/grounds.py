@@ -110,10 +110,10 @@ def longship(img,cx,cy,rot,s=1.15):
         for e in(-1,1): poly(img,[(cx+((e*14+6*np.cos(k/12*6.283))*c-((-26+i*11)+6*np.sin(k/12*6.283))*sn)*s,cy+((e*14+6*np.cos(k/12*6.283))*sn+((-26+i*11)+6*np.sin(k/12*6.283))*c)*s) for k in range(12)],['#b5483a','#e6d9bd','#58789a'][i%3])
     for i in range(7): poly(img,T([(-35+i*10,-9),(-25+i*10,-9),(-25+i*10,9),(-35+i*10,9)]),'#b5483a' if i%2==0 else '#efe3c8')
     poly(img,T([(-37,-12),(37,-12),(37,-8),(-37,-8)]),'#5a3920')
-def canyon():
-    rx=river(400,(120,60,30),2.2)+(noise(150,71)-.5)*70; d=np.abs(X-rx); w=62+24*(noise(260,72)-.5); m=(d-w)/250+ (warp(noise(300,73,5,.55),40,130,74)-.5)*1.15; h=np.clip(m,0,1.1); lv=5; q=h*lv; st=np.floor(q)+sm(.0,.16,q-np.floor(q)); hh=np.where(m>0,st*26+noise(60,75,3)*5,0); hh=blur(hh.astype(np.float32),1.2)
+def canyon(name='canyon',o={}):
+    rx=river(400,(120,60,30),2.2)+(noise(150,71)-.5)*70+o.get('sh',0)*np.sin(np.pi*sm(240,2000,Y))**2; d=np.abs(X-rx); w=62+24*(noise(260,72)-.5); m=(d-w)/250+ (warp(noise(300,73,5,.55),40,130,74)-.5)*1.15; h=np.clip(m,0,1.1); lv=5; q=h*lv; st=np.floor(q)+sm(.0,.16,q-np.floor(q)); hh=np.where(m>0,st*26+noise(60,75,3)*5,0); hh=blur(hh.astype(np.float32),1.2)
     # tall buttes on their own
-    P=[(150,380,86,120),(660,760,100,150),(130,1240,78,120),(690,1500,70,110),(210,1960,96,150),(640,2110,60,90)]
+    P=o.get('P',[(150,380,86,120),(660,760,100,150),(130,1240,78,120),(690,1500,70,110),(210,1960,96,150),(640,2110,60,90)])
     def butte(xx,yy,R,z,k): an=np.arctan2(yy,xx)+k*2; dd=np.hypot(xx,yy)/R/(1-.11*np.sin(an*3+k)-.07*np.sin(an*7+k*2)); return np.where(dd<1,40+z*sm(1,.72,dd)*.6+z*.4*sm(.66,.5,dd),-1e3)
     b,_=bumps(P,butte); hh=np.maximum(hh,np.where(b>-900,b,0)); l=light(hh,.34); s=shade_(hh,.95,90,1.5); strata=(np.sin(hh*.42+noise(80,79)*3)*.5+.5)*.16; steep=1-sm(.5,.62,np.where(l>.63,1.26-l,l)); top=tones(noise(140,76,4)*.7+.15,['#bd7b46','#c98a50','#d59a5c','#dfab6c'],8); cl=tones(np.clip(l*.8+strata,0,1),['#a4613b','#b06b41','#bf7a4b','#cc8a56','#d89a63'],9,.04); img=mix(top,cl,np.clip(steep*1.4,0,1)*.8); wat=(1-sm(-.02,.02,(d-w)/250+(noise(70,81)-.5)*.12)); sand=(1-sm(.04,.09,(d-w)/250+(noise(50,82)-.5)*.1)); img=mix(img,tones(noise(60,83),['#d8b077','#e2be88'],5),sand*(hh<40))
     wt=tones(noise(130,84,4,sx=.45),['#3f8d92','#4b9b9d','#5caaa8'],6); wt=mix(wt,bgr('#c4e2d3'),sm(.70,.73,noise(24,85,2,sx=.4))*.55); img=mix(img,wt,wat*(hh<30)); img=mix(img,bgr('#8a4a30'),blur(s.astype(np.float32),3)*.30)
@@ -122,7 +122,15 @@ def canyon():
         x,y=r.randint(10,W-10),r.randint(20,H-20)
         if wat[y,x]>.05 or steep[y,x]>.3: continue
         R=r.uniform(4,9); poly(img,[(x+3+R*np.cos(k),y+4+R*np.sin(k)) for k in np.arange(0,6.28,.7)],'#4a2a1c',.4,1.5); poly(img,[(x+R*np.cos(k)*(1+.2*np.sin(k*4)),y+R*np.sin(k)) for k in np.arange(0,6.28,.5)],r.choice(['#7d8243','#8c8c4a','#a5613c'])) 
-    out(img,'canyon')
+    if o.get('sun'):   # the crying sun itself: its two streams run into the river
+        q=cv2.imread('/tmp/cs/cssun_0.png',-1).astype(np.float32); q[...,:3]*=q[...,3:]/255; q=cv2.resize(q,None,fx=.6,fy=.6,interpolation=cv2.INTER_AREA); h_,w_=q.shape[:2]; y0=o['sun']; x0=int(np.clip(rx[min(H-1,y0+h_-40),400]-w_/2,6,W-w_-6)); a=q[...,3]/255; sh=np.zeros((H,W),np.float32); sh[y0+22:y0+22+h_,x0+16:x0+16+w_]=a; img=mix(img,bgr('#5a2f1c'),blur(sh,5)*.45); R_=img[y0:y0+h_,x0:x0+w_]; q[...,:3]=np.where(a[...,None]>.01,q[...,:3]/np.maximum(a[...,None],.01),0); s_=1 if img.max()>2 else 255.; o['m']=(x0,y0,a); img[y0:y0+h_,x0:x0+w_]=R_*(1-a[...,None])+q[...,:3]/s_*a[...,None]; wat[y0:y0+h_,x0:x0+w_]*=(a<.5)
+    out(img,name)
+    if o: M_=np.zeros((H,W)); ('m' in o) and M_.__setitem__((slice(o['m'][1],o['m'][1]+o['m'][2].shape[0]),slice(o['m'][0],o['m'][0]+o['m'][2].shape[1])),o['m'][2]); open('/tmp/ground_'+name+'.txt','w').write(','.join(''.join('2' if M_[r*32:r*32+32,c*32:c*32+32].mean()>.2 else '0' if wat[r*32:r*32+32,c*32:c*32+32].mean()>.25 else '1' for c in range(25)) for r in range(70)))
+# Mission 4: the canyon in four stretches with the same edges, so they follow each other in any order
+def cs0(): canyon('cs0',{'sh':0,'P':[(150,380,86,120),(660,760,100,150),(130,1240,78,120),(690,1500,70,110),(210,1960,80,140)]})
+def cs1(): canyon('cs1',{'sh':-115,'P':[(640,420,92,140),(700,1000,80,120),(560,1500,96,150),(110,1880,70,110)]})
+def cs2(): canyon('cs2',{'sh':170,'P':[(120,520,84,130),(210,960,100,150),(110,1420,82,120),(320,1700,64,100)]})
+def cs3(): canyon('cs3',{'sh':60,'sun':640,'P':[(130,330,70,110),(120,1640,84,130),(690,1780,72,110)]})
 def aether():
     r=np.random.RandomState(20); land=tones(noise(240,91,4),['#7fa9ad','#8bb5b3','#9abfae','#a8c6a4'],6,.08); img=mix(land,bgr('#cfe3e2'),np.full((H,W),.45,np.float32)); dens=warp(noise(360,93,4,.5),50,160,94)
     P=[]; 
