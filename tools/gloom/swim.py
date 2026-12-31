@@ -4,7 +4,9 @@ He is always BEHIND the land, the trees and the walkways (src/gw0_top.png), and 
 import sys,math,subprocess,numpy as np,cv2
 import surface as S
 from surface import R,K,W,H,rd,rs,lay,pic,aff,under,ripple,EYX,EYY,ss,step
-FPS=30; T=17.8; V=34
+FPS=30; T=18.6; V=34
+LONG=float(__import__('os').environ.get('LONG',67)); DEEP=.88; ZD=LONG/111*DEEP   # his real length in meters (GEAUX, Dec 31, 5:12 pm, on 111 m: "The second pass is definitely too big. Meaning the scale is off"; 67 = a real U-boat); DEEP = he's about 40 m under, and the camera is about 300 m above the water, so he looks that much smaller
+
 o_=lambda t:1023-V*t
 G=cv2.resize(rd(R+'art/grounds/gw0.webp')[...,:3],(400*K,1120*K),interpolation=cv2.INTER_AREA).astype(np.float32)
 TP=cv2.resize(rd(R+'tools/gloom/src/gw0_top.png'),(400*K,1120*K),interpolation=cv2.INTER_AREA); TP=(TP if TP.ndim==2 else TP[...,0]).astype(np.float32)/255
@@ -30,7 +32,7 @@ py=lambda t:552+6*math.sin(t*1.1)
 # who's in the fight: (kind, ...) positions on the ground are in the ground's own px
 BT=[(-1.2,108,1.45),(-.9,300,None),(.1,60,None),(5.2,95,7.05),(5.7,170,8.15),(6.3,238,9.25),(8.9,60,None),(9.6,112,11.75),(10.4,322,None),(13.2,70,None)]   # starts, x, when it's shot down
 bat=lambda b,t:(b[1]+13*math.sin((t-b[0])*1.7+b[1]),-40+(64+(b[1]*7%23))*(t-b[0]))
-HS=(258-20,1318,3.3); BG=(302-20,800,15.7); SB=[(196-20,1105,1.0,4.9),(208-20,712,9.9,12.4)]   # sub: x, y, up, down
+HS=(258-20,1318,3.3); BG=(302-20,800,15.7); SB=[(196-20,1105,1.0,4.9),(208-20,712,9.9,12.7)]   # sub: x, y, up, down
 def rises(s,t): return ss(s[2],s[2]+.7,t)*(1-ss(s[3],s[3]+.9,t))
 SHOT=[]
 def sh(t0,x,y,an,v=118,big=0): SHOT.append((t0,x,y,math.radians(an),v,big))
@@ -74,15 +76,15 @@ def one(t):
 # 2: straight under you and away up the channel
 PB=[(1560,172),(1400,160),(1290,150),(1120,140),(985,128),(870,186),(770,238),(620,250),(420,210),(0,190)]
 def two(t):
-    if not 8.9<t<16.6: return None
-    wy=lambda t:790-158*(t-8.9)+o_(t); q=lambda y:float(np.interp(y,[p[0] for p in PB][::-1],[p[1] for p in PB][::-1]))-20; g=lambda y:np.mean([q(y+k*22) for k in range(-4,5)]); y=wy(t); return g(y),y,math.degrees(math.atan2(-(g(y-60)-g(y+60)),-120))
+    if not 8.9<t<18.2: return None
+    wy=lambda t:740-118*(t-8.9)+o_(t); q=lambda y:float(np.interp(y,[p[0] for p in PB][::-1],[p[1] for p in PB][::-1]))-20; g=lambda y:np.mean([q(y+k*22) for k in range(-4,5)]); y=wy(t); return g(y),y,math.degrees(math.atan2(-(g(y-60)-g(y+60)),-120))
 def frame(t):
     o=o_(t); r=(np.arange(H)+int(round(o*K)))%(1120*K); g=G[r][:,20*K:380*K]; c=g.copy(); top=TP[r][:,20*K:380*K][...,None]
     p=one(t)
-    if p: under(c,t,aff(p[0],p[1]-o,p[2],.94,EYX,EYY),.86,.52,0)
+    if p: under(c,t,aff(p[0],p[1]-o,p[2],ZD,EYX,EYY),.86,.52,0)
     p=two(t)
     if p:
-        d=.50-.28*ss(9.5,11.5,t); x,y=p[0],p[1]-o; under(c,t,aff(x,y,p[2],.94+.04*ss(9.5,11.5,t),EYX,EYY),d,.62,1.3)
+        d=.50-.28*ss(9.5,11.5,t); x,y=p[0],p[1]-o; under(c,t,aff(x,y,p[2],ZD,EYX,EYY),d,.62,1.5)
     c=c*(1-top)+g*top
     rock=lambda x,y,t:0 if two(t) is None else math.exp(-((two(t)[1]-y)/170)**2)*math.sin(t*7)
     for s in SB:
@@ -128,9 +130,9 @@ if __name__=='__main__':
     SR=44100; N=int(T*SR); mix=np.zeros((N,2),np.float32)
     def snd(f,sp=1.,ss_=0): q=subprocess.run(['ffmpeg','-v','error','-ss',str(ss_),'-i',R+'audio/'+f+'.mp3','-af',f'asetrate={int(44100*sp)},aresample=44100','-ac','2','-ar','44100','-f','f32le','-'],capture_output=True).stdout; return np.frombuffer(q,np.float32).reshape(-1,2)
     def add(a,t,v): i=int(t*SR); n=min(len(a),N-i); mix[i:i+n]+=a[:n]*v if i>=0 and n>0 else 0
-    tt=np.arange(N)/SR; duck=1-.72*np.interp(tt,[8.8,10.2,13.8,16.4],[0,1,1,0]); mu=snd('mission6',1,6)[:N]; mix[:len(mu)]+=mu*(duck[:len(mu),None]*.42); en=snd('eng_fighter'); en=np.tile(en,(N//len(en)+1,1))[:N]; mix+=en*.10
-    gun=[snd(f'sfx/sfx_gunF{i}') for i in(1,2,3)]; [add(gun[j%3],j*.11,.10*float(np.interp(j*.11,[8.8,10.2,13.8,16.4],[1,.55,.55,1]))) for j in range(int(16.3/.11))]
+    tt=np.arange(N)/SR; duck=1-.72*np.interp(tt,[8.8,10.2,14.6,17.4],[0,1,1,0]); mu=snd('mission6',1,6)[:N]; mix[:len(mu)]+=mu*(duck[:len(mu),None]*.42); en=snd('eng_fighter'); en=np.tile(en,(N//len(en)+1,1))[:N]; mix+=en*.10
+    gun=[snd(f'sfx/sfx_gunF{i}') for i in(1,2,3)]; [add(gun[j%3],j*.11,.10*float(np.interp(j*.11,[8.8,10.2,14.6,17.4],[1,.55,.55,1]))) for j in range(int(16.3/.11))]
     ef=[snd(f'sfx/sfx_eFire{i}') for i in(1,2,3,4)]; [add(ef[k%4],t0,.16) for k,t0 in enumerate(sorted({round(s[0],2) for s in SHOT}))]
-    bs,bb=snd('sfx/sfx_crashS'),snd('sfx/sfx_boom'); [add(bb if k else bs,t0,.5) for t0,x,y,k in BOOM]; sp=snd('sfx/sfx_splashS'); [add(sp,t0,.35) for t0 in(1.1,4.9,10.0,12.4,16.0)]
-    r=np.random.RandomState(4).randn(N).astype(np.float32); F=np.fft.rfft(r); fr=np.fft.rfftfreq(N,1/SR); F*=np.exp(-((fr-62)/34)**2); r=np.fft.irfft(F,N).astype(np.float32); r/=np.abs(r).max(); swell=np.interp(tt,[2.6,4.2,6.0,7.6,8.6,10.6,13.2,16.6],[0,.28,.28,0,0,.95,.8,0])*(.8+.2*np.sin(tt*2*np.pi*.8)); growl=snd('sfx/sfx_boom',.32); add(growl,9.7,.5); add(growl,11.6,.35); mix+=(np.tanh(r*2.6)*swell*.55)[:,None]
+    bs,bb=snd('sfx/sfx_crashS'),snd('sfx/sfx_boom'); [add(bb if k else bs,t0,.5) for t0,x,y,k in BOOM]; sp=snd('sfx/sfx_splashS'); [add(sp,t0,.35) for t0 in(1.1,4.9,10.0,12.7,16.0)]
+    r=np.random.RandomState(4).randn(N).astype(np.float32); F=np.fft.rfft(r); fr=np.fft.rfftfreq(N,1/SR); F*=np.exp(-((fr-62)/34)**2); r=np.fft.irfft(F,N).astype(np.float32); r/=np.abs(r).max(); swell=np.interp(tt,[2.6,4.2,6.0,7.6,8.6,10.6,14.2,17.4],[0,.28,.28,0,0,.95,.8,0])*(.8+.2*np.sin(tt*2*np.pi*.8)); growl=snd('sfx/sfx_boom',.32); add(growl,9.7,.5); add(growl,11.6,.35); mix+=(np.tanh(r*2.6)*swell*.55)[:,None]
     fade=np.interp(tt,[0,.2,T-1.0,T],[0,1,1,0]); mix=np.tanh(mix*1.15)*fade[:,None]; subprocess.run('ffmpeg -v error -y -f f32le -ar 44100 -ac 2 -i - -i /tmp/swim_v.mp4 -map 1:v -map 0:a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart'.split()+['/home/claude/DOOMTOOTH underneath.mp4'],input=mix.astype(np.float32).tobytes(),check=True); print(np.abs(mix).max())

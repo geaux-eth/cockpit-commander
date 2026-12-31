@@ -1,7 +1,7 @@
 """DOOMTOOTH comes up (GEAUX, Dec 31: "Under the water, I want doomtooth's eyes to glow, but to be opaque and not clearly seen. He's under swamp water. Maybe they're closed too but his slits glow- then he opens his eyes when he surfaces. Trying to create a little suspense.")
 Everything under the water is a flat, wavering shape: the deeper he is, the fewer details his outline keeps and the duller the glow. python3 surface.py look t1 t2 ... | film"""
 import os,sys,math,subprocess,numpy as np,cv2
-R='/home/claude/cockpit-commander/'; K=int(os.environ.get('SK',2)); W,H=360*K,640*K; ZG=.72*K/3; FPS=30; T=11.5
+R='/home/claude/cockpit-commander/'; K=int(os.environ.get('SK',2)); W,H=360*K,640*K; LONG=float(os.environ.get('BOSS',111)); ZG=.72*LONG/111*K/3; FPS=30; T=11.5
 rd=lambda p:cv2.imread(p,-1)
 def rs(i,z): i=i.astype(np.float32); i[...,:3]*=i[...,3:]/255; return cv2.resize(i,None,fx=z,fy=z,interpolation=cv2.INTER_AREA)   # premultiplied
 G=cv2.resize(rd(R+'art/grounds/gw1.webp')[...,:3],(400*K,1120*K),interpolation=cv2.INTER_AREA).astype(np.float32)
