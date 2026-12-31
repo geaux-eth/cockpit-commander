@@ -103,3 +103,6 @@ const ISL={
  i5:k=>{const i=isle(k,{R0:2.2,sx:.95,dp:1.7,seed:47,pat:1});grove(k,i,2,.1,.6,.9);const[x,z]=i.on(2,.6);stone(k,x,z,.5)},
  i6:k=>{const i=isle(k,{R0:5.2,sx:1.7,dp:1.0,seed:53,pat:4});wall(k,-6.4,-1.2,-1.0,-2.2);wall(k,2.0,1.6,6.0,.8);dome(k,-3.8,1.6,1.05);grove(k,i,17,.3,.9,.95,[[-3.8,1.6,2.4],[-3.7,-1.7,1.5],[4,1.2,1.6]])}};
 for(const [n,f] of Object.entries(ISL))ITEMS[n]=I(...{i0:[20,36],i1:[18,38],i2:[28,42],i3:[28,52],i4:[12,22],i5:[8,20],i6:[22,30]}[n],f,{oz:{i0:5.5,i1:7,i2:7,i3:8,i4:4,i5:4.5,i6:5}[n],line:.02,sh:7});
+// Dec 31: the houses on their own, set down on the painted islands (tools/aether/painted)
+ITEMS.hs=I(5,6,k=>dome(k,0,0,1),{oz:.6,line:.8});
+ITEMS.tp=I(12,12,k=>{dome(k,0,0,1.9);for(let j=0;j<6;j++){const a=j/6*6.2832+.3;k.add(cyl(.3,.36,2.2,9),M(Math.sin(a)*4.1,1.6,Math.cos(a)*4.1),'#cfc4ad',146);k.add(cyl(.46,.46,.2,9),M(Math.sin(a)*4.1,2.7,Math.cos(a)*4.1),'#b08a4a',147)}},{oz:.8,line:.8});

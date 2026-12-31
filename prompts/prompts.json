@@ -1,55 +1,9 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 31, 2:45 PM",
- "prompts": [
-  {
-   "id": "tonitrus",
-   "title": "TONITRUS, the flying fortress",
-   "for": "Aetheris boss",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "The Dreadnought: how it's drawn and seen",
-     "/home/claude/cockpit-commander/art/dread/Dreadnought sheet.png"
-    ],
-    [
-     "Ref 2",
-     "Light Magic plane: its colors and its Gnome",
-     "/home/claude/cockpit-commander/art/clans/light_turn_raw.png"
-    ]
-   ],
-   "prompt": "Create a clean 2D game art sheet of one enemy boss, drawn two times side by side: a huge flying fortress from the 1940s, flown by the Gnomes in Ref 2. Ref 1 is another boss from the same game. Copy from Ref 1 the drawing style, the line weight, the amount of detail and the camera angle, but not its shape, its wood, its mushrooms or its red. Ref 2 is a plane from this fortress's own army. Copy from Ref 2 the colors, the materials and the Gnome.\n\nCAMERA: the same as Ref 1. We look down on the fortress from high above, tilted just enough to see the captain's face and a little of the fronts of the towers. Its front points straight down the page. Left and right sides match.\n\nTHE FORTRESS, about three wide for every four tall. It is a grim old castle built on top of an armored airship hull, heavy and dangerous, crowded with towers and guns, never sleek, never modern, never like a drone or a spaceship:\n- The hull: a broad armored body of riveted cream plates, wide in the middle, narrowing to a blunt armored point at the bottom of the drawing, with a golden yellow band around its edge.\n- The castle wall: a thick, uneven stone wall with square battlements running all the way around the deck.\n- The roofs: every tower's roof is a giant version of the Gnome's own hat, soft golden yellow cloth with a cream fur band, one big white star, and a long pointed tip that flops over to one side. One enormous hat roof on the great keep in the middle, about a third of the fortress's width. Four smaller hat roofs on four round stone towers, two near the top and two near the bottom.\n- The crystals: a jagged crown of tall pale blue and white crystals bursting up out of the deck behind the great keep, at the top of the drawing. Smaller sharp crystals stick out along both sides of the hull like the spikes in Ref 1.\n- The guns: six round gun turrets on the wall, three on each side, each with two dark grey barrels pointing outward and down. A row of small brass guns poking out through the wall between them.\n- The captain's cabin: at the front, near the bottom, a round open cockpit with a golden rim, under the brim of its own hat roof. In it sits the Gnome from Ref 2: soft golden yellow pointed hat with one white star and a cream fur band, its tip flopping over; thick angry white brows; black sunglasses; big white moustache and beard; navy collar. His face is clearly visible, looking down the page toward us, scowling, the way the captain's face shows in Ref 1. Below him, one big gun with three dark grey barrels points straight down the page.\n- Two ragged golden yellow flags with one white star on wooden poles, at the two top corners.\n- The engines: four short, thick armored arms, two on each side, one high and one low, each ending in a fat round engine with a bare golden hub in its middle. The hubs are empty. There are NO propellers and NO blades anywhere on the fortress.\n\nTHE TWO DRAWINGS, the same size, the same position and the same design:\nLEFT: clean, everything whole.\nRIGHT: badly damaged, the way the right-hand ship in Ref 1 is. The great hat roof is torn open with wooden beams showing underneath, one tower has lost its roof, the wall has gaps, crystals are snapped short, plates are bent and full of holes, two gun turrets are broken, one flag is in shreds, scorch marks on the deck. The captain is still at his place, unhurt and furious. No gore.\n\nCOLORS AND MATERIALS, taken from Ref 2: warm cream metal plates with seams and rivets; golden yellow trim; wings, blades and crystals of cut ice in pale blue and white, with thin black facet lines; dark grey gun barrels; navy blue only on the Gnome's collar. The stone is a slightly darker, dusty cream. Everything a little faded and worn, like 1940s paint, with chips and scuffs.\n\nHOW IT IS DRAWN: exactly like Ref 1, as if the same artist drew both on the same day. Flat 2D cartoon: one bold, even black outline around every shape, thinner black lines inside for seams, facets, rivets and small scratches, flat colors with at most one hard-edged darker tone on each shape. Slightly wobbly, rounded, hand-drawn shapes, never perfect circles or ruler-straight machine lines. No gradients, no glossy shine, no 3D render look, no glow, no light source, no soft shading, no cast shadow.\n\nBACKGROUND: one flat solid magenta, #FF00FF, edge to edge. Wide empty magenta space around every drawing; nothing touches anything else or the edge of the picture. No magenta or pink anywhere on the drawings. No letters, numbers, labels, grid lines, smoke, fire, bullets, clouds or scenery. Suitable for a teen audience. Landscape 3:2."
-  },
-  {
-   "id": "aether-foes",
-   "title": "Aetheris: the gun nest, the mirror plane and the crystal tower",
-   "for": "Aetheris enemies",
-   "tool": "ChatGPT",
-   "refs": [
-    [
-     "Ref 1",
-     "The Dreadnought: how it's drawn and seen",
-     "/home/claude/cockpit-commander/art/dread/Dreadnought sheet.png"
-    ],
-    [
-     "Ref 2",
-     "Light Magic plane: its colors and its Gnome",
-     "/home/claude/cockpit-commander/art/clans/light_turn_raw.png"
-    ]
-   ],
-   "prompt": "Create a clean 2D game art sheet of six separate drawings in two rows of three: enemy war machines from the 1940s, flown by the Gnomes in Ref 2. Ref 1 is a boss from the same game. Copy from Ref 1 the drawing style, the line weight, the amount of detail and the camera angle, but not its shape, its wood, its mushrooms or its red. Ref 2 is a plane from this same army. Copy from Ref 2 the colors, the materials and the Gnome.\n\nCAMERA: the same for all six and the same as Ref 1. We look down from high above, tilted just enough to see a Gnome's face. Fronts point straight down the page.\n\nTOP ROW\n1. FLYING GUN NEST, without its gun: a fat round flying platform, like a small castle turret that learned to fly. A thick ring of uneven stone battlements on a riveted cream metal base with a golden rim, sandbags piled inside the wall. Four short, thick arms, one toward each corner, each ending in a fat round engine with a bare golden hub. No propellers and no blades on them. Two short crystal wings, one on each side, shaped like the wings in Ref 2. In the middle, an empty round hole with a golden rim, where the gun will sit.\n2. THE GUN for that nest, drawn on its own at the same scale: a round armored gun seat in chipped dark grey and golden yellow, exactly as wide as the empty hole in drawing 1, with two long dark grey barrels side by side pointing straight down the page. Behind the barrels sits the Gnome from Ref 2: soft golden yellow pointed hat with one white star and a cream fur band, its tip flopping over; thick angry white brows; black sunglasses; big white moustache and beard; navy collar. His face is clearly visible, looking down the page toward us, scowling, the way the captain's face shows in Ref 1.\n3. ONE PROPELLER on its own, seen from straight above: four blades of cut crystal, pale blue and white with golden yellow tips, on a round golden hub. Each blade is a little thicker and more uneven than a real one.\n\nBOTTOM ROW\n4. MIRROR PLANE: a chunky two-engined warplane from the same family as the plane in Ref 2, cream riveted body, crystal wings and tail, golden nose pointing straight down the page. On its back, behind the cockpit, it carries one huge eight-sided mirror of pale blue crystal in a thick golden frame bolted down with big rivets, wider than its body. In the open cockpit in front of the mirror sits the Gnome from Ref 2: soft golden yellow pointed hat with one white star and a cream fur band, its tip flopping over; thick angry white brows; black sunglasses; big white moustache and beard; navy collar. His face is clearly visible, looking down the page toward us, scowling, the way the captain's face shows in Ref 1. Each engine has a bare golden hub, no propellers and no blades.\n5. CRYSTAL TOWER: a squat round stone watchtower seen from above, with uneven battlements, a wooden ladder on one side and one small ragged golden flag with a white star. One giant jagged pale blue and white crystal, with three smaller ones around its foot, bursts out of the middle and leans toward the bottom of the page like a cannon. Beside it on the wall stands the Gnome from Ref 2: soft golden yellow pointed hat with one white star and a cream fur band, its tip flopping over; thick angry white brows; black sunglasses; big white moustache and beard; navy collar. His face is clearly visible, looking down the page toward us, scowling, the way the captain's face shows in Ref 1, pulling a big brass lever.\n6. THE SAME CRYSTAL TOWER, WRECKED, the same size as drawing 5: the great crystal is snapped off to a short broken stump, pieces of it lie around, half of the wall has fallen in, the ladder is broken, the flag is in shreds, scorch marks on the stone. No Gnome in it.\n\nSIZE: drawings 1, 4, 5 and 6 are all about the same size. Drawing 2 is about half as wide as drawing 1. Drawing 3 is about a third as wide as drawing 1.\n\nCOLORS AND MATERIALS, taken from Ref 2: warm cream metal plates with seams and rivets; golden yellow trim; wings, blades and crystals of cut ice in pale blue and white, with thin black facet lines; dark grey gun barrels; navy blue only on the Gnome's collar. The stone is a slightly darker, dusty cream. Everything a little faded and worn, like 1940s paint, with chips and scuffs.\n\nHOW IT IS DRAWN: exactly like Ref 1, as if the same artist drew both on the same day. Flat 2D cartoon: one bold, even black outline around every shape, thinner black lines inside for seams, facets, rivets and small scratches, flat colors with at most one hard-edged darker tone on each shape. Slightly wobbly, rounded, hand-drawn shapes, never perfect circles or ruler-straight machine lines. No gradients, no glossy shine, no 3D render look, no glow, no light source, no soft shading, no cast shadow.\n\nBACKGROUND: one flat solid magenta, #FF00FF, edge to edge. Wide empty magenta space around every drawing; nothing touches anything else or the edge of the picture. No magenta or pink anywhere on the drawings. No letters, numbers, labels, grid lines, smoke, fire, bullets, clouds or scenery. Suitable for a teen audience. Landscape 3:2."
-  }
- ],
+ "updated": "Dec 31, 3:25 PM",
+ "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
-  {
-   "id": "aether-art",
-   "name": "Put the new Aetheris art in the game",
-   "who": "Claude",
-   "note": "Waits for the two pictures from the prompts above. The mission itself is built and plays the same.",
-   "done": false
-  },
   {
    "id": "ui-look",
    "name": "Play the test copy and OK the new look",
