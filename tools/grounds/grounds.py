@@ -141,6 +141,17 @@ def aether():
     h,_=bumps(P,puff); on=h>-900; hh=np.where(on,h,-14).astype(np.float32); hh=blur(hh,1.6); l=light(hh,.62); s=shade_(np.where(on,hh,-40).astype(np.float32),.8,80,1.6); v=l*.66+np.clip(hh/110,0,1)*.34; t=tones(v,['#8fa9bb','#a9bcc6','#c4cfcf','#d9d8c9','#e6dfcb'],7,.03); t=mix(t,bgr('#8fa6bd'),s*.38); img=mix(img,bgr('#6d96a6'),s*.35); img=mix(img,t,blur(on.astype(np.float32),1.1))
     for q in [(250,470,1.15),(300,520,.8),(560,1330,1.2),(516,1392,.75),(612,1384,.7),(200,1900,.95)]: turret(img,*q)
     out(img,'aether',80)
+def aeSea(name,sd,cut):   # Mission 5, Aetheris (Dec 31): the cloud sea far below, late in the day: slate and mauve with warm tops, dark enough that ivory planes and red fire stand out on it
+    land=tones(noise(260,91+sd,4),['#3f5f73','#476a7c','#517584'],6,.08); dens=warp(noise(380,93+sd,4,.5),60,170,94+sd); r=np.random.RandomState(20+sd); P=[]
+    for _ in range(round(7000*H/2240)):
+        x,y=r.rand()*W*1.1-W*.05,r.rand()*H; v=dens[int(y)%H,int(np.clip(x,0,W-1))]; q=min(1,(v-cut)/.14)
+        if v>cut: P.append((x,y,r.uniform(12,26)+q*r.uniform(8,52)*(1 if r.rand()<.5 else .45),q*58))
+    def puff(xx,yy,R,z,k): d2=(xx*xx+yy*yy)/(R*R); return np.where(d2<1,np.sqrt(np.clip(1-d2,0,1))*R*.9+z,-1e3)
+    h,_=bumps(P,puff); on=h>-900; hh=np.where(on,h,-14).astype(np.float32); hh=blur(hh,1.4); l=light(hh,.7); s=shade_(np.where(on,hh,-40).astype(np.float32),.7,90,1.6); v=l*.62+np.clip(hh/125,0,1)*.42
+    t=tones(v,['#4b5f78','#586d85','#687c90','#7a8a98','#8f979d','#a69f9a'],7,.04); t=mix(t,bgr('#43586f'),s*.45); img=mix(land,bgr('#39566b'),s*.45); img=mix(img,t,blur(on.astype(np.float32),1.2)); out(img,name,95)
+def ae0():   # painted as one sky twice as tall, then cut in two, so the pair runs on without a seam
+    global H,Y,X; h0=H; H=4480; Y,X=np.mgrid[0:H,0:W].astype(np.float32); aeSea('ae',0,.46); H=h0; Y,X=np.mgrid[0:H,0:W].astype(np.float32)
+    g=cv2.imread(O+'ae.webp'); os.remove(O+'ae.webp'); [cv2.imwrite(O+f'ae{i}.webp',g[(1-i)*2240:(2-i)*2240],[cv2.IMWRITE_WEBP_QUALITY,80]) for i in (0,1)]
 def turret(img,cx,cy,s):
     C=lambda R,dx=0,dy=0:[(cx+dx+R*s*np.cos(k),cy+dy+R*s*np.sin(k)) for k in np.linspace(0,6.283,40)[:-1]]
     poly(img,C(48,22,30),'#7d93ab',.45,5); poly(img,C(50),'#d9cdb2')

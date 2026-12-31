@@ -108,9 +108,9 @@ That's their flagship. Sink it! || Boss || - || That's the chief's own ship. Sen
 # Crying Sun Canyon|What Orpington says on the way in, and when WARPATH arrives. Both are stand-ins until you pick the words.|w_canyon
 The Steam Clan is puffing through the canyon on trains and bombers. Bring a bomber and stop those trains. || Orders || - || Everything the Steam Clan builds goes out through that canyon by rail. Cut the line, and every other clan goes short.
 That's their war train. Wreck it! || Boss || - || That's WARPATH. Everything the Steam Clan has rides on that train. Put it off the rails.
-# Aetheris|Not built yet.|w_land
-The Light Magic Clan zips around in sparkle craft. A helicopter's guns keep up with them. || Orders || - || Aetheris has never landed. It sits above the clouds with more guns than we have hangars, and the Light Magic Clan will meet you on the way up.
-A whole sky castle! Keep moving! || Boss || - || That's the fortress. Go for the rotors. Without them it can't hold the sky.
+# Aetheris|What Orpington says on the way in, and when TONITRUS arrives. Both are stand-ins until you pick the words.|w_land
+Crystal towers stand on the islands, and gun platforms hang between them. A helicopter's guns can pick off their rotors. || Orders || - || Aetheris has never landed. It sits above the clouds with more guns than we have hangars, and the Light Magic Clan will meet you on the way up.
+That's their flying fortress. Knock out its rotors! || Boss || - || That's the fortress. Go for the rotors. Without them it can't hold the sky.
 # Gloomwater|Not built yet.|w_gloom
 The Dark Magic Clan. Purple smoke, nasty tricks, no weak spot. Fly smart, pilots. || Orders || - || Fog and dead trees, and the Dark Magic Clan likes it that way. They'll vanish in front of you and come back behind you. Trust your guns, not your eyes.
 Dark airship! Stay out of that smoke! || Boss || - || Something big in the fog. Stay out of that smoke.
