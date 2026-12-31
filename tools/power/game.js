@@ -37,9 +37,9 @@ function stepWeapons(dt) {
     for (let i = 0; i < 7; i++) { let b = null, bd = i ? 190 : 520; for (const q of L) { if (q.used || (!i && q.y > F.y)) continue; const d = Math.hypot(q.x - x, q.y - y); if (d < bd) { bd = d; b = q } } if (!b) break; b.used = 1; w.path.push({ x0: x, y0: y, x: b.x, y: b.y }); x = b.x; y = b.y }
     if (w.path.length) { sp(['zap1', 'zap2', 'zap3'], .5, .16); shake = Math.max(shake, .1); const bosses = w.path.length; for (const q of w.path) { const o = L.find(l => l.x === q.x && l.y === q.y), e = o.e; if (e.dead) continue; if (e.q) { if (!e.q.set) continue; if (!fortHit(e, { x: q.x, y: q.y })) e.part = 'k'; hurt(e, base * .13, p.type) } else if (isBig(e)) { if (isShip(e)) shipHit(e, { x: q.x, y: q.y }); hurt(e, base * .13, p.type) } else hurt(e, Math.min(base * .34, e.maxhp * .3), p.type); if (Math.random() < .5) wpSpark(q.x, q.y, 30, 1) } }
   } else if (w.k === 'ball') {
-    if (w.tick > 0) return; w.tick = .56; F.kick = .3; shake = Math.max(shake, .42); haptic([50]); if (!sp('bigshell', .85, 0)) sfx.boom(); wballs.push({ x: F.x, y: y0 - 20, vy: -330, t: 0, sm: 0, sd: rnd(0, 9), hit: new Set(), d: base * 1.5, src: p.type }); fx.push({ k: 'boomS', n: 7, x: F.x, y: y0 - 12, t: 0, life: .3, size: 96 }); for (const q of [-1, 1]) fx.push({ k: 'smokeL', n: 6, x: F.x + q * 24, y: y0 + 2, t: 0, life: .5, size: 34 });
+    if (w.tick > 0) return; w.tick = .56; F.kick = .3; shake = Math.max(shake, .42); haptic([50]); if (!sp('bigshell', .85, 0)) sfx.boom(); wballs.push({ x: F.x, y: y0 - 12, vy: -330, t: 0, sm: 0, sd: rnd(0, 9), hit: new Set(), d: base * 1.5, src: p.type }); fx.push({ k: 'boomS', n: 7, x: F.x, y: y0 - 8, t: 0, life: .3, size: 66 }); for (const q of [-1, 1]) fx.push({ k: 'smokeL', n: 6, x: F.x + q * 16, y: y0 + 2, t: 0, life: .5, size: 24 });
   } else if (w.k === 'spin') {
-    if (w.tick > 0) return; w.tick = .075; w.a += .2; shake = Math.max(shake, .08); if (!sp('saw', .34, .15)) sfx.shot(p); for (let i = 0; i < 8; i++) { const cc = i > 3, a = (cc ? -w.a * .8 : w.a) + i * Math.PI / 2, v = cc ? 360 : 440; bullets.push({ x: F.x + Math.sin(a) * 26, y: F.y - Math.cos(a) * 26, vx: Math.sin(a) * v, vy: -Math.cos(a) * v, dmg: base * .09, src: p.type, r: 11, orb: cc ? 2 : 1, a: rnd(0, 6) }) }
+    if (w.tick > 0) return; w.tick = .075; w.a += .2; shake = Math.max(shake, .08); if (!sp('saw', .34, .15)) sfx.shot(p); for (let i = 0; i < 8; i++) { const cc = i > 3, a = (cc ? -w.a * .8 : w.a) + i * Math.PI / 2, v = cc ? 360 : 440; bullets.push({ x: F.x + Math.sin(a) * 26, y: F.y - Math.cos(a) * 26, vx: Math.sin(a) * v, vy: -Math.cos(a) * v, dmg: base * .09, src: p.type, r: 10, orb: cc ? 2 : 1, a: rnd(0, 6) }) }
   } else if (w.k === 'horn') {
     if (w.tick > 0) return; w.tick = .5; F.kick = .12; shake = Math.max(shake, .24); sp('horn', .75); wwaves.push({ x: F.x, y: F.y + 4, sd: rnd(0, 99), R: 34, hit: new Set(), d: base * 1.15, src: p.type });
   } else if (w.k === 'fire') {
@@ -53,9 +53,9 @@ const rayR = w => { const g = Math.min(1, (w.t - .5) / .09), out = Math.min(1, (
 // the giant shells: punch straight through anything small and go off against a boss
 function stepBalls(dt) {
   for (const b of wballs) {
-    b.t += dt; b.vy = Math.max(-820, b.vy - 1100 * dt); b.y += b.vy * dt; b.sm -= dt; if (b.sm <= 0) { b.sm = .035; fx.push({ k: 'smokeL', n: 6, x: b.x + rnd(-5, 5), y: b.y + 62, t: 0, life: .42, size: rnd(20, 30) }) }
-    for (const e of alive1()) { if (b.hit.has(e)) continue; if (isBig(e)) { let h = false; for (const dy of [-34, -14]) for (const dx of [0, -14, 14]) if (!h && wpHit(e, b.x + dx, b.y + dy, b.d * 5)) h = true; if (h) { b.gone = true; sp('boomB', .8, .1); explode(b.x, b.y - 24, true, 128); for (let i = 0; i < 3; i++) explode(b.x + rnd(-34, 34), b.y - 24 + rnd(-30, 30), false, 60); shake = Math.max(shake, .6); break } } else if (Math.abs(e.x - b.x) < 19 + (e.hw || e.r) * .85 && Math.abs(e.y - b.y) < 40 + e.r * .8) { b.hit.add(e); hurt(e, b.d * 2.8, b.src); sp('hitBig', .5, .06); explode(e.x, e.y, false, 62); shake = Math.max(shake, .2) } }
-    eatFire(q => Math.abs(q.x - b.x) < 24 && Math.abs(q.y - b.y) < 46);
+    b.t += dt; b.vy = Math.max(-820, b.vy - 1100 * dt); b.y += b.vy * dt; b.sm -= dt; if (b.sm <= 0) { b.sm = .035; fx.push({ k: 'smokeL', n: 6, x: b.x + rnd(-5, 5), y: b.y + 38, t: 0, life: .42, size: rnd(14, 22) }) }
+    for (const e of alive1()) { if (b.hit.has(e)) continue; if (isBig(e)) { let h = false; for (const dy of [-22, -8]) for (const dx of [0, -12, 12]) if (!h && wpHit(e, b.x + dx, b.y + dy, b.d * 5)) h = true; if (h) { b.gone = true; sp('boomB', .8, .1); explode(b.x, b.y - 16, true, 112); for (let i = 0; i < 3; i++) explode(b.x + rnd(-28, 28), b.y - 16 + rnd(-24, 24), false, 52); shake = Math.max(shake, .6); break } } else if (Math.abs(e.x - b.x) < 16 + (e.hw || e.r) * .85 && Math.abs(e.y - b.y) < 28 + e.r * .8) { b.hit.add(e); hurt(e, b.d * 2.8, b.src); sp('hitBig', .5, .06); explode(e.x, e.y, false, 62); shake = Math.max(shake, .2) } }
+    eatFire(q => Math.abs(q.x - b.x) < 19 && Math.abs(q.y - b.y) < 32);
   }
   wballs = wballs.filter(b => !b.gone && b.y > -90);
 }
@@ -101,7 +101,7 @@ void main() {
       float r2 = W.z + 13. + W.z * .03, v2 = 1.6 - abs(d - r2) * .9 - (1. - e) * 3.; c = vec4(1.) * clamp(v2, 0., 1.) * .5 * al; o = c + o * (1. - c.a); }
   } else {   // a giant shell's tail
     for (int i = 0; i < 6; i++) { vec4 W = A[i]; if (W.z <= 0.) continue; vec2 q = p - W.xy; float h = q.y, u = h / W.z; if (u < -.05 || u > 1.1 || abs(q.x) > 40.) continue;
-      float a = n(vec2(q.x * 1.3 + W.w * 20., h * .7 - T * 520.)), b = n2(vec2(q.x * 2.6, h * 1.4 - T * 700.)), f = a * .6 + b * .4, w = 16. * pow(1. - clamp(u, 0., 1.), .6) + 2., v = 1. - abs(q.x + (a - .5) * 16. * u) / w + (f - .5) * (.4 + 1.8 * u) - smoothstep(.4, 1., u) * .9; v = min(v, (h + 3.) * .2);
+      float a = n(vec2(q.x * 1.3 + W.w * 20., h * .7 - T * 520.)), b = n2(vec2(q.x * 2.6, h * 1.4 - T * 700.)), f = a * .6 + b * .4, w = 10. * pow(1. - clamp(u, 0., 1.), .6) + 1.5, v = 1. - abs(q.x + (a - .5) * 11. * u) / w + (f - .5) * (.4 + 1.8 * u) - smoothstep(.4, 1., u) * .9; v = min(v, (h + 3.) * .2);
       float g = min(fwidth(v), .1) + 1e-4; vec4 c = cut(v, g, 2., vec3(.2, .06, .03), vec3(.80, .21, .07), vec3(.95, .46, .1), vec3(1., .73, .2), vec3(1., .96, .78), vec3(.2, .45, .72)); o = c + o * (1. - c.a); }
   }
 }`;
@@ -151,19 +151,19 @@ function drawCharge() {
   for (let i = 0; i < 9 * on; i++) { const [x, y] = L[Math.floor(rn(i + 40) * 64)], r = Math.hypot(x, y) || 1, d = 5 + rn(i + 60) * 17, l = 3 + rn(i + 80) * 6, nx = x / r, ny = y / r; cx.lineCap = 'round'; for (const [q, c] of [[3.6, '#2a1c55'], [2.2, '#c9b8ff'], [1, '#ffffff']]) { cx.lineWidth = q; cx.strokeStyle = c; cx.beginPath(); cx.moveTo(x + nx * d, y + ny * d); cx.lineTo(x + nx * (d + l), y + ny * (d + l)); cx.stroke() } }
   cx.lineCap = 'butt'; cx.restore();
 }
-function drawShells() { const im = SPR.fx.wshell; if (!sprOk(im)) return; const n = im.naturalWidth / 12, h = im.naturalHeight; for (const b of wballs) { const f = Math.floor(b.t * 26 + b.sd) % 12, H2 = 92, W2 = H2 * n / h; cx.drawImage(im, f * n, 0, n, h, b.x - W2 / 2, b.y - H2 / 2, W2, H2) } }
+function drawShells() { const im = SPR.fx.wshell; if (!sprOk(im)) return; const n = im.naturalWidth / 12, h = im.naturalHeight; for (const b of wballs) { const f = Math.floor(b.t * 26 + b.sd) % 12, H2 = 56, W2 = H2 * n / h; cx.drawImage(im, f * n, 0, n, h, b.x - W2 / 2, b.y - H2 / 2, W2, H2) } }
 // the air itself bends where the blast passes: that slice of the picture is drawn again a little bigger
 let bendC = null; function drawBend(v) { try { const m = cx.getTransform(), k = m.a, cv = cx.canvas, r1 = v.R + 6, r0 = Math.max(0, v.R - 40 - v.R * .12), x0 = Math.max(0, v.x - r1), x1 = Math.min(W, v.x + r1), y0 = Math.max(0, v.y - r1), y1 = Math.min(H, v.y - r0 * .55); if (x1 - x0 < 4 || y1 - y0 < 4) return; bendC = bendC || document.createElement('canvas'); const w = Math.ceil((x1 - x0) * k), h = Math.ceil((y1 - y0) * k); if (bendC.width < w) bendC.width = w; if (bendC.height < h) bendC.height = h; const b = bendC.getContext('2d'); b.globalCompositeOperation = 'copy'; b.drawImage(cv, x0 * k + m.e, y0 * k + m.f, w, h, 0, 0, w, h);
   for (const [z, q, u] of [[1.02, .96, 0], [1.045, .86, .18], [1.07, .74, .34]]) { const A = WAVE_A * q, ro = r1 - (r1 - r0) * u * .5, ri = r0 + (r1 - r0) * u * .5; cx.save(); cx.beginPath(); cx.arc(v.x, v.y, ro, -Math.PI / 2 - A, -Math.PI / 2 + A); cx.arc(v.x, v.y, ri, -Math.PI / 2 + A, -Math.PI / 2 - A, true); cx.closePath(); cx.clip(); cx.translate(v.x, v.y); cx.scale(z, z); cx.translate(-v.x, -v.y); cx.drawImage(bendC, 0, 0, w, h, x0, y0, x1 - x0, y1 - y0); cx.restore() } } catch (e) {} }
 // saw blades: gold ones turn one way, cold steel ones the other, each dragging a streak
 const sawS = {}; function sawPic(k) { if (sawS[k]) return sawS[k]; const c = document.createElement('canvas'); c.width = 60; c.height = 150; const g = c.getContext('2d'); for (const [w, l, q] of k > 1 ? [[24, 118, 'rgba(120,190,215,.34)'], [15, 92, 'rgba(188,232,245,.55)'], [6, 66, 'rgba(255,255,255,.8)']] : [[24, 118, 'rgba(226,92,24,.38)'], [15, 92, 'rgba(255,170,50,.6)'], [6, 66, 'rgba(255,242,190,.85)']]) { g.fillStyle = q; g.beginPath(); g.moveTo(30 - w, 28); g.quadraticCurveTo(30 - w * .8, l * .6 + 20, 30, 28 + l); g.quadraticCurveTo(30 + w * .8, l * .6 + 20, 30 + w, 28); g.arc(30, 28, w, 0, Math.PI, true); g.fill() } return sawS[k] = c }
-function drawOrbs() { const im = SPR.fx.wsaw; if (!sprOk(im)) return; for (const b of bullets) if (b.orb) { cx.save(); cx.translate(b.x, b.y); const a = Math.atan2(b.vx, -b.vy); cx.rotate(a); cx.drawImage(sawPic(b.orb), -12, -11.2, 24, 60); cx.rotate(-a + (b.orb > 1 ? -1 : 1) * T * 26 + b.a); cx.drawImage(im, -14.5, -14.5, 29, 29); cx.restore() } }
+function drawOrbs() { const im = SPR.fx.wsaw; if (!sprOk(im)) return; for (const b of bullets) if (b.orb) { cx.save(); cx.translate(b.x, b.y); const a = Math.atan2(b.vx, -b.vy); cx.rotate(a); cx.drawImage(sawPic(b.orb), -8.4, -7.8, 16.8, 42); cx.rotate(-a + (b.orb > 1 ? -1 : 1) * T * 26 + b.a); cx.drawImage(im, -10, -10, 20, 20); cx.restore() } }
 function drawWeapons() {
   const w = F.wp, on = w && state !== 'dead', L = []; for (const v of wwaves) drawBend(v);
   if (on && w.k === 'zap') drawZap(w); if (on && w.k === 'ray') { drawRay(w); L.push([1, { P: [F.x, noseY()], G: w.t < .5 ? Math.pow(w.t / .5, 2) * .8 : clamp(rayR(w) / 27, 0, 1) }]) }
   if (on && w.k === 'fire') { const end = clamp((WPN.fire - w.t) / .35, 0, 1); L.push([0, { P: [F.x, noseY()], K: Math.min(400, w.t * 950) * end, H: Float32Array.from(w.hx || Array(24).fill(F.x)) }]) }
   if (wwaves.length) L.push([2, { A: wwaves.slice(-6).map(v => [v.x, v.y, v.R, Math.round(100 * clamp((v.y - v.R + 100) / 80, .02, 1)) + (v.sd % .97)]) }]);
-  if (wballs.length) L.push([3, { A: wballs.slice(-6).map(b => [b.x, b.y + 42, Math.min(118, 30 + b.t * 320), b.sd]) }]);
+  if (wballs.length) L.push([3, { A: wballs.slice(-6).map(b => [b.x, b.y + 25, Math.min(84, 22 + b.t * 240), b.sd]) }]);
   if (L.length && !fxDraw(L)) { drawFlame(); drawWaves() } drawOrbs(); drawShells()
 }
 // only for a phone whose graphics chip can't do the above

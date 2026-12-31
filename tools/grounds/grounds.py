@@ -41,7 +41,7 @@ def scatter(n,rmin,seed,keep=None,mind=None):
     for _ in range(n*14):
         x,y=r.rand()*W*1.06-W*.03,r.rand()*H; 
         if keep is not None and not keep[int(y)%H,int(np.clip(x,0,W-1))]: continue
-        if all((x-a)**2+min(abs(y-b),H-abs(y-b))**2>(mind or rmin)**2 for a,b in P[-600:]): P.append((x,y))
+        if all((x-a)**2+min(abs(y-b),H-abs(y-b))**2>(mind or rmin)**2 for a,b in P): P.append((x,y))
         if len(P)>=n: break
     return P
 
@@ -246,21 +246,21 @@ def forest(kind):
     if kind=='c':   # the road runs up to the gate, the river leaves by the left edge
         u=np.clip((H-Y)/(H-1180),0,1); e=u*u*(3-2*u); rx=520+(400-520)*e+90/H*2*np.pi*(H-Y)*-1*(1-u)**2*.9; vx=150-38/H*2*np.pi*(H-Y)*(1-u)-330*np.clip((H-Y)/900,0,1)**1.7
     rv=np.abs(X-vx+(noise(110,3)-.5)*34); w=34+12*(noise(300,8)-.5); wat=1-sm(w,w+3,rv); bank=1-sm(w+10,w+15,rv+(noise(30,9)-.5)*16)
-    rd=np.abs(X-rx+(noise(60,41)-.5)*9); road=1-sm(40,45,rd+(noise(16,42)-.5)*9); 
-    if kind=='c': road=road*sm(1130,1165,Y)
+    rd=np.abs(X-rx+(noise(60,41)-.5)*9); road=1-sm(27,31,rd+(noise(16,42)-.5)*9); 
+    if kind=='c': road=road*sm(1058,1086,Y)
     base=tones(noise(90,12),['#4c5a2c','#566432','#5f6d37'],3); grass=tones(noise(70,14),['#7f8142','#8b8c49','#989650'],4); dirt=tones(noise(60,44),['#8f7448','#9c8052','#a98c5c'],8); ew=1-sm(70,260,np.minimum(Y,H-Y)); clear=noise(430,21 if kind=='a' else 27,3)*(1-ew)+noise(430,21,3)*ew; cl=sm(.62,.65,clear)*(1-bank)
-    huts={'a':[('hut_0',352,560,0),('piles_0',330,1500,1),('hut_0',690,1790,1)],'b':[('piles_0',330,420,0),('hut_0',318,640,0),('hut_0',704,1120,1),('piles_0',344,1690,1)],'c':[]}[kind]
+    huts={'a':[('hut_0',340,524,0),('hut_0',402,600,1),('piles_0',330,1500,1),('hut_0',676,1760,1),('piles_0',704,1860,0)],'b':[('piles_0',330,420,0),('hut_0',318,612,0),('hut_0',384,680,1),('hut_0',692,1080,1),('hut_0',712,1176,0),('piles_0',344,1690,1)],'c':[]}[kind]
     yard=np.zeros((H,W),np.float32)
-    for n,x,y,f in huts: yard=np.maximum(yard,1-sm(92,112,np.hypot(X-x,(Y-y)*1.12)+(noise(40,51)-.5)*50))
-    if kind=='c': yard=np.maximum(yard,1-sm(.99,1.03,((np.abs(X-400)/372)**3.2+(np.abs(Y-895)/292)**3.2)+(noise(50,52)-.5)*.10))
+    for n,x,y,f in huts: yard=np.maximum(yard,1-sm(56,70,np.hypot(X-x,(Y-y)*1.12)+(noise(30,51)-.5)*36))
+    if kind=='c': yard=np.maximum(yard,1-sm(.99,1.03,((np.abs(X-400)/272)**3.+(np.abs(Y-895)/218)**3.)+(noise(50,52)-.5)*.10))
     img=mix(base,grass,np.maximum(np.maximum(cl,bank*(1-wat)),yard)); img=mix(img,dirt,yard*sm(.44,.52,noise(70,53))*.85); img=mix(img,bgr('#b79a63'),bank*(1-wat)*sm(.45,.55,noise(60,31))*.8)
     img=mix(img,dirt*1.06,road); 
-    for o in (-17,17): img=img*(1-.13*(1-sm(4,7,np.abs(X-rx-o+(noise(40,45)-.5)*6)))*road)[...,None]
-    img=img*(1-.16*(sm(33,42,rd)*road))[...,None]
-    keep=(rv>w+27)&(rd>70)&(clear<.62)&(yard<.05); ek=(np.abs(X-wave(*RIV['a'])+(noise(110,3)-.5)*34)>w+27)&(np.abs(X-wave(*ROAD['a'])+(noise(60,41)-.5)*9)>70)&(noise(430,21,3)<.62)&(np.minimum(Y,H-Y)<48); r=np.random.RandomState(4); E0=[(x,y,r.uniform(27,41),0) for x,y in scatter(60,0,71,ek,mind=39)]; P=[p for p in scatter(560,0,6 if kind=='a' else 16 if kind=='b' else 26,keep&(np.minimum(Y,H-Y)>=48),mind=39) if all((p[0]-a[0])**2+min(abs(p[1]-a[1]),H-abs(p[1]-a[1]))**2>1500 for a in E0)]; P=E0+[(x,y,r.uniform(27,41),0) for x,y in P]
+    for o in (-11,11): img=img*(1-.13*(1-sm(2.6,5,np.abs(X-rx-o+(noise(40,45)-.5)*6)))*road)[...,None]
+    img=img*(1-.16*(sm(22,29,rd)*road))[...,None]
+    keep=(rv>w+20)&(rd>48)&(clear<.62)&(yard<.05); ek=(np.abs(X-wave(*RIV['a'])+(noise(110,3)-.5)*34)>w+20)&(np.abs(X-wave(*ROAD['a'])+(noise(60,41)-.5)*9)>48)&(noise(430,21,3)<.62)&(np.minimum(Y,H-Y)<36); r=np.random.RandomState(4); E0=[(x,y,r.uniform(20,31),0) for x,y in scatter(90,0,71,ek,mind=29)]; P=[p for p in scatter(1050,0,6 if kind=='a' else 16 if kind=='b' else 26,keep&(np.minimum(Y,H-Y)>=36),mind=29) if all((p[0]-a[0])**2+min(abs(p[1]-a[1]),H-abs(p[1]-a[1]))**2>840 for a in E0)]; P=E0+[(x,y,r.uniform(20,31),0) for x,y in P]
     img,on,s=pinesOn(img,P); wt=tones(noise(120,15,4,sx=.4),['#3d6d74','#47797f','#52868b'],6); sp=sm(.70,.73,noise(26,18,2,sx=2.4)); wt=mix(wt,bgr('#9fc0b8'),sp*.5); wt=wt*(1-.28*(sm(w-13,w,rv))[...,None]); img=mix(img,wt*(1-.25*s[...,None]),wat*(1-blur(on.astype(np.float32),.6)))
-    for n,x,y,f in huts: img=paste(img,n,x,y,flip=bool(f))
-    if kind=='c': img=paste(img,'fort_0',400,900,dim=.12,sh=(8,10))
+    for n,x,y,f in huts: img=paste(img,n,x,y,k=2/3*.66,sh=(7,9),flip=bool(f))
+    if kind=='c': img=paste(img,'fort_0',400,900,k=2/3*.66,dim=.12,sh=(6,8))
     img=img*.95; out(img,'timber'+kind.upper())
 def rgba(img,a,name,x0,y0,x1,y1): img=np.clip(img,0,255); q=np.dstack([img,np.clip(a,0,1)*255])[y0:y1,x0:x1].astype(np.uint8); cv2.imwrite(TP+name+'.png',q); print(name,q.shape)
 def caps():   # the treetops that hide a gun: the forest's own pines, in two halves that pull apart; and the bare patch a tower or a gun pit stands on
