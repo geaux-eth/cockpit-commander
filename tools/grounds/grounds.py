@@ -183,30 +183,30 @@ def agarica(keepcap=lambda x,y,R:True,ret=False):   # the Mushroom Gnomes' meado
     out(img,'agarica')
 # ---- each clan's airfield, laid over its own ground. LAY = where things stand (game units, the same list as in master.html)
 LAY=dict(gun=[(56,90),(306,330),(56,650),(56,1000)],hangar=[(290,130),(290,480),(72,830)],tank=[(70,235),(292,700)],dump=[(66,440),(296,880)],light=[(118,330),(244,590),(118,560),(240,800)],prize=[(284,1016)])
-KIND=[('timbered','agarica',['#a58a5a','#b59a68','#c4aa77'],'#8c7044','#f3e2bd','#5d4a2c'),('plank','timber',['#8d6038','#9a6b3f','#a87848'],'#6d4727','#e3d3a0','#3b2817'),('slab','daggers',['#8b959d','#9aa4ab','#a9b2b7'],'#6f7a83','#f5f4ec','#39444d'),('slab','canyon',['#c98f58','#d49c64','#deaa74'],'#a86f40','#f6e3bd','#6b4226'),('slab','aether',['#e9dfc6','#f1e9d4','#f8f2e2'],'#d3c7a6','#dba838','#9a8a5e'),('slab','gloom',['#4d4763','#58516f','#645c7c'],'#3b3650','#c9b6e6','#1b1826')]
+KIND=[('timbered','agarica',['#a58a5a','#b59a68','#c4aa77'],'#8c7044','#f3e2bd','#5d4a2c'),('plank','timberA',['#8d6038','#9a6b3f','#a87848'],'#6d4727','#e3d3a0','#3b2817'),('slab','daggers',['#8b959d','#9aa4ab','#a9b2b7'],'#6f7a83','#f5f4ec','#39444d'),('slab','canyon',['#c98f58','#d49c64','#deaa74'],'#a86f40','#f6e3bd','#6b4226'),('slab','aether',['#e9dfc6','#f1e9d4','#f8f2e2'],'#d3c7a6','#dba838','#9a8a5e'),('slab','gloom',['#4d4763','#58516f','#645c7c'],'#3b3650','#c9b6e6','#1b1826')]
 def field(i):
     kind,g,C,line,mark,edge=KIND[i]; src=cv2.imread(O+g+'.webp').astype(np.float32); img=src.copy()
     e=316+(noise(150,400+i,3)-.5)*56; d=np.abs(X-400)-e; on=1-sm(-1.5,1.5,d); sh=blur(np.roll(np.roll(on,14,0),12,1),5); img=img*(1-.45*(sh*(1-on))[...,None])
     slab=tones(noise(120,410+i,4),C,5,.05)
     if kind=='plank':
-        st=np.floor(Y/28); slab=slab*(1+.05*np.sin(st*12.9898*3.1))[...,None]; ln=(np.mod(Y,28)<2.2)|((np.mod(X+st*137.,216)<2.2)); slab=mix(slab,bgr(line),blur(ln.astype(np.float32),.5)*.9)
+        st=np.floor(Y/20); slab=slab*(1+.05*np.sin(st*12.9898*3.1))[...,None]; ln=(np.mod(Y,20)<1.8)|((np.mod(X+st*97.,148)<1.8)); slab=mix(slab,bgr(line),blur(ln.astype(np.float32),.5)*.9)
     elif kind=='slab':
-        st=np.floor(Y/112); ln=(np.mod(Y,112)<2.6)|((np.mod(X+(st%2)*70,140)<2.6)); slab=mix(slab,bgr(line),blur(ln.astype(np.float32),.5)*.85); cr=sm(.505,.5,np.abs(noise(70,420+i,3)-.5)+.497)*0; slab=mix(slab,bgr(line),cr)
+        st=np.floor(Y/70); ln=(np.mod(Y,70)<2)|((np.mod(X+(st%2)*46,92)<2)); slab=mix(slab,bgr(line),blur(ln.astype(np.float32),.5)*.85); cr=sm(.505,.5,np.abs(noise(70,420+i,3)-.5)+.497)*0; slab=mix(slab,bgr(line),cr)
     else: slab=mix(slab,bgr(line),sm(.60,.64,noise(44,421,3))*.35)
     rim=sm(-13,-10,d); slab=mix(slab,bgr(edge),rim*.85); img=mix(img,slab,on)
     rw=np.abs(X-400)-66; run=1-sm(-1,1,rw); dark=bgr(line)*.86; img=mix(img,tones(noise(90,430+i,3),['#%02x%02x%02x'%tuple(int(min(255,max(0,v*k))) for v in dark[::-1]) for k in (.92,1.,1.08)],3),run*.94)
-    img=mix(img,bgr(mark),(1-sm(0,1.5,np.abs(rw+8)-2.5))*.85); da=(np.abs(X-400)<4.5)&(np.mod(Y,160)<84); img=mix(img,bgr(mark),blur(da.astype(np.float32),.6)*.9)
+    img=mix(img,bgr(mark),(1-sm(0,1.5,np.abs(rw+6)-1.6))*.85); da=(np.abs(X-400)<3)&(np.mod(Y,112)<58); img=mix(img,bgr(mark),blur(da.astype(np.float32),.6)*.9)
     px=lambda x,y:((x+20)*2,y*2)
     def pad(x,y,R,ring=False):
         x,y=px(x,y); dd=np.hypot(X-x,Y-y)-R; img[:]=mix(img,bgr(line)*.93,(1-sm(-1,1,dd))*.8); 
-        if ring: img[:]=mix(img,bgr(mark),(1-sm(0,1.5,np.abs(dd+12)-3))*.95)
+        if ring: img[:]=mix(img,bgr(mark),(1-sm(0,1.5,np.abs(dd+8)-2))*.95)
     for x,y in LAY['prize']:
-        X0,Y0=px(x,y); t=(np.abs(Y-Y0)<22)&(X>466)&(X<X0); img=mix(img,bgr(line)*.93,blur(t.astype(np.float32),.8)*.8); pad(x,y,112,True)
-    for k,R in(('hangar',0),('tank',62),('dump',56),('gun',62)):
+        X0,Y0=px(x,y); t=(np.abs(Y-Y0)<15)&(X>466)&(X<X0); img=mix(img,bgr(line)*.93,blur(t.astype(np.float32),.8)*.8); pad(x,y,74,True)
+    for k,R in(('hangar',0),('tank',41),('dump',37),('gun',41)):
         for x,y in LAY[k]:
             if R: pad(x,y,R)
-            X0,Y0=px(x,y+ (62 if k=='hangar' else 0))
-            if k=='hangar': t=(np.abs(Y-Y0)<20)&(np.abs(X-400)>64)&((X>400)==(X0>400))&(np.abs(X-400)<abs(X0-400)+20); img=mix(img,bgr(line)*.93,blur(t.astype(np.float32),.8)*.8)
+            X0,Y0=px(x,y+ (41 if k=='hangar' else 0))
+            if k=='hangar': t=(np.abs(Y-Y0)<13)&(np.abs(X-400)>64)&((X>400)==(X0>400))&(np.abs(X-400)<abs(X0-400)+13); img=mix(img,bgr(line)*.93,blur(t.astype(np.float32),.8)*.8)
     out(img,f'field{i}',82)
 def fields():
     for i in range(6): field(i)
@@ -224,8 +224,17 @@ def hold0():   # the clearing Eastway holds at Agarica, for Ground Crew: 400 x 6
     for q in(-13,13): img=mix(img,bgr('#8c7044'),(1-sm(3,5,np.abs(np.abs(X-(400+70*np.sin(Y/210.)))-13)))*(Y<900)*.18)
     def pad(x,y,R): 
         dd=np.hypot(X-(x+20)*2,Y-y*2)-R*2+(noise(30,605,2)-.5)*14; img[:]=mix(img,bgr('#94784a'),(1-sm(-2,2,dd))*.75)
-    for q in((180,524,48),(62,470,40),(312,456,32),(322,556,34),(256,592,30),(268,512,26)): pad(*q)
+    for q in((180,524,32),(62,470,26),(312,456,21),(322,556,22),(256,592,20),(268,512,17)): pad(*q)
     g=finish(img)[:1360]; cv2.imwrite(O+'hold0.webp',g,[cv2.IMWRITE_WEBP_QUALITY,86]); print('hold0',g.shape)
+def farshore():   # where the convoy's bridge ends (Dec 31, to the one scale): meadow, small round trees, the road, the beach. 400 x 500 in the game; the water's edge is 388 down
+    c=776+(16*np.sin(X/70+.5)+9*np.sin(X/29+1.3))+(noise(70,701,3)-.5)*16; d=c-Y; n=noise(40,702,3); rx=400+34*np.sin(np.clip(740-Y,0,None)/230.); rd=np.abs(X-rx+(noise(60,703)-.5)*8); road=1-sm(33,37,rd+(noise(16,704)-.5)*8)
+    img=mix(tones(noise(120,705,4),['#6d8a3a','#789543','#84a04b'],4),tones(noise(80,706),['#93a84f','#9fb259'],4),sm(.56,.6,noise(210,707,3))); sand=tones(noise(60,708,3)*.6+sm(0,90,d)*.4,['#c9ad72','#d8c08a','#e3d0a0'],4,.05); img=mix(img,sand,1-sm(62,74,d+(n-.5)*30))
+    img=mix(img,tones(noise(60,709),['#a58a5a','#b59a68','#c0a673'],8),road); 
+    for o in(-13,13): img=img*(1-.14*(1-sm(3,5.5,np.abs(X-rx-o+(noise(40,710)-.5)*6)))*road)[...,None]
+    r=np.random.RandomState(8); P=[(x,y,r.uniform(17,30),0) for x,y in scatter(420,0,711,(rd>66)&(d>112)&(noise(230,712,3)>.5),mind=27)]
+    def leaf(xx,yy,R,z,k): a=np.arctan2(yy,xx)+k; e=.86+.16*np.abs(np.sin(a*4)); d=np.hypot(xx,yy)/R; q=d/e; g=(noise(9,713,3)-.5)[0:1,0:1]*0+np.sin(a*3+k*2+d*5)*np.sin(d*9+k)*.16; return np.where(q<1,np.sqrt(np.clip(1-q*q,0,1))*R*.9+14+g*R*.7,-1e3)
+    h,ID=bumps(P,leaf); on=h>-900; hh=np.where(on,h,0); s=shade_(hh,.9,36,1.3); t=tones(light(hh,.8)*.75+ID*.2,['#38552c','#456636','#547a40','#668d4b'],7,.05); img=img*(1-.42*s[...,None]); img=mix(img,t*(1-.14*s[...,None]),blur(on.astype(np.float32),.6)); img=mix(img,bgr('#a98f5c'),(1-sm(5,16,d+(n-.5)*8))*.75); img=finish(img).astype(np.float32)
+    foam=(1-sm(0,3,np.abs(d+7)-4))*.95; foam2=(1-sm(0,3,np.abs(d+24+(n-.5)*14)-2.2))*.6; shal=(1-sm(0,60,-d))*(d<=0)*.45; a=sm(-1.5,1.5,d); col=np.zeros_like(img)+bgr('#8fd0c8'); f=np.maximum(foam,foam2)*(d<2); col=mix(col,bgr('#f3efdc'),f); al=np.maximum(a,np.maximum(shal,f)); q=np.dstack([mix(col,img,a),al*255])[:1000]; cv2.imwrite(O+'farshore.webp',np.clip(q,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,86]); print('farshore',q.shape)
 # the same base at the other five places, each on its own ground (GEAUX, Dec 28): the place's painted land above, a clearing below in that land's own dirt, snow, sand, stone or mud
 # ---- TIMBERWATCH, mission 2 (GEAUX, Dec 30): two stretches of forest that take turns (same river and road at both ends), then the clearing the fortress stands in.
 TP='/home/claude/cockpit-commander/art/timber/'
@@ -281,7 +290,7 @@ def holdN(i,off={1:560,2:300,3:300,4:700,5:200}):
     img=mix(img,bgr(ed),blur((1-sm(-2,2,d-16)).astype(np.float32),5)*.5); img=mix(img,bgr(ed),1-sm(-2,2,d-7)); img=mix(img,dirt,on)
     def pad(x,y,R):
         dd=np.hypot(X-(x+20)*2,Y-y*2)-R*2+(noise(30,605,2)-.5)*14; img[:]=mix(img,dk,(1-sm(-2,2,dd))*.7)
-    for q in((180,524,48),(62,470,40),(312,456,32),(322,556,34),(256,592,30),(268,512,26)): pad(*q)
+    for q in((180,524,32),(62,470,26),(312,456,21),(322,556,22),(256,592,20),(268,512,17)): pad(*q)
     g=finish(img)[:1360]; cv2.imwrite(O+f'hold{i}.webp',g,[cv2.IMWRITE_WEBP_QUALITY,84]); print('hold',i,g.shape,os.path.getsize(O+f'hold{i}.webp')//1024)
 def holds():
     for i in HOLD: holdN(i)

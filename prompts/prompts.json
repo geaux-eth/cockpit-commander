@@ -8,7 +8,7 @@
    "id": "ui-look",
    "name": "Play the test copy and OK the new look",
    "who": "GEAUX",
-   "note": "New Dec 31: everything on the ground in all four missions is drawn to one scale. New Dec 30: Timberwatch, The Frozen Daggers with DRAKKEN, Crying Sun Canyon with WARPATH, and the big power-ups. New Dec 29: memos on the bulletin board, Warden medals with turning propellers, the strike taught in the practice flight, points instead of XP, loading up with supplies, bounties, the hat rack, and Agarica free for everyone. The live game keeps the old look until you say yes.",
+   "note": "New Dec 31: everything on the ground is drawn to one scale, in all four missions, the bounties and Ground Crew. New Dec 30: Timberwatch, The Frozen Daggers with DRAKKEN, Crying Sun Canyon with WARPATH, and the big power-ups. New Dec 29: memos on the bulletin board, Warden medals with turning propellers, the strike taught in the practice flight, points instead of XP, loading up with supplies, bounties, the hat rack, and Agarica free for everyone. The live game keeps the old look until you say yes.",
    "done": false
   },
   {
@@ -72,7 +72,7 @@
    "name": "Bring the bounties and Ground Crew to the same scale",
    "who": "Claude",
    "note": "The four missions are finished. Enemy Convoy, Base Strike, Night Raid and Ground Crew still have the old, bigger trucks, hangars and guns. Only the sizes change, not how they play.",
-   "done": false
+   "done": true
   },
   {
    "id": "gloomwater",
