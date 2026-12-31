@@ -141,14 +141,24 @@ def aether():
     h,_=bumps(P,puff); on=h>-900; hh=np.where(on,h,-14).astype(np.float32); hh=blur(hh,1.6); l=light(hh,.62); s=shade_(np.where(on,hh,-40).astype(np.float32),.8,80,1.6); v=l*.66+np.clip(hh/110,0,1)*.34; t=tones(v,['#8fa9bb','#a9bcc6','#c4cfcf','#d9d8c9','#e6dfcb'],7,.03); t=mix(t,bgr('#8fa6bd'),s*.38); img=mix(img,bgr('#6d96a6'),s*.35); img=mix(img,t,blur(on.astype(np.float32),1.1))
     for q in [(250,470,1.15),(300,520,.8),(560,1330,1.2),(516,1392,.75),(612,1384,.7),(200,1900,.95)]: turret(img,*q)
     out(img,'aether',80)
-def aeSea(name,sd,cut):   # Mission 5, Aetheris (Dec 31): the cloud sea far below, late in the day: slate and mauve with warm tops, dark enough that ivory planes and red fire stand out on it
-    land=tones(noise(260,91+sd,4),['#3f5f73','#476a7c','#517584'],6,.08); dens=warp(noise(380,93+sd,4,.5),60,170,94+sd); r=np.random.RandomState(20+sd); P=[]
-    for _ in range(round(7000*H/2240)):
-        x,y=r.rand()*W*1.1-W*.05,r.rand()*H; v=dens[int(y)%H,int(np.clip(x,0,W-1))]; q=min(1,(v-cut)/.14)
-        if v>cut: P.append((x,y,r.uniform(12,26)+q*r.uniform(8,52)*(1 if r.rand()<.5 else .45),q*58))
-    def puff(xx,yy,R,z,k): d2=(xx*xx+yy*yy)/(R*R); return np.where(d2<1,np.sqrt(np.clip(1-d2,0,1))*R*.9+z,-1e3)
-    h,_=bumps(P,puff); on=h>-900; hh=np.where(on,h,-14).astype(np.float32); hh=blur(hh,1.4); l=light(hh,.7); s=shade_(np.where(on,hh,-40).astype(np.float32),.7,90,1.6); v=l*.62+np.clip(hh/125,0,1)*.42
-    t=tones(v,['#4b5f78','#586d85','#687c90','#7a8a98','#8f979d','#a69f9a'],7,.04); t=mix(t,bgr('#43586f'),s*.45); img=mix(land,bgr('#39566b'),s*.45); img=mix(img,t,blur(on.astype(np.float32),1.2)); out(img,name,95)
+def aeSea(name,sd,cut):   # Mission 5, Aetheris (Dec 31): the cloud sea far below. Drawn the way the title sky's clouds are: flat scalloped shapes in a few tones, never lit balls (GEAUX, Dec 31: "Everything here looks like 3D models")
+    img=tones(noise(260,91+sd,4),['#41627a','#486b81','#507488'],6,.08); dens=warp(noise(400,93+sd,4,.5),60,170,94+sd); r=np.random.RandomState(20+sd)
+    def discs(P,k,ox,oy):   # the union of the puffs, each k of its size and slid up toward the light
+        m=np.zeros((H+400,W),np.uint8)
+        for x,y,R in P:
+            for q in (y,y+H,y-H):
+                if -200<q<H+200: cv2.circle(m,(int((x+ox*R)*8),int((q+oy*R+200)*8)),int(R*k*8),255,-1,cv2.LINE_AA,3)
+        return warp(m[200:-200].astype(np.float32)/255,9,46,700)   # a brush's edge, not a compass's
+    hl=noise(150,97+sd,3); at=lambda q:hl[int(q[1])%H,int(np.clip(q[0],0,W-1))]
+    T=[('#5a7189','#667d94','#7088a0'),('#6b8096','#8096a8','#93a5b2'),('#7d90a1','#97a6b1','#b0b4b5')]
+    for t,(c,n,lo,hi) in enumerate(((cut-.02,900,22,52),(cut+.05,640,26,66),(cut+.12,420,24,72))):
+        P=[]
+        for _ in range(round(n*H/2240)*3):
+            x,y=r.rand()*W*1.16-W*.08,r.rand()*H; v=dens[int(y)%H,int(np.clip(x,0,W-1))]
+            if v>c: P.append((x,y,r.uniform(lo,lo+(hi-lo)*min(1,(v-c)/.07+.25))))
+        m=discs(P,1,0,0); s=np.roll(np.roll(blur(m,5),26+t*8,0),16+t*5,1); img=img*(1-.24*(s*(1-m)))[...,None]; a,b,d=T[t]; img=mix(img,bgr(a),m); img=mix(img,bgr(b),discs(P,.86,-.13,-.17)*m); img=mix(img,bgr(d),discs([q for q in P if at(q)>.5],.74,-.2,-.26)*m)
+        if t==2: img=mix(img,bgr('#c4bdb1'),discs([q for q in P if at(q)>.58],.6,-.27,-.36)*m)
+    out(img,name,95)
 def ae0():   # painted as one sky twice as tall, then cut in two, so the pair runs on without a seam
     global H,Y,X; h0=H; H=4480; Y,X=np.mgrid[0:H,0:W].astype(np.float32); aeSea('ae',0,.46); H=h0; Y,X=np.mgrid[0:H,0:W].astype(np.float32)
     g=cv2.imread(O+'ae.webp'); os.remove(O+'ae.webp'); [cv2.imwrite(O+f'ae{i}.webp',g[(1-i)*2240:(2-i)*2240],[cv2.IMWRITE_WEBP_QUALITY,80]) for i in (0,1)]
