@@ -3,6 +3,7 @@ Everything is measured in game px at the one scale (3.76 px a meter): a dead tre
 What's here is what the map shows at Gloomwater: black water in a drowned wood, moss, dead trees, lily pads, walkways on posts, fog lying low."""
 import numpy as np, cv2, sys
 R='/home/claude/cockpit-commander/art/'; GW,GH=400,1120; Z=6; W,H=GW*Z,GH*Z
+WET={'w0','w1','w2','w3','s1','s2','gl','rip','#27304f','#2f3a59','#232a48'}   # tones that lie in or on the water
 rgb=lambda c:np.array([int(c[i:i+2],16) for i in(5,3,1)],np.uint8)
 C=dict(w0='#333a5c',w1='#3d466d',w2='#48537d',w3='#56628d',gl='#cfc8dc',s1='#4d6480',s2='#617a8c',mud='#6d6059',mud2='#85766a',g0='#3f4c42',g1='#4d5b47',g2='#5e6c4b',g3='#707c50',
        d0='#2c2438',d1='#5a4a62',d2='#8b778c',t0='#26352f',t1='#364a3d',t2='#4b5f45',t3='#647550',p0='#4f7058',p1='#6d8f66',fl='#d9b9d6',b0='#54443f',b1='#7b6352',b2='#a08668',fog='#8f92bd',rd='#7f8a58',rip='#6f7ba6',st='#77728a',st2='#9a94a6')
@@ -12,7 +13,7 @@ def noise(cx,cy,seed,octs=3):
         gy,gx=max(2,round(GH/cy*2**o)),max(2,round(GW/cx*2**o)); g=np.random.RandomState(seed*13+o).rand(gy,gx).astype(np.float32); g=np.pad(g,2,'wrap'); b=cv2.resize(g,(round((gx+4)*w/gx),round((gy+4)*h/gy)),interpolation=cv2.INTER_CUBIC); y0,x0=round(2*h/gy),round(2*w/gx); out=out+b[y0:y0+h,x0:x0+w]*k;t+=k;k*=.45
     return cv2.resize(np.pad(out/t,((2,2),(0,0)),'wrap'),(W,H+16),interpolation=cv2.INTER_CUBIC)[8:-8]
 class P:
-    def __init__(s): s.im=np.zeros((H,W,3),np.uint8); s.im[:]=rgb(C['w0'])
+    def __init__(s): s.im=np.zeros((H,W,3),np.uint8); s.im[:]=rgb(C['w0']); s.top=s.new()   # top = everything standing above the water: what DOOMTOOTH swims behind
     def new(s): return np.zeros((H,W),np.uint8)
     def poly(s,m,pts,v=1):
         q=np.array(pts,float)*Z
@@ -24,6 +25,7 @@ class P:
     def put(s,m,c,clip=None,al=1.):
         m=m>0
         if clip is not None: m=m&(clip>0)
+        if c not in WET: s.top[m]=1
         c=rgb(C.get(c,c)); s.im[m]=c if al>=1 else (s.im[m]*(1-al)+c*al).astype(np.uint8)
 def smooth(pts,n=10):
     Q=np.array(pts,float);N=len(Q);o=[]
@@ -122,6 +124,7 @@ def paint(o,seed,name=None):
     if o.get('fog'): im=im*(1-.30*fg[...,None])+rgb(C['fog']).astype(np.float32)*.30*fg[...,None]
     g=np.random.RandomState(9).rand(GH*2//3+2,GW*2//3+2).astype(np.float32); im+=(cv2.resize(g,(GW*2,GH*2))-.5)[...,None]*5
     im=np.clip(im,0,255).astype(np.uint8)
+    if name: cv2.imwrite(f'/home/claude/cockpit-commander/tools/gloom/src/{name}_top.png',cv2.resize(s.top*255,(GW*2,GH*2),interpolation=cv2.INTER_AREA))
     if name: cv2.imwrite(R+f'grounds/{name}.webp',im,[cv2.IMWRITE_WEBP_QUALITY,84])
     return im
 GW0=dict(land=[(14,110,86,92),(392,240,74,118),(30,470,100,76),(214,640,62,40),(398,712,84,112),(4,868,70,112),(306,985,98,58),(196,300,30,20),(150,770,34,22)],pool=[(24,128,20,12),(384,268,17,24),(20,862,18,24)],reeds=260,
