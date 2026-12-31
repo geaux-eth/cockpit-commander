@@ -1,6 +1,6 @@
 # Gloomwater before it's built: land, water, every enemy and DOOMTOOTH at the game's one scale -> one picture for GEAUX
 import math,numpy as np,cv2; from PIL import Image,ImageDraw,ImageFont,ImageFilter
-R='/home/claude/cockpit-commander/art/'; K=3; W,H=360,640; N=lambda n:Image.open(f'/tmp/sw/{n}.png').convert('RGBA')
+R='/home/claude/cockpit-commander/art/'; K=3; W,H=360,640; N=lambda n:Image.open(f'/home/claude/cockpit-commander/tools/gloom/src/{n}.png').convert('RGBA')
 def rz(im,z): return im.resize((max(1,round(im.width*z)),max(1,round(im.height*z))),Image.LANCZOS)
 def trim(i): return i.crop(i.getbbox())
 def flat(c,m,x,y,col,al):   # one flat tone in the shape of a mask
@@ -46,12 +46,9 @@ def gator(open_): i=Image.open(R+f"bosses/{'gatorOpen' if open_ else 'gator'}.we
 ZG=.72
 def B():
     c=tile(250,1); g=rz(gator(1),ZG); foam(c,g,180,186,11,15,6,40); put(c,g,180,186); fire(c,[(180,430),(160,424),(200,424),(140,414),(220,414),(118,398),(242,398),(180,462),(80,250),(66,276),(284,250),(300,276)]); craft(c,'bomber-clean.webp',196,566,100); prop(c,178,540,1,34); prop(c,214.5,540,2,34); return c
-def Cc():
-    c=tile(760,1); g=rz(gator(0),ZG); under(c,g.rotate(38,expand=True,resample=Image.BICUBIC),176,250,.8); a=math.radians(38)
-    q=np.asarray(g).copy(); hot=(q[...,0]>200)&(q[...,1]>70)&(q[...,2]<120)&(q[...,3]>200); hot[:int(q.shape[0]*.66)]=False; q[~hot]=0; put(c,Image.fromarray(q).rotate(38,expand=True,resample=Image.BICUBIC),176,250)
-    rings(c,250,356,[(40,20,150,1.4),(40,190,300,1.2),(56,40,120,1),(56,210,280,1),(72,60,140,.9)]); sub(c,300,120,-12,8); fire(c,[(292,186),(302,188),(284,214),(294,216)])
-    craft(c,'heli-clean.webp',120,556,30); rotor(c,120,545); return c
+def Cc():   # him under the water, from surface.py: a murky shape, eyes shut to two glowing slits (GEAUX, Dec 31)
+    import subprocess,os; subprocess.run(['python3','/home/claude/cockpit-commander/tools/gloom/surface.py','look','3.35'],env={**os.environ,'SK':'3'},check=True); return Image.open('/tmp/surf.jpg').convert('RGBA')
 if __name__=='__main__':
-    F=ImageFont.truetype('/home/claude/fonts/saira.ttf',44); L=[(A(),'THE WAY IN'),(B(),'DOOMTOOTH'),(Cc(),'UNDER THE WATER')]; o=Image.new('RGB',(len(L)*(W*K+30)-30,H*K+90),'#efe4c8'); d=ImageDraw.Draw(o)
+    F=ImageFont.truetype('/home/claude/fonts/saira.ttf',44); L=[(A(),'THE WAY IN'),(Cc(),'UNDER THE WATER'),(B(),'HE COMES UP')]; o=Image.new('RGB',(len(L)*(W*K+30)-30,H*K+90),'#efe4c8'); d=ImageDraw.Draw(o)
     for i,(c,s) in enumerate(L): o.paste(c.convert('RGB'),(i*(W*K+30),90)); d.text((i*(W*K+30)+24,18),s,font=F,fill='#3a2a1c')
     o.save('/home/claude/Gloomwater first look.jpg',quality=89); print(o.size)
