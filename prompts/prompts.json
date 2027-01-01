@@ -50,8 +50,8 @@
    "id": "robot-name",
    "name": "The Robot Gnome's name",
    "who": "GEAUX",
-   "note": "You're asking his owner. Pictures of his three forms are in our chat.",
-   "done": false
+   "note": "Your name, Dec 31: THE SECRET WEAPON.",
+   "done": true
   },
   {
    "id": "frozen-daggers",
@@ -106,7 +106,7 @@
    "id": "robot-fights",
    "name": "The Robot Gnome: three fights",
    "who": "Claude",
-   "note": "Your pick, Dec 28. First the jet, then the warrior, then the siege gun. The picture of all three over Prodesta is in our chat, waiting for your yes.",
+   "note": "First the jet, then the warrior, then the siege gun, from behind your plane. It opens with the Mage, angry, calling him in by radio. His lines are in our chat, waiting for your yes.",
    "done": false
   },
   {
