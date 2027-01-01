@@ -34,9 +34,9 @@
   },
   {
    "id": "boss-look-listen",
-   "name": "Watch DRAKKEN arrive and hear the seven boss tunes",
+   "name": "Watch WARPATH arrive and The Secret Weapon change shape",
    "who": "GEAUX",
-   "note": "The video is in the chat. The music is on the Squad Leader boss music page. Say what to change, or say go.",
+   "note": "Three videos in the chat: WARPATH arrives, The jet becomes the warrior, The warrior becomes the siege gun. Say what to change, or say go and they go in the game.",
    "done": false
   },
   {
@@ -57,14 +57,14 @@
    "id": "boss-videos",
    "name": "A video for every boss's arrival",
    "who": "Claude",
-   "note": "WARPATH, TONITRUS, the Dreadnought, Timberwatch's fortress and DOOMTOOTH, each sent to you before it goes in the game.",
+   "note": "DRAKKEN's is in the test copy. TONITRUS, the Dreadnought, Timberwatch's fortress and DOOMTOOTH are still to make, each sent to you before it goes in the game.",
    "done": false
   },
   {
    "id": "boss-music",
-   "name": "Boss music in the game",
+   "name": "New music and effects for the opening movie",
    "who": "Claude",
-   "note": "Each boss's tune takes over when it arrives. Your own tracks stay on the missions. The opening movie gets the same music and effects once YBJ's recording is in.",
+   "note": "Once YBJ's recording is in, so they can be timed to the voice. The seven boss tunes are already in the test copy.",
    "done": false
   },
   {
