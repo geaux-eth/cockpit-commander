@@ -92,6 +92,10 @@ INCOMING ENEMY WARSHIP || Second message, before DRAKKEN
 DRAKKEN || Third message, her name || yours
 INCOMING ENEMY WAR TRAIN || Second message, before WARPATH
 WARPATH || Third message, and the title of the slip when the bomber starts bombing it || yours
+INCOMING ENEMY FORTRESS || Second message, before TONITRUS
+TONITRUS || Third message || yours
+INCOMING ENEMY SUBMARINE || Second message, before DOOMTOOTH
+DOOMTOOTH || Third message, as his eyes open, and the title of the slip when the bomber starts bombing him || yours
 DREADNOUGHT || Third message || yours
 MISSION CLEAR || When the boss goes down
 VICTORY! || When the last boss goes down
@@ -111,9 +115,9 @@ That's their war train. Wreck it! || Boss || - || That's WARPATH. Everything the
 # Aetheris|What Orpington says on the way in, and when TONITRUS arrives. Both are stand-ins until you pick the words.|w_land
 Crystal towers stand on the islands, and gun platforms hang between them. A helicopter's guns can pick off their rotors. || Orders || - || Aetheris has never landed. It sits above the clouds with more guns than we have hangars, and the Light Magic Clan will meet you on the way up.
 That's their flying fortress. Knock out its rotors! || Boss || - || That's the fortress. Go for the rotors. Without them it can't hold the sky.
-# Gloomwater|Not built yet.|w_gloom
+# Gloomwater|What Orpington says on the way in, and when DOOMTOOTH comes up. The second one is a stand-in until you pick the words.|w_gloom
 The Dark Magic Clan. Purple smoke, nasty tricks, no weak spot. Fly smart, pilots. || Orders || - || Fog and dead trees, and the Dark Magic Clan likes it that way. They'll vanish in front of you and come back behind you. Trust your guns, not your eyes.
-Dark airship! Stay out of that smoke! || Boss || - || Something big in the fog. Stay out of that smoke.
+When that mouth opens, hit the furnace! || Boss || - || So that's what's been under us. Wait for the mouth to open, then go for the furnace.
 # Prodesta|Not built yet. The fight becomes the jet, the warrior, then the siege gun.|w_prodesta
 The Robot Gnome. He transforms, and it's just you and him. Bombers crack that armor. || Orders || - || Every aircraft the gnomes fly was built in Prodesta. The one who builds them is still in there, and he has built something for himself.
 Here he comes! || Boss || - || There he is. Whatever that is he's wearing, shoot it.

@@ -1,0 +1,56 @@
+# GLOOMWATER goes into the game (Dec 31). Art from tools/gloom (join.py, pack.py); code from tools/gloom/game.js
+import base64,subprocess
+R='/home/claude/cockpit-commander/'; P=R+'master.html'; s=open(P).read()
+def rep(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a[:110]); s=s.replace(a,b)
+b64=lambda f,m='image/webp':f'data:{m};base64,'+base64.b64encode(open(R+f,'rb').read()).decode()
+A={**{f'd_twS_g{k}':f'art/grounds/gw{k}.webp' for k in '0J1'},**{f'd_twS_t{k}':f'art/gloom/gwT{k}.webp' for k in '0J1'},**{'d_twS_'+k:f'art/gloom/{k}.webp' for k in 'sub subS gun lamp barge house dt dtE dtM dtg dtR dtF dtU dtG'.split()}}
+i=s.index('UIK.d_g1 = '); s=s[:i]+''.join(f"UIK.{k} = '{b64(f)}';\n" for k,f in A.items())+s[i:]
+rep('const SFX_SRC = {','const SFX_SRC = {'+''.join(f'"{k}": "{b64(f"audio/sfx/gloom/{k}.mp3","audio/mpeg")}", ' for k in ('deep','rise','puff')))
+rep("/*<AETHER*/\n","/*<AETHER*/\n/*GLOOM>*/\n/*<GLOOM*/\n")
+rep("return M5_SCRIPT.map(([t, k]) => ({ t, k, d }));","return M5_SCRIPT.map(([t, k]) => ({ t, k, d })); if (si === 5 && !school) return M6_SCRIPT.map(([t, k]) => ({ t, k, d }));")
+rep("boss: 'airship', c: ['#4a1f70'","boss: 'doom', c: ['#4a1f70'"); rep('bw: "Dark airship! Stay out of that smoke!"','bw: "When that mouth opens, hit the furnace!"')
+rep("ctwr: { hp: 40,","psub: { hp: 24, r: 17, pts: 700, xp: 0, g: 1 }, whouse: { hp: 40, r: 24, pts: 1000, xp: 0, g: 1 }, caul: { hp: 40, r: 21, pts: 900, xp: 0, g: 1 }, ctwr: { hp: 40,")
+rep("if (aeOn() && aeWave(w.k)) return;","if (aeOn() && aeWave(w.k)) return; if (glOn() && glWave(w.k)) return;")
+rep("    if (bt === 'fort' && twOn()) {","""    if (bt === 'doom' && glOn()) { if (!w.arrived) { F.air = { t: 0, name: 'DOOMTOOTH', s: 'INCOMING ENEMY SUBMARINE' }; sfx.airship(); duckMusic(6.9); later.push({ t: BEAT * 5 - 2.65, f: () => spawnWave({ k: 'boss', arrived: 1 }) }); return }   // his eyes open on the beat his name lands
+      const q = gtNew(); boss = addE('boss', q.x, q.y, { kind: 'gt', g: true, gl: 1, hw: 60, hh: 260, q, hid: 1 }); const m = boss.hp = boss.maxhp = Math.round(boss.maxhp * GTHP); for (const o of q.p) o.hp = o.max = m * o.f; later.push({ t: 5, f: () => boss && !boss.dead && say(st.bw, 3.5) }); return }
+    if (bt === 'fort' && twOn()) {""")
+rep("get 4() { return this[0] },","get 4() { return this[0] }, get 5() { return this[0] },")
+rep("if (F.tw || F.dg || F.cs || F.ae) explode(","if (F.tw || F.dg || F.cs || F.ae || F.gl) explode(")
+rep("if (F && F.ae) return aeLand(x, y);","if (F && F.ae) return aeLand(x, y); if (F && F.gl) return glLand(x, y);")
+rep("e.dg || e.cs || e.ae ? .8 : .5;","e.dg || e.cs || e.ae || e.gl ? .8 : .5;")
+rep("  if (e.q && e.q.tn) { tnHurt(","  if (e.q && e.q.gt) { gtHurt(e, dmg * (src === 'rac' ? 1.25 : 1)); return }\n  if (e.q && e.q.tn) { tnHurt(")
+rep("else if (e.ae) aeDown(e); else if (e.g) land","else if (e.ae) aeDown(e); else if (e.gl) glDown(e); else if (e.g) land")
+rep("  if (e.type === 'ctwr') drop(","  if (e.type === 'whouse') drop(Math.random() < .5 ? 'P' : pickItem(), e.x, e.y, .4); if (e.type === 'caul') drop(pickItem(), e.x, e.y, .3); if (e.type === 'psub') drop(pickItem(), e.x, e.y, .1);\n  if (e.type === 'ctwr') drop(")
+rep("boss && boss.sink && boss.q && boss.q.tn) return;","boss && boss.sink && boss.q && (boss.q.tn || boss.q.gt)) return;")
+rep("if (F.ae) aeStep(dt);\n","if (F.ae) aeStep(dt); if (F.gl) glStep(dt);\n")
+rep("else if (e.ae && e.type !== 'boss' && (!e.leave || e.g)) updateAe(e, dt);","else if (e.ae && e.type !== 'boss' && (!e.leave || e.g)) updateAe(e, dt); else if (e.gl && e.type !== 'boss') updateGl(e, dt); else if (e.sl > 0) { }")
+rep("else if (e.q) e.q.tn ?","else if (e.q) e.q.gt ? updateDoom(e, dt) : e.q.tn ?")
+rep("if (e.ae) { drawAe(e, e.hitT > 0 && (T * 30 | 0) % 3 === 0); return }","if (e.ae) { drawAe(e, e.hitT > 0 && (T * 30 | 0) % 3 === 0); return } if (e.gl) { drawGl(e, e.hitT > 0 && (T * 30 | 0) % 3 === 0); return } if (e.sl > 0) return;")
+rep("  else if (F && F.ae && state !== 'ui') aeGround()","  else if (F && F.ae && state !== 'ui') aeGround()\n  else if (F && F.gl && state !== 'ui') glGround()")
+rep("if (F && (F.tw || F.dg || F.cs || F.ae)) break;","if (F && (F.tw || F.dg || F.cs || F.ae || F.gl)) break;",2)
+rep("aeMid() } drawShadows(); for (const e of enemies) if (e.g && !F.tw && !F.dg && !F.cs && !F.ae) drawEnemy(e);","aeMid() } if (F.gl) { for (const e of enemies.filter(e => e.gl && !e.dead).sort((a, b) => (a.type === 'boss' ? -1e4 : a.y) - (b.type === 'boss' ? -1e4 : b.y))) drawEnemy(e); glMid() } drawShadows(); for (const e of enemies) if (e.g && !F.tw && !F.dg && !F.cs && !F.ae && !F.gl) drawEnemy(e);")
+rep("if (k === p.last && k !== 'divers') k = S0","if (F.si === 5 && n > 2 && n % 16 && n % 11 && n % 13 && Math.random() < .5) k = ['sub', 'sub2', 'sub2', 'house', 'barge', 'smoke', m > 1.2 ? 'sub3' : 'sub', m > 2 ? 'barge2' : 'smoke'][Math.random() * 8 | 0]; if (k === p.last && k !== 'divers') k = S0")
+i=s.index("if (si === 4 && !job && !school) { F.ae = {"); s=s[:i]+"if (si === 5 && !job && !school) { F.gl = { D: 0, L: [], seen: 0, pass: null, at: null, cd: 0, how: 0 }; vSmoke(); for (const k of ['sub', 'gun', 'lamp', 'barge', 'house', 'dt', 'dtM', 'dtg']) whiteOf('d_twS_' + k); sootOf('d_twS_dt') } "+s[i:]
+rep("frozendaggers|cryingsuncanyon|cryingsun|aetheris|","frozendaggers|cryingsuncanyon|cryingsun|aetheris|gloomwater|")
+rep("  else if (JOBQ === 'aetheris') {","  else if (JOBQ === 'gloomwater') { S.sup = 160; S.cleared = { 0: true, 1: true, 2: true, 3: true, 4: true }; S.pilots.forEach(p => { p.kit = 1; p.up = { armor: 2, engine: 1, guns: 2 } }); (function w() { ART_READY ? loadPage(5) : setTimeout(w, 150) })() }\n  else if (JOBQ === 'aetheris') {")
+# the bomber's bombs work here too
+rep("const cnBombs = () => !!(F && F.cs && boss && !boss.dead && boss.q && boss.q.wr &&","const cnBombs = () => !!(F && (F.cs || F.gl) && boss && !boss.dead && boss.q && (boss.q.wr || boss.q.gt) &&")
+rep("function cnTap() { const q = F.cs;","function cnTap() { const q = F.cs || F.gl;"); rep("b.dmg *= WRB };","b.dmg *= boss.q.gt ? GTB : WRB };"); rep("F.bk = null; q.train.bt = 6 } }","F.bk = null; (q.train || boss.q).bt = 6 } }")
+rep("else sfx.thud(); if (!q || !q.wr || e.dead","else sfx.thud(); if (q && q.gt) { gtBomb(b, big); return } if (!q || !q.wr || e.dead")
+rep("function bkHud() { if (F.cs.how > 0) jobSlip({ how: F.cs.how, k: 'warpath' });","function bkHud() { const h = (F.cs || F.gl).how; if (h > 0) jobSlip({ how: h, k: F.cs ? 'warpath' : 'doomtooth' });"); rep("if (F.cs) bkHud()","if (F.cs || F.gl) bkHud()")
+rep("warpath: 'WARPATH' }","warpath: 'WARPATH', doomtooth: 'DOOMTOOTH' }"); rep("warpath: [t + ' to drop bombs.'],","warpath: [t + ' to drop bombs.'], doomtooth: [t + ' to drop bombs.'],")
+rep("F.job.A.dead)))) || cnBombs();","F.job.A.dead)))) || cnBombs() && !(boss.q.gt && !boss.q.set);")
+for a,b in (("if (e.q.tn) return tnParts(e);","if (e.q.gt) return gtParts(e); if (e.q.tn) return tnParts(e);"),("if (e.q.tn) return tnHit(e, b);","if (e.q.gt) return gtHit(e, b); if (e.q.tn) return tnHit(e, b);")): rep(a,b)
+rep("window.__game = { aeP:","window.__game = { gtP: () => boss && boss.q && boss.q.gt && boss.q.set && !boss.sink ? gtParts(boss).map(o => ({ x: o.x, y: o.y, k: o.t && o.t.k || o.t, r: 30 })) : [], aeP:")
+open(P,'w').write(s)
+p=R+'tools/timber/game.js'; s=open(p).read()
+for a,b in (("if (e.q.tn) return tnParts(e);","if (e.q.gt) return gtParts(e); if (e.q.tn) return tnParts(e);"),("if (e.q.tn) return tnHit(e, b);","if (e.q.gt) return gtHit(e, b); if (e.q.tn) return tnHit(e, b);")): rep(a,b)
+open(p,'w').write(s)
+# the canyon's source follows what changed in its bombs
+p=R+'tools/canyon/game.js'; s=open(p).read()
+rep("const cnBombs = () => !!(F && F.cs && boss && !boss.dead && boss.q && boss.q.wr &&","const cnBombs = () => !!(F && (F.cs || F.gl) && boss && !boss.dead && boss.q && (boss.q.wr || boss.q.gt) &&")
+rep("function cnTap() { const q = F.cs;","function cnTap() { const q = F.cs || F.gl;"); rep("b.dmg *= WRB };","b.dmg *= boss.q.gt ? GTB : WRB };"); rep("F.bk = null; q.train.bt = 6 } }","F.bk = null; (q.train || boss.q).bt = 6 } }")
+rep("else sfx.thud(); if (!q || !q.wr || e.dead","else sfx.thud(); if (q && q.gt) { gtBomb(b, big); return } if (!q || !q.wr || e.dead")
+rep("function bkHud() { if (F.cs.how > 0) jobSlip({ how: F.cs.how, k: 'warpath' });","function bkHud() { const h = (F.cs || F.gl).how; if (h > 0) jobSlip({ how: h, k: F.cs ? 'warpath' : 'doomtooth' });")
+open(p,'w').write(s); subprocess.run(['python3',R+'tools/gloom/into.py'],check=True)

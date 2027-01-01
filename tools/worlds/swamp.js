@@ -10,7 +10,7 @@ const gun=(k,m,o={})=>{const L=o.L||4,r=o.r||.3;k.add(cyl(1.75,1.9,.5,22),mul(m,
   for(const s of [-1,1]){k.add(cz(r*1.5,r*1.6,1.4),mul(m,M(s*.62,1.6,.9)),IR,84);k.add(cz(r*.85,r*1.05,L),mul(m,M(s*.62,1.6,1.4+L/2)),IR2,85);k.add(cz(r*1.25,r*1.25,.55),mul(m,M(s*.62,1.6,1.4+L)),GY,86);k.add(ball(0),mul(m,M(s*1.15,2.1,1.35,0,0,0,.13)),INK,99)}};
 const lamp=(k,x,y,z,s=1)=>{k.add(cyl(.36*s,.42*s,.18*s,8),M(x,y,z),DK,70);k.add(cyl(.34*s,.34*s,.8*s,8),M(x,y+.48*s,z),GL,71);for(let i=0;i<4;i++){const a=i*1.5708+.785;k.add(up(.08*s,.85*s,.08*s),M(x+Math.sin(a)*.36*s,y+.05,z+Math.cos(a)*.36*s),DK,72)}k.add(new THREE.ConeGeometry(.55*s,.5*s,8),M(x,y+1.1*s,z),DK,73)};
 /* the pocket submarine, 24 m: a fat riveted hull, bat-wing diving planes, a twin gun in front of the tower */
-const psub=k=>{srand(61);const hw=z=>2.45*Math.pow(Math.max(0,1-Math.pow(Math.abs(z+.3)/9.3,2.6)),.62),zs=Array.from({length:33},(_,i)=>-9.4+i*18.2/32),sec=(a0,a1,off)=>zs.map(z=>Array.from({length:7},(_,j)=>{const a=a0+(a1-a0)*j/6,w=hw(z);return[Math.sin(a)*(w+off),Math.cos(a)*(w*.82+off),z]}));
+const psub=(k,o={})=>{srand(61);const hw=z=>2.45*Math.pow(Math.max(0,1-Math.pow(Math.abs(z+.3)/9.3,2.6)),.62),zs=Array.from({length:33},(_,i)=>-9.4+i*18.2/32),sec=(a0,a1,off)=>zs.map(z=>Array.from({length:7},(_,j)=>{const a=a0+(a1-a0)*j/6,w=hw(z);return[Math.sin(a)*(w+off),Math.cos(a)*(w*.82+off),z]}));
   const skin=(rows,c,id)=>{const p=[];for(let i=0;i<rows.length-1;i++)for(let j=0;j<6;j++){const a=rows[i][j],b=rows[i+1][j],c1=rows[i+1][j+1],d=rows[i][j+1];p.push(...a,...b,...c1,...a,...c1,...d)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();k.add(g,null,c,id)};
   skin(sec(-.55,.55,0),PU,1);skin(sec(.55,1.6,0),PU2,2);skin(sec(-1.6,-.55,0),PU2,3);
   for(let z=-7.2;z<8;z+=2.4){const w=hw(z),P=[];for(let j=0;j<=12;j++){const a=-1.55+3.1*j/12;P.push([Math.sin(a)*(w+.05),Math.cos(a)*(w*.82+.05),z])}k.add(tube(P,.13,.13,24,6),null,PU3,5);for(let j=2;j<11;j+=1)k.add(ball(0),M(P[j][0]*1.01,P[j][1]+.1,z+.42,0,0,0,.1),INK,99)}
@@ -21,18 +21,20 @@ const psub=k=>{srand(61);const hw=z=>2.45*Math.pow(Math.max(0,1-Math.pow(Math.ab
   ext(k,[[-.16,-1.5],[.16,-1.5],[.12,1.2],[-.12,1.2]],1.9,M(0,.4,-9.2),PU3,13);k.add(cz(.5,.8,1.2),M(0,0,-9.9),IR,14);for(let i=0;i<4;i++)k.add(bx(.55,1.5,.14),mul(M(0,0,-10.6,0,0,i*1.5708+.5),M(0,.8,0,0,.5,0)),GD,15);
   // the tower with its violet windows and periscope, and the gun
   const Y=hw(-1.4)*.78;k.add(new THREE.CapsuleGeometry(1.15,1.8,6,20).rotateX(1.5708),M(0,Y+.55,-1.6,0,0,0,1,1.5,1),PU2,20);k.add(cyl(1.0,1.15,1.3,20),M(0,Y+2.2,-1.5),PU,21);k.add(cyl(1.15,1.15,.22,20),M(0,Y+2.9,-1.5),GY,22);k.add(cyl(.72,.72,.12,18),M(0,Y+3.02,-1.5),IR2,23);k.add(cyl(.13,.13,2.0,8),M(.45,Y+3.7,-2.3),IR,24);k.add(bx(.4,.35,.7),M(.45,Y+4.7,-2.15),IR2,24);for(const s of [-1,1])k.add(ball(2),M(s*1.02,Y+1.5,-.7,0,0,0,.34),GL,25);
-  gun(k,M(0,hw(4)*.72,3.1,0,0,0,.82),{L:3.6});for(const s of [-1,1]){ext(k,[[s*.35,-8.3],[s*.75,-7.7],[s*1.75,-6.5],[s*2.0,-6.9],[s*1.45,-7.7]],.3,M(0,1.25,0,.12,0,0),PU3,27);ext(k,[[s*.62,-8.0],[s*1.55,-6.95],[s*1.35,-7.55],[s*.85,-8.1]],.3,M(0,1.5,0,.12,0,0),'#ff7a2a',26,.03)}};
+  if(!o.bare)gun(k,M(0,hw(4)*.72,3.1,0,0,0,.82),{L:3.6});for(const s of [-1,1]){ext(k,[[s*.35,-8.3],[s*.75,-7.7],[s*1.75,-6.5],[s*2.0,-6.9],[s*1.45,-7.7]],.3,M(0,1.25,0,.12,0,0),PU3,27);ext(k,[[s*.62,-8.0],[s*1.55,-6.95],[s*1.35,-7.55],[s*.85,-8.1]],.3,M(0,1.5,0,.12,0,0),'#ff7a2a',26,.03)}};
+// the lamp that searches: a big drum on a fork
+const srch=(k,q)=>{k.add(cyl(1.15,1.3,.5,18),mul(q,M(0,.25,0)),IR2,50);for(const s of [-1,1])k.add(bx(.28,2.0,.7),mul(q,M(s*1.25,1.4,0)),IR,51);k.add(cz(1.1,.85,1.7,20),mul(q,M(0,1.9,0,.18,0,0)),PU2,52);k.add(cz(1.22,1.22,.35,20),mul(q,M(0,1.78,.85,.18,0,0)),GD,53);k.add(cz(1.0,1.0,.12,20),mul(q,M(0,1.74,1.05,.18,0,0)),'#fbeccd',54)};
 /* the watch house, 15 m across: the clan's crooked house on stilts, a gun on its porch, and a big lamp that swings over the water */
-const whouse=(k,wreck=0)=>{srand(63);const y=2.6,w=12,d=11;for(let i=0;i<5;i++)for(const s of [-1,1])beam(k,[(-5.2+i*2.6)*1.08+rr(-.2,.2),-.4,s*4.9*1.08],[-5.2+i*2.6,y,s*4.9],.42,WD2,20);
+const whouse=(k,wreck=0,bare=0)=>{srand(63);const y=2.6,w=12,d=11;for(let i=0;i<5;i++)for(const s of [-1,1])beam(k,[(-5.2+i*2.6)*1.08+rr(-.2,.2),-.4,s*4.9*1.08],[-5.2+i*2.6,y,s*4.9],.42,WD2,20);
   for(let i=0;i<17;i++)if(!(wreck&&(i*7)%5===0))k.add(bx(w/17*.94,.22,d+rr(-.2,.5)),M(-w/2+(i+.5)*w/17,y,rr(-.1,.1),0,0,rr(-.03,.03)),pick([WD,'#94765e','#7c604b']),22);
   rail(k,[[-w/2,y,-1],[-w/2,y,d/2],[-2.6,y,d/2]],1.1,DK);rail(k,[[2.6,y,d/2],[w/2,y,d/2],[w/2,y,1]],1.1,DK);
   if(wreck){k.add(up(6.2,1.6,4.2),M(-.6,y,-2.6,0,.1,.06),'#4a3f55',24);for(let i=0;i<22;i++)k.add(bx(rr(.3,.6),.2,rr(1.6,4)),M(rr(-4.6,3.6),y+rr(.6,2.0),rr(-4.8,1.2),rr(-.4,.4),rr(0,3),rr(-.4,.4)),pick(['#3a2c2c','#4a3a45','#2a2226','#5b4179']),40+i%5);return}
   const m=mul(M(-.6,y+.1,-2.5),M(0,0,0,0,.08,.07)),f=mul(m,M(0,0,2.1));k.add(up(6.4,3.2,4.2),m,'#7c6690',24);k.add(prism(6.4,4.0,4.2,.5),mul(m,M(0,3.2,0)),'#7c6690',24);planks(k,f,6.4,3.2,.5);roof(k,mul(m,M(0,3.2,0)),6.4,4.9,4.2,['#5b4179','#6b4e8c','#3a2a50'],9,.75);
   k.add(arch(1.5,2.2,.12),mul(f,M(0,0,.02)),DK,25);k.add(arch(1.2,2.0,.18),mul(f,M(0,0,.02)),WD2,26);for(const s of [-1,1])windowS(k,mul(f,M(s*2.05,1.7,.05)),.9,.95,GL);
   k.add(tube([[2.1,y+6.4,-3.8],[2.2,y+7.6,-3.8],[2.7,y+8.4,-3.8],[2.6,y+9.2,-3.8]],.5,.42,10,9),null,'#5d5560',30);k.add(new THREE.ConeGeometry(.8,.6,9),M(2.6,y+9.7,-3.8),DK,31);
-  gun(k,M(0,y+.15,2.9,0,0,0,.95),{L:3.8});lamp(k,-5.3,y+1.1,5.0,1.25);lamp(k,5.3,y+1.1,5.0,1.25);
+  if(!bare)gun(k,M(0,y+.15,2.9,0,0,0,.95),{L:3.8});lamp(k,-5.3,y+1.1,5.0,1.25);lamp(k,5.3,y+1.1,5.0,1.25);
   // the lamp that searches: a big drum on a fork, on its own corner of the porch
-  {const q=M(4.35,y+.2,.9,0,-.35,0);k.add(cyl(1.15,1.3,.5,18),mul(q,M(0,.25,0)),IR2,50);for(const s of [-1,1])k.add(bx(.28,2.0,.7),mul(q,M(s*1.25,1.4,0)),IR,51);k.add(cz(1.1,.85,1.7,20),mul(q,M(0,1.9,0,.18,0,0)),PU2,52);k.add(cz(1.22,1.22,.35,20),mul(q,M(0,1.78,.85,.18,0,0)),GD,53);k.add(cz(1.0,1.0,.12,20),mul(q,M(0,1.74,1.05,.18,0,0)),'#fbeccd',54)}
+  if(!bare)srch(k,M(4.35,y+.2,.9,0,-.35,0));
   for(const [x,z] of [[-4.6,2.2],[-4.2,3.4],[-5.0,3.3]]){k.add(cyl(.6,.6,1.3,14),M(x,y+.75,z),WD2,60);k.add(cyl(.66,.66,.18,14),M(x,y+.45,z),IR2,61);k.add(cyl(.66,.66,.18,14),M(x,y+1.1,z),IR2,61)}};
 /* the cauldron barge, 16 m: a raft of old timber with an iron pot of red-hot brew that spits */
 const barge=(k,hot=1)=>{srand(65);const hw=z=>z>5?4.1-(z-5)*.72:4.1;for(let i=0;i<20;i++){const z=-8+i*.82+.4,w=hw(z);k.add(bx(w*2+rr(-.15,.35),.6,.76),M(rr(-.1,.1),.6,z,0,rr(-.02,.02),0),pick([WD,'#94765e','#7c604b',WD2]),1+i%4)}
@@ -44,6 +46,7 @@ const barge=(k,hot=1)=>{srand(65);const hw=z=>z>5?4.1-(z-5)*.72:4.1;for(let i=0;
   for(const s of [-1,1]){k.add(new THREE.TorusGeometry(.75,.17,6,18),M(s*3.15,4.3,-1.8,0,1.5708,0),GY,30);for(let i=0;i<5;i++)k.add(ball(0),M(s*2.9,3.0,-3.4+i*.8,0,0,0,.14),INK,99)}
   k.add(tube([[2.3,5.2,-.6],[3.3,6.6,1.2],[3.9,7.0,2.4]],.17,.14,8,6),null,WD,31);for(let r=0;r<3;r++)for(let i=0;i<4-r;i++)k.add(cxx(.42,.42,3.4,9),M(rr(-.15,.15),1.35+r*.72,3.0+i*.86+r*.43),i%2?WD:'#7c604b',45);for(const s of [-1,1])k.add(cxx(.3,.3,.05,9),M(s*1.75,1.35,3.4),'#c9a884',46);
   for(const [x,z] of [[-2.9,-6.6],[-1.5,-7.1],[-2.7,-5.2]]){k.add(cyl(.75,.75,1.7,14),M(x,1.8,z),WD2,40);for(const y of [1.4,2.2])k.add(cyl(.81,.81,.2,14),M(x,y,z),IR2,41)}k.add(bx(1.9,1.3,1.7),M(2.3,1.6,-6.3,0,.2,0),PU2,42);k.add(bx(2.0,.2,1.8),M(2.3,2.3,-6.3,0,.2,0),GY,43)};
+const T24=i=>i*Math.PI/12;
 const I=(w,h,f,o={})=>({n:1,wu:w,hu:h,f,...o});
-export const ITEMS={psub:I(18,26,psub),whouse:I(18,20,(k,i)=>whouse(k,i),{n:2,oz:-1.5}),barge:I(14,24,k=>barge(k),{oz:-1})};
-export const make=(name,i)=>{const it=ITEMS[name],k=new Kit();srand(1);it.f(k,i);return wrap(k,it)};
+export const ITEMS={psub:I(18,26,psub),whouse:I(18,20,(k,i)=>whouse(k,i),{n:2,oz:-1.5}),barge:I(14,24,k=>barge(k),{oz:-1}),gbarge:I(24,26,k=>barge(k),{n:5,ry:i=>(i-2)*.22}),gsub:I(26,28,k=>psub(k,{bare:1}),{n:7,ry:i=>(i-3)*.2}),ggun:I(14,14,k=>gun(k,M(0,0,0,0,0,0,.82),{L:3.6}),{n:24,ry:T24}),ghouse:I(18,20,(k,i)=>whouse(k,i,1),{n:2,oz:-1.5}),glamp:I(8,8,k=>srch(k,M(0,0,0)),{n:24,ry:T24})};
+export const make=(name,i)=>{const it=ITEMS[name],k=new Kit();srand(1);it.f(k,i);return wrap(k,{...it,ry:it.ry?it.ry(i):0})};

@@ -1,6 +1,6 @@
 {
  "title": "Squad Leader to-do",
- "updated": "Dec 31, 3:25 PM",
+ "updated": "December 31, 2026",
  "prompts": [],
  "sounds_note": "Tap play to hear each one the way the game plays it. If a Done one is wrong, tap its check to turn it back to Not done and I'll see it. The gray line is the file it came from.",
  "todo": [
@@ -8,7 +8,7 @@
    "id": "ui-look",
    "name": "Play the test copy and OK the new look",
    "who": "GEAUX",
-   "note": "New Dec 31: Aetheris with TONITRUS. New Dec 31: everything on the ground is drawn to one scale, in all four missions, the bounties and Ground Crew. New Dec 30: Timberwatch, The Frozen Daggers with DRAKKEN, Crying Sun Canyon with WARPATH, and the big power-ups. New Dec 29: memos on the bulletin board, Warden medals with turning propellers, the strike taught in the practice flight, points instead of XP, loading up with supplies, bounties, the hat rack, and Agarica free for everyone. The live game keeps the old look until you say yes.",
+   "note": "New Dec 31: Gloomwater with DOOMTOOTH, and Aetheris with TONITRUS. New Dec 31: everything on the ground is drawn to one scale, in every mission, the bounties and Ground Crew. New Dec 30: Timberwatch, The Frozen Daggers with DRAKKEN, Crying Sun Canyon with WARPATH, and the big power-ups.",
    "done": false
   },
   {
@@ -79,7 +79,7 @@
    "name": "Build Gloomwater",
    "who": "Claude",
    "note": "DOOMTOOTH, the alligator submarine, is the boss. No aircraft has an edge, and the bomber uses bombs there too.",
-   "done": false
+   "done": true
   },
   {
    "id": "clan-fleets",
