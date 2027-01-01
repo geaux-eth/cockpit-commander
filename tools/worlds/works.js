@@ -20,7 +20,7 @@ const head=(k,g,m,o={})=>{const q=(...a)=>mul(m,M(...a));ad(k,ball(4),q(0,-.4,-.
   for(const s of [-1,1]){ad(k,cyl(2.3,2.3,1.5,20),q(s*4.9,.5,-.4,0,0,-s*P2),W);ad(k,cyl(1.5,1.5,.5,20),q(s*6.3,.5,-.4,0,0,-s*P2),W2)}
   // the beard: one smooth dark shape in three folds, hanging over his chest
   ad(k,bump(ball(4),v=>{const y=v.y<0?v.y*1.55:v.y*.7,w=1-Math.max(0,-v.y)*.38,f=.10*Math.cos(v.x*7.2)*Math.max(0,-v.y+.2);return V(v.x*w,y,v.z*(1+f))}),q(0,-3.6,1.9,-.12,0,0,5.0,4.1,3.3),BK);for(const s of [-1,1])ad(k,tube([[s*1.75,-3.0,5.2],[s*1.8,-5.4,4.9],[s*1.3,-7.6,3.9]],.16,.1,8,5),m,BK3);ad(k,box(3.4,.3,.3,.08),q(.2,-1.9,5.0),'#141016');
-  if(!o.nohat)hat(k,q(0,4.3,-.5,-.10));ad(k,new THREE.TorusGeometry(5.95,1.05,10,34).rotateX(P2),q(0,4.6,-.4,.10),RD);fin(k,q(0,7.1,4.9,-.42,0,0,.86))};
+  if(o.bare)return;if(!o.nohat)hat(k,q(0,4.3,-.5,-.10));ad(k,new THREE.TorusGeometry(5.95,1.05,10,34).rotateX(P2),q(0,4.6,-.4,.10),RD);fin(k,q(0,7.1,4.9,-.42,0,0,.86))};
 const plates=(k,m,w,c=RD)=>{const q=(...a)=>mul(m,M(...a))};
 const torso=(k,g,m)=>{const q=(...a)=>mul(m,M(...a));const T=(w0,w1,h,d,c,x)=>ad(k,bump(box(1,1,1,.05),v=>{const u=v.y+.5;return V(v.x*(w0+(w1-w0)*u),v.y*h,v.z*d)}),q(...x),c);T(12,20,13,10,W,[0,0,0]);T(6.4,9.2,13.4,2.6,W2,[0,0,4.7,-.06]);T(3.4,5.0,14.4,3.2,RD,[0,-.3,6.3,-.06]);
   for(const s of [-1,1]){ad(k,box(5.6,1.1,1.6,.25),q(s*7.0,3.4,5.3,0,s*.1,s*.24),AU);for(let i=0;i<3;i++)ad(k,box(3.8,.6,.9,.12),q(s*6.6,-.2-i*1.4,5.1,0,s*.1,0),BK);for(let i=0;i<4;i++)ad(k,box(5,.5,1.0,.1),q(s*5.2,6.5,-3.4+i*1.9),BK2)}ad(g,ball(3),q(0,2.6,8.3,0,0,0,1.9,1.9,.8),'#b98cff');ad(k,new THREE.TorusGeometry(2.25,.5,8,26),q(0,2.6,8.0),AU)};
@@ -51,12 +51,12 @@ const cannon=(k,g,C)=>{ad(k,cz(5.0,5.4,11,20).translate(0,0,5),C,RD);ad(k,cz(5.6
 const LT=12.6,LS=13.4,thigh=k=>{limb(k,[0,1,0],[0,-LT,0],3.8,3.4,BK,{b:2,bc:BK2});ad(k,ball(3),M(0,0,0,0,0,0,4.1),BK2)},shin=k=>{ad(k,box(6.8,5.8,7.0,1.1),M(0,-.2,1.0),RD);ad(k,bump(box(7.8,12.6,8.6,1.1),v=>V(v.x*(1-v.y*.03),v.y,v.z*(1-v.y*.02))),M(0,-7.2,-.6),W);ad(k,box(2.3,10.6,1.5,.35),M(0,-7.2,3.8),RD);for(const x of [-1,1])ad(k,ext([[0,-4],[4,-2.5],[1.5,5],[0,4]],.8,.1).rotateY(P2),M(x*4.2-.4,-6.2,-3.1),AU)},foot=k=>{ad(k,box(9.6,3.6,14.5,1.1),M(0,-1.2,2.2),BK);ad(k,box(8.2,1.0,5,.4),M(0,1.0,4.6),BK2)};
 const L1=17.5,L2=27,sleg1=k=>{limb(k,[0,0,0],[0,-L1,0],3.3,2.8,BK,{b:2,bc:BK2})},sleg2=k=>{ad(k,ball(3),M(0,0,0,0,0,0,3.9),RD);ad(k,cyl(1.6,1.6,.6,16),M(0,3.3,0),AU);limb(k,[0,0,0],[0,-L2,0],3.1,2.1,W,{b:2,bc:RD})},spad=k=>ad(k,cyl(1.6,5.0,3.6,8),M(0,-3,0),AU);
 // 3: THE SIEGE GUN, down on six legs with the hat split open round the gun
-const siege=(k,g,o={})=>{const sp=o.sp||1.28,pt=o.pitch??-.42;
+const siege=(k0,g0,o={})=>{const sp=o.sp||1.28,pt=o.pitch??-.42,nu={add(){}},on=n=>!o.only||o.only===n;let k=on('base')?k0:nu,g=on('base')?g0:nu;
   ad(k,cyl(15,17,5,24),M(0,-19,-2),W2);ad(k,cyl(17.6,17.6,1.6,24),M(0,-14.6,-2),RD);ad(k,cyl(15.4,15.4,1.0,24),M(0,-13.2,-2),W);for(let i=0;i<16;i++){const a=i/16*6.283;ad(k,box(2.6,1.0,2.4,.2),M(Math.sin(a)*16.4,-12.9,-2+Math.cos(a)*16.4,0,a,0),BK)}for(let i=-2;i<=2;i++){const a=i*.42;bar(k,M(Math.sin(a)*16.4,-16.4,-2+Math.cos(a)*16.4,0,a,0),.8,6)}
   if(!o.noleg)for(let i=0;i<6;i++){const a=(i+.5)/6*6.283,s=Math.sin(a),c=Math.cos(a),h=[s*15,-16,-2+c*13],kn=[s*25*sp,-7,-2+c*20*sp],ft=[s*32*sp,-32,-2+c*27*sp];limb(k,h,kn,3.2,2.7,BK,{b:2,bc:BK2});ad(k,ball(3),M(...kn,0,0,0,3.9),RD);ad(k,cyl(1.6,1.6,.6,16),M(kn[0],kn[1]+3.4,kn[2]),AU);limb(k,kn,ft,3.1,2.1,W,{b:2,bc:RD});ad(k,cyl(1.6,5.0,3.6,8),M(ft[0],-35.5,ft[2]),AU)}
-  ad(k,bump(box(18,14,13,1.8),v=>V(v.x*(1+v.y*.022),v.y,v.z)),M(0,-6,-1),W);ad(k,box(5.4,14.6,3,.6),M(0,-6,5.9),RD);ad(g,ball(3),M(0,-1.6,7.9,0,0,0,1.8,1.8,.8),'#b98cff');ad(k,new THREE.TorusGeometry(2.1,.5,8,24),M(0,-1.6,7.7),AU);
-  for(const s of [-1,1]){ad(k,box(5.0,1.0,1.4,.25),M(s*6.2,-1.0,6.0,0,0,s*.24),AU);for(let i=0;i<4;i++)ad(k,box(4.4,.7,.9,.12),M(s*5.6,-3.6-i*1.7,5.9),BK);ad(k,bump(box(12.5,9.5,13,1.8),v=>V(v.x,v.y-v.x*s*.2,v.z)),M(s*16.5,-.5,0,0,0,s*.1),RD);for(const x of [-2.2,2.2])for(const y of [-2.2,2.2])bar(k,M(s*17.5+x,.4+y,4,-.05,s*-.05,0),1.35,12)}
-  ad(k,cyl(4,5,3,14),M(0,1.0,0),BK);const H=o.H||M(0,5.5,8.5,0,0,0,1.22);head(k,g,H,{nohat:1});
+  k=on('torso')?k0:nu;g=on('torso')?g0:nu;ad(k,bump(box(18,14,13,1.8),v=>V(v.x*(1+v.y*.022),v.y,v.z)),M(0,-6,-1),W);ad(k,box(5.4,14.6,3,.6),M(0,-6,5.9),RD);ad(g,ball(3),M(0,-1.6,7.9,0,0,0,1.8,1.8,.8),'#b98cff');ad(k,new THREE.TorusGeometry(2.1,.5,8,24),M(0,-1.6,7.7),AU);
+  for(const s of [-1,1]){ad(k,box(5.0,1.0,1.4,.25),M(s*6.2,-1.0,6.0,0,0,s*.24),AU);for(let i=0;i<4;i++)ad(k,box(4.4,.7,.9,.12),M(s*5.6,-3.6-i*1.7,5.9),BK);if(o.only)continue;ad(k,bump(box(12.5,9.5,13,1.8),v=>V(v.x,v.y-v.x*s*.2,v.z)),M(s*16.5,-.5,0,0,0,s*.1),RD);for(const x of [-2.2,2.2])for(const y of [-2.2,2.2])bar(k,M(s*17.5+x,.4+y,4,-.05,s*-.05,0),1.35,12)}
+  ad(k,cyl(4,5,3,14),M(0,1.0,0),BK);if(o.only)return;const H=o.H||M(0,5.5,8.5,0,0,0,1.22);head(k,g,H,{nohat:1});
   const at=o.at||[0,15,-6];for(const s of [-1,1]){const h=new THREE.LatheGeometry(HP.map(p=>new THREE.Vector2(...p)),16,s>0?0:Math.PI,Math.PI);ad(k,h,M(at[0]+s*5.4,at[1]-1,at[2],0,0,s*-.95,1.2),W);ad(k,h.clone().scale(.92,.97,.92),M(at[0]+s*5.4,at[1]-1,at[2],0,0,s*-.95,1.2),BK)}
   ad(k,ball(3),M(...at,0,0,0,6.2),BK);if(!o.nogun)cannon(k,g,M(...at,pt,o.yaw||0,0))};
 // ---- the works (1 unit = 2.66 m)
@@ -81,3 +81,4 @@ export const ITEMS={jet:I(64,64,jet,{big:1,oz:0}),war:I(72,76,warrior,{big:1,n:3
 export const make=(name,i)=>{const it=ITEMS[name],k=new Kit(),g=new Kit();srand(1);id=0;it.f(k,g,i);if(!g.n&&!(g.g&&g.g.length))g.add(ball(0),M(0,-9,0,0,0,0,.001),'#000000',1);return wrap(k,g,{...it,tilt:it.tilt?it.tilt(i):0,ry:it.ry?it.ry(i):0})};
 
 export {jet,warrior,siege,cannon,WK,thigh,shin,foot,LT,LS,sleg1,sleg2,spad,L1,L2};
+export {HP,hat,fin,eyes,head,torso,wing,bar,box as rbox,cz as rcz,cyl as rcyl,ext as rext,ad,W,W2,RD,RD2,BK,BK2,AU,HOT,EY};
