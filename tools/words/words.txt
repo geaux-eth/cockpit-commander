@@ -118,7 +118,15 @@ That's their flying fortress. Knock out its rotors! || Boss || - || That's the f
 # Gloomwater|What Orpington says on the way in, and when DOOMTOOTH comes up. The second one is a stand-in until you pick the words.|w_gloom
 The Dark Magic Clan. Purple smoke, nasty tricks, no weak spot. Fly smart, pilots. || Orders || - || Fog and dead trees, and the Dark Magic Clan likes it that way. They'll vanish in front of you and come back behind you. Trust your guns, not your eyes.
 When that mouth opens, hit the furnace! || Boss || ok
-# Prodesta|Not built yet. The fight becomes the jet, the warrior, then the siege gun.|w_prodesta
+# Prodesta|The Dark Mage's opening is in the test copy. The fight after it is still the old stand-in.|w_prodesta
+So this is the famous [your squadron]. || The Dark Mage || ok
+I am… || The Dark Mage || ok
+Unimpressed. || The Dark Mage || ok
+Every clan I sent for Franky's apples came back empty-handed because of you. || The Dark Mage || ok
+No matter. I'm done sending clans. || The Dark Mage || ok
+Time to deal with you myself! || The Dark Mage || ok
+Send out The Secret Weapon! || The Dark Mage, into his radio || ok
+THE SECRET WEAPON || Name, as the jet comes in || ok
 The Robot Gnome. He transforms, and it's just you and him. Bombers crack that armor. || Orders || - || Every aircraft the gnomes fly was built in Prodesta. The one who builds them is still in there, and he has built something for himself.
 Here he comes! || Boss || - || There he is. Whatever that is he's wearing, shoot it.
 TRANSFORM! || Across the sky, when he changes
@@ -128,7 +136,7 @@ Titan form || Under it || - || The siege gun
 He's a jet! || Orpington || - || He can fly. Fighters, stay on him.
 He's walking on the ground now. Bombs will hit him! || Orpington || - || He's on the ground now. Bombers, he's all yours.
 Titan form! Everything he's got! || Orpington || - || His hat's opening up. That's a gun. Move!
-# The Vortex|Not built yet. Nobody hears about the Dark Mage before this.|w_vortex
+# The Vortex|Not built yet. The Dark Mage has already shown himself at Prodesta.|w_vortex
 This is it, the Dark Mage himself. His shield only breaks to one kind of aircraft at a time. You'll need a fighter, a bomber and a helicopter up there. || Orders || - || This is where the order came from. He's called the Dark Mage, and he's inside that storm. His shield only opens to one kind of aircraft at a time, so everybody flies.
 The Dark Mage! Watch his shield and swap to match it! || Boss || - || There he is. Watch that shield and send up whoever can break it.
 His shield only breaks to a FIGHTER! Get a Cock up there! || Orpington || - || Only a fighter gets through that one. Send up a Cock.
