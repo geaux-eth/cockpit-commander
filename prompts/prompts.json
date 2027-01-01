@@ -36,7 +36,8 @@
    "id": "boss-look-listen",
    "name": "Watch DRAKKEN arrive and hear the seven boss tunes",
    "who": "GEAUX",
-   "note": "The video is in the chat. The music is on the Squad Leader boss music page. Say what to change, or say go."
+   "note": "The video is in the chat. The music is on the Squad Leader boss music page. Say what to change, or say go.",
+   "done": false
   },
   {
    "id": "opening",
@@ -56,13 +57,15 @@
    "id": "boss-videos",
    "name": "A video for every boss's arrival",
    "who": "Claude",
-   "note": "WARPATH, TONITRUS, the Dreadnought, Timberwatch's fortress and DOOMTOOTH, each sent to you before it goes in the game."
+   "note": "WARPATH, TONITRUS, the Dreadnought, Timberwatch's fortress and DOOMTOOTH, each sent to you before it goes in the game.",
+   "done": false
   },
   {
    "id": "boss-music",
    "name": "Boss music in the game",
    "who": "Claude",
-   "note": "Each boss's tune takes over when it arrives. Your own tracks stay on the missions. The opening movie gets the same music and effects once YBJ's recording is in."
+   "note": "Each boss's tune takes over when it arrives. Your own tracks stay on the missions. The opening movie gets the same music and effects once YBJ's recording is in.",
+   "done": false
   },
   {
    "id": "titles-declare",
