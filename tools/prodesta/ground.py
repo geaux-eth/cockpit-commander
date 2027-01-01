@@ -42,7 +42,7 @@ def paint(o,seed,name):
             a0,a1=max(0,y0+oy),min(GH*K,y0+oy+h); c0,c1=max(0,x0),min(GW*K,x0+w)
             if a0<a1 and c0<c1: f(np.s_[a0:a1,c0:c1],np.s_[a0-y0-oy:a1-y0-oy,c0-x0:c1-x0])
     pcs=[]; cast=np.zeros((GH*K,GW*K),np.float32)
-    for n,x,y,*e in sorted(o['put'],key=lambda q:q[2]):
+    for n,x,y,*e in ([] if 'bare' in sys.argv else sorted(o['put'],key=lambda q:q[2])):
         a=np.asarray(Image.open(S+n+'.png').convert('RGBA')).copy(); ys,xs=np.where(a[...,3]>8); a=a[ys.min():ys.max()+1,xs.min():xs.max()+1]
         if e and e[0]: a=np.asarray(Image.fromarray(a).rotate(e[0],expand=True,resample=Image.BICUBIC)).copy()
         pcs.append((a,x,y)); hh=dict(stk=26,stk2=30,furn=24,cog=18,shed=12,shed2=12,tank=13,crane=20,hou=8,hou2=8,loco=4,ore=3).get(n.split('_')[0],2); al=a[...,3].astype(np.float32)/255
@@ -55,6 +55,7 @@ def paint(o,seed,name):
         def f(D,Q): im[D]=im[D]*(1-al[Q])+col[Q]*al[Q]
         each(a,x,y,f)
     im=cv2.resize(im,(GW*2,GH*2),interpolation=cv2.INTER_AREA); g=np.random.RandomState(9).rand(GH*2//3+2,GW*2//3+2).astype(np.float32); im=np.clip(im+(cv2.resize(g,(GW*2,GH*2))-.5)[...,None]*5,0,255).astype(np.uint8)
+    if 'bare' in sys.argv: cv2.imwrite('/home/claude/worlds/pr_bare.png',im); import json; json.dump([list(q) for q in o['put']],open('/home/claude/worlds/pr_put.json','w')); return im
     cv2.imwrite(f'/home/claude/cockpit-commander/art/grounds/{name}.webp',im,[cv2.IMWRITE_WEBP_QUALITY,86]); return im
 PD0=dict(canal=[([(196,-60),(200,60),(176,180),(150,300),(168,430),(206,560),(214,700),(190,830),(176,960),(196,1060),(200,1180),(176,1300)],46)],
   yard=[(20,40,142,300),(262,330,392,560),(30,640,150,900),(256,880,384,1086)],
