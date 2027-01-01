@@ -3,14 +3,14 @@
 import {THREE,V,srand,R,rr,fbm,sst,mat,Kit,M,bump,ball,lathe,mesh,inst,cloud,puff,specks,world,texs} from './engine.js';
 import * as P from './props.js';import {WORLDS} from './worlds.js';import {jet,warrior,siege,cannon,WK,thigh,shin,foot,LT,LS,sleg1,sleg2,spad,L1,L2} from './works.js';import {plane} from './prview.js';const {mixc}=P;
 const PX=1/3.76/.78,GWU=400*PX,GHU=1120*PX,WS=2.66/.78,YX=228,YZ=560;   // his yard's middle in the painted tile = the middle of the world
-const PUT=await (await fetch('pr_put.json')).json(),PUTY=await (await fetch('pr_puty.json')).json();
+import PUT from './pr_put.json' with {type:'json'};import PUTY from './pr_puty.json' with {type:'json'};
 const ease=(a,b,t)=>sst(a,b,t),mixn=(a,b,u)=>a+(b-a)*u,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const SHORE=x=>-455+46*(fbm(x*.007+3,1.7,3)-.45)*2;   // where the land stops
 export function land(o={}){srand(7);const S=world({D:3,light:o.light||[-.5,.62,.42],sun:[.02,.16,-1],lit:'#fff1da',shade:'#6a5a68',fog:'#b98c72',fog2:'#ffcb92',fd:.0016,jit:.0012,top:'#6b6273',hor:'#e2a878',sunC:'#fff0cc',sunR:.0006,sunG:60000,inkFar:[230,620],vig:.3,far:5200});S.line=.95;S.near=3;
   const GR=S.land=new THREE.Group();S.scene.add(GR);const quad=(tx,nx,nz,cx,cz,y,id)=>{const g=new THREE.PlaneGeometry(GWU*nx,GHU*nz);g.rotateX(-Math.PI/2);const uv=g.attributes.uv,n=uv.count;for(let i=0;i<n;i++)uv.setXY(i,uv.getX(i)*nx-(nx-1)/2,uv.getY(i)*nz);g.setAttribute('color',new THREE.Float32BufferAttribute(new Array(n*3).fill(1),3));g.setAttribute('aId',new THREE.Float32BufferAttribute(new Array(n).fill(0),1));tx.wrapS=tx.wrapT=THREE.MirroredRepeatWrapping;tx.anisotropy=8;const m=new THREE.Mesh(g,mat({id,map:tx,rough:.05,mot:.03}));m.position.set(cx,y,cz);m.frustumCulled=false;GR.add(m)};
   const ox=(200-YX)*PX;quad(texs['pr_bare.png'],13,5,ox,GHU,0,30);quad(texs['pr_yard.png'],1,1,ox,0,.3,30);
   const by={};for(let ix=-6;ix<=6;ix++)for(let iz=-1;iz<=3;iz++){const yard=ix===0&&iz===0,fx=Math.abs(ix)%2===1,fz=Math.abs(iz)%2===1;for(const [n,x,y,a] of yard?PUTY:PUT){const k=n.split('_')[0];if(k==='rub'||Math.abs(ix)>1&&k==='ore')continue;const X=((fx?400-x:x)-YX+ix*400)*PX,Z=((fz?1120-y:y)-YZ+iz*1120)*PX,r=Math.hypot(X,Z);if(Z<SHORE(X)+48||r<62||(k==='stk'||k==='stk2'||k==='furn'||k==='crane'||k==='cog')&&r<175&&Z>-120||Math.abs(X)<20&&Z>0&&Z<330&&(k==='crane'||k==='stk'||k==='stk2'))continue;(by[k]||(by[k]=[])).push([M(X,0,Z,0,-(a||0)*Math.PI/180*(fx!==fz?-1:1)+(fz&&k==='loco'?Math.PI:0),0,WS)])}}
-  let id=31;for(const k in by){const q=new Kit();srand(1);WK[k](q,0);GR.add(inst(q,mat({id:id++,rough:.03,mot:.06}),by[k]))}
+  let id=31;if(o.live)S.by=by;for(const k in by){const q=new Kit();srand(1);WK[k](q,0);const m=mat({id:id++,rough:.03,mot:.06});if(o.live)o.live(k,q,m,by[k],GR);else GR.add(inst(q,m,by[k]))}
   // the shore, and the open sea the storm stands in: flat painted water, a strip of sand, torn surf
   const flat=(P2,y,c,i,gl=0)=>{const s=new THREE.Shape();P2.forEach(([x,z],j)=>j?s.lineTo(x,-z):s.moveTo(x,-z));s.closePath();const q=new Kit().add(new THREE.ShapeGeometry(s).rotateX(-Math.PI/2),null,c,0);const m=mesh(q,mat({id:i,rough:.02,mot:.04,ink:.5,glow:gl}),{nosh:1});m.position.y=y;GR.add(m)};
   const edge=(d,w,f=.03)=>{const L=[];for(let x=-1900;x<=1900;x+=8)L.push([x,SHORE(x)+d+w*(fbm(x*f+d,4.2,3)-.45)*2]);return L.concat([[1900,-4200],[-1900,-4200]])};
@@ -98,3 +98,4 @@ WORLDS.walk=()=>{const S=land();const T0={up:2.3,land:4.35,form:10.6,aim:14.0,fi
   S.shadow=()=>[0,10,0,165];
   S.path=t=>{const c=ease(2.45,4.35,t),th=mixn(66,8,c)*Math.PI/180,d=mixn(178,212,c),p=ppos(t-.12),a=cang(t),b=t<T0.land?[0,0]:(t<T0.form?W.at(t):G6.at(t)).b,la=(p.x*Math.cos(a)-p.z*Math.sin(a))*.45,tg=V(mixn(p.x*.10,b[0]*.35+la*Math.cos(a),c),mixn(H0,44+(p.y-35)*.25,c),mixn(0,b[1]*.35-la*Math.sin(a),c));if(S._sh)tg.add(S._sh);return [tg.clone().add(V(Math.sin(a)*Math.cos(th)*d,Math.sin(th)*d,Math.cos(a)*Math.cos(th)*d)),tg,44,-clamp((psi(t+.05)-psi(t-.05))*.55,-.06,.06)]};
   return S};
+export {rotY,bone,knee,part,PX,GWU,GHU,YX,YZ,SHORE,mixn,clamp};

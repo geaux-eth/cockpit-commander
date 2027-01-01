@@ -2,7 +2,7 @@
 import {THREE,V,srand,R,rr,vn,fbm,sst,mat,Kit,M,bump,ball,lathe,mesh,inst,cloud,puff,specks,path,world,texs} from './engine.js';
 import * as P from './props.js';import {WORLDS} from './worlds.js';import {jet,warrior,siege,cannon,WK} from './works.js';const {mixc}=P;
 const PX=1/3.76/.78,GWU=400*PX,GHU=1120*PX,WS=2.66/.78;   // game pixels on the ground, and the works' own unit, in his units
-const PUT=await (await fetch('pr_put.json')).json();
+import PUT from './pr_put.json' with {type:'json'};
 const spout=(S,x,z,s,c='#b9a6c9')=>{const st=new Kit(),pr=[];for(let j=0;j<=40;j++){const u=j/40;pr.push([3.4+15*Math.pow(1-u,7)+34*Math.pow(u,4)+1.2*Math.sin(u*9),u*66])}st.add(bump(lathe(pr,60),v=>{const u=v.y/66;v.x+=Math.sin(u*4.2)*4.5*(1-u);v.z+=Math.cos(u*3.1)*2;return v}),null,c,0);const m=mesh(st,mat({id:50,ink:.9,rough:.2,tex:6,glow:.35}),{nosh:1});m.position.set(x,-4,z);m.scale.setScalar(s);S.scene.add(m);
   const g=new Kit().add(bump(ball(3),P.lump(.09,1.7)),null,'#ffffff',0),L=[];for(let i=0;i<420;i++){const arm=i%4,u=Math.pow((i>>2)/105,.8),a=arm*1.5708+u*6.6+rr(-.13,.13),r=(16+u*120)*s;L.push([M(x+Math.cos(a)*r,66*s-26*s*Math.exp(-r/(16*s))+rr(-3,3)*s,z+Math.sin(a)*r*.86,0,a,0,(3.4+r/s*.085)*s*1.3,(2.6+r/s*.045)*s,(3.4+r/s*.075)*s),mixc('#7a6a8c','#4a3f5e',u+rr(-.15,.15))])}S.scene.add(inst(g,mat({id:51,rough:.14,mot:.05,ink:.7,glow:.1}),L,{nosh:1}))};
 export function works(o={}){srand(7);const S=world({D:3,light:o.light||[-.5,.62,.42],sun:[.15,.16,-1],lit:'#fff1da',shade:'#6a5a68',fog:'#b98c72',fog2:'#ffcb92',fd:o.fd||.0017,jit:.0012,top:'#6b6273',hor:'#e2a878',sunC:'#fff0cc',sunR:.045,sunG:9,exp0:1,inkFar:o.ink||[230,620],vig:.3,far:2600});S.line=.95;S.shadow=()=>o.sh||[0,10,30,130];

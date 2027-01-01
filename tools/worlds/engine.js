@@ -1,6 +1,7 @@
 import * as THREE from './three.module.min.js';
 export { THREE };
 export const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+export const CFG={live:0};   // 1 = drawn live in the game: lighter noise, a shadow map every phone can write
 let seed=1; export const srand=s=>{seed=s}; export const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646}; export const rr=(a,b)=>a+(b-a)*R();
 const hsh=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
 export const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);return (hsh(i,j)*(1-u)+hsh(i+1,j)*u)*(1-v)+(hsh(i,j+1)*(1-u)+hsh(i+1,j+1)*u)*v};
@@ -11,7 +12,11 @@ THREE.ColorManagement.enabled=false;
 const NOI=`
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+#ifdef LIVE
+float n3(vec3 p){return .17+.66*n2(p.xy+p.z*1.7);}
+#else
 float n3(vec3 p){return (n2(p.xy+p.z*1.7)+n2(p.yz+p.x*1.3+7.)+n2(p.zx+p.y*1.9+13.))/3.;}
+#endif
 `;
 export const U={uT:{value:0},uL:{value:V(.4,.7,.3)},uFog:{value:new THREE.Color()},uFog2:{value:new THREE.Color()},uFD:{value:.01},uFH:{value:new THREE.Vector3(0,1,0)},uSh:{value:new THREE.Color()},uLit:{value:new THREE.Color(1,1,1)},uSM:{value:null},uSMat:{value:new THREE.Matrix4()},uInkFar:{value:new THREE.Vector2(30,90)},uClip:{value:-1e9},uRef:{value:null},uRes:{value:new THREE.Vector2()},uSun:{value:V(0,.2,-1)},uTop:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uSunC:{value:new THREE.Color()},uSunR:{value:.05},uSunG:{value:42},uShOn:{value:1},uJit:{value:.0045}};
 const FOG=`
@@ -20,7 +25,7 @@ float fogA(float d,float y){float f=1.-exp(-pow(d*uFD,1.35));float g=uFH.x*exp(-
 vec3 fogC(vec3 dir){return mix(uFog,uFog2,pow(max(dot(normalize(dir),normalize(uSun)),0.),3.));}`;
 // ---- solid things: flat drawn colour, one soft shade, one painted light
 export function mat(o={}){
-  return new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:o.side??THREE.DoubleSide,uniforms:{...U,uSway:{value:o.sway||0},uTex:{value:o.tex||0},uInk:{value:o.ink??1},uMid:{value:o.id??0},uGlow:{value:o.glow||0},uRough:{value:o.rough??.35},uMot:{value:o.mot??.14},uMap:{value:o.map||null}},defines:o.map?{MAPPED:1}:{},
+  return new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:o.side??THREE.DoubleSide,uniforms:{...U,uSway:{value:o.sway||0},uTex:{value:o.tex||0},uInk:{value:o.ink??1},uMid:{value:o.id??0},uGlow:{value:o.glow||0},uRough:{value:o.rough??.35},uMot:{value:o.mot??.14},uMap:{value:o.map||null}},defines:{...(o.map?{MAPPED:1}:{}),...(CFG.live?{LIVE:1}:{})},
   vertexShader:`
   in vec3 color;in float aId;out vec3 vC,vN,vP;out float vI,vD;out vec2 vU;out vec3 vO;uniform float uT,uSway;uniform float uMid;
   void main(){vec4 p=vec4(position,1.);vec3 n=normal;float hid=0.;vC=color;vU=uv;vO=position;
@@ -38,7 +43,12 @@ export function mat(o={}){
   uniform sampler2D uMap;
   #endif
   ${NOI}${FOG}
-  float shd(vec3 p){vec4 q=uSMat*vec4(p,1.);vec3 c=q.xyz*.5+.5;if(uShOn<.5||c.x<0.||c.x>1.||c.y<0.||c.y>1.||c.z>1.)return 1.;vec2 j=(vec2(n2(p.xz*3.1),n2(p.zx*3.7+9.))-.5)*uJit;float s=0.;for(int i=0;i<4;i++){vec2 o=(vec2(float(i&1),float(i>>1))-.5)*.0011+j;s+=step(c.z-.0022,texture(uSM,c.xy+o).r);}return s*.25;}
+  #ifdef LIVE
+  #define SMZ(t) dot(t,vec4(1.,1./255.,1./65025.,0.))
+  #else
+  #define SMZ(t) (t).r
+  #endif
+  float shd(vec3 p){vec4 q=uSMat*vec4(p,1.);vec3 c=q.xyz*.5+.5;if(uShOn<.5||c.x<0.||c.x>1.||c.y<0.||c.y>1.||c.z>1.)return 1.;vec2 j=(vec2(n2(p.xz*3.1),n2(p.zx*3.7+9.))-.5)*uJit;float s=0.;for(int i=0;i<4;i++){vec2 o=(vec2(float(i&1),float(i>>1))-.5)*.0011+j;s+=step(c.z-.0022,SMZ(texture(uSM,c.xy+o)));}return s*.25;}
   void main(){ if(vP.y<uClip)discard; vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n; vec3 b=vC;
   #ifdef MAPPED
    vec4 tx=texture(uMap,vU);if(tx.a<.5)discard;b*=tx.rgb;
@@ -73,13 +83,13 @@ export class Stage{
   constructor(w,h,ss){this.w=Math.round(w*ss);this.h=Math.round(h*ss);this.ss=ss;const c=this.c=document.createElement('canvas');document.body.append(c);
     const r=this.r=new THREE.WebGLRenderer({canvas:c,antialias:false,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(this.w,this.h,false);r.autoClear=false;r.outputColorSpace=THREE.LinearSRGBColorSpace;r.toneMapping=THREE.NoToneMapping;
     const o={minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,type:THREE.HalfFloatType};this.g=new THREE.WebGLRenderTarget(this.w,this.h,{...o,count:2});
-    this.rf=new THREE.WebGLRenderTarget(this.w>>1,this.h>>1,{type:THREE.HalfFloatType,count:2});this.sm=new THREE.WebGLRenderTarget(2048,2048,{...o,type:THREE.FloatType,format:THREE.RedFormat});
+    this.rf=new THREE.WebGLRenderTarget(this.w>>1,this.h>>1,{type:THREE.HalfFloatType,count:2});this.sm=CFG.live?new THREE.WebGLRenderTarget(1536,1536,{...o,type:THREE.UnsignedByteType}):new THREE.WebGLRenderTarget(2048,2048,{...o,type:THREE.FloatType,format:THREE.RedFormat});
     U.uSM.value=this.sm.texture;U.uRef.value=this.rf.textures[0];U.uRes.value.set(this.w,this.h);
     this.dm=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.DoubleSide,uniforms:{},vertexShader:`out float z;void main(){vec4 p=vec4(position,1.);
       #ifdef USE_INSTANCING
       p=instanceMatrix*p;
       #endif
-      gl_Position=projectionMatrix*modelViewMatrix*p;z=gl_Position.z*.5+.5;}`,fragmentShader:`precision highp float;in float z;out vec4 o;void main(){o=vec4(z);}`});
+      gl_Position=projectionMatrix*modelViewMatrix*p;z=gl_Position.z*.5+.5;}`,fragmentShader:`precision highp float;in float z;out vec4 o;void main(){${CFG.live?'vec3 e=fract(min(z,.99999)*vec3(1.,255.,65025.));e.xy-=e.yz/255.;o=vec4(e,1.);':'o=vec4(z);'}}`});
     this.lc=new THREE.OrthographicCamera();this.q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null);this.q.frustumCulled=false;this.qs=new THREE.Scene();this.qs.add(this.q);this.qc=new THREE.Camera();
     this.sky=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,depthTest:false,depthWrite:false,uniforms:{...U,uInv:{value:new THREE.Matrix4()},uStar:{value:0}},vertexShader:`out vec3 d;uniform mat4 uInv;void main(){vec4 p=uInv*vec4(position.xy,1.,1.);d=p.xyz/p.w-cameraPosition;gl_Position=vec4(position.xy,1.,1.);}`,
       fragmentShader:`precision highp float;in vec3 d;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;uniform vec3 uTop,uHor,uSunC,uFog;uniform float uSunR,uStar,uSunG;${NOI}uniform vec3 uSun;void main(){vec3 v=normalize(d);float w=(n2(v.xy*vec2(3.,9.))-.5)*.09;vec3 c=mix(uHor,uTop,smoothstep(-.02,.62,v.y+w));float s=dot(v,normalize(uSun));float a=acos(clamp(s,-1.,1.));
@@ -132,7 +142,7 @@ export const tube=(pts,r0,r1,seg=14,rs=7)=>{const c=new THREE.CatmullRomCurve3(p
 export const mesh=(k,m,o={})=>{const x=new THREE.Mesh(k.geo?k.geo():k,m);x.frustumCulled=false;Object.assign(x.userData,o);return x};
 export const inst=(k,m,list,o={})=>{const g=k.geo?k.geo():k,x=new THREE.InstancedMesh(g,m,list.length);list.forEach((q,i)=>{x.setMatrixAt(i,q[0]);x.setColorAt(i,q[1]?(q[1] instanceof THREE.Color?q[1]:new THREE.Color(q[1])):new THREE.Color(1,1,1))});x.frustumCulled=false;Object.assign(x.userData,o);return x};
 export function ground(w,d,nx,nz,h,c,cx=0,cz=0,pw=1){const g=new THREE.PlaneGeometry(1,1,nx,nz);g.rotateX(-Math.PI/2);const P=g.attributes.position,C=[],I=[];const wx=u=>Math.sign(u)*Math.pow(Math.abs(u)*2,pw)*w/2;for(let i=0;i<P.count;i++){const x=cx+wx(P.getX(i)),z=cz+P.getZ(i)*d,y=h(x,z);P.setXYZ(i,x,y,z)}g.computeVertexNormals();const N=g.attributes.normal;for(let i=0;i<P.count;i++){const q=new THREE.Color(c(P.getX(i),P.getZ(i),P.getY(i),N.getY(i)));C.push(q.r,q.g,q.b);I.push(0)}g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('aId',new THREE.Float32BufferAttribute(I,1));return g}
-const TL=new THREE.TextureLoader();export const texs={};export const loadTex=async n=>{const t=await TL.loadAsync(n);t.colorSpace=THREE.NoColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;texs[n]=t;return t};
+const TL=new THREE.TextureLoader();export const texs={};export const loadTex=async n=>{const t=await TL.loadAsync(CFG.live?(CFG.at||'')+n.replace('.png','.webp'):n);t.colorSpace=THREE.NoColorSpace;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;texs[n]=t;return t};
 // painted cumulus from the game's own title sky, tinted to each world
 export function cloud(S,n,x,y,z,w,tint='#ffffff',shade='#b9c4cc',a=1,flip){const t=texs[`sky/k${String(n).padStart(2,'0')}.png`],r=t.image.height/t.image.width;const m=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,uniforms:{...U,m:{value:t},A:{value:new THREE.Color(tint)},B:{value:new THREE.Color(shade)},al:{value:a}},vertexShader:`out vec2 u;out float y;void main(){u=uv;y=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`precision highp float;in vec2 u;in float y;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;uniform sampler2D m;uniform vec3 A,B,uHor;uniform float al;void main(){vec4 t=texture(m,u);float l=smoothstep(.45,1.,dot(t.rgb,vec3(.5,.35,.15)));vec3 c=mix(B,A,l);c=mix(uHor,c,smoothstep(0.,.5,y)*.75+.25);o0=vec4(c,0.);o0.a=t.a*al*smoothstep(0.,.1,y);o1=vec4(.5,.5,0.,o0.a);}`});
   // keep the depth buffer saying "sky": blend only the picture
