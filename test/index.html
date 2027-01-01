@@ -100,7 +100,7 @@ const STAGES = [
   { n: 'Aetheris', foe: 'Light Magic Clan', ter: 'air', bg: 4, weak: 'rac', boss: 'skyfort', c: ['#e0b100', '#fff3b0'], brief: "Crystal towers stand on the islands, and gun platforms hang between them. A helicopter's guns can pick off their rotors.", bw: "That's their flying fortress. Knock out its rotors!" },
   { n: 'Gloomwater', foe: 'Dark Magic Clan', ter: 'land', bg: 5, weak: null, boss: 'doom', c: ['#4a1f70', '#c77dff'], brief: "The Dark Magic Clan. Purple smoke, nasty tricks, no weak spot. Fly smart, pilots.", bw: "When that mouth opens, hit the furnace!" },
   { n: 'Prodesta', foe: 'The Robot Gnome', ter: 'robot', bg: 6, weak: 'bear', boss: 'robot', c: ['#8d99ae', '#edf2f4'], brief: "The Robot Gnome. He transforms, and it's just you and him. Bombers crack that armor.", bw: "Here he comes!" },
-  { n: 'The Vortex', foe: 'The Mage', ter: 'vortex', bg: 7, weak: null, boss: 'mage', c: ['#3c096c', '#e0aaff'], brief: "This is it, the Mage himself. His shield only breaks to one kind of aircraft at a time. You'll need a fighter, a bomber and a helicopter up there.", bw: "The Mage! Watch his shield and swap to match it!" }
+  { n: 'The Vortex', foe: 'The Dark Mage', ter: 'vortex', bg: 7, weak: null, boss: 'mage', c: ['#3c096c', '#e0aaff'], brief: "This is it, the Dark Mage himself. His shield only breaks to one kind of aircraft at a time. You'll need a fighter, a bomber and a helicopter up there.", bw: "The Dark Mage! Watch his shield and swap to match it!" }
 ];
 // Real Nibble pictures (from the collection's image server). Embedded for the Commander and the test squadron so they show
 // anywhere; any other Nibble loads from the server.
@@ -896,7 +896,7 @@ function spawnWave(w) {
     else if (bt === 'mage') boss = addE('mage', W / 2, -100, { phase: 0 });
     else boss = addE('boss', W / 2, -120, { kind: bt, g: bt === 'fort' || bt === 'longship' });
     if (bt === 'blimp') { later.push({ t: 4.6, f: () => boss && !boss.dead && say(st.bw, 3.5) }); return }
-    if (bt === 'robot' || bt === 'mage') sfx.warn(); banner = { t: 2.2, a: 'WARNING', b: bt === 'robot' ? 'The Robot Gnome' : bt === 'mage' ? 'The Mage' : '' }; say(st.bw, 3.5);
+    if (bt === 'robot' || bt === 'mage') sfx.warn(); banner = { t: 2.2, a: 'WARNING', b: bt === 'robot' ? 'The Robot Gnome' : bt === 'mage' ? 'The Dark Mage' : '' }; say(st.bw, 3.5);
   }
 }
 
@@ -1178,7 +1178,7 @@ function kill(e) {
     if (!isShip(e) && !sunk) for (let i = 0; i < 6; i++) later.push({ t: i * .18, f: () => explode(e.x + rnd(-50, 50), e.y + rnd(-30, 30), true, 130) });
     const bonus = 5000 * (F.si + 1); F.score += bonus;
     banner = { t: 3, a: F.si === 7 ? 'VICTORY!' : 'MISSION CLEAR', b: '+' + bonus + ' bonus' };
-    say(F.si === 7 ? "You did it! The Mage is beaten and Franky's apples are safe!" : "Great flying, pilots! Head home for your debrief.", 3.5);
+    say(F.si === 7 ? "You did it! The Dark Mage is beaten and Franky's apples are safe!" : "Great flying, pilots! Head home for your debrief.", 3.5);
     later.push({ t: 3.6, f: () => endMission('clear') });
   }
 }
@@ -4133,7 +4133,7 @@ function endMission(how) {
     if (si === S.stage) { if (si === 7) { victory = true; S.loop++; S.stage = 0; S.cleared = {} } else S.stage++ }
   }
   save(); if (pat) { patrolEnd(); return }
-  const title = clear ? (victory ? 'The Mage is beaten' : 'Mission clear') : 'Squad grounded', st = STAGES[si], u1 = n => `calc(${n}*var(--u))`;
+  const title = clear ? (victory ? 'The Dark Mage is beaten' : 'Mission clear') : 'Squad grounded', st = STAGES[si], u1 = n => `calc(${n}*var(--u))`;
   const say1 = clear ? (victory ? "Franky's apples are safe, pilots. But the Gnomes never quit. Your next tour starts harder." : `Fine flying. ${F.downed} Gnomes sent home by parachute.`) : 'Everybody bailed out safe. Patch up in the Hangar and try again.';
   const at = (x, y, w, s) => `style="left:${u1(x)};top:${u1(y)}${w ? `;width:${u1(w)}` : ''}${s ? ';' + s : ''}"`, pts = Math.round(F.score), nextOk = clear && !victory && !VISIT, stampT = clear && !victory ? 'clear' : how === 'fail' ? 'grounded' : '';
   const rows = F.crew.map((c, i) => pilRow(at, u1, c, (clear ? 402 : 356) + i * (clear ? 54 : 62), c.p.mia ? `<span class="red">Down at sea. ${c.p.mia.k === 'rescue' ? 'Go and rescue this pilot.' : 'Back in 1 mission.'}</span>` : '')).join('');

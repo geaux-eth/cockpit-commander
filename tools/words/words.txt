@@ -128,14 +128,14 @@ Titan form || Under it || - || The siege gun
 He's a jet! || Orpington || - || He can fly. Fighters, stay on him.
 He's walking on the ground now. Bombs will hit him! || Orpington || - || He's on the ground now. Bombers, he's all yours.
 Titan form! Everything he's got! || Orpington || - || His hat's opening up. That's a gun. Move!
-# The Vortex|Not built yet. Nobody hears about the Mage before this.|w_vortex
-This is it, the Mage himself. His shield only breaks to one kind of aircraft at a time. You'll need a fighter, a bomber and a helicopter up there. || Orders || - || This is where the order came from. He's called the Mage, and he's inside that storm. His shield only opens to one kind of aircraft at a time, so everybody flies.
-The Mage! Watch his shield and swap to match it! || Boss || - || There he is. Watch that shield and send up whoever can break it.
+# The Vortex|Not built yet. Nobody hears about the Dark Mage before this.|w_vortex
+This is it, the Dark Mage himself. His shield only breaks to one kind of aircraft at a time. You'll need a fighter, a bomber and a helicopter up there. || Orders || - || This is where the order came from. He's called the Dark Mage, and he's inside that storm. His shield only opens to one kind of aircraft at a time, so everybody flies.
+The Dark Mage! Watch his shield and swap to match it! || Boss || - || There he is. Watch that shield and send up whoever can break it.
 His shield only breaks to a FIGHTER! Get a Cock up there! || Orpington || - || Only a fighter gets through that one. Send up a Cock.
 Shield changed! Only a BOMBER can crack it now! || Orpington || - || He's changed it. Now it takes a bomber.
 Last shield! Only a HELICOPTER gets through! || Orpington || - || One more. Get a helicopter up there.
-You did it! The Mage is beaten and Franky's apples are safe! || Orpington, when he falls || - || It's finished. The Mage is done, and the magic is going home. So should you.
-The Mage is beaten || Title on the last page
+You did it! The Dark Mage is beaten and Franky's apples are safe! || Orpington, when he falls || - || It's finished. The Dark Mage is done, and the magic is going home. So should you.
+The Dark Mage is beaten || Title on the last page
 Franky's apples are safe, pilots. But the Gnomes never quit. Your next tour starts harder. || Orpington, on the last page || - || Franky's apples are safe, and every clan has its magic back. The war is over, soldier. You ended it.
 # After a mission|The page that sums it up.|clear
 Mission clear || Stamp when you win
