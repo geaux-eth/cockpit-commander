@@ -55,7 +55,8 @@ if not os.path.exists(FH) or open(FH).read()!=fh:
     import subprocess; subprocess.run(['ffmpeg','-v','error','-y','-i',FM,'-c:v','libx264','-preset','slow','-crf','26','-maxrate','1700k','-bufsize','2600k','-pix_fmt','yuv420p','-g','60','-c:a','copy','-movflags','+faststart',FW],check=True); open(FH,'w').write(fh)
 fw=open(FW,'rb').read()
 MV,MS=(open(os.path.join(R,'art/film',n),'rb').read() for n in ('mage.mp4','mage.mp3'))   # Prodesta's opening: silent picture, and its sound
-src=src.replace('<script>','<script>window.ART_V="'+v+'";window.FLY_SRC="fly3d.js?v='+FV+'";window.FILM_SRC="opening.mp4?v='+hashlib.sha1(fw).hexdigest()[:8]+'";window.FILM_SZ='+str(len(fw))+';window.MAGE_SRC="mage.mp4?v='+hashlib.sha1(MV).hexdigest()[:8]+'";window.MAGE_SND="mage.mp3?v='+hashlib.sha1(MS).hexdigest()[:8]+'";',1)
+BOSSF={n+e:open(os.path.join(R,'art/film',n+e),'rb').read() for n in ('drakken',) for e in ('.mp4','.mp3')}   # the bosses' arrival videos and their sound
+src=src.replace('<script>','<script>window.BOSS_SRC='+json.dumps({k:k+'?v='+hashlib.sha1(b).hexdigest()[:8] for k,b in BOSSF.items()})+';window.ART_V="'+v+'";window.FLY_SRC="fly3d.js?v='+FV+'";window.FILM_SRC="opening.mp4?v='+hashlib.sha1(fw).hexdigest()[:8]+'";window.FILM_SZ='+str(len(fw))+';window.MAGE_SRC="mage.mp4?v='+hashlib.sha1(MV).hexdigest()[:8]+'";window.MAGE_SND="mage.mp3?v='+hashlib.sha1(MS).hexdigest()[:8]+'";',1)
 # the title's sky and an empty meter, up while the page itself is still coming down
 b0='<body>\n<canvas id="c"'; assert src.count(b0)==1; src=src.replace(b0,'<body>\n'+open(os.path.join(R,'tools/boot/boot.html')).read().strip()+'\n<canvas id="c"')
 os.makedirs(out,exist_ok=True)
@@ -92,6 +93,6 @@ open(os.path.join(out,'fly3d.js'),'w').write(FLY)
 sizes={k:len(b) for k,b in files.items()}; sizes['fly3d.js?v='+FV]=len(FLY.encode())
 open(os.path.join(out,'art.js'),'w').write('window.__artFill('+json.dumps(art)+','+json.dumps(sizes)+');')
 open(os.path.join(out,'opening.mp4'),'wb').write(fw)
-open(os.path.join(out,'mage.mp4'),'wb').write(MV); open(os.path.join(out,'mage.mp3'),'wb').write(MS)
+[open(os.path.join(out,k),'wb').write(b) for k,b in BOSSF.items()]; open(os.path.join(out,'mage.mp4'),'wb').write(MV); open(os.path.join(out,'mage.mp3'),'wb').write(MS)
 print('art files',len(files),round(sum(len(b) for b in files.values())/1e6,2),'MB')
 print('index.html',round(len(src)/1e6,2),'MB  art.js',round(os.path.getsize(os.path.join(out,'art.js'))/1e6,2),'MB  deferred',len(art))

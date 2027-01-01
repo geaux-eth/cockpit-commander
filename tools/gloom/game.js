@@ -38,7 +38,7 @@ const GTCROSS = [[0, 402, 330], [1, 300, 296], [2, 200, 268], [3, 100, 246], [4,
 function gtPass(p) { const top = glTop(p.n);
   if (p.k === 1) { const f = u => { let x = 0, l = 0; for (let k = -3; k < 4; k++) { const v = clamp(u + k * .18, 0, 6); x += lerpP(GTCROSS.map(q => [q[0], q[1]]), v); l += lerpP(GTCROSS.map(q => [q[0], q[2]]), v) } return [x / 7 - 20, l / 7] }, u = p.t / 5.2 * 6, a = f(u - .1), b = f(u + .1), c = f(u); return { x: c[0], y: top + c[1], r: Math.atan2(-(b[0] - a[0]), b[1] - a[1]), end: u > 6 } }
   const y = 760 - 118 * p.t, l = y - top; return { x: gtWay(l), y, r: Math.atan2(-(gtWay(l - 60) - gtWay(l + 60)), -120), end: y < -330 } }
-function glDuck(v, sec) { const mk = missionMus(), n = musPlay[mk]; if (ac && n) musFade(n, MUS[mk].g * v, sec) }
+function glDuck(v, sec) { F.md = v; F.mds = sec }
 function glStep(dt) { const q = F.gl; q.D += dt * SCR; q.cd = Math.max(0, (q.cd || 0) - dt); if (q.how > 0) q.how -= dt; if (!q.told && cnBombs() && boss.q.set && boss.t > 8 && !cardUp() && !F.air) { q.told = 1; q.how = 4.6 }
   if (!F.patrol && !boss) for (const [i, n, l, y] of [[1, 2, 250, 120], [2, 6, 440, 760]]) if (q.seen < i && glTop(n) + l >= y) { q.seen = i; q.pass = { k: i, n, t: 0 }; if (i === 2) { glDuck(.26, 1.4); sp('deep', .95, 0) } else sp('deep', .3, 0, 1.15) }
   if (q.pass) { q.pass.t += dt; const g = gtPass(q.pass); q.at = g; if (q.pass.k === 2 && !q.pass.up && g.y < 40) { q.pass.up = 1; glDuck(1, 2.4) } if (g.end) q.pass = q.at = null }
