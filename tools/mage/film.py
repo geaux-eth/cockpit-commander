@@ -6,12 +6,12 @@ W,H=1080,1920; TH=62; SQ='Vault Aces'; G=1.5*720/390   # G = one of the game's o
 ss=U.ss; ease=lambda u:1-(1-np.clip(u,0,1))**3
 # ---- his words. each: text, pose, seconds held after the last letter
 CPS=30
-LINES=[("So this is the famous "+SQ+".",1,.95),("I am…",1,1.25),("Unimpressed.",2,1.35),("Every clan I sent for Franky's apples came back empty-handed because of you.",1,1.0),("No matter.|I'm done sending clans.",2,1.0),("Time to deal with you myself!",3,1.0),("Send out The Secret Weapon!",4,1.0)]
+LINES=[("So this is the famous "+SQ+".",1,.95),("I am…",1,1.25),("Unimpressed.",2,1.35),("Every clan I sent for Franky's apples came back empty-handed because of you.",1,1.0),("No matter.|I'm done sending clans.",2,1.0),("Time to deal with you myself!",3,1.0),("Send out The Secret Weapon!",4,1.35)]
 A0=3.4; T=1.25; ev=[]; TL=[]   # TL: start, text, pose, end (seconds inside shot B)
 for i,(x,p,h) in enumerate(LINES):
     if i==6: T+=.75   # he gets the radio out first
     n=len(x.replace('|','')); cps=14 if i==1 else 11 if i==2 else CPS; TL.append(dict(t=T,x=x,p=p,cps=cps,e=T+n/cps+(.45 if '|' in x else 0)+h)); T=TL[-1]['e']
-BL=T; C0=A0+BL; END=C0+2.75
+BL=T; C0=A0+BL; CUT=[0,2.7,5.75,9.6,13.5,17]; TAPE=15.5; END=C0+CUT[-1]   # CUT, TAPE: DT in tools/worlds/roofscene.js
 def typed(l,t):
     n=0; u=t-l['t']; out=''
     a=l['x'].split('|'); 
@@ -91,7 +91,7 @@ def shotB(bg,t):
     # the camera: it leans in for his name, and lets go when he doesn't give one
     l1,l2,l5=TL[1],TL[2],TL[5]; z=1+.15*ss(0,l1['e']-l1['t'],t-l1['t'])*(1-ease((t-l2['t']+.06)/.16)); v=t-l5['t']+.06; z+= .17*ease(v/.14)*(1-ease((t-TL[6]['t']+.6)/.3)); z+=.03*ss(0,8,t); sk=(np.exp(-v*5)*16 if v>0 else 0)+(np.exp(-max(0,t-.2)*6)*14 if t>.2 else 0); cx,cy=fx+10,fy-720*S_; cx=W/2+(cx-W/2)*.8
     M=np.float32([[z,0,W/2-z*W/2+(W/2-cx)*(z-1)+np.sin(t*71)*sk],[0,z,H/2-z*H/2+(H/2-cy)*(z-1)+np.cos(t*83)*sk]]); a=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-    if t>TL[0]['t']-.25: q=box(l,t); over(a,q,bx,by+int((1-ease((t-TL[0]['t']+.25)/.22))*BH*1.3))
+    if t>TL[0]['t']-.25: q=box(l,t); over(a,q,bx,by+int((1-ease((t-TL[0]['t']+.25)/.22)+ss(BL-.75,BL-.5,t))*BH*1.3))
     return a
 # the hazard tape that opens every boss's arrival, as in the game
 BEAT=1.089
@@ -114,11 +114,11 @@ class V:
             if not ok: break
             s.f=f
         return s.f[...,::-1]
-A,B,C=V('A.mp4'),V('B.mp4'),V('C.mp4')
+A,B=V('A.mp4'),V('B.mp4'); DS=[V(f'ds{q}.mp4') for q in 'ABCDE']
 def frame(T):
     if T<A0: a=A.at(int(T*30+.5)).astype(np.float32); u=T-(A0-.5); (u>0) and U.ball(a,np.zeros(a.shape[:2],np.float32),*MARK,max(4,ss(0,.3,u)*150),T) ; return a
     if T<C0: return shotB(B.at(int((T-A0)*30+.5)),T-A0)
-    a=C.at(int((T-C0)*30+.5)).astype(np.float32); tape(a,T-C0-1.8); return a
+    u=T-C0; i=max(j for j in range(5) if u>=CUT[j]-1e-6); a=DS[i].at(int((u-CUT[i])*30+.5)).astype(np.float32); tape(a,u-TAPE); return a
 MARK=(540,820)
 if __name__=='__main__':
     print('lines',[(round(A0+l['t'],2),l['x']) for l in TL],'C at',round(C0,2),'end',round(END,2)); json.dump(dict(A0=A0,C0=C0,END=END,TL=TL),open('tl.json','w'))

@@ -1,3 +1,3 @@
 python3 mix.py; f="/home/claude/The Dark Mage arrives.mp4"; ls -la "$f" || exit 1; ffprobe -v error -show_entries format=duration "$f"
-for a in 0:3 3.3:1.6 4.9:3.4 8.3:2.4 10.7:3.5 14.3:2.5 16.8:2.2 19.2:2 21.5:2.7; do echo $a $(ffmpeg -hide_banner -ss ${a%:*} -t ${a#*:} -i "$f" -af volumedetect -f null - 2>&1 | grep -o "mean_volume.*\|max_volume.*"); done
-ffmpeg -y -v error -ss 3.3 -t 1.2 -i "$f" -vf "fps=10,scale=270:-1,tile=12x1" s1.jpg;ffmpeg -y -v error -ss 21.4 -t 2.8 -i "$f" -vf "fps=4.28,scale=270:-1,tile=12x1" s2.jpg; ffmpeg -y -v error -ss 16.6 -t 1.2 -i "$f" -vf "fps=10,scale=270:-1,tile=12x1" s3.jpg; ffmpeg -y -v error -i s1.jpg -i s3.jpg -i s2.jpg -filter_complex vstack=3 s.jpg
+C=$(python3 -c "import json;print(json.load(open('tl.json'))['C0'])")
+for a in 0:2.5 2.6:0.5 3.1:2 5.15:1 6:3.3 9.33:0.7 10.2:1.2 11.85:0.25 12.15:0.4 12.6:0.9 13.7:0.7 14.5:1 15.5:1.4; do echo $a $(ffmpeg -hide_banner -ss $(python3 -c "print($C+${a%:*})") -t ${a#*:} -i "$f" -vn -af volumedetect -f null - 2>&1 | grep -o "mean_volume.*\|max_volume.*"); done
