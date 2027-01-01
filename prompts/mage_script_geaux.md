@@ -2,7 +2,7 @@
 
 LOCKED. Don't change a word without GEAUX.
 
-THE MAGE (he never says his name)
+THE DARK MAGE (on the name strip; he never says his name)
 So this is the famous [the player's squadron name].
 I am…
 Unimpressed.
@@ -14,6 +14,6 @@ Time to deal with you myself!
 Send out The Secret Weapon!
 
 Notes for building it
-- "I am…" stands alone, then a beat before "Unimpressed." Unimpressed is NOT his name: he teases you with a name and tells you how he feels (GEAUX, 10:24 pm). So nothing may give his name away first: the name strip reads ??? until "Unimpressed." has landed, then THE MAGE.
+- "I am…" stands alone, then a beat before "Unimpressed." Unimpressed is NOT his name: he teases you with a name and tells you how he feels (GEAUX, 10:24 pm). The name strip reads The Dark Mage the whole time (GEAUX, 10:25 pm).
 - A squadron name that starts with "The" loses it here: "the famous Aces", never "the famous The Aces".
 - After the last line: the WARNING tape, the jet, THE SECRET WEAPON as his name.
