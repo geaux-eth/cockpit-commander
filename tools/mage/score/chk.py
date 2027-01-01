@@ -1,0 +1,5 @@
+from orch import *
+for n,p in dict(hn='Brass/F Horn/sus/*',tb='Brass/Tenor Trombone/sus/*',tbs='Brass/Tenor Trombone/stac/*',tu='Brass/Tuba/sus/*',tus='Brass/Tuba/stac/*',vn='Strings/Violin Section/Trem/*',va='Strings/Viola Section/trem/*',vc='Strings/Cello Section/trem/*',vcs='Strings/Cello Section/spic/*',vcv='Strings/Cello Section/susvib/*',cb='Strings/Solo Contrabass/SusVib/*',cbs='Strings/Solo Contrabass/Spic/*',vas='Strings/Viola Section/spic/*',bn='Woodwinds/Bassoon/sus/*',gl='Percussion/Glock/*',vnv='Strings/Violin Section/susVib/*',hns='Brass/F Horn/stac/*',fall='Brass/OldTrombone/Fall/*').items():
+    i=I(p); print(n,i.off,i.D,min(i.n),max(i.n))
+for k in (1,4,7,10,13,16,31): print('ped',k,round(69+12*np.log2(f0(load(V+f'Keys/Organ/Loud/Rode_Pedal_{k:02d}.wav'))/440),1), 'man',round(69+12*np.log2(f0(load(V+f'Keys/Organ/Loud/Rode_Man3Open_{k:02d}.wav'))/440),1))
+for k in range(1,6): print('timp',k,round(69+12*np.log2(f0(load(V+f'Percussion/Timpani/Timpani{k}_Hit_v3_rr1_Sum.wav'))/440),1))

@@ -1,0 +1,31 @@
+/Brass/F Horn/sus/
+/Brass/F Horn/stac/
+/Brass/Tenor Trombone/sus/
+/Brass/Tenor Trombone/stac/
+/Brass/OldTrombone/Fall/
+/Brass/Tuba/sus/
+/Brass/Tuba/stac/
+/Strings/Violin Section/Trem/
+/Strings/Violin Section/susVib/
+/Strings/Viola Section/trem/
+/Strings/Viola Section/spic/
+/Strings/Cello Section/
+/Strings/Solo Contrabass/SusVib/
+/Strings/Solo Contrabass/Spic/
+/Percussion/Timpani/
+/Percussion/Glock/
+/Percussion/Anvil*
+/Percussion/Brake*
+/Percussion/BDrum*
+/Percussion/Snare2*
+/Percussion/Ratchet*
+/Keys/Organ/Loud/
+/VSCO 1 Percussion/varMetal/Gong/*.wav
+/VSCO 1 Percussion/varMetal/Cymbals/susp/
+/VSCO 1 Percussion/varMetal/Cymbals/clash/*.wav
+/VSCO 1 Percussion/varMetal/various/
+/VSCO 1 Percussion/drums/bass/
+/VSCO 1 Percussion/drums/other/ethnic/giant/
+/Miscellania Raw/Misc 1/
+/Woodwinds/Bassoon/sus/
+/LICENSE

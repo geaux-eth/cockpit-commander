@@ -2,6 +2,7 @@
 import cv2,numpy as np,sys,subprocess,json
 from PIL import Image,ImageDraw,ImageFont
 import puppet as U
+import os; BOX=os.environ.get('BOX','1')!='0'   # BOX=0: no words on it, the game types them itself (any squadron's name)
 W,H=1080,1920; TH=62; SQ='Vault Aces'; G=1.5*720/390   # G = one of the game's own pixels
 ss=U.ss; ease=lambda u:1-(1-np.clip(u,0,1))**3
 # ---- his words. each: text, pose, seconds held after the last letter
@@ -91,7 +92,7 @@ def shotB(bg,t):
     # the camera: it leans in for his name, and lets go when he doesn't give one
     l1,l2,l5=TL[1],TL[2],TL[5]; z=1+.15*ss(0,l1['e']-l1['t'],t-l1['t'])*(1-ease((t-l2['t']+.06)/.16)); v=t-l5['t']+.06; z+= .17*ease(v/.14)*(1-ease((t-TL[6]['t']+.6)/.3)); z+=.03*ss(0,8,t); sk=(np.exp(-v*5)*16 if v>0 else 0)+(np.exp(-max(0,t-.2)*6)*14 if t>.2 else 0); cx,cy=fx+10,fy-720*S_; cx=W/2+(cx-W/2)*.8
     M=np.float32([[z,0,W/2-z*W/2+(W/2-cx)*(z-1)+np.sin(t*71)*sk],[0,z,H/2-z*H/2+(H/2-cy)*(z-1)+np.cos(t*83)*sk]]); a=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-    if t>TL[0]['t']-.25: q=box(l,t); over(a,q,bx,by+int((1-ease((t-TL[0]['t']+.25)/.22)+ss(BL-.75,BL-.5,t))*BH*1.3))
+    if BOX and t>TL[0]['t']-.25: q=box(l,t); over(a,q,bx,by+int((1-ease((t-TL[0]['t']+.25)/.22)+ss(BL-.75,BL-.5,t))*BH*1.3))
     return a
 # the hazard tape that opens every boss's arrival, as in the game
 BEAT=1.089
@@ -125,6 +126,6 @@ if __name__=='__main__':
     if sys.argv[1]=='look':
         R=[cv2.resize(frame(float(x)).clip(0,255).astype(np.uint8),(405,720),interpolation=cv2.INTER_AREA) for x in sys.argv[2].split(',')]; n=8; R+= [R[0]*0]*((-len(R))%n); cv2.imwrite('look.jpg',np.vstack([np.hstack(R[i:i+n]) for i in range(0,len(R),n)])[...,::-1])
     else:
-        a,b=(0,int(END*30)) if len(sys.argv)<4 else map(int,sys.argv[2:4]); f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-framerate','30','-i','-','-c:v','libx264','-crf','16','-preset','fast','-pix_fmt','yuv420p',f'tmp_{a}.mp4'],stdin=subprocess.PIPE)
+        a,b=(0,int(END*30)) if len(sys.argv)<4 else map(int,sys.argv[2:4]); f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-framerate','30','-i','-','-c:v','libx264','-crf','16','-preset','fast','-pix_fmt','yuv420p',f'tmp_{a}{"" if BOX else "g"}.mp4'],stdin=subprocess.PIPE)
         for n in range(a,min(b,int(END*30))): f.stdin.write(cv2.resize(frame(n/30).clip(0,255).astype(np.uint8),(720,1280),interpolation=cv2.INTER_AREA).tobytes())
         f.stdin.close(); print(f.wait(),a,b)
