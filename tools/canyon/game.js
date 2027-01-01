@@ -20,12 +20,13 @@ function addTrain(y) { const d = Math.random() < .5 ? 1 : -1, tr = { y, d, v: 0,
 const M4_SCRIPT = [
   [1.5, 'vee'], [4, 'roll2'], [8, 'pincer'], [11, 'boil'], [15, 'roll2'], [17, 'snake'], [20, 'divers'], [23, 'gtrain'], [27, 'stairs'],
   [30, 'hunters'], [32.5, 'boil2'], [37, 'roll3'], [45, 'boil'], [47, 'gunwing'], [54, 'gtrain'], [58, 'hunters'],
-  [64, 'repair'], [66, 'roll3'], [70, 'wall'], [74, 'boil2'], [79, 'formation'], [81, 'roll2'], [84, 'gtrain'], [88, 'divers'], [91, 'boil2'], [96, 'convoy'],
-  [109, 'hunters'], [112, 'boil2'], [116, 'gtrain'], [121, 'stairs'], [124, 'repair'], [126, 'roll3'], [130, 'pincer'], [133, 'boil'], [136, 'guns2'], [141, 'roll2'], [146, 'repair'], [148, 'boss']];
+  [64, 'repair'], [66, 'roll3'], [70, 'wall'], [74, 'boil2'], [79, 'formation'], [81, 'roll2'], [84, 'gtrain'], [88, 'divers'], [91, 'boil2'], [96, 'convoy'], [103, 'repair'],
+  [109, 'hunters'], [112, 'boil2'], [116, 'gtrain'], [121, 'stairs'], [124, 'repair'], [126, 'roll3'], [130, 'pincer'], [133, 'boil'], [136, 'guns2'], [138.5, 'repair'], [141, 'roll2'], [146, 'repair'], [147.2, 'bombfix'], [148, 'boss']];
 function cnWave(k) {
   let y = -80; const n = { roll: 1, roll2: 3, roll3: 5 }[k];
   if (n) { const L = cnRuns(y).filter(r => r[1] - r[0] > 76); if (!L.length) { spawnWave({ k: 'divers' }); return true } const q0 = F.cs.rn = (F.cs.rn || 0) + 1; for (let i = 0; i < n; i++) { const r = L[(i + q0) % L.length]; addRoll((r[0] + r[1]) / 2 + rnd(-26, 26), y - i * (24 + (L.length > 1 ? 74 : 132) * ZRO)) } return true }
   if (k === 'boil' || k === 'boil2') { const s = Math.random() < .5 ? -1 : 1; if (!cnFree(y)) y -= 150; addBoil(s, y); if (k === 'boil') cnWave('roll'); if (k === 'boil2') addBoil(-s, y - 130); return true }
+  if (k === 'bombfix') { if (cnBear()) spawnWave({ k: 'repair' }); return true }   // the bomber is the one that bombs the train, so it doesn't meet it half dead
   if (k === 'gtrain') { if (!cnFree(y)) y -= 120; addTrain(y - 20); return true }
   return false;
 }
