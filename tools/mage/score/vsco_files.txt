@@ -29,3 +29,15 @@
 /Miscellania Raw/Misc 1/
 /Woodwinds/Bassoon/sus/
 /LICENSE
+/Brass/Trumpet/sus/
+/Brass/Trumpet/stac/
+/Percussion/LogDrum*
+/VSCO 1 Percussion/varWood/log_drum/
+/Woodwinds/Bassoon/stac/
+/Woodwinds/Clarinet/stac/
+/Woodwinds/Clarinet/susLong/
+/Strings/Violin Section/Spic/
+/Strings/Harp/
+/Percussion/BellTree*
+/Percussion/Triangle*
+/Keys/Organ/Quiet/

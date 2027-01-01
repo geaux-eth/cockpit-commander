@@ -33,6 +33,12 @@
    "done": false
   },
   {
+   "id": "boss-look-listen",
+   "name": "Watch DRAKKEN arrive and hear the seven boss tunes",
+   "who": "GEAUX",
+   "note": "The video is in the chat. The music is on the Squad Leader boss music page. Say what to change, or say go."
+  },
+  {
    "id": "opening",
    "name": "YBJ's recording of the opening",
    "who": "GEAUX",
@@ -45,6 +51,18 @@
    "who": "GEAUX",
    "note": "It's in our chat, ready to copy. It asks Nibble This to keep who holds each place and for how long, so everyone sees the same Wardens.",
    "done": true
+  },
+  {
+   "id": "boss-videos",
+   "name": "A video for every boss's arrival",
+   "who": "Claude",
+   "note": "WARPATH, TONITRUS, the Dreadnought, Timberwatch's fortress and DOOMTOOTH, each sent to you before it goes in the game."
+  },
+  {
+   "id": "boss-music",
+   "name": "Boss music in the game",
+   "who": "Claude",
+   "note": "Each boss's tune takes over when it arrives. Your own tracks stay on the missions. The opening movie gets the same music and effects once YBJ's recording is in."
   },
   {
    "id": "titles-declare",
