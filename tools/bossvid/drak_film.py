@@ -28,7 +28,7 @@ def fx():
     m=Mix(END+.05); put=lambda a,t,g,pan=0,w=.7,wet=.25:m.put(a.astype(np.float32),t,g,pan,w,wet); R=np.random.RandomState(3)
     def thump(t,g,f=42,d=.7): x=np.arange(int(d*SR))/SR; a=np.sin(2*np.pi*np.cumsum(f*(1+1.6*np.exp(-x*26)))/SR)*np.exp(-x*7/d*.9); put(np.stack([a,a],1)*.5,t,g,0,0,.1)
     d=END; n=int(d*SR); x=np.arange(n)/SR; w=n1(bp(noise(d),260,1500))*(.55+.3*np.sin(x*.9)+.15*np.sin(x*2.3))[:,None]; put(w*(1-.55*sm(6,8,x))[:,None],0,.10,0,1.)   # wind
-    a=one(ga('../eng_fighter'),3.4,1.,.5); put(a*np.linspace(.9,.28,len(a))[:,None],0,.34,.3)
+    a=one(ga('../eng_fighter'),3.4,1.,.5); 'noeng' in __import__('sys').argv or put(a*np.linspace(.9,.28,len(a))[:,None],0,.34,.3)
     sp=up('water-splash-102'); s2=up('water-splash-02')
     lap=n1(bp(noise(d),380,3000))*(.5+.5*np.sin(x*4.1+2*np.sin(x*.7)))[:,None]**2; put(lap*(sm(3.2,3.8,x)*(1-.3*sm(6,7,x)))[:,None],0,.055,0,1.)
     # ice: a groan from underneath, then cracks running toward you
@@ -48,5 +48,5 @@ def fx():
     al=one('/tmp/alarm.wav'); put(al[:int((END-TAPE)*SR)],TAPE,.62,0,.6,.1)
     x=m.hall((),T=2.2,g=.85,seed=8); return sosfilt(butter(2,26,'high',fs=SR,output='sos'),x,axis=0)
 if __name__=='__main__':
-    a,b=music(),fx(); n=min(len(a),len(b)); t_=np.arange(n)/SR; ga_=(.62*(1+.75*(1-sm(3.2,6.4,t_))))[:,None]; gb=(1.25-.55*sm(FIRE-.1,FIRE,t_))[:,None]; y=master(a[:n]*ga_+b[:n]*gb,.93); k=int(.25*SR); y[-k:]*=np.linspace(1,0,k)[:,None]; sf.write('/home/claude/drak/drak.wav',y,SR); e=lambda z,p,q:round(float(20*np.log10(np.sqrt((z[int(p*SR):int(q*SR)]**2).mean())+1e-9)),1)
+    a,b=music(),fx(); n=min(len(a),len(b)); t_=np.arange(n)/SR; ga_=(.62*(1+.75*(1-sm(3.2,6.4,t_))))[:,None]; gb=(1.25-.55*sm(FIRE-.1,FIRE,t_))[:,None]; y=master(a[:n]*ga_+b[:n]*gb,.93); k=int(.25*SR); y[-k:]*=np.linspace(1,0,k)[:,None]; sf.write('/home/claude/drak/drak'+('_noeng' if 'noeng' in __import__('sys').argv else '')+'.wav',y,SR); e=lambda z,p,q:round(float(20*np.log10(np.sqrt((z[int(p*SR):int(q*SR)]**2).mean())+1e-9)),1)
     for N,p,q in (('in',0,3.4),('ice',3.4,5),('cracks',5,6.4),('dragon 1',6.5,8),('dragon 2',8,10.9),('wide',10.9,13.2),('breath',13.6,14.7),('fire',14.75,15.5),('end',15.6,16.5)): print(N,'music',e(a,p,q),'fx',e(b,p,q),'all',e(y,p,q))

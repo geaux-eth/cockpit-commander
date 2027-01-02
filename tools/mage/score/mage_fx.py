@@ -1,5 +1,5 @@
 # the sound effects of the Dark Mage's opening: recordings only (GEAUX's own files and the CC0 library), plus wind, steam and a turbine made from noise. Writes fx.wav
-from orch import *; import json
+import sys; from orch import *; import json
 from scipy.signal import sosfiltfilt
 T=json.load(open('/home/claude/mage/tl.json')); A0,C0,END=T['A0'],T['C0'],T['END']; L=[A0+q['t'] for q in T['TL']]; at=lambda x:C0+x
 U='/mnt/user-data/uploads/'; GA='/home/claude/cockpit-commander/audio/sfx/'; M1='Miscellania Raw/Misc 1/'; PC='Percussion/'; G='VSCO 1 Percussion/varMetal/Gong/'; import os,subprocess,hashlib
@@ -15,7 +15,7 @@ def iron(t,g,k,rate,pan=0): put(one(f'{M1}metal_hit{k}.wav',None,rate),t,g,pan,.
 def thump(t,g,f=46,d=.5): x=np.arange(int(d*SR))/SR; a=np.sin(2*np.pi*np.cumsum(f*(1+1.6*np.exp(-x*26)))/SR)*np.exp(-x*7/d*.9); put(np.stack([a,a],1)*.5,t,g,0,0,.1)
 def steam(t,d,g,pan=0,f=(1800,8500),att=.03): x=np.arange(int(d*SR))/SR; a=bp(noise(d),*f)*(np.minimum(1,x/att)*np.exp(-x*2.6/d))[:,None]; a*=(1+.25*lp(noise(d),9)[:len(a)]/.02*.1); put(n1(a),t,g,pan,.9,.3)
 # ---- the flight in, and the magic
-a=one(ga('../eng_fighter') if os.path.exists(GA+'../eng_fighter.mp3') else up('propellerwav'),A0+.15,1.,.25); put(a*np.linspace(.5,1,len(a))[:,None],0,.42,.15)
+a=one(ga('../eng_fighter') if os.path.exists(GA+'../eng_fighter.mp3') else up('propellerwav'),A0+.15,1.,.25); 'noeng' in sys.argv or put(a*np.linspace(.5,1,len(a))[:,None],0,.42,.15)
 x=np.arange(int(1.1*SR))/SR; w=bp(noise(1.1),300,5200)*(sm(0,1.,x)**3)[:,None]; put(n1(w),A0-1.08,.45,0,1.)   # the air pulled in
 put(one(ga('power/zap1'),1.6,.75,.6),A0-.02,.6); put(one(up('large-explosion'),3.2,.8,1.6),A0,.85); thump(A0,1.2,38,.9); put(n1(bp(noise(1.6),250,3800)*np.exp(-np.arange(int(1.6*SR))/SR*3.4)[:,None]),A0,.55,0,1.)
 def magic(a,b,g0,g1,f=1.):   # the ball turning in his hands: a low electric churn that flickers, never a tune
@@ -61,11 +61,11 @@ put(lp(one(up('large-explosion'),1.6,.9,1.),1400),at(13.74),.7); thump(at(13.75)
 put(one(up('huge-explosion'),2.5,.95,1.2),at(14.47),1.15,0,1.); put(one(up('large-explosion'),2.4,.75,1.4),at(14.49),.95,.2); thump(at(14.5),1.7,33,1.3)
 w=np.arange(int(1.1*SR))/SR; put(n1(bp(noise(1.1),180,3200))*(np.exp(-((w-.55)/.17)**2))[:,None],at(near-.55),.95,0,1.)   # the air it drags over you
 # the tape's own alarm, his pick
-a=one('/tmp/alarm.wav') if os.path.exists('/tmp/alarm.wav') else None
+a=one("/tmp/alarm.wav") if os.path.exists('/tmp/alarm.wav') else None
 if a is None: subprocess.run(['ffmpeg','-v','error','-i','/home/claude/cockpit-commander/audio/boss_alarm/B-back-and-forth.mp3','-ar','44100','-ac','2','/tmp/alarm.wav']); a=one('/tmp/alarm.wav')
 put(a[:int((END-C0-15.5)*SR)],at(15.5),.85,0,.6,.1)
 if __name__=='__main__':
     for b in (m.d,m.r): i=int((C0+11.9)*SR); b[i-int(.05*SR):i]*=np.linspace(1,0,int(.05*SR))[:,None]; b[i:int((C0+12.1)*SR)]=0
     x=m.hall([(L[2]-.02,.2),(C0+11.72,.3)],T=1.7,g=.8,seed=9); x=sosfilt(butter(2,26,'high',fs=SR,output='sos'),x,axis=0); x=master(x*.80,.92); sf.write('fx.wav',x,SR)
-    s,_=sf.read('score.wav'); n=min(len(s),len(x)); y=master(s[:n]*.80+x[:n]*.82,.93); k=int(.12*SR); y[-k:]*=np.linspace(1,0,k)[:,None]; sf.write('mage.wav',y,SR); e=lambda z,a,b:20*np.log10(np.sqrt((z[int(a*SR):int(b*SR)]**2).mean())+1e-9)
+    s,_=sf.read('score.wav'); n=min(len(s),len(x)); y=master(s[:n]*.80+x[:n]*.82,.93); k=int(.12*SR); y[-k:]*=np.linspace(1,0,k)[:,None]; sf.write('mage_noeng.wav' if 'noeng' in sys.argv else 'mage.wav',y,SR); e=lambda z,a,b:20*np.log10(np.sqrt((z[int(a*SR):int(b*SR)]**2).mean())+1e-9)
     for n_,a,b in (('works',0,A0-.5),('burst',A0,A0+1),('line 1',A0+1.3,L[1]),('I am',L[1],L[2]-.1),('Unimpressed',L[2]+.15,L[2]+1.2),('every clan',L[3],L[4]-.1),('no matter',L[4]+.2,L[5]-.1),('time to',L[5],L[5]+1.8),('send out',L[6],C0-.8),('quiet',C0-.1,C0+.5),('lights',C0+.5,C0+1.5),('heart',C0+1.6,C0+3),('latches',C0+3.1,C0+5.1),('roof',C0+5.3,C0+7),('roof 2',C0+7.5,C0+9.3),('slam',C0+9.34,C0+9.8),('dark',C0+10.2,C0+11.4),('silence',C0+11.9,C0+12.12),('stone',C0+12.15,C0+12.55),('eyes',C0+12.6,C0+13.1),('engines',C0+13.7,C0+14.4),('away',C0+14.5,C0+15.5),('overhead',C0+15.7,C0+16.4),('end',C0+16.5,END)): print(f'{n_:12s} music{e(s,a,b):6.1f} fx{e(x,a,b):6.1f} all{e(y,a,b):6.1f}')

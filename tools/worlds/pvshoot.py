@@ -7,7 +7,7 @@ def serve():
 async def page(p,ss=1):
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-networking','--js-flags=--max-old-space-size=3000']); g=await b.new_page(); g.set_default_timeout(300000)
     g.on('pageerror',lambda e:print('ERR',str(e)[:900])); g.on('console',lambda m:print('LOG',m.text[:1500]) if m.type in('error','warning') and 'GPU stall' not in m.text and 'favicon' not in m.text else None)
-    await g.goto(f'http://127.0.0.1:{serve()}/pv.html?ss={ss}{"&nopl=1" if __import__("os").environ.get("NOPL") else ""}'); await g.wait_for_function('window.ready',timeout=60000); return b,g
+    await g.goto(f'http://127.0.0.1:{serve()}/pv.html?ss={ss}{"&nopl=1" if __import__("os").environ.get("NOPL") else ""}{"&tn=1" if __import__("os").environ.get("TN") else ""}'); await g.wait_for_function('window.ready',timeout=60000); return b,g
 async def main():   # shoot.py out.png ss name:t1:t2 ...
     import cv2,numpy as np
     async with async_playwright() as p:
