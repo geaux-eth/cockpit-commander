@@ -13,7 +13,7 @@ def music():
     t=5.5; d=.86; i=0
     while t<9.15: s.big(B(t),.15+.035*i,True); s.bd(B(t)+.02,.08+.045*i); s.timp(B(t),'F#',.14+.05*i); t+=d; d=max(.238,d*.875); i+=1
     s.line(vn,B(5.95),'B5+C6:6.75',.5,.26,swell=(.35,1.5),att=1.0,rel=.2); s.line(va,B(7.35),'F#4+G4:3.85',.6,.34,swell=(.35,1.4),att=.5,rel=.2); s.line(tb,B(7.95),'B2+C3+F#3:2.6',.8,.40,swell=(.25,1.2),att=.4,rel=.15); s.line(tu,B(8.1),'B1:2.3',.8,.5,swell=(.4,1.2),att=.3,rel=.15); s.cym(B(7.7),B(1.52),.85); s.snr(B(8.4),B(.84),.01,.35)
-    gone(m,9.315,.022)
+    gone(m,9.34,.45)
     # it breaks out: the whole church at once
     b0=B(D0-.06); s.crash(b0,.9); s.one(G+'gong_hit_fff.wav',b0,.8,-.3,.9,.4,6,.85,3); s.line(hn,b0,"F#4:2' B4:1 A4:3~ G4:2' B4:1.1",1.,.86); s.line(tp,b0,"F#4:2' B4:1 A4:3~ G4:2' B4:1.1",.95,.62); s.line(tb,b0,"F#3:2' B3:1 A3:3~ G3:2' B3:1.1",1.,.66,0); s.line(vnv,b0,"F#5:2' B5:1 A5:3~ G5:2' B5:1.1",.95,.5,att=.03)
     for i,(lo,c,d) in enumerate((('B1','B3+D4+F#4',3),('D2','A3+D4+F#4',3),('G1','B3+D4+G4',3.1))):
@@ -22,17 +22,17 @@ def music():
     s.line(vc,B(TURN),'G2+D3:2',.7,.4,swell=(.4,1.2)); s.crash(B(LOCK),.3); s.timp(B(LOCK),'F#',1.); s.bd(B(LOCK),.9); s.big(B(LOCK),.9); s.line(tb,B(LOCK),"F#2+C#3+G3:.8'",.95,.6)
     for i,(a,b_) in enumerate((('F#4+A#4','C#5+E5'),('G4+B4','D5+F5'),('G#4+C5','D#5+F#5'),('A4+C#5','E5+G5'),('A#4+D5','F5+G#5'),('B4+D#5','F#5+A5'))): t=HOT+i*.115; s.line(vn,B(t),f"{b_}:.27",.9,.30+.05*i,1,gate=1.1); s.line(va,B(t),f"{a}:.27",.9,.34+.05*i,1,gate=1.1); s.org(B(t),a,.27,.10+.03*i)
     s.org(B(HOT-.1),'F#1',B(.78),.7,True,swell=(.3,1.2)); s.cym(B(HOT-.1),B(.78),.9); s.roll(B(HOT-.1),B(.78),'F#',.03,.7)
-    gone(m,FIRE-.014,.014)
+    gone(m,FIRE,.35)
     f=B(FIRE); s.bd(f,1.2); s.big(f,1.2); s.crash(f,.9); s.one(G+'gong_hit_fff.wav',f,.8,-.3,.9,.4,4,.8,2); s.org(f,'B1',5.0,1.1,True); s.org(f,'B3+D4+F#4+B4',5.0,.30); s.line(tb,f,"B2+F#3+B3:4.9'",1.,.9); s.line(hn,f,"D4+F#4:4.9'",1.,.8); s.line(tu,f,"B1:4.9'",1.,1.); s.line(tp,f,"B4+D5:4.6'",1.,.55); s.timp(f,'B',1.)
     a=B(15.9); s.line(vcs,a,'B2:.25 '*13,.95,.55); s.line(cbs,a,'B1:.5 '*6,.9,.6)
     for x,g in ((0,.7),(1,.5),(2,.7),(2.5,.9)): s.big(a+x,g); s.bd(a+x,g*.8); s.timp(a+x,'B',g*.8)
     s.line(tb,a+2.5,"B2+F#3+B3:.8'",1.,.9); s.line(tu,a+2.5,"B1:.8'",1.,1.)
-    x=m.hall(((FIRE-.014,.014),),T=2.8,g=1.0); return sosfilt(butter(2,28,'high',fs=SR,output='sos'),x,axis=0)
+    x=m.hall((),T=2.8,g=1.0); return sosfilt(butter(2,28,'high',fs=SR,output='sos'),x,axis=0)
 def fx():
     m=Mix(END+.05); put=lambda a,t,g,pan=0,w=.7,wet=.22:m.put(a.astype(np.float32),t,g,pan,w,wet); R=np.random.RandomState(4)
     def thump(t,g,f=42,d=.7): x=np.arange(int(d*SR))/SR; a=np.sin(2*np.pi*np.cumsum(f*(1+1.6*np.exp(-x*26)))/SR)*np.exp(-x*7/d*.9); put(np.stack([a,a],1)*.5,t,g,0,0,.1)
     n=int(END*SR); x=np.arange(n)/SR; w=n1(bp(noise(END),240,1300))*(.55+.3*np.sin(x*.8)+.15*np.sin(x*2.1))[:,None]; put(w*(1+1.3*sm(3.3,6,x)*(1-.5*sm(6.2,7.4,x))+1.2*sm(9.2,9.5,x))[:,None],0,.11,0,1.)
-    if ENG: a=one(ga('../eng_fighter'),5.9,1.,.4); put(a*np.interp(np.arange(len(a))/SR,[0,2.9,2.95,5.9],[.30,.12,.16,.05])[:,None],0,1.,.2)
+    if ENG: a=one(ga('../eng_fighter'),None,1.); a=long(a[int(.1*SR):-int(.1*SR)],int(9.4*SR)); put(a*np.interp(np.arange(len(a))/SR,[0,.25,3,6,9.0,9.4],[0,.30,.17,.08,.04,0])[:,None],0,1.,.2)
     # thunder: GEAUX's big explosions, slowed until they're sky, and a crack on top
     def thunder(t,g,pan=0,crack=1.):
         a=lp(one(up('huge-explosion'),4.,.42,1.8),420); put(a*1.5,t+.05,.95*g,pan,1.,.6); b=lp(one(up('large-explosion'),3.,.36,1.4),260); put(b*1.5,t+.22,.9*g,-pan,1.,.6); z=np.arange(int(.9*SR))/SR; en=sum(gg*np.minimum(1,np.clip(z-t0,0,9)/.004)*np.exp(-np.clip(z-t0,0,9)*k)*(z>=t0) for t0,gg,k in ((0,1.,16),(.055,.6,13),(.13,.75,9),(.27,.35,6))); c=n1(bp(noise(.9),500,6000))*en[:,None]; put(c,t,.34*g*crack,pan,.9,.5); thump(t+.06,.9*g,36,1.0)
