@@ -1,5 +1,5 @@
 <!doctype html><body style="margin:0;background:#222"><script type="module">const q=new URLSearchParams(location.search);
-import {Stage,loadTex} from './engine.js';import {make,ITEMS} from './aether.js';for(let i=0;i<14;i++)await loadTex(`sky/k${String(i).padStart(2,'0')}.png`);const PU=30,L=+(q.get('line')||1.1),ST={};
+import {Stage,loadTex} from './engine.js';import {make,ITEMS} from './aether.js';for(let i=0;i<14;i++)await loadTex(`sky/k${String(i).padStart(2,'0')}.png`);const PU=+(q.get('pu')||30),L=+(q.get('line')||1.1),ST={};
 window.items=Object.fromEntries(Object.entries(ITEMS).map(([k,v])=>[k,[v.n,v.wu,v.hu,v.oz||0]]));
 window.shot=(n,i)=>{const S=make(n,i),it=ITEMS[n],w=Math.round(it.wu*PU*1.5),h=Math.round(it.hu*PU*1.5),key=w+'x'+h;const st=ST[key]||(ST[key]=new Stage(w,h,1));S.line=L*(it.line||1);st.frame(S,0);return st.c.toDataURL('image/png')};window.ready=1;
 </script>

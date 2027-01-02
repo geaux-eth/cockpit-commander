@@ -6,7 +6,7 @@ WHO=sys.argv[1]; M=sys.argv[2]; N=int(sys.argv[3]); ST=float(sys.argv[4]); os.ma
 async def main():
     async with async_playwright() as p:
         b,g=await opened(p,'/home/claude/deploytest',lead='n1358',w=390,h=693,dpr=2); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:300])); await g.evaluate("window.requestAnimationFrame=()=>0")
-        await g.evaluate("window.__c0="+{"mir":"(g,F)=>g.en.some(e=>e.mir&&e.bt>1.1)","beam":"(g,F)=>g.boss&&g.boss.q&&g.boss.q.bm&&g.boss.q.bm.t>.9","flee":"(g,F)=>g.boss&&g.boss.sink>.3","tip":"(g,F)=>F.ae.F.some(o=>o.k==='plat'&&o.t>.1)"}.get(M,f"(g,F)=>g.boss&&g.boss.q&&g.boss.q.set&&g.boss.q.r.filter(c=>c.dead).length>={M}")+";0"); o=await g.evaluate(JS2,[WHO,777,2,400]); await g.evaluate("window.__c0=undefined;__game.F.ae.storm=1;__game.F.ae.L=[];__game.F.ae.dk=1"); t=await g.evaluate("window.__game.F.t")
+        await g.evaluate("window.__c0="+{"mir":"(g,F)=>g.en.some(e=>e.mir&&e.bt>1.1)","beam":"(g,F)=>g.boss&&g.boss.q&&g.boss.q.bm&&g.boss.q.bm.t>.9","flee":"(g,F)=>g.boss&&g.boss.sink>.3","tip":"(g,F)=>F.ae.F.some(o=>o.k==='plat'&&o.t>.1)"}.get(M,f"(g,F)=>g.boss&&g.boss.q&&g.boss.q.set&&g.boss.q.r.filter(c=>c.dead).length>={M}")+";0"); o=await g.evaluate(JS2,[WHO,777,2,400]); await g.evaluate("window.__c0=undefined;__game.F.ae.dk=1"); t=await g.evaluate("window.__game.F.t")
         for i in range(N):
             await g.evaluate(JS2,[WHO,1000+i,2,t+ST*(i+1)]); await g.evaluate("window.__game.draw()"); await g.screenshot(path=f'/tmp/aex/{i:03d}.png')
             print(round(t+ST*(i+1),1),await g.evaluate("(()=>{const e=__game.boss;return e?[e.q.r.filter(c=>c.dead).length,+(e.hp/e.maxhp).toFixed(2),+(e.sink||0).toFixed(1),e.q.bm&&+e.q.bm.t.toFixed(1)]:[__game.state]})()"))
