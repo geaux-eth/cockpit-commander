@@ -34,9 +34,9 @@
   },
   {
    "id": "boss-look-listen",
-   "name": "Watch WARPATH arrive and The Secret Weapon change shape",
+   "name": "Watch TONITRUS arrive",
    "who": "GEAUX",
-   "note": "Three videos in the chat: WARPATH arrives, The jet becomes the warrior, The warrior becomes the siege gun. Say what to change, or say go and they go in the game.",
+   "note": "The video is in our chat, and it plays in the game at this link: https://geaux-eth.github.io/cockpit-commander/test/index.html?job=tonitrus. Once you OK it, it goes into the mission. Also try the circling fight, so Prodesta can be built: https://geaux-eth.github.io/cockpit-commander/test/circle/",
    "done": false
   },
   {
@@ -57,7 +57,7 @@
    "id": "boss-videos",
    "name": "A video for every boss's arrival",
    "who": "Claude",
-   "note": "DRAKKEN's is in the test copy. TONITRUS, the Dreadnought, Timberwatch's fortress and DOOMTOOTH are still to make, each sent to you before it goes in the game.",
+   "note": "DRAKKEN's and WARPATH's are in the test copy. TONITRUS's is waiting for your OK. Still to make: the Dreadnought, Timberwatch's fortress and DOOMTOOTH.",
    "done": false
   },
   {
@@ -146,9 +146,9 @@
   },
   {
    "id": "robot-fights",
-   "name": "The Robot Gnome: three fights",
+   "name": "The Secret Weapon: three fights",
    "who": "Claude",
-   "note": "First the jet, then the warrior, then the siege gun, from behind your plane. It opens with the Mage, angry, calling him in by radio. His lines are in our chat, waiting for your yes.",
+   "note": "First the jet, then the warrior, then the siege gun, from behind your plane. The Dark Mage's opening is in the test copy and both transformation videos are approved. You'll see a clip of the jet fight before it's built.",
    "done": false
   },
   {
