@@ -12,7 +12,7 @@ const tower=(S,x,z)=>{srand(3);const k=new Kit(),t=M(x,0,z),q=(...a)=>t.clone().
   S.scene.add(mesh(k,mat({id:120,rough:.05,mot:.06})))};
 const ease=sst;
 // 1: our fighter comes in low over the works; there is somebody up on the tallest furnace
-WORLDS.mgA=()=>{const S=land({sx:300});S.D=3.4;tower(S,0,-120);const F=plane('fighter',14);S.scene.add(F);const X=t=>Math.sin(t*1.1)*7-3,Y=t=>58+Math.sin(t*1.7)*2;S.mark=t=>[0,TH-1.3,-120];
+WORLDS.mgA=()=>{const S=land({sx:300});S.D=3.4;tower(S,0,-120);const F=plane('fighter',14);S.scene.add(F);S.pl=F;const X=t=>Math.sin(t*1.1)*7-3,Y=t=>58+Math.sin(t*1.7)*2;S.mark=t=>[0,TH-1.3,-120];
   S.update=t=>{const z=250-t*62;F.position.set(X(t)+9,Y(t)-7,z);const vx=(X(t+.05)-X(t))/.05;F.rotation.set(0,-vx*.008,-vx*.03,'YXZ');F.userData.prop.rotation.z=t*47;S.exp=1.12};S.shadow=()=>[0,10,60,190];
   S.path=t=>{const z=250-t*62;return [V(X(t-.15)*.6-2,70,z+74),V(X(t)*.3,58,z-60),44,0]};return S};
 // 2: up on the furnace with him

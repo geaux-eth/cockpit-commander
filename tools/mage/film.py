@@ -115,7 +115,7 @@ class V:
             if not ok: break
             s.f=f
         return s.f[...,::-1]
-A,B=V('A.mp4'),V('B.mp4'); DS=[V(f'ds{q}.mp4') for q in 'ABCDE']
+A,B=V(os.environ.get('AF','A.mp4')),V('B.mp4'); DS=[V(f'ds{q}.mp4') for q in 'ABCDE']
 def frame(T):
     if T<A0: a=A.at(int(T*30+.5)).astype(np.float32); u=T-(A0-.5); (u>0) and U.ball(a,np.zeros(a.shape[:2],np.float32),*MARK,max(4,ss(0,.3,u)*150),T) ; return a
     if T<C0: return shotB(B.at(int((T-A0)*30+.5)),T-A0)
@@ -126,6 +126,6 @@ if __name__=='__main__':
     if sys.argv[1]=='look':
         R=[cv2.resize(frame(float(x)).clip(0,255).astype(np.uint8),(405,720),interpolation=cv2.INTER_AREA) for x in sys.argv[2].split(',')]; n=8; R+= [R[0]*0]*((-len(R))%n); cv2.imwrite('look.jpg',np.vstack([np.hstack(R[i:i+n]) for i in range(0,len(R),n)])[...,::-1])
     else:
-        a,b=(0,int(END*30)) if len(sys.argv)<4 else map(int,sys.argv[2:4]); f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-framerate','30','-i','-','-c:v','libx264','-crf','16','-preset','fast','-pix_fmt','yuv420p',f'tmp_{a}{"" if BOX else "g"}.mp4'],stdin=subprocess.PIPE)
+        a,b=(0,int(END*30)) if len(sys.argv)<4 else map(int,sys.argv[2:4]); f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-framerate','30','-i','-','-c:v','libx264','-crf','16','-preset','fast','-pix_fmt','yuv420p',os.environ.get('OUT') or f'tmp_{a}{"" if BOX else "g"}.mp4'],stdin=subprocess.PIPE)
         for n in range(a,min(b,int(END*30))): f.stdin.write(cv2.resize(frame(n/30).clip(0,255).astype(np.uint8),(720,1280),interpolation=cv2.INTER_AREA).tobytes())
         f.stdin.close(); print(f.wait(),a,b)

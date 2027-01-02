@@ -54,7 +54,7 @@ function fjord(o){srand(71);const S=world({D:4,light:[.55,.5,.42],sun:[.12,.12,-
     tz.forEach((m,i)=>m.material.uniforms.al.value=sst(5.2,5.9,T)*(.42+.3*i)*(.85+.15*Math.sin(T*11)));S.exp=1.0+(f>0&&f<.22?1.1*(1-f/.22):0)};
   return S}
 const drum=[6.52,7.82,9.13,10.43,11.74,13.04],shake=T=>{let s=0;for(const t of drum)if(T>t)s+=.20*Math.exp(-(T-t)*7);if(T>KT.fire)s+=1.1*Math.exp(-(T-KT.fire)*4);return s};
-const shot=(i,o)=>()=>{const S=fjord(o),t0=KT.cut[i];if(o.fdAt)S.fdAt=o.fdAt;let pl=null;if(o.plane){pl=craft('fighter',4.3);S.scene.add(pl)}S.shadow=()=>o.sh||[0,0,-20,70];
+const shot=(i,o)=>()=>{const S=fjord(o),t0=KT.cut[i];if(o.fdAt)S.fdAt=o.fdAt;let pl=null;if(o.plane){pl=craft('fighter',4.3);S.scene.add(pl);S.pl=pl}S.shadow=()=>o.sh||[0,0,-20,70];
   const at=t=>{const T=t0+t,s=shake(T)*(o.sk??1),[p,l,f,r]=o.cam(t,T),q=V(Math.sin(T*71)*s,Math.cos(T*83)*s,0).multiplyScalar(.3);return [V(...p).add(q),V(...l).add(q),f,r||0]};
   S.update=t=>{const T=S.T=t0+t;S.pose(T,at(t)[0]);if(pl)o.plane(pl,t,T)};S.path=at;return S};
 const I=i=>KT.cut[i+1]-KT.cut[i];

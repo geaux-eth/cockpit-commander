@@ -54,7 +54,7 @@ function canyon(o){srand(83);const S=world({D:4,light:o.light||[-.5,.66,-.30],su
     lg.forEach((m,i)=>{const z=Math.min(zc(T)+16,Z0-2);m.position.set(0,8.9,Math.max(z,Z0-38));m.material.uniforms.al.value=sst(4.2,6.0,T)*(.5+.4*i)*(.86+.14*Math.sin(T*23))*(1-sst(WT.out+.1,WT.out+1.1,T)*.8)});S.exp=1.0+(f>0&&f<.22?1.1*(1-f/.22):0)};
   return S}
 const shake=T=>{let s=.42*sst(4.2,6.1,T)*(T<WT.out+.2?1:0);if(T>WT.out)s+=1.0*Math.exp(-(T-WT.out)*1.1);if(T>7.1&&T<WT.cut[3])s+=.5;if(T>=WT.cut[3])s+=.10;if(T>WT.fire)s+=1.2*Math.exp(-(T-WT.fire)*4);return s};
-const shot=(i,o)=>()=>{const S=canyon(o),t0=WT.cut[i];if(o.fdAt)S.fdAt=o.fdAt;let pl=null;if(o.plane){pl=craft('fighter',7.6);S.scene.add(pl)}S.shadow=()=>typeof o.sh==='function'?o.sh(S.T||t0):o.sh;
+const shot=(i,o)=>()=>{const S=canyon(o),t0=WT.cut[i];if(o.fdAt)S.fdAt=o.fdAt;let pl=null;if(o.plane){pl=craft('fighter',7.6);S.scene.add(pl);S.pl=pl}S.shadow=()=>typeof o.sh==='function'?o.sh(S.T||t0):o.sh;
   const at=t=>{const T=t0+t,s=shake(T)*(o.sk??1),[p,l,f,r]=o.cam(t,T),q=V(Math.sin(T*71)*s,Math.cos(T*83)*s,0).multiplyScalar(.3);return [V(...p).add(q),V(...l).add(q),f,r||0]};
   S.update=t=>{const T=S.T=t0+t;S.pose(T,at(t)[0]);if(pl)o.plane(pl,t,T)};S.path=at;return S};
 const I=i=>WT.cut[i+1]-WT.cut[i];
